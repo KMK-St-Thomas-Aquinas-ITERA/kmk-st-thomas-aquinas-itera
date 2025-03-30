@@ -1,3 +1,4 @@
+// components/AppProvider.jsx
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
@@ -18,38 +19,32 @@ export const useApp = () => {
 
 export default function AppProvider({ children }) {
   const [isLoading, setIsLoading] = useState(true);
-
+  
+  // Set loading to false after the component mounts and animations complete
   useEffect(() => {
-    let contentLoaded = false;
-    let timerFinished = false;
-
-    // Cek konten selesai dimuat
-    window.onload = () => {
-      contentLoaded = true;
-      if (timerFinished) setIsLoading(false);
-    };
-
-    // Minimal waktu tampil
-    setTimeout(() => {
-      timerFinished = true;
-      if (contentLoaded) setIsLoading(false);
-    }, 2000); // Waktu minimal 2 detik
-
-    // Simpan flag di session storage
-    setTimeout(() => {
+    // Check for a session flag to avoid showing loading on every refresh
+    const hasSeenLoading = sessionStorage.getItem("hasSeenLoading");
+    
+    if (hasSeenLoading) {
+      setIsLoading(false);
+      return;
+    }
+    
+    // Show loading screen for 2.5 seconds
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+      // Set a session flag
       sessionStorage.setItem("hasSeenLoading", "true");
-    }, 2000);
-
-    return () => {
-      // Cleanup jika komponen unmount sebelum loading selesai
-      contentLoaded = true;
-      timerFinished = true;
-    };
+    }, 2500);
+    
+    return () => clearTimeout(timer);
   }, []);
-
+  
   return (
     <AppContext.Provider value={{ isLoading, setIsLoading }}>
-      <AnimatePresence>{isLoading && <LoadingScreen />}</AnimatePresence>
+      <AnimatePresence>
+        {isLoading && <LoadingScreen />}
+      </AnimatePresence>
       {children}
     </AppContext.Provider>
   );
