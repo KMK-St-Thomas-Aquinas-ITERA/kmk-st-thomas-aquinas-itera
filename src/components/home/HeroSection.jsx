@@ -5,7 +5,6 @@ import { useState, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Navigation, EffectFade } from "swiper/modules";
 import { motion } from "motion/react";
-import { useEffect } from "react";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
@@ -77,56 +76,61 @@ const HeroSection = () => {
     );
   };
 
+  // Function to handle manual navigation
+  const goToNextSlide = () => {
+    if (swiperRef.current && swiperRef.current.swiper) {
+      swiperRef.current.swiper.slideNext();
+    }
+  };
+
+  const goToPrevSlide = () => {
+    if (swiperRef.current && swiperRef.current.swiper) {
+      swiperRef.current.swiper.slidePrev();
+    }
+  };
+
   return (
     <section className="relative h-[75vh] sm:h-[80vh] md:h-[90vh] overflow-hidden">
-      <div className="absolute inset-0 z-10 pointer-events-none">
-        <motion.div
-          animate={{
-            opacity: [0.4, 0.8, 0.4],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute top-20 left-10 w-12 h-12 rounded-full bg-white/10 blur-sm"
-        ></motion.div>
-        <motion.div
-          animate={{
-            opacity: [0.3, 0.7, 0.3],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 1,
-          }}
-          className="absolute top-40 right-20 w-8 h-8 rounded-full bg-white/10 blur-sm"
-        ></motion.div>
-        <motion.div
-          animate={{
-            opacity: [0.2, 0.6, 0.2],
-          }}
-          transition={{
-            duration: 6,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 2,
-          }}
-          className="absolute bottom-60 left-1/3 w-10 h-10 rounded-full bg-white/10 blur-sm"
-        ></motion.div>
-        <motion.div
-          animate={{
-            opacity: [0.3, 0.8, 0.3],
-          }}
-          transition={{
-            duration: 9,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 3,
-          }}
-          className="absolute bottom-20 right-1/4 w-14 h-14 rounded-full bg-white/10 blur-sm"
-        ></motion.div>
+      {/* Mobile Navigation Indicators - Shown at the bottom */}
+      <div className="absolute bottom-20 left-0 right-0 z-30 flex justify-center sm:hidden px-4">
+        <div className="flex space-x-3 bg-black/30 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg">
+          <button 
+            onClick={goToPrevSlide}
+            className="w-8 h-8 flex items-center justify-center bg-white/20 rounded-full text-white hover:bg-white/30 transition-colors"
+            aria-label="Previous slide"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          
+          <div className="flex items-center space-x-2">
+            {heroSlides.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => {
+                  if (swiperRef.current && swiperRef.current.swiper) {
+                    swiperRef.current.swiper.slideTo(index + 1);
+                  }
+                }}
+                className={`w-2 h-2 rounded-full transition-all ${
+                  activeIndex === index ? "bg-white w-4" : "bg-white/50"
+                }`}
+                aria-label={`Go to slide ${index + 1}`}
+              />
+            ))}
+          </div>
+          
+          <button 
+            onClick={goToNextSlide}
+            className="w-8 h-8 flex items-center justify-center bg-white/20 rounded-full text-white hover:bg-white/30 transition-colors"
+            aria-label="Next slide"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       <Swiper
@@ -167,7 +171,6 @@ const HeroSection = () => {
                 className="w-full h-full"
               >
                 <div
-                  className="parallax-bg"
                   style={{
                     backgroundImage: `url(${slide.image})`,
                     backgroundSize: "cover",
@@ -176,9 +179,7 @@ const HeroSection = () => {
                     left: 0,
                     top: 0,
                     width: "100%",
-                    height: "120%", // Lebih besar untuk efek parallax
-                    transform: "translateY(0)",
-                    transition: "transform 0.5s ease-out",
+                    height: "100%",
                   }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#261A00]/90 via-[#261A00]/60 to-[#261A00]/20 z-10"></div>
@@ -327,7 +328,7 @@ const HeroSection = () => {
           </SwiperSlide>
         ))}
 
-        {/* Custom Navigation Buttons */}
+        {/* Desktop Navigation Buttons - Hidden on mobile */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}

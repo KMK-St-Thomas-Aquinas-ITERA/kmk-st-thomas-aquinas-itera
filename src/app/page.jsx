@@ -47,14 +47,6 @@ export default function HomePage() {
       } else {
         setIsVisible(false);
       }
-
-      const parallaxBgs = document.querySelectorAll(".parallax-bg");
-      parallaxBgs.forEach((bg) => {
-        if (currentScrollY < window.innerHeight) {
-          const translateY = currentScrollY * 0.4;
-          bg.style.transform = `translateY(${translateY}px)`;
-        }
-      });
     };
     window.addEventListener("scroll", handleScroll);
   }, []);
