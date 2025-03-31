@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Navigation, EffectFade } from "swiper/modules";
@@ -115,16 +116,27 @@ const HeroSection = () => {
       {/* Mobile Navigation Indicators - Shown at the bottom */}
       <div className="absolute bottom-2 left-0 right-0 z-30 flex justify-center sm:hidden px-4">
         <div className="flex space-x-3 bg-black/10 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg">
-          <button 
+          <button
             onClick={goToPrevSlide}
             className="w-8 h-8 flex items-center justify-center bg-white/20 rounded-full text-white hover:bg-white/30 transition-colors"
             aria-label="Previous slide"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M15 19l-7-7 7-7"
+              />
             </svg>
           </button>
-          
+
           <div className="flex items-center space-x-2">
             {heroSlides.map((_, index) => (
               <button
@@ -141,14 +153,25 @@ const HeroSection = () => {
               />
             ))}
           </div>
-          
-          <button 
+
+          <button
             onClick={goToNextSlide}
             className="w-8 h-8 flex items-center justify-center bg-white/20 rounded-full text-white hover:bg-white/30 transition-colors"
             aria-label="Next slide"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9 5l7 7-7 7"
+              />
             </svg>
           </button>
         </div>
@@ -191,17 +214,14 @@ const HeroSection = () => {
                 transition={{ duration: 5, ease: "easeOut" }}
                 className="w-full h-full"
               >
-                <div
-                  style={{
-                    backgroundImage: `url(${slide.image})`,
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                    position: "absolute",
-                    left: 0,
-                    top: 0,
-                    width: "100%",
-                    height: "100%",
-                  }}
+                <div className="relative" />
+                <Image
+                  src={slide.image}
+                  alt={slide.title}
+                  layout="fill"
+                  objectFit="cover"
+                  priority={index === 0} // preload slide pertama
+                  className="z-0"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#261A00]/90 via-[#261A00]/60 to-[#261A00]/20 z-10"></div>
                 <div className="absolute inset-0 bg-black/20 z-5"></div>
