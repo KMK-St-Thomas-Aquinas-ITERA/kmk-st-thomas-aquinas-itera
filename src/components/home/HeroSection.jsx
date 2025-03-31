@@ -111,7 +111,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative h-[60vh] sm:h-[80vh] md:h-[90vh] overflow-hidden">
+    <section className="relative h-[75vh] sm:h-[80vh] md:h-[90vh] overflow-hidden">
       {/* Mobile Navigation Indicators - Shown at the bottom */}
       <div className="absolute bottom-2 left-0 right-0 z-30 flex justify-center sm:hidden px-4">
         <div className="flex space-x-3 bg-black/10 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg">
@@ -218,7 +218,7 @@ const HeroSection = () => {
                     className="overflow-hidden"
                   >
                     {/* Animasi Text per karakter untuk judul */}
-                    <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-1 sm:mb-4 font-poppins leading-tight">
+                    <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 font-poppins leading-tight">
                       <AnimatedText
                         text={slide.title}
                         delay={0.3}
@@ -236,7 +236,7 @@ const HeroSection = () => {
                       delay: 0.8,
                       ease: [0.25, 0.46, 0.45, 0.94],
                     }}
-                    className="h-1 sm:h-1.5 bg-[#FC696D] mb-1 sm:mb-6 shadow-lg overflow-hidden"
+                    className="h-1 sm:h-1.5 bg-[#FC696D] mb-2 sm:mb-6 shadow-lg overflow-hidden"
                   >
                     <motion.div
                       animate={{ x: ["0%", "100%", "0%"] }}
@@ -250,7 +250,7 @@ const HeroSection = () => {
                   </motion.div>
 
                   {/* Animasi Text untuk subtitle dengan efek reveal */}
-                  <div className="overflow-hidden mb-1 sm:mb-6">
+                  <div className="overflow-hidden mb-2 sm:mb-6">
                     <motion.p
                       initial={{ y: 30 }}
                       animate={{ y: 0 }}
@@ -259,14 +259,14 @@ const HeroSection = () => {
                         delay: 1,
                         ease: [0.25, 0.46, 0.45, 0.94],
                       }}
-                      className="text-xs sm:text-lg md:text-xl lg:text-2xl font-light drop-shadow"
+                      className="text-sm sm:text-lg md:text-xl lg:text-2xl font-light drop-shadow"
                     >
                       {splitSubtitle(slide.subtitle)}
                     </motion.p>
                   </div>
 
-                  {/* Animasi untuk deskripsi dengan efek teks muncul dari kiri - Hidden pada mobile */}
-                  <div className="overflow-hidden mb-2 sm:mb-8 hidden sm:block">
+                  {/* Animasi untuk deskripsi dengan efek teks muncul dari kiri */}
+                  <div className="overflow-hidden mb-4 sm:mb-8">
                     <motion.p
                       initial={{ x: -50, opacity: 0 }}
                       animate={{ x: 0, opacity: 1 }}
@@ -289,11 +289,11 @@ const HeroSection = () => {
                       delay: 1.4,
                       ease: [0.25, 0.46, 0.45, 0.94],
                     }}
-                    className="flex flex-wrap gap-2 sm:gap-4"
+                    className="flex flex-wrap gap-3 sm:gap-4"
                   >
                     <Link
                       href="/profil"
-                      className="group relative overflow-hidden px-3 py-1.5 sm:px-6 sm:py-3 bg-[#FC696D] text-white rounded-lg text-xs sm:text-sm font-medium transition-all duration-300 hover:shadow-xl flex items-center"
+                      className="group relative overflow-hidden px-4 py-2 sm:px-6 sm:py-3 bg-[#FC696D] text-white rounded-lg text-xs sm:text-sm font-medium transition-all duration-300 hover:shadow-xl flex items-center"
                     >
                       <motion.span
                         initial={{ opacity: 1 }}
@@ -315,7 +315,7 @@ const HeroSection = () => {
                       >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
-                          className="h-3 w-3 sm:h-4 sm:w-4"
+                          className="h-4 w-4"
                           fill="none"
                           viewBox="0 0 24 24"
                           stroke="currentColor"
@@ -332,7 +332,7 @@ const HeroSection = () => {
                     </Link>
                     <Link
                       href="/event"
-                      className="relative overflow-hidden px-3 py-1.5 sm:px-6 sm:py-3 bg-white text-[#261A00] rounded-lg text-xs sm:text-sm font-medium transition-all duration-300 hover:shadow-xl group"
+                      className="relative overflow-hidden px-4 py-2 sm:px-6 sm:py-3 bg-white text-[#261A00] rounded-lg text-xs sm:text-sm font-medium transition-all duration-300 hover:shadow-xl group"
                     >
                       <span className="relative z-10">Kegiatan</span>
                       <motion.span

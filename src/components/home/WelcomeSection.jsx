@@ -8,7 +8,7 @@ const WelcomeSection = () => {
   return (
     <section
       id="welcome-section"
-      className="pt-8 pb-12 sm:py-16 md:py-20 bg-gradient-to-b from-yellow-50 to-yellow-100/70 relative overflow-hidden"
+      className="py-12 sm:py-16 md:py-20 bg-gradient-to-b from-yellow-50 to-yellow-100/70 relative overflow-hidden"
     >
       <div className="absolute top-12 left-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-r from-yellow-200/30 to-transparent rounded-full blur-3xl"></div>
       <div className="absolute bottom-12 right-0 w-32 sm:w-40 h-32 sm:h-40 bg-gradient-to-l from-yellow-200/30 to-transparent rounded-full blur-3xl"></div>
@@ -118,27 +118,25 @@ const WelcomeSection = () => {
           </motion.div>
         </div>
 
-        {/* Salib untuk mobile - Ditampilkan lebih menonjol */}
-        <div className="sm:hidden flex justify-center mb-6 mt-2">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="flex items-center justify-center"
-          >
-            <div className="relative w-28 h-32">
-              <Image
-                src="/salib.webp"
-                alt="Salib Kristus"
-                fill
-                className="object-contain drop-shadow-md"
-                sizes="112px"
-                priority
-              />
-            </div>
-          </motion.div>
-        </div>
-
+{/* Salib untuk mobile (tanpa lingkaran) */}
+<div className="sm:hidden flex justify-center mb-8">
+  <motion.div
+    initial={{ opacity: 0, scale: 0.8 }}
+    animate={{ opacity: 1, scale: 1 }}
+    transition={{ duration: 0.6, ease: "easeOut" }}
+    className="flex items-center justify-center"
+  >
+    <div className="relative w-24 h-28">
+      <Image
+        src="/salib.webp"
+        alt="Salib Kristus"
+        fill
+        className="object-contain drop-shadow-md"
+        sizes="64px"
+      />
+    </div>
+  </motion.div>
+</div>
         <div className="max-w-3xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
