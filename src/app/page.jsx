@@ -1,3 +1,4 @@
+// src\app\page.jsx
 "use client";
 
 import { useState, useEffect } from "react";
@@ -30,7 +31,15 @@ export default function HomePage() {
       }
     };
     window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  };
 
   return (
     <div className="min-h-screen bg-yellow-50 font-poppins">
@@ -60,6 +69,30 @@ export default function HomePage() {
       <GallerySection />
       <UpcomingEvents />
       <FAQSection />
+      
+      {/* Scroll to top button */}
+      {isVisible && (
+        <button
+          onClick={scrollToTop}
+          className="fixed bottom-6 right-6 z-50 w-10 h-10 bg-[#FC696D] text-white rounded-full shadow-lg flex items-center justify-center hover:bg-[#d84a4d] transition-colors duration-300"
+          aria-label="Scroll to top"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M5 10l7-7m0 0l7 7m-7-7v18"
+            />
+          </svg>
+        </button>
+      )}
     </div>
   );
 }
