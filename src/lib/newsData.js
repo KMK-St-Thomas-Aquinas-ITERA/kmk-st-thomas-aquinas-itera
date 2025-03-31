@@ -45,7 +45,7 @@ const latestNews = [
     title: "Kegiatan Bakti Sosial KMK di Panti Asuhan Kasih Ibu",
     date: "20 Februari 2024",
     tags: ["#UMUM"],
-    image: "/image2.jpg",
+    image: "/image2.webp",
     content:
       "KMK St. Thomas Aquinas ITERA mengadakan kegiatan bakti sosial di Panti Asuhan Kasih Ibu pada 19 Februari 2024. Kegiatan ini meliputi pemberian bantuan, bermain bersama anak-anak, dan berbagi cerita inspiratif. Terima kasih kepada semua anggota yang telah berpartisipasi dan memberikan kontribusi.",
     slug: "/berita/bakti-sosial-panti-asuhan-2024",
@@ -55,7 +55,7 @@ const latestNews = [
     title: "Perayaan Rabu Abu: Awal Masa Prapaskah",
     date: "14 Februari 2024",
     tags: ["#PASKAH"],
-    image: "/galery-8.JPG",
+    image: "/galery-8.webp",
     content:
       "Rabu Abu telah dirayakan sebagai tanda dimulainya Masa Prapaskah. Anggota KMK St. Thomas Aquinas berkumpul untuk mengikuti misa dan menerima abu sebagai simbol pertobatan. Momen ini mengingatkan kita akan kerendahan hati dan pentingnya kembali pada ajaran Kristus.",
     slug: "/berita/perayaan-rabu-abu-2024",
