@@ -67,7 +67,7 @@ export default function ComingSoonPage() {
             />
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold">KMK St. Thomas Aquinas</h1>
-          <p className="text-sm sm:text-base text-white/80 mt-1">ITERA</p>
+          <p className="text-sm sm:text-base text-white/80 mt-1">Institut Teknologi Sumatera</p>
         </motion.div>
 
         {/* Coming Soon Text */}
