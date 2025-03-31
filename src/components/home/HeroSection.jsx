@@ -97,7 +97,6 @@ const HeroSection = () => {
     );
   };
 
-  // Function to handle manual navigation
   const goToNextSlide = () => {
     if (swiperRef.current && swiperRef.current.swiper) {
       swiperRef.current.swiper.slideNext();
@@ -113,8 +112,8 @@ const HeroSection = () => {
   return (
     <section className="relative h-[75vh] sm:h-[80vh] md:h-[90vh] overflow-hidden">
       {/* Mobile Navigation Indicators - Shown at the bottom */}
-      <div className="absolute bottom-20 left-0 right-0 z-30 flex justify-center sm:hidden px-4">
-        <div className="flex space-x-3 bg-black/30 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg">
+      <div className="absolute bottom-2 left-0 right-0 z-30 flex justify-center sm:hidden px-4">
+        <div className="flex space-x-3 bg-black/10 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg">
           <button 
             onClick={goToPrevSlide}
             className="w-8 h-8 flex items-center justify-center bg-white/20 rounded-full text-white hover:bg-white/30 transition-colors"
@@ -161,7 +160,7 @@ const HeroSection = () => {
         effect="fade"
         speed={1200}
         autoplay={{
-          delay: 8000,
+          delay: 3000,
           disableOnInteraction: false,
         }}
         pagination={{
