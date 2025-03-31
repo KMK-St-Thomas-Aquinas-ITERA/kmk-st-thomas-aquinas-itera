@@ -128,7 +128,7 @@ const WelcomeSection = () => {
   >
     <div className="relative w-24 h-28">
       <Image
-        src="/salib.png"
+        src="/salib.webp"
         alt="Salib Kristus"
         fill
         className="object-contain drop-shadow-md"

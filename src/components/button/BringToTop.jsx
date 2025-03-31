@@ -45,15 +45,6 @@ const ButtonBringToTop = () => {
           transition={{ duration: 0.3 }}
           className="fixed bottom-6 right-6 z-50 flex flex-col items-center gap-2"
         >
-          {/* Tooltip */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.1 }}
-            className="bg-white px-3 py-1 rounded-full text-xs font-medium shadow-md text-gray-700 mb-1 hidden md:block"
-          >
-            Kembali ke atas
-          </motion.div>
           
           {/* Button with progress indicator */}
           <div className="relative">

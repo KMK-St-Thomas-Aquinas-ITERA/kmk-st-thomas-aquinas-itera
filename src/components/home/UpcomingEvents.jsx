@@ -88,7 +88,7 @@ const UpcomingEvents = ({
       description: "Perayaan Paskah bersama seluruh anggota KMK St. Thomas Aquinas ITERA.",
       location: "Aula Gereja Santo Yoseph Bandar Lampung",
       detailLink: "/event/detail-event",
-      image: "/image2.jpg"
+      image: "/image2.webp"
     },
     {
       id: 2,
@@ -97,7 +97,7 @@ const UpcomingEvents = ({
       description: "Retret untuk memperdalam iman dan spiritualitas mahasiswa katolik ITERA.",
       location: "Wisma Katolik Tanjung Karang",
       detailLink: "/event/detail-event",
-      image: "/galery-2.JPG"
+      image: "/galery-2.webp"
     },
     {
       id: 3,
@@ -106,7 +106,7 @@ const UpcomingEvents = ({
       description: "Kunjungan dan bakti sosial ke Panti Asuhan Santo Vincentius.",
       location: "Panti Asuhan Santo Vincentius",
       detailLink: "/event/detail-event",
-      image: "/galery-3.JPG"
+      image: "/galery-3.webp"
     }
   ]
 }) => {

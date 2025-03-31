@@ -19,7 +19,6 @@ import "swiper/css/effect-fade";
 
 export default function HomePage() {
   const [isVisible, setIsVisible] = useState(false);
-  const [activeNewsTab, setActiveNewsTab] = useState("#UMUM");
 
   useEffect(() => {
     const handleScroll = () => {
