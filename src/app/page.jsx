@@ -37,7 +37,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-yellow-50 font-poppins">
       <HeroSection />
       <WelcomeSection />
-      <NewsSection news={latestNews}>
+      <NewsSection news={latestNews} showSidebarOnMobile={true}>
         <div className="space-y-5 sm:space-y-6">
           <LiturgicalCalendar />
           <SpotifyPlayer />

@@ -143,7 +143,7 @@ const NewsSection = ({
   title = "Berita Terkini",
   news = [],
   children, // Untuk sidebar content
-  showSidebarOnMobile = false, // Kontrol tampilan sidebar pada mobile
+  showSidebarOnMobile = true, // Kontrol tampilan sidebar pada mobile
   itemsPerPage = 2, // Jumlah berita per halaman, default 5
 }) => {
   const [currentPage, setCurrentPage] = useState(1);
