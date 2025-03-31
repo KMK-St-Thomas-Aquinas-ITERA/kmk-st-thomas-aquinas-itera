@@ -78,9 +78,9 @@ const Navbar = () => {
             {[
               { title: "Beranda", path: "/" },
               { title: "Profil", path: "/profil" },
-              { title: "KMK-Pedia", path: "/kmk-pedia" },
               { title: "Event", path: "/event" },
               { title: "Lagu Misa", path: "/lagu-misa" },
+              { title: "Jadwal Misa", path: "/jadwal-misa" },
               { title: "Doa Katolik", path: "/kumpulan-doa" },
             ].map((item) => (
               <Link 
@@ -140,9 +140,9 @@ const Navbar = () => {
           {[
             { title: "Beranda", path: "/" },
             { title: "Profil", path: "/profil" },
-            { title: "KMK-Pedia", path: "/kmk-pedia" },
             { title: "Event", path: "/event" },
             { title: "Lagu Misa", path: "/lagu-misa" },
+            { title: "Jadwal Misa", path: "/jadwal-misa" },
             { title: "Doa Katolik", path: "/kumpulan-doa" }
           ].map((item) => (
             <Link

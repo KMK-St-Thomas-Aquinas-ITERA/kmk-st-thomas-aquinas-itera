@@ -35,7 +35,7 @@ const latestNews = [
     title: "Refleksi Masa Prapaskah: Persiapan Spiritual Menuju Paskah",
     date: "1 Maret 2024",
     tags: ["#PASKAH", "#UMUM"],
-    image: "/galery-1.JPG",
+    image: "/galery-1.webp",
     content:
       "Masa Prapaskah adalah waktu untuk persiapan spiritual menuju perayaan Paskah. KMK St. Thomas Aquinas mengajak semua anggota untuk melakukan refleksi diri, pertobatan, dan berbagi kasih dengan sesama. Kegiatan doa bersama dan renungan akan diadakan setiap Jumat selama masa Prapaskah.",
     slug: "/berita/refleksi-masa-prapaskah-2024",
