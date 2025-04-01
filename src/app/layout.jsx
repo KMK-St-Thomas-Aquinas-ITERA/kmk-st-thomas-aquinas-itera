@@ -2,6 +2,7 @@ import Navbar from "@/components/navbar/Navbar";
 import { Inter, Rubik, Poppins } from "next/font/google";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import {Analytics} from "@vercel/analytics/next";
 import Footer from "@/components/footer/Footer";
 import AppProvider from "@/components/appProvider/AppProvider";
 import ButtonBringToTop from "@/components/button/BringToTop";
@@ -45,6 +46,7 @@ export default function RootLayout({ children }) {
           </div>
         </AppProvider>
         <SpeedInsights />
+        <Analytics/>
       </body>
     </html>
   );
