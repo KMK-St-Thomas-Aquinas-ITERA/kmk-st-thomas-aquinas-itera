@@ -1,32 +1,39 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useCallback, memo, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-const NewsCard = ({ news }) => {
+// Komponen NewsCard yang dimemoized
+const NewsCard = memo(({ news }) => {
   return (
     <div className="flex flex-col md:flex-row overflow-hidden bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 hover:-translate-y-1">
-      <div className="relative md:w-1/3 h-48 sm:h-56 md:h-auto overflow-hidden group">
-        <div className="absolute inset-0 bg-gradient-to-t from-[#261A00]/60 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-        <Image
-          className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110"
-          src={news.image}
-          width={300}
-          height={200}
-          alt={news.title}
-        />
-        <div className="absolute top-4 left-4 z-20">
-          <span className="inline-flex items-center text-xs font-medium bg-white/80 backdrop-blur-sm text-gray-800 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full">
-            {news.date}
-          </span>
+      <Link href={news.slug} className="md:w-1/3 contents md:block">
+        <div className="relative md:w-full h-48 sm:h-56 md:h-auto overflow-hidden group cursor-pointer">
+          <div className="absolute inset-0 bg-gradient-to-t from-[#261A00]/60 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <Image
+            className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110"
+            src={news.image}
+            width={300}
+            height={200}
+            alt={news.title}
+            sizes="(max-width: 768px) 100vw, 300px"
+            loading="lazy"
+          />
+          <div className="absolute top-4 left-4 z-20">
+            <span className="inline-flex items-center text-xs font-medium bg-white/80 backdrop-blur-sm text-gray-800 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full">
+              {news.date}
+            </span>
+          </div>
         </div>
-      </div>
+      </Link>
       <div className="flex flex-col p-4 sm:p-6 md:w-2/3 justify-between">
         <div>
-          <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 mb-2 sm:mb-3 hover:text-[#FC696D] transition-colors">
-            {news.title}
-          </h3>
+          <Link href={news.slug}>
+            <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 mb-2 sm:mb-3 hover:text-[#FC696D] transition-colors cursor-pointer">
+              {news.title}
+            </h3>
+          </Link>
           <p className="text-xs sm:text-sm md:text-base text-gray-600 mb-4 sm:mb-6 line-clamp-3">
             {news.content}
           </p>
@@ -57,18 +64,24 @@ const NewsCard = ({ news }) => {
       </div>
     </div>
   );
-};
+});
 
-// Pagination Component
-const Pagination = ({ currentPage, totalPages, onPageChange }) => {
-  const pageNumbers = [...Array(totalPages).keys()].map((num) => num + 1);
+NewsCard.displayName = "NewsCard";
+
+// Pagination Component yang dimemoized
+const Pagination = memo(({ currentPage, totalPages, onPageChange }) => {
+  // Memoize pageNumbers untuk menghindari kalkulasi berulang
+  const pageNumbers = useMemo(() => 
+    [...Array(totalPages).keys()].map((num) => num + 1),
+    [totalPages]
+  );
 
   // Fungsi helper untuk menangani navigasi dengan panah
-  const handleArrowClick = (newPage) => {
+  const handleArrowClick = useCallback((newPage) => {
     if (newPage >= 1 && newPage <= totalPages) {
       onPageChange(newPage);
     }
-  };
+  }, [totalPages, onPageChange]);
 
   return (
     <div className="flex justify-center items-center space-x-2 mt-8">
@@ -80,6 +93,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
             ? "bg-gray-200 text-gray-500 cursor-not-allowed"
             : "bg-[#FCEDC6] text-[#795900] hover:bg-[#d9ba6d]"
         }`}
+        aria-label="Halaman sebelumnya"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -106,6 +120,8 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
               ? "bg-[#795900] text-white"
               : "bg-[#FCEDC6] text-[#795900] hover:bg-[#d9ba6d]"
           }`}
+          aria-label={`Halaman ${number}`}
+          aria-current={currentPage === number ? "page" : undefined}
         >
           {number}
         </button>
@@ -119,6 +135,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
             ? "bg-gray-200 text-gray-500 cursor-not-allowed"
             : "bg-[#FCEDC6] text-[#795900] hover:bg-[#d9ba6d]"
         }`}
+        aria-label="Halaman berikutnya"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -137,31 +154,39 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
       </button>
     </div>
   );
-};
+});
+
+Pagination.displayName = "Pagination";
 
 const NewsSection = ({
   title = "Berita Terkini",
   news = [],
   children, // Untuk sidebar content
   showSidebarOnMobile = true, // Kontrol tampilan sidebar pada mobile
-  itemsPerPage = 2, // Jumlah berita per halaman, default 5
+  itemsPerPage = 2, // Jumlah berita per halaman, default 2
 }) => {
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Tidak perlu filter berdasarkan tag lagi
-  const filteredNews = news;
+  // Memoize filteredNews untuk menghindari kalkulasi yang tidak perlu
+  const filteredNews = useMemo(() => news, [news]);
 
-  // Hitung total halaman
-  const totalPages = Math.ceil(filteredNews.length / itemsPerPage);
-
-  // Ambil berita untuk halaman saat ini
-  const currentNews = filteredNews.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
+  // Memoize totalPages untuk menghindari kalkulasi berulang
+  const totalPages = useMemo(() => 
+    Math.ceil(filteredNews.length / itemsPerPage),
+    [filteredNews, itemsPerPage]
   );
 
-  // Handler untuk mengganti halaman
-  const handlePageChange = (pageNumber) => {
+  // Memoize currentNews untuk menghindari slicing array secara berulang
+  const currentNews = useMemo(() => 
+    filteredNews.slice(
+      (currentPage - 1) * itemsPerPage,
+      currentPage * itemsPerPage
+    ),
+    [filteredNews, currentPage, itemsPerPage]
+  );
+
+  // Handler untuk mengganti halaman dengan useCallback
+  const handlePageChange = useCallback((pageNumber) => {
     setCurrentPage(pageNumber);
 
     // Delay scroll untuk memastikan DOM sudah diperbarui
@@ -170,7 +195,7 @@ const NewsSection = ({
       const newsSection = document.getElementById("news-section");
       if (newsSection) {
         // Posisi viewport ke atas newsSection dengan margin tambahan
-        const yOffset = -80; // Tambahkan offset negatif untuk scroll lebih ke atas
+        const yOffset = -25; // Tambahkan offset negatif untuk scroll lebih ke atas
         const y =
           newsSection.getBoundingClientRect().top +
           window.pageYOffset +
@@ -182,7 +207,29 @@ const NewsSection = ({
         });
       }
     }, 50); // Tingkatkan delay untuk memastikan DOM selesai dirender
-  };
+  }, []);
+
+  // Empty state component
+  const EmptyState = useMemo(() => (
+    <div className="text-center py-10 bg-gray-50 rounded-lg border border-gray-200">
+      <svg 
+        xmlns="http://www.w3.org/2000/svg" 
+        className="h-16 w-16 mx-auto text-gray-400 mb-4" 
+        fill="none" 
+        viewBox="0 0 24 24" 
+        stroke="currentColor"
+      >
+        <path 
+          strokeLinecap="round" 
+          strokeLinejoin="round" 
+          strokeWidth={1.5} 
+          d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1M19 20a2 2 0 002-2V8a2 2 0 00-2-2h-5M19 20h-5a2 2 0 01-2-2v-5a2 2 0 012-2h5a2 2 0 012 2v5a2 2 0 01-2 2z" 
+        />
+      </svg>
+      <p className="text-gray-500 mb-2">Belum ada berita untuk kategori ini</p>
+      <p className="text-gray-400 text-sm">Mohon periksa kembali nanti</p>
+    </div>
+  ), []);
 
   return (
     <section id="news-section" className="py-12 sm:py-16 bg-white">
@@ -202,11 +249,7 @@ const NewsSection = ({
                   <NewsCard key={news.id} news={news} />
                 ))
               ) : (
-                <div className="text-center py-10">
-                  <p className="text-gray-500">
-                    Belum ada berita untuk kategori ini
-                  </p>
-                </div>
+                EmptyState
               )}
             </div>
 
@@ -222,13 +265,13 @@ const NewsSection = ({
 
           {/* Sidebar Content */}
           {children && (
-            <div
+            <aside
               className={`w-full md:w-1/3 ${
                 !showSidebarOnMobile ? "hidden md:block" : ""
               }`}
             >
               {children}
-            </div>
+            </aside>
           )}
         </div>
       </div>

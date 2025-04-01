@@ -1,16 +1,8 @@
 // src\app\page.jsx
-"use client";
-
-import { useState, useEffect } from "react";
+import dynamic from 'next/dynamic';
+import { Suspense } from 'react';
 import HeroSection from "@/components/home/HeroSection";
 import WelcomeSection from "@/components/home/WelcomeSection";
-import TestimonialSection from "@/components/home/TestimonialsSection";
-import GallerySection from "@/components/home/GallerySection";
-import SpotifyPlayer from "@/components/home/SpotifyPlayer";
-import LiturgicalCalendar from "@/components/home/LiturgicalCalendar";
-import CallToAction from "@/components/home/CallToAction";
-import UpcomingEvents from "@/components/home/UpcomingEvents";
-import FAQSection from "@/components/home/FAQSection";
 import NewsSection from "@/components/home/NewsSection";
 import latestNews from "@/lib/newsData";
 import "swiper/css";
@@ -18,29 +10,36 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 import "swiper/css/effect-fade";
 
+const SpotifyPlayer = dynamic(() => import("@/components/home/SpotifyPlayer"));
+const LiturgicalCalendar = dynamic(() => import("@/components/home/LiturgicalCalendar"));
+const CallToAction = dynamic(() => import("@/components/home/CallToAction"));
+const UpcomingEvents = dynamic(() => import("@/components/home/UpcomingEvents"));
+const FAQSection = dynamic(() => import("@/components/home/FAQSection"));
+
+// Lazy load komponen yang tidak perlu muncul saat pertama kali halaman di-load
+const TestimonialSection = dynamic(() => import("@/components/home/TestimonialsSection"), {
+  loading: () => <div className="h-96 flex items-center justify-center">Memuat testimonial...</div>
+});
+
+const GallerySection = dynamic(() => import("@/components/home/GallerySection"), {
+  loading: () => <div className="h-96 flex items-center justify-center">Memuat galeri...</div>
+});
+
+
 export default function HomePage() {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      if (currentScrollY > 100) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-  }, []);
-
   return (
     <div className="min-h-screen bg-yellow-50 font-poppins">
       <HeroSection />
       <WelcomeSection />
+      
       <NewsSection news={latestNews} showSidebarOnMobile={true}>
         <div className="space-y-5 sm:space-y-6">
-          <LiturgicalCalendar />
-          <SpotifyPlayer />
+          <Suspense fallback={<div className="h-64 bg-gray-100 rounded-lg animate-pulse"></div>}>
+            <LiturgicalCalendar />
+          </Suspense>
+          <Suspense fallback={<div className="h-64 bg-gray-100 rounded-lg animate-pulse"></div>}>
+            <SpotifyPlayer />
+          </Suspense>
         </div>
       </NewsSection>
 
@@ -56,11 +55,24 @@ export default function HomePage() {
           ></path>
         </svg>
       </div>
+      
       <CallToAction />
-      <TestimonialSection />
-      <GallerySection />
-      <UpcomingEvents />
-      <FAQSection />
+      
+      <Suspense fallback={<div className="h-96 bg-gray-100 animate-pulse"></div>}>
+        <TestimonialSection />
+      </Suspense>
+      
+      <Suspense fallback={<div className="h-96 bg-gray-100 animate-pulse"></div>}>
+        <GallerySection />
+      </Suspense>
+      
+      <Suspense fallback={<div className="h-96 bg-gray-100 animate-pulse"></div>}>
+        <UpcomingEvents />
+      </Suspense>
+      
+      <Suspense fallback={<div className="h-96 bg-gray-100 animate-pulse"></div>}>
+        <FAQSection />
+      </Suspense>
     </div>
   );
 }

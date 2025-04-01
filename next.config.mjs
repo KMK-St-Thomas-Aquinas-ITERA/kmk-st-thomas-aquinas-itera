@@ -1,8 +1,16 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     images: {
-        domains: ['storage.googleapis.com'],
+      // Mengganti domains dengan remotePatterns (untuk mengatasi warning)
+      remotePatterns: [
+        {
+          protocol: 'https',
+          hostname: 'storage.googleapis.com',
+        },
+      ],
     },
-};
-
-export default nextConfig;
+    // Pengaturan tambahan
+    reactStrictMode: true,
+  };
+  
+  export default nextConfig;
