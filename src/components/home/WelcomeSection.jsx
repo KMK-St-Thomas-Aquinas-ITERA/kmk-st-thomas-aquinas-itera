@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo } from "react";
+import { useMemo, useRef, useEffect, useState } from "react";
+import anime from "animejs/lib/anime.es.js";
 
 // Komponen terpisah untuk Card values
 const ValueCard = ({ icon, title, description }) => (
@@ -18,25 +19,201 @@ const ValueCard = ({ icon, title, description }) => (
   </div>
 );
 
+// Hook untuk Intersection Observer
+const useIntersectionObserver = (options = {}) => {
+  const [isIntersecting, setIsIntersecting] = useState(false);
+  const elementRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsIntersecting(entry.isIntersecting);
+    }, options);
+
+    if (elementRef.current) {
+      observer.observe(elementRef.current);
+    }
+
+    return () => {
+      if (elementRef.current) {
+        observer.unobserve(elementRef.current);
+      }
+    };
+  }, [options]);
+
+  return [elementRef, isIntersecting];
+};
+
 // Komponen untuk gambar patung
-const StatueImage = ({ src, alt, position }) => (
-  <div className="relative h-60 sm:h-72 md:h-80 flex items-end justify-center">
-    <div className="relative w-40 md:w-48 h-56 md:h-64">
-      <div className="absolute inset-0 rounded-lg bg-gradient-to-b from-transparent to-yellow-50/30 z-20 mix-blend-overlay"></div>
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        className="object-contain z-10 drop-shadow-[0_10px_10px_rgba(0,0,0,0.3)]"
-        sizes="(max-width: 640px) 160px, 192px"
-      />
-      <div className="absolute bottom-0 w-24 h-3 bg-black/20 rounded-full blur-md mx-auto left-0 right-0 z-0"></div>
+const StatueImage = ({ src, alt, position, isDesktop }) => {
+  const [statueRef, isVisible] = useIntersectionObserver({
+    threshold: 0.2,
+    rootMargin: '0px 0px -100px 0px'
+  });
+
+  useEffect(() => {
+    if (isDesktop && isVisible && statueRef.current) {
+      anime({
+        targets: statueRef.current,
+        opacity: [0, 1],
+        translateX: position === "left" ? [-50, 0] : position === "right" ? [50, 0] : [0, 0],
+        easing: "easeOutQuad",
+        duration: 800,
+        delay: position === "right" ? 100 : 0
+      });
+    }
+  }, [isDesktop, isVisible, position]);
+
+  return (
+    <div 
+      ref={statueRef} 
+      className="relative h-60 sm:h-72 md:h-80 flex items-end justify-center"
+      style={isDesktop ? { opacity: 0 } : {}}
+    >
+      <div className="relative w-40 md:w-48 h-56 md:h-64">
+        <div className="absolute inset-0 rounded-lg bg-gradient-to-b from-transparent to-yellow-50/30 z-20 mix-blend-overlay"></div>
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          className="object-contain z-10 drop-shadow-[0_10px_10px_rgba(0,0,0,0.3)]"
+          sizes="(max-width: 640px) 160px, 192px"
+        />
+        <div className="absolute bottom-0 w-24 h-3 bg-black/20 rounded-full blur-md mx-auto left-0 right-0 z-0"></div>
+      </div>
+      <div className="absolute -inset-4 bg-gradient-radial from-yellow-100/20 via-transparent to-transparent rounded-full z-0"></div>
     </div>
-    <div className="absolute -inset-4 bg-gradient-radial from-yellow-100/20 via-transparent to-transparent rounded-full z-0"></div>
-  </div>
-);
+  );
+};
 
 const WelcomeSection = () => {
+  const [isDesktop, setIsDesktop] = useState(false);
+  const [sectionRef, isSectionVisible] = useIntersectionObserver({
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+  });
+  
+  const [centerAltarRef, isAltarVisible] = useIntersectionObserver({
+    threshold: 0.3
+  });
+  
+  const [titleRef, isTitleVisible] = useIntersectionObserver({
+    threshold: 0.5
+  });
+  
+  const [descriptionRef, isDescriptionVisible] = useIntersectionObserver({
+    threshold: 0.5
+  });
+  
+  const [cardsContainerRef, isCardsVisible] = useIntersectionObserver({
+    threshold: 0.2
+  });
+  
+  const [mobileCrossRef, isMobileCrossVisible] = useIntersectionObserver({
+    threshold: 0.5
+  });
+  
+  const glowRef1 = useRef(null);
+  const glowRef2 = useRef(null);
+
+  // Deteksi desktop pada client-side
+  useEffect(() => {
+    const checkIfDesktop = () => {
+      setIsDesktop(window.innerWidth >= 640);
+    };
+    
+    checkIfDesktop();
+    window.addEventListener("resize", checkIfDesktop);
+    
+    return () => window.removeEventListener("resize", checkIfDesktop);
+  }, []);
+
+  // Animasi untuk altar tengah
+  useEffect(() => {
+    if (!isDesktop || !isAltarVisible || !centerAltarRef.current) return;
+
+    anime({
+      targets: centerAltarRef.current,
+      opacity: [0, 1],
+      translateY: [30, 0],
+      easing: "easeOutQuad",
+      duration: 800,
+      delay: 200
+    });
+  }, [isDesktop, isAltarVisible]);
+
+  // Animasi untuk judul
+  useEffect(() => {
+    if (!isDesktop || !isTitleVisible || !titleRef.current) return;
+
+    anime({
+      targets: titleRef.current,
+      opacity: [0, 1],
+      translateY: [20, 0],
+      easing: "easeOutQuad",
+      duration: 600
+    });
+  }, [isDesktop, isTitleVisible]);
+
+  // Animasi untuk deskripsi
+  useEffect(() => {
+    if (!isDesktop || !isDescriptionVisible || !descriptionRef.current) return;
+
+    anime({
+      targets: descriptionRef.current,
+      opacity: [0, 1],
+      translateY: [20, 0],
+      easing: "easeOutQuad",
+      duration: 600,
+      delay: 200
+    });
+  }, [isDesktop, isDescriptionVisible]);
+
+  // Animasi untuk kartu-kartu
+  useEffect(() => {
+    if (!isDesktop || !isCardsVisible || !cardsContainerRef.current) return;
+
+    anime({
+      targets: cardsContainerRef.current.children,
+      opacity: [0, 1],
+      translateY: [20, 0],
+      easing: "easeOutQuad",
+      duration: 600,
+      delay: anime.stagger(100, {start: 300})
+    });
+  }, [isDesktop, isCardsVisible]);
+
+  // Animasi untuk glow effect
+  useEffect(() => {
+    if (!isDesktop || !isAltarVisible) return;
+    if (!glowRef1.current || !glowRef2.current) return;
+
+    const glowAnimation = anime({
+      targets: [glowRef1.current, glowRef2.current],
+      opacity: [0.2, 0.5, 0.2],
+      easing: "easeInOutSine",
+      duration: 8000,
+      loop: true,
+      autoplay: true
+    });
+
+    return () => {
+      glowAnimation.pause();
+    };
+  }, [isDesktop, isAltarVisible]);
+
+  // Animasi untuk mobile
+  useEffect(() => {
+    if (isDesktop || !isMobileCrossVisible || !mobileCrossRef.current) return;
+    
+    anime({
+      targets: mobileCrossRef.current,
+      opacity: [0, 1],
+      scale: [0.8, 1],
+      easing: "easeOutQuad",
+      duration: 600
+    });
+  }, [isDesktop, isMobileCrossVisible]);
+
   // Memoize data untuk cards
   const valueCards = useMemo(() => [
     {
@@ -107,6 +284,7 @@ const WelcomeSection = () => {
   return (
     <section
       id="welcome-section"
+      ref={sectionRef}
       className="py-12 sm:py-16 md:py-20 bg-gradient-to-b from-yellow-50 to-yellow-100/70 relative overflow-hidden"
     >
       {/* Background decorative elements */}
@@ -122,16 +300,27 @@ const WelcomeSection = () => {
               src="/st-joseph.png" 
               alt="Patung Santo Yosef"
               position="left"
+              isDesktop={isDesktop}
             />
 
             {/* Center Altar */}
-            <div className="relative h-64 sm:h-80 md:h-96 z-20">
+            <div 
+              ref={centerAltarRef} 
+              className="relative h-64 sm:h-80 md:h-96 z-20"
+              style={isDesktop ? { opacity: 0 } : {}}
+            >
               <div className="absolute inset-0 z-10">
                 <div className="absolute top-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-yellow-100/30 rounded-full blur-xl z-0"></div>
                 <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-full h-12 bg-yellow-50/30 blur-lg z-0"></div>
 
-                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-3/4 h-40 bg-gradient-to-b from-yellow-100/20 to-transparent skew-x-12 z-0 opacity-[0.45]"></div>
-                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-3/4 h-40 bg-gradient-to-b from-yellow-100/20 to-transparent -skew-x-12 z-0 opacity-[0.35]"></div>
+                <div 
+                  ref={glowRef1}
+                  className="absolute top-0 left-1/2 transform -translate-x-1/2 w-3/4 h-40 bg-gradient-to-b from-yellow-100/20 to-transparent skew-x-12 z-0"
+                ></div>
+                <div 
+                  ref={glowRef2}
+                  className="absolute top-0 left-1/2 transform -translate-x-1/2 w-3/4 h-40 bg-gradient-to-b from-yellow-100/20 to-transparent -skew-x-12 z-0"
+                ></div>
               </div>
 
               <div className="relative w-full h-full">
@@ -154,18 +343,22 @@ const WelcomeSection = () => {
             <StatueImage 
               src="/mary.png" 
               alt="Patung Bunda Maria"
-              position="right" 
+              position="right"
+              isDesktop={isDesktop}
             />
           </div>
           
-          <div className="absolute inset-0 pointer-events-none opacity-100">
+          <div className="absolute inset-0 pointer-events-none">
             <div className="absolute inset-0 bg-gradient-to-t from-yellow-50/10 to-transparent mix-blend-overlay"></div>
           </div>
         </div>
 
         {/* Mobile cross - only visible on small screens */}
         <div className="sm:hidden flex justify-center mb-8">
-          <div className="flex items-center justify-center">
+          <div 
+            ref={mobileCrossRef} 
+            className="flex items-center justify-center"
+          >
             <div className="relative w-24 h-28">
               <Image
                 src="/salib.webp"
@@ -181,7 +374,7 @@ const WelcomeSection = () => {
 
         {/* Section content */}
         <div className="max-w-3xl mx-auto text-center">
-          <div>
+          <div ref={titleRef} style={isDesktop ? { opacity: 0 } : {}}>
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6 text-[#261A00]">
               Selamat Datang di <br /> KMK St. Thomas Aquinas <br /> Institut
               Teknologi Sumatera
@@ -189,7 +382,7 @@ const WelcomeSection = () => {
             <div className="h-1 w-16 sm:w-24 bg-[#FC696D] mx-auto mb-5 sm:mb-8"></div>
           </div>
 
-          <div>
+          <div ref={descriptionRef} style={isDesktop ? { opacity: 0 } : {}}>
             <p className="text-sm sm:text-base lg:text-lg text-gray-700 mb-8 sm:mb-12 leading-relaxed px-4 sm:px-0">
               Unit Kegiatan Mahasiswa Katolik St. Thomas Aquinas Institut
               Teknologi Sumatera adalah komunitas iman yang mengajak semua
@@ -200,11 +393,15 @@ const WelcomeSection = () => {
           </div>
 
           {/* Value cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 mt-8 sm:mt-12 px-4 sm:px-0">
+          <div 
+            ref={cardsContainerRef}
+            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 mt-8 sm:mt-12 px-4 sm:px-0"
+          >
             {valueCards.map((card, index) => (
               <div 
                 key={index} 
                 className={index === 2 ? "sm:col-span-2 md:col-span-1 mx-auto sm:max-w-xs md:max-w-none" : ""}
+                style={isDesktop ? { opacity: 0 } : {}}
               >
                 <ValueCard 
                   icon={card.icon}
