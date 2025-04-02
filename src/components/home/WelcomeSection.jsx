@@ -210,7 +210,7 @@ const WelcomeSection = () => {
       opacity: [0, 1],
       scale: [0.8, 1],
       easing: "easeOutQuad",
-      duration: 600
+      duration: 1200
     });
   }, [isDesktop, isMobileCrossVisible]);
 
