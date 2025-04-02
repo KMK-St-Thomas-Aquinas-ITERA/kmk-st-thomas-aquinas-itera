@@ -1,8 +1,7 @@
-// components/AppProvider.jsx
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
-import { AnimatePresence } from "motion/react";
+import { createContext, useContext, useEffect, useState, useRef } from "react";
+import anime from "animejs/lib/anime.es.js";
 import LoadingScreen from "../loadingScreen/LoadingScreen";
 
 // Create context
@@ -15,6 +14,54 @@ export const useApp = () => {
     throw new Error("useApp must be used within AppProvider");
   }
   return context;
+};
+
+// Custom AnimatePresence replacement using Anime.js
+const CustomAnimatePresence = ({ children, show }) => {
+  const elementRef = useRef(null);
+  const [shouldRender, setShouldRender] = useState(show);
+  
+  useEffect(() => {
+    // When show changes to true, immediately render the element
+    if (show) {
+      setShouldRender(true);
+    }
+    
+    // When show changes to false, animate out then remove from DOM
+    if (!show && shouldRender && elementRef.current) {
+      const animation = anime({
+        targets: elementRef.current,
+        opacity: [1, 0],
+        duration: 500,
+        easing: 'easeOutQuad',
+        complete: () => {
+          setShouldRender(false);
+        }
+      });
+      
+      return () => animation.pause();
+    }
+  }, [show, shouldRender]);
+  
+  // When first rendered and show is true, animate in
+  useEffect(() => {
+    if (show && shouldRender && elementRef.current) {
+      anime({
+        targets: elementRef.current,
+        opacity: [0, 1],
+        duration: 500,
+        easing: 'easeInQuad'
+      });
+    }
+  }, [shouldRender, show]);
+  
+  if (!shouldRender) return null;
+  
+  return (
+    <div ref={elementRef} style={{ opacity: show ? 1 : 0 }}>
+      {children}
+    </div>
+  );
 };
 
 export default function AppProvider({ children }) {
@@ -42,9 +89,9 @@ export default function AppProvider({ children }) {
   
   return (
     <AppContext.Provider value={{ isLoading, setIsLoading }}>
-      <AnimatePresence>
+      <CustomAnimatePresence show={isLoading}>
         {isLoading && <LoadingScreen />}
-      </AnimatePresence>
+      </CustomAnimatePresence>
       {children}
     </AppContext.Provider>
   );

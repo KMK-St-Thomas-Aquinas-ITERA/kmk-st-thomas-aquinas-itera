@@ -1,12 +1,13 @@
-// components/LoadingScreen.jsx
 "use client";
 
-import { motion } from "motion/react";
+import anime from "animejs/lib/anime.es.js";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 export default function LoadingScreen() {
   const [loadingProgress, setLoadingProgress] = useState(0);
+  const circleRef = useRef(null);
+  const containerRef = useRef(null);
   
   // Simulate loading progress
   useEffect(() => {
@@ -23,12 +24,39 @@ export default function LoadingScreen() {
     return () => clearInterval(interval);
   }, []);
   
+  // Animate the progress circle
+  useEffect(() => {
+    if (circleRef.current) {
+      const circumference = 2 * Math.PI * 46; // 2πr where r=46
+      const offset = circumference - ((loadingProgress / 100) * circumference);
+      
+      anime({
+        targets: circleRef.current,
+        strokeDashoffset: offset,
+        easing: 'linear',
+        duration: 100
+      });
+    }
+  }, [loadingProgress]);
+  
+  // Setup exit animation
+  useEffect(() => {
+    // This will handle the exit animation when the component is unmounted
+    return () => {
+      if (containerRef.current) {
+        anime({
+          targets: containerRef.current,
+          opacity: 0,
+          duration: 500,
+          easing: 'easeOutQuad'
+        });
+      }
+    };
+  }, []);
+  
   return (
-    <motion.div
-      initial={{ opacity: 1 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
+    <div
+      ref={containerRef}
       className="fixed inset-0 bg-[#FCEDC6] z-50 flex flex-col items-center justify-center"
     >
       {/* Grid Pattern */}
@@ -91,7 +119,8 @@ export default function LoadingScreen() {
             className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 sm:w-48 sm:h-48 -rotate-90" 
             viewBox="0 0 100 100"
           >
-            <motion.circle 
+            <circle 
+              ref={circleRef}
               cx="50" 
               cy="50" 
               r="46" 
@@ -99,11 +128,8 @@ export default function LoadingScreen() {
               stroke="#795900" 
               strokeWidth="3" 
               strokeLinecap="round"
-              initial={{ strokeDasharray: "289.02652413", strokeDashoffset: "289.02652413" }}
-              animate={{ 
-                strokeDashoffset: 289.02652413 - ((loadingProgress / 100) * 289.02652413)
-              }}
-              transition={{ duration: 0.1, ease: "linear" }}
+              strokeDasharray="289.02652413"
+              strokeDashoffset="289.02652413"
             />
           </svg>
 
@@ -123,6 +149,6 @@ export default function LoadingScreen() {
         <h1 className="text-xl sm:text-2xl font-bold text-[#795900] mt-6 mb-1">KMK St. Thomas Aquinas</h1>
         <p className="text-sm sm:text-base text-[#795900]/80">Institut Teknologi Sumatera</p>
       </div>
-    </motion.div>
+    </div>
   );
 }
