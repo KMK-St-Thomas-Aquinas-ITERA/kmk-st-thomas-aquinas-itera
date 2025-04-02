@@ -2,9 +2,71 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "motion/react";
+import { useEffect, useRef } from "react";
+import anime from "animejs/lib/anime.es.js";
 
 export default function ComingSoonPage() {
+  const logoContainerRef = useRef(null);
+  const comingSoonRef = useRef(null);
+  const buttonRef = useRef(null);
+
+  useEffect(() => {
+    // Animasi untuk logo dan judul
+    anime({
+      targets: logoContainerRef.current,
+      translateY: [-20, 0],
+      opacity: [0, 1],
+      easing: 'easeOutExpo',
+      duration: 800
+    });
+
+    // Animasi untuk teks Coming Soon
+    anime({
+      targets: comingSoonRef.current,
+      scale: [0.9, 1],
+      opacity: [0, 1],
+      easing: 'easeOutExpo',
+      duration: 800,
+      delay: 200
+    });
+
+    // Animasi untuk tombol kembali
+    anime({
+      targets: buttonRef.current,
+      translateY: [20, 0],
+      opacity: [0, 1],
+      easing: 'easeOutExpo',
+      duration: 800,
+      delay: 400
+    });
+
+    // Tambahkan animasi hover untuk tombol
+    const button = buttonRef.current;
+    if (button) {
+      button.addEventListener('mouseenter', () => {
+        anime({
+          targets: button,
+          scale: 1.05,
+          boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1)',
+          backgroundColor: '#F0CA45',
+          duration: 300,
+          easing: 'easeOutCubic'
+        });
+      });
+
+      button.addEventListener('mouseleave', () => {
+        anime({
+          targets: button,
+          scale: 1,
+          boxShadow: '0 0 0 rgba(0, 0, 0, 0)',
+          backgroundColor: '#E2B732',
+          duration: 300,
+          easing: 'easeOutCubic'
+        });
+      });
+    }
+  }, []);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white flex flex-col items-center justify-center font-poppins relative overflow-hidden">
       {/* Grid Pattern Overlay */}
@@ -49,11 +111,10 @@ export default function ComingSoonPage() {
 
       <div className="container mx-auto px-4 z-10 text-center">
         {/* Logo and Title */}
-        <motion.div 
-          initial={{ y: -20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8 }}
+        <div 
+          ref={logoContainerRef}
           className="mb-8"
+          style={{ opacity: 0, transform: 'translateY(-20px)' }}
         >
           <div className="w-32 h-32 sm:w-40 sm:h-40 mx-auto bg-white/10 rounded-full p-2 backdrop-blur-sm mb-4 flex items-center justify-center">
             <Image
@@ -67,14 +128,13 @@ export default function ComingSoonPage() {
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold">KMK St. Thomas Aquinas</h1>
           <p className="text-sm sm:text-base text-white/80 mt-1">Institut Teknologi Sumatera</p>
-        </motion.div>
+        </div>
 
         {/* Coming Soon Text */}
-        <motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+        <div
+          ref={comingSoonRef}
           className="my-10"
+          style={{ opacity: 0, transform: 'scale(0.9)' }}
         >
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
             Coming Soon
@@ -83,18 +143,17 @@ export default function ComingSoonPage() {
           <p className="text-lg sm:text-xl text-white/80 max-w-lg mx-auto">
             Halaman ini sedang dalam pengembangan dan akan segera hadir.
           </p>
-        </motion.div>
+        </div>
 
         {/* Back to Home Button */}
-        <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
+        <div
           className="mt-8"
         >
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#E2B732] text-[#7A1818] rounded-lg font-medium hover:bg-[#F0CA45] transition-all duration-300 hover:shadow-lg"
+            ref={buttonRef}
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#E2B732] text-[#7A1818] rounded-lg font-medium transition-all duration-300"
+            style={{ opacity: 0, transform: 'translateY(20px)' }}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -112,7 +171,7 @@ export default function ComingSoonPage() {
             </svg>
             <span>Kembali ke Beranda</span>
           </Link>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

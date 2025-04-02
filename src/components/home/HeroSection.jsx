@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState, useRef, useMemo } from "react";
+import { useState, useRef, useMemo, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Navigation, EffectFade } from "swiper/modules";
-import { motion, AnimatePresence } from "framer-motion";
+import anime from "animejs/lib/anime.es.js"; // Mengimpor versi ES module dari Anime.js V4
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
@@ -14,6 +14,14 @@ import "swiper/css/effect-fade";
 const HeroSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const swiperRef = useRef(null);
+  const slideRefs = useRef([]);
+  const titleRefs = useRef([]);
+  const subtitleRefs = useRef([]);
+  const descriptionRefs = useRef([]);
+  const dividerRefs = useRef([]);
+  const buttonRefs = useRef([]);
+  const navPrevRef = useRef(null);
+  const navNextRef = useRef(null);
 
   // Data statis didefinisikan sebagai konstanta di luar komponen atau di-memoize jika di dalam komponen
   const heroSlides = useMemo(() => [
@@ -70,33 +78,42 @@ const HeroSection = () => {
     return subtitle;
   }, []);
 
-  // Komponen AnimatedText yang dioptimalkan
-  const AnimatedText = ({ text, delay = 0, className = "", charClassName = "" }) => (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5, delay }}
-      className={className}
-    >
-      {Array.from(text).map((char, index) => (
-        <motion.span
-          key={index}
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.3,
-            delay: delay + index * 0.025,
-            ease: [0.2, 0.65, 0.3, 0.9],
-          }}
-          className={`inline-block ${charClassName} ${
-            char === " " ? "mr-1.5" : ""
-          }`}
-        >
-          {char}
-        </motion.span>
-      ))}
-    </motion.div>
-  );
+  // Komponen AnimatedText yang menggunakan anime.js
+  const AnimatedText = ({ text, delay = 0, className = "", charClassName = "", index }) => {
+    const containerRef = useRef(null);
+    
+    useEffect(() => {
+      if (activeIndex === index && containerRef.current) {
+        const chars = containerRef.current.querySelectorAll('.char');
+        
+        anime.remove(chars);
+        anime({
+          targets: chars,
+          opacity: [0, 1],
+          translateY: [30, 0],
+          easing: 'cubicBezier(0.2, 0.65, 0.3, 0.9)',
+          duration: 300,
+          delay: anime.stagger(25, {start: delay * 1000})
+        });
+      }
+    }, [activeIndex, index, delay, text]);
+
+    return (
+      <div ref={containerRef} className={className}>
+        {Array.from(text).map((char, i) => (
+          <span
+            key={i}
+            className={`inline-block char ${charClassName} ${
+              char === " " ? "mr-1.5" : ""
+            }`}
+            style={{ opacity: 0, transform: 'translateY(30px)' }}
+          >
+            {char}
+          </span>
+        ))}
+      </div>
+    );
+  };
 
   const navigationHandlers = useMemo(() => ({
     goToNextSlide: () => {
@@ -131,6 +148,86 @@ const HeroSection = () => {
       ))}
     </div>
   ), [heroSlides, activeIndex, navigationHandlers]);
+
+  // Efek animasi untuk navigasi
+  useEffect(() => {
+    if (navPrevRef.current && navNextRef.current) {
+      anime({
+        targets: [navPrevRef.current, navNextRef.current],
+        opacity: [0, 1],
+        translateX: (el, i) => [(i === 0 ? -20 : 20), 0],
+        easing: 'easeOutExpo',
+        duration: 700,
+        delay: 1600
+      });
+    }
+  }, []);
+
+  // Animasi untuk slide aktif
+  useEffect(() => {
+    if (slideRefs.current[activeIndex]) {
+      // Animasi gambar background
+      anime({
+        targets: slideRefs.current[activeIndex].querySelector('.bg-image'),
+        scale: [1.1, 1],
+        opacity: [0.8, 1],
+        easing: 'easeOutExpo',
+        duration: 5000
+      });
+
+      // Animasi divider
+      anime({
+        targets: dividerRefs.current[activeIndex],
+        width: [0, '4rem'],
+        opacity: [0, 1],
+        easing: 'easeOutExpo',
+        duration: 800,
+        delay: 800
+      });
+
+      // Animasi divider shine effect
+      const dividerShine = dividerRefs.current[activeIndex]?.querySelector('.divider-shine');
+      if (dividerShine) {
+        anime({
+          targets: dividerShine,
+          translateX: ['0%', '100%', '0%'],
+          easing: 'easeInOutSine',
+          duration: 3000,
+          loop: true
+        });
+      }
+
+      // Animasi subtitle
+      anime({
+        targets: subtitleRefs.current[activeIndex],
+        translateY: [30, 0],
+        opacity: [0, 1],
+        easing: 'easeOutExpo',
+        duration: 800,
+        delay: 1000
+      });
+
+      // Animasi deskripsi
+      anime({
+        targets: descriptionRefs.current[activeIndex],
+        translateX: [-50, 0],
+        opacity: [0, 1],
+        easing: 'easeOutExpo',
+        duration: 800,
+        delay: 1200
+      });
+
+      // Animasi tombol
+      anime({
+        targets: buttonRefs.current[activeIndex]?.querySelectorAll('.button'),
+        opacity: [0, 1],
+        translateY: [20, 0],
+        easing: 'easeOutExpo',
+        duration: 800,
+        delay: anime.stagger(100, {start: 1400})
+      });
+    }
+  }, [activeIndex]);
 
   return (
     <section className="relative h-[50vh] sm:h-[80vh] md:h-[90vh] overflow-hidden">
@@ -214,16 +311,11 @@ const HeroSection = () => {
       >
         {heroSlides.map((slide, index) => (
           <SwiperSlide key={index} className="relative">
-            <div className="absolute inset-0 z-0 overflow-hidden">
-              <motion.div
-                initial={{ scale: 1.1 }}
-                animate={{
-                  scale: activeIndex === index ? 1 : 1.1,
-                  opacity: activeIndex === index ? 1 : 0.8,
-                }}
-                transition={{ duration: 5, ease: "easeOut" }}
-                className="w-full h-full"
-              >
+            <div 
+              className="absolute inset-0 z-0 overflow-hidden"
+              ref={el => slideRefs.current[index] = el}
+            >
+              <div className="w-full h-full">
                 <div className="relative" />
                 <Image
                   src={slide.image}
@@ -234,176 +326,160 @@ const HeroSection = () => {
                   style={{
                     objectFit: "cover"
                   }}
-                  className="z-0"
+                  className="z-0 bg-image"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#261A00]/90 via-[#261A00]/60 to-[#261A00]/20 z-10"></div>
                 <div className="absolute inset-0 bg-black/20 z-5"></div>
-              </motion.div>
+              </div>
             </div>
 
             <div className="container mx-auto px-4 sm:px-6 lg:px-10 h-full flex items-center relative z-20">
-              <AnimatePresence mode="wait">
-                {activeIndex === index && (
-                  <motion.div
-                    key={`slide-content-${index}`}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="max-w-2xl text-white ml-2 sm:ml-8 md:ml-12"
-                  >
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ duration: 0.5 }}
-                      className="overflow-hidden"
-                    >
-                      {/* Animasi Text per karakter untuk judul */}
-                      <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 font-poppins leading-tight">
-                        <AnimatedText
-                          text={slide.title}
-                          delay={0.3}
-                          className="relative"
-                          charClassName="relative hover:text-[#FC696D] transition-colors duration-300 drop-shadow-md"
-                        />
-                      </h1>
-                    </motion.div>
-
-                    <motion.div
-                      initial={{ width: 0, opacity: 0 }}
-                      animate={{ width: "4rem", opacity: 1 }}
-                      transition={{
-                        duration: 0.8,
-                        delay: 0.8,
-                        ease: [0.25, 0.46, 0.45, 0.94],
-                      }}
-                      className="h-0.5 sm:h-1.5 bg-[#FC696D] mb-1.5 sm:mb-6 shadow-lg overflow-hidden"
-                    >
-                      <motion.div
-                        animate={{ x: ["0%", "100%", "0%"] }}
-                        transition={{
-                          duration: 3,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
-                        className="h-full w-1/3 bg-white/50 blur-sm"
+              {activeIndex === index && (
+                <div className="max-w-2xl text-white ml-2 sm:ml-8 md:ml-12">
+                  <div className="overflow-hidden">
+                    {/* Animasi Text per karakter untuk judul */}
+                    <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 font-poppins leading-tight">
+                      <AnimatedText
+                        text={slide.title}
+                        delay={0.3}
+                        className="relative"
+                        charClassName="relative hover:text-[#FC696D] transition-colors duration-300 drop-shadow-md"
+                        index={index}
                       />
-                    </motion.div>
+                    </h1>
+                  </div>
 
-                    {/* Animasi Text untuk subtitle dengan efek reveal */}
-                    <div className="overflow-hidden mb-1 sm:mb-6">
-                      <motion.p
-                        initial={{ y: 30 }}
-                        animate={{ y: 0 }}
-                        transition={{
-                          duration: 0.8,
-                          delay: 1,
-                          ease: [0.25, 0.46, 0.45, 0.94],
-                        }}
-                        className="text-xs sm:text-lg md:text-xl lg:text-2xl font-light drop-shadow"
-                      >
-                        {splitSubtitle(slide.subtitle)}
-                      </motion.p>
-                    </div>
+                  <div 
+                    ref={el => dividerRefs.current[index] = el}
+                    className="h-0.5 sm:h-1.5 bg-[#FC696D] mb-1.5 sm:mb-6 shadow-lg overflow-hidden"
+                    style={{ width: 0, opacity: 0 }}
+                  >
+                    <div 
+                      className="h-full w-1/3 bg-white/50 blur-sm divider-shine"
+                    />
+                  </div>
 
-                    {/* Animasi untuk deskripsi dengan efek teks muncul dari kiri */}
-                    <div className="overflow-hidden mb-2 sm:mb-8">
-                      <motion.p
-                        initial={{ x: -50, opacity: 0 }}
-                        animate={{ x: 0, opacity: 1 }}
-                        transition={{
-                          duration: 0.8,
-                          delay: 1.2,
-                          ease: [0.25, 0.46, 0.45, 0.94],
-                        }}
-                        className="text-[10px] sm:text-sm md:text-base lg:text-lg max-w-lg opacity-90 drop-shadow relative pl-3 border-l-2 border-[#FC696D]/70"
-                      >
-                        {slide.description}
-                      </motion.p>
-                    </div>
-
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        duration: 0.8,
-                        delay: 1.4,
-                        ease: [0.25, 0.46, 0.45, 0.94],
-                      }}
-                      className="flex flex-wrap gap-2 sm:gap-4"
+                  {/* Animasi Text untuk subtitle dengan efek reveal */}
+                  <div className="overflow-hidden mb-1 sm:mb-6">
+                    <p
+                      ref={el => subtitleRefs.current[index] = el}
+                      className="text-xs sm:text-lg md:text-xl lg:text-2xl font-light drop-shadow"
+                      style={{ opacity: 0, transform: 'translateY(30px)' }}
                     >
-                      <Link
-                        href="/profil"
-                        className="group relative overflow-hidden px-3 py-1.5 sm:px-6 sm:py-3 bg-[#FC696D] text-white rounded-lg text-[10px] sm:text-sm font-medium transition-all duration-300 hover:shadow-xl flex items-center"
+                      {splitSubtitle(slide.subtitle)}
+                    </p>
+                  </div>
+
+                  {/* Animasi untuk deskripsi dengan efek teks muncul dari kiri */}
+                  <div className="overflow-hidden mb-2 sm:mb-8">
+                    <p
+                      ref={el => descriptionRefs.current[index] = el}
+                      className="text-[10px] sm:text-sm md:text-base lg:text-lg max-w-lg opacity-90 drop-shadow relative pl-3 border-l-2 border-[#FC696D]/70"
+                      style={{ opacity: 0, transform: 'translateX(-50px)' }}
+                    >
+                      {slide.description}
+                    </p>
+                  </div>
+
+                  <div
+                    ref={el => buttonRefs.current[index] = el}
+                    className="flex flex-wrap gap-2 sm:gap-4"
+                  >
+                    <Link
+                      href="/profil"
+                      className="button group relative overflow-hidden px-3 py-1.5 sm:px-6 sm:py-3 bg-[#FC696D] text-white rounded-lg text-[10px] sm:text-sm font-medium transition-all duration-300 hover:shadow-xl flex items-center"
+                      style={{ opacity: 0, transform: 'translateY(20px)' }}
+                      onMouseEnter={(e) => {
+                        const arrow = e.currentTarget.querySelector('.arrow');
+                        anime({
+                          targets: arrow,
+                          translateX: [3, 8, 3],
+                          easing: 'easeInOutSine',
+                          duration: 600,
+                          loop: true
+                        });
+                      }}
+                      onMouseLeave={(e) => {
+                        const arrow = e.currentTarget.querySelector('.arrow');
+                        anime.remove(arrow);
+                        anime({
+                          targets: arrow,
+                          translateX: 3,
+                          duration: 300
+                        });
+                      }}
+                    >
+                      <span className="relative z-10">
+                        Tentang Kami
+                      </span>
+                      <span
+                        className="relative z-10 ml-1 sm:ml-2 arrow"
+                        style={{ transform: 'translateX(3px)' }}
                       >
-                        <motion.span
-                          initial={{ opacity: 1 }}
-                          className="relative z-10"
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="h-4 w-4"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
                         >
-                          Tentang Kami
-                        </motion.span>
-                        <motion.span
-                          initial={{ x: 3 }}
-                          whileHover={{
-                            x: 8,
-                            transition: {
-                              duration: 0.3,
-                              repeat: Infinity,
-                              repeatType: "reverse",
-                            },
-                          }}
-                          className="relative z-10 ml-1 sm:ml-2"
-                        >
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="h-4 w-4"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M17 8l4 4m0 0l-4 4m4-4H3"
-                            />
-                          </svg>
-                        </motion.span>
-                        <span className="absolute inset-0 bg-gradient-to-r from-[#d84a4d] to-[#FC696D] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
-                      </Link>
-                      <Link
-                        href="/event"
-                        className="relative overflow-hidden px-3 py-1.5 sm:px-6 sm:py-3 bg-white text-[#261A00] rounded-lg text-[10px] sm:text-sm font-medium transition-all duration-300 hover:shadow-xl group"
-                      >
-                        <span className="relative z-10">Kegiatan</span>
-                        <motion.span
-                          initial={{ width: "0%" }}
-                          whileHover={{ width: "100%" }}
-                          transition={{ duration: 0.5 }}
-                          className="absolute inset-0 bg-gradient-to-r from-yellow-100 to-yellow-200 transform origin-left z-0"
-                        ></motion.span>
-                      </Link>
-                    </motion.div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M17 8l4 4m0 0l-4 4m4-4H3"
+                          />
+                        </svg>
+                      </span>
+                      <span className="absolute inset-0 bg-gradient-to-r from-[#d84a4d] to-[#FC696D] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+                    </Link>
+                    <Link
+                      href="/event"
+                      className="button relative overflow-hidden px-3 py-1.5 sm:px-6 sm:py-3 bg-white text-[#261A00] rounded-lg text-[10px] sm:text-sm font-medium transition-all duration-300 hover:shadow-xl group"
+                      style={{ opacity: 0, transform: 'translateY(20px)' }}
+                      onMouseEnter={(e) => {
+                        const gradient = e.currentTarget.querySelector('.gradient');
+                        anime({
+                          targets: gradient,
+                          width: ['0%', '100%'],
+                          easing: 'easeOutExpo',
+                          duration: 500
+                        });
+                      }}
+                      onMouseLeave={(e) => {
+                        const gradient = e.currentTarget.querySelector('.gradient');
+                        anime({
+                          targets: gradient,
+                          width: '0%',
+                          easing: 'easeOutExpo',
+                          duration: 500
+                        });
+                      }}
+                    >
+                      <span className="relative z-10">Kegiatan</span>
+                      <span 
+                        className="absolute inset-0 bg-gradient-to-r from-yellow-100 to-yellow-200 transform origin-left z-0 gradient"
+                        style={{ width: '0%' }}
+                      ></span>
+                    </Link>
+                  </div>
+                </div>
+              )}
             </div>
           </SwiperSlide>
         ))}
 
         {/* Desktop Navigation Buttons - Hidden on mobile */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, delay: 1.6 }}
+        <div
+          ref={navPrevRef}
           className="swiper-button-prev !hidden sm:!flex !text-white !w-10 !h-10 sm:!w-14 sm:!h-14 !bg-black/40 backdrop-blur-sm !rounded-full items-center justify-center !left-4 sm:!left-6 hover:!bg-black/60 transition-all duration-300 after:!text-base sm:after:!text-xl after:content-['←'] !shadow-lg"
-        ></motion.div>
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, delay: 1.6 }}
+          style={{ opacity: 0 }}
+        ></div>
+        <div
+          ref={navNextRef}
           className="swiper-button-next !hidden sm:!flex !text-white !w-10 !h-10 sm:!w-14 sm:!h-14 !bg-black/40 backdrop-blur-sm !rounded-full items-center justify-center !right-4 sm:!right-6 hover:!bg-black/60 transition-all duration-300 after:!text-base sm:after:!text-xl after:content-['→'] !shadow-lg"
-        ></motion.div>
+          style={{ opacity: 0 }}
+        ></div>
       </Swiper>
 
       {/* Overlay Elements */}
