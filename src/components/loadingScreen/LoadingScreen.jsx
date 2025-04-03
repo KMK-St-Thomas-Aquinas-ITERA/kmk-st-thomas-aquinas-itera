@@ -1,64 +1,53 @@
-"use client";
+"use client";  
 
-import anime from "animejs/lib/anime.es.js";
-import Image from "next/image";
-import { useEffect, useState, useRef } from "react";
+import anime from "animejs/lib/anime.es.js";  
+import Image from "next/image";  
+import { useEffect, useState, useRef } from "react";  
+import { useApp } from "../appProvider/AppProvider";  
 
-export default function LoadingScreen() {
-  const [loadingProgress, setLoadingProgress] = useState(0);
-  const circleRef = useRef(null);
-  const containerRef = useRef(null);
-  
-  // Simulate loading progress
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setLoadingProgress(prev => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          return 100;
-        }
-        return prev + 1.5;
-      });
-    }, 30);
-    
-    return () => clearInterval(interval);
-  }, []);
-  
-  // Animate the progress circle
-  useEffect(() => {
-    if (circleRef.current) {
-      const circumference = 2 * Math.PI * 46; // 2πr where r=46
-      const offset = circumference - ((loadingProgress / 100) * circumference);
+export default function LoadingScreen() {  
+  const [loadingProgress, setLoadingProgress] = useState(0);  
+  const { isLoading } = useApp();  
+  const circleRef = useRef(null);  
+  const containerRef = useRef(null);  
+
+  // Simulasi progress loading  
+  useEffect(() => {  
+    const interval = setInterval(() => {  
+      setLoadingProgress(prev => {  
+        if (prev >= 100) {  
+          clearInterval(interval);  
+          return 100;  
+        }  
+        return prev + 1.5;  
+      });  
+    }, 30);  
+
+    return () => clearInterval(interval);  
+  }, []);  
+
+  // Animasi lingkaran progress  
+  useEffect(() => {  
+    if (circleRef.current) {  
+      const circumference = 2 * Math.PI * 46;  
+      const offset = circumference - ((loadingProgress / 100) * circumference);  
       
-      anime({
-        targets: circleRef.current,
-        strokeDashoffset: offset,
-        easing: 'linear',
-        duration: 100
-      });
-    }
-  }, [loadingProgress]);
-  
-  // Setup exit animation
-  useEffect(() => {
-    // This will handle the exit animation when the component is unmounted
-    return () => {
-      if (containerRef.current) {
-        anime({
-          targets: containerRef.current,
-          opacity: 0,
-          duration: 500,
-          easing: 'easeOutQuad'
-        });
-      }
-    };
-  }, []);
+      anime({  
+        targets: circleRef.current,  
+        strokeDashoffset: offset,  
+        easing: 'linear',  
+        duration: 100  
+      });  
+    }  
+  }, [loadingProgress]);  
   
   return (
-    <div
-      ref={containerRef}
-      className="fixed inset-0 bg-[#FCEDC6] z-50 flex flex-col items-center justify-center"
-    >
+<div  
+      ref={containerRef}  
+      className={`fixed inset-0 bg-[#FCEDC6] z-50 flex flex-col items-center justify-center   
+        transition-opacity duration-500   
+        ${isLoading ? 'opacity-100' : 'opacity-0'}`}  
+    >  
       {/* Grid Pattern */}
       <div className="absolute inset-0 z-0 opacity-5">
         <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
