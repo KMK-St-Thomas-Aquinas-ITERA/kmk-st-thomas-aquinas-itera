@@ -10,6 +10,16 @@ const latestNews = [
     slug: "/event",
   },
   {
+    id: 7,
+    title: "Kegiatan Bakti Sosial KMK di Panti Asuhan Kasih Ibu",
+    date: "20 Februari 2024",
+    tags: ["#UMUM"],
+    image: "/image2.webp",
+    content:
+      "KMK St. Thomas Aquinas ITERA mengadakan kegiatan bakti sosial di Panti Asuhan Kasih Ibu pada 19 Februari 2024. Kegiatan ini meliputi pemberian bantuan, bermain bersama anak-anak, dan berbagi cerita inspiratif. Terima kasih kepada semua anggota yang telah berpartisipasi dan memberikan kontribusi.",
+    slug: "/event",
+  },
+  {
     id: 3,
     title:
       "Hasil Pemilihan Ketua PEMIRA KMK St. Thomas Aquinas Periode 2024/2025",
@@ -20,16 +30,7 @@ const latestNews = [
       "Telah terpilih Ripai Septian turnip sebagai Ketua KMK St. Thomas Aquinas ITERA periode 2024/2025. Pemilihan berlangsung dengan lancar dan demokratis. Semoga dengan kepemimpinan yang baru, KMK dapat semakin berkembang dan membawa manfaat bagi seluruh anggota dan masyarakat kampus ITERA.",
     slug: "/event",
   },
-  {
-    id: 7,
-    title: "Kegiatan Bakti Sosial KMK di Panti Asuhan Kasih Ibu",
-    date: "20 Februari 2024",
-    tags: ["#UMUM"],
-    image: "/image2.webp",
-    content:
-      "KMK St. Thomas Aquinas ITERA mengadakan kegiatan bakti sosial di Panti Asuhan Kasih Ibu pada 19 Februari 2024. Kegiatan ini meliputi pemberian bantuan, bermain bersama anak-anak, dan berbagi cerita inspiratif. Terima kasih kepada semua anggota yang telah berpartisipasi dan memberikan kontribusi.",
-    slug: "/event",
-  },
+
   {
     id: 9,
     title: "Perayaan Rabu Abu: Awal Masa Prapaskah",
