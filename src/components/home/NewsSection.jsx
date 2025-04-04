@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, memo, useMemo } from "react";
+import React, { useState, useCallback, memo, useMemo, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -163,51 +163,78 @@ const NewsSection = ({
   news = [],
   children, // Untuk sidebar content
   showSidebarOnMobile = true, // Kontrol tampilan sidebar pada mobile
-  itemsPerPage = 2, // Jumlah berita per halaman, default 2
+  defaultItemsPerPage = { mobile: 2, desktop: 5 }, // Default items per page berdasarkan viewport
 }) => {
+  // Reference untuk section top
+  const newsSectionRef = useRef(null);
+  
+  // State variables
   const [currentPage, setCurrentPage] = useState(1);
-
-  // Memoize filteredNews untuk menghindari kalkulasi yang tidak perlu
-  const filteredNews = useMemo(() => news, [news]);
-
-  // Memoize totalPages untuk menghindari kalkulasi berulang
-  const totalPages = useMemo(() => 
-    Math.ceil(filteredNews.length / itemsPerPage),
-    [filteredNews, itemsPerPage]
+  const [itemsPerPage, setItemsPerPage] = useState(
+    typeof window !== 'undefined' && window.innerWidth < 768 
+      ? defaultItemsPerPage.mobile 
+      : defaultItemsPerPage.desktop
   );
 
-  // Memoize currentNews untuk menghindari slicing array secara berulang
-  const currentNews = useMemo(() => 
-    filteredNews.slice(
-      (currentPage - 1) * itemsPerPage,
-      currentPage * itemsPerPage
-    ),
-    [filteredNews, currentPage, itemsPerPage]
-  );
-
-  // Handler untuk mengganti halaman dengan useCallback
-  const handlePageChange = useCallback((pageNumber) => {
-    setCurrentPage(pageNumber);
-
-    // Delay scroll untuk memastikan DOM sudah diperbarui
-    setTimeout(() => {
-      // Scroll ke atas dengan lebih presisi
-      const newsSection = document.getElementById("news-section");
-      if (newsSection) {
-        // Posisi viewport ke atas newsSection dengan margin tambahan
-        const yOffset = -25; // Tambahkan offset negatif untuk scroll lebih ke atas
-        const y =
-          newsSection.getBoundingClientRect().top +
-          window.pageYOffset +
-          yOffset;
-
-        window.scrollTo({
-          top: y,
-          behavior: "smooth",
-        });
+  // Gunakan useState untuk penyimpanan data berita aktual yang difilter
+  const [filteredNews] = useState(news);
+  
+  // Effect untuk memeriksa ukuran layar dan menyesuaikan itemsPerPage
+  useEffect(() => {
+    const handleResize = () => {
+      const isMobile = window.innerWidth < 768;
+      const newItemsPerPage = isMobile ? defaultItemsPerPage.mobile : defaultItemsPerPage.desktop;
+      
+      if (newItemsPerPage !== itemsPerPage) {
+        setItemsPerPage(newItemsPerPage);
+        setCurrentPage(1); // Reset ke halaman 1 saat ukuran itemsPerPage berubah
       }
-    }, 50); // Tingkatkan delay untuk memastikan DOM selesai dirender
-  }, []);
+    };
+
+    // Initial setup
+    handleResize();
+
+    // Add resize listener
+    window.addEventListener('resize', handleResize);
+    
+    // Cleanup
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [defaultItemsPerPage, itemsPerPage]);
+
+  // Memoize totalPages berdasarkan itemsPerPage saat ini
+  const totalPages = useMemo(() => {
+    return Math.ceil(filteredNews.length / itemsPerPage);
+  }, [filteredNews, itemsPerPage]);
+
+  // Compute current news items
+  const currentNews = useMemo(() => {
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = Math.min(startIndex + itemsPerPage, filteredNews.length);
+    return filteredNews.slice(startIndex, endIndex);
+  }, [filteredNews, currentPage, itemsPerPage]);
+
+  // Handle page change with explicit state update
+  const handlePageChange = useCallback((pageNumber) => {
+    if (pageNumber !== currentPage) {
+      setCurrentPage(pageNumber);
+      
+      // Delay scroll untuk memastikan DOM sudah diperbarui
+      setTimeout(() => {
+        if (newsSectionRef.current) {
+          const yOffset = -25;
+          const y = newsSectionRef.current.getBoundingClientRect().top + 
+                    window.pageYOffset + yOffset;
+          
+          window.scrollTo({
+            top: y,
+            behavior: 'smooth'
+          });
+        }
+      }, 100);
+    }
+  }, [currentPage]);
 
   // Empty state component
   const EmptyState = useMemo(() => (
@@ -232,7 +259,7 @@ const NewsSection = ({
   ), []);
 
   return (
-    <section id="news-section" className="py-12 sm:py-16 bg-white">
+    <section id="news-section" ref={newsSectionRef} className="py-12 sm:py-16 bg-white">
       <div className="container mx-auto px-4 sm:px-6 md:px-10">
         <div className="flex flex-col md:flex-row gap-8 md:gap-10">
           <div className="w-full md:w-2/3">

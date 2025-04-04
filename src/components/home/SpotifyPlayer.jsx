@@ -1,3 +1,4 @@
+// src\components\home\SpotifyPlayer.jsx
 "use client";
 
 import React, { useState, useEffect, useRef, memo } from 'react';

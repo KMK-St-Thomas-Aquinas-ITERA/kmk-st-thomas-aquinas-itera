@@ -21,26 +21,6 @@ const latestNews = [
     slug: "/event",
   },
   {
-    id: 1,
-    title: "Selamat Menempuh Ujian Tengah Semester Genap 2023/2024",
-    date: "18 Maret 2024",
-    tags: ["#UTS", "#UMUM"],
-    image: "/imageberita.png",
-    content:
-      "KMK St. Thomas Aquinas ITERA mengucapkan selamat menghadapi UTS untuk seluruh mahasiswa/i ITERA. Persiapkan diri dengan belajar dan berdoa. Selalu andalkan Tuhan disetiap langkah yang kita ambil. Semoga sukses dan hasil terbaik menyertai kalian semua! Jangan lupa jaga kesehatan dan istirahat yang cukup.",
-    slug: "event",
-  },
-  {
-    id: 5,
-    title: "Refleksi Masa Prapaskah: Persiapan Spiritual Menuju Paskah",
-    date: "1 Maret 2024",
-    tags: ["#PASKAH", "#UMUM"],
-    image: "/galery-1.webp",
-    content:
-      "Masa Prapaskah adalah waktu untuk persiapan spiritual menuju perayaan Paskah. KMK St. Thomas Aquinas mengajak semua anggota untuk melakukan refleksi diri, pertobatan, dan berbagi kasih dengan sesama. Kegiatan doa bersama dan renungan akan diadakan setiap Jumat selama masa Prapaskah.",
-    slug: "/event",
-  },
-  {
     id: 7,
     title: "Kegiatan Bakti Sosial KMK di Panti Asuhan Kasih Ibu",
     date: "20 Februari 2024",
@@ -60,6 +40,27 @@ const latestNews = [
       "Rabu Abu telah dirayakan sebagai tanda dimulainya Masa Prapaskah. Anggota KMK St. Thomas Aquinas berkumpul untuk mengikuti misa dan menerima abu sebagai simbol pertobatan. Momen ini mengingatkan kita akan kerendahan hati dan pentingnya kembali pada ajaran Kristus.",
     slug: "/event",
   },
+  {
+    id: 1,
+    title: "Selamat Menempuh Ujian Tengah Semester Genap 2023/2024",
+    date: "18 Maret 2024",
+    tags: ["#UTS", "#UMUM"],
+    image: "/imageberita.png",
+    content:
+      "KMK St. Thomas Aquinas ITERA mengucapkan selamat menghadapi UTS untuk seluruh mahasiswa/i ITERA. Persiapkan diri dengan belajar dan berdoa. Selalu andalkan Tuhan disetiap langkah yang kita ambil. Semoga sukses dan hasil terbaik menyertai kalian semua! Jangan lupa jaga kesehatan dan istirahat yang cukup.",
+    slug: "event",
+  },
+  {
+    id: 5,
+    title: "Refleksi Masa Prapaskah: Persiapan Spiritual Menuju Paskah",
+    date: "1 Maret 2024",
+    tags: ["#PASKAH", "#UMUM"],
+    image: "/galery-1.webp",
+    content:
+      "Masa Prapaskah adalah waktu untuk persiapan spiritual menuju perayaan Paskah. KMK St. Thomas Aquinas mengajak semua anggota untuk melakukan refleksi diri, pertobatan, dan berbagi kasih dengan sesama. Kegiatan doa bersama dan renungan akan diadakan setiap Jumat selama masa Prapaskah.",
+    slug: "/event",
+  },
+
 ];
 
 export default latestNews;
