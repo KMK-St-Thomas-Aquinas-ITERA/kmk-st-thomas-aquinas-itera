@@ -156,9 +156,9 @@ export default function FeatureNotificationPopup() {
           className="flex-grow"
           style={{ opacity: 0, transform: 'translateX(-20px)' }}
         >
-          <h3 className="font-bold text-xl mb-1">Fitur Baru: Lagu Misa</h3>
+          <h3 className="font-bold text-xl mb-1">Fitur Baru: Lagu Misa dan Kalender Liturgi</h3>
           <p className="text-white/90 text-base mb-3">Note: <br></br>Isi lagu misa masih menggunakan data dummy</p>
-          
+          <p className="text-white/90 text-base">Kami telah menambahkan fitur baru yang memungkinkan Anda untuk mengakses lagu-lagu misa dan kalender liturgi dengan lebih mudah.</p>
           <Link 
             href="/lagu-misa" 
             ref={buttonRef}
