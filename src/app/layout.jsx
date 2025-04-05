@@ -1,4 +1,4 @@
-// src\app\layout.jsx - Optimized
+// src/app/layout.jsx - Updated with Popup
 import Navbar from "@/components/navbar/Navbar";
 import { Inter, Rubik, Poppins } from "next/font/google";
 import "./globals.css";
@@ -7,6 +7,7 @@ import { Analytics } from "@vercel/analytics/next";
 import Footer from "@/components/footer/Footer";
 import AppProvider from "@/components/appProvider/AppProvider";
 import ButtonBringToTop from "@/components/button/BringToTop";
+import NewFeaturePopup from "@/components/popup/NewFeaturePopup";
 
 // Optimisasi font dengan meload subset yang dibutuhkan saja
 const inter = Inter({
@@ -62,6 +63,9 @@ export default function RootLayout({ children }) {
             </div>
             <Footer />
           </div>
+          
+          {/* Popup Fitur Baru */}
+          <NewFeaturePopup />
         </AppProvider>
         <SpeedInsights />
         <Analytics/>
