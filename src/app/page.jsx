@@ -11,7 +11,7 @@ import "swiper/css/navigation";
 import "swiper/css/effect-fade";
 
 const SpotifyPlayer = dynamic(() => import("@/components/home/SpotifyPlayer"));
-const LiturgicalCalendar = dynamic(() => import("@/components/home/LiturgicalCalendar"));
+const LiturgicalCalendar = dynamic(() => import("@/components/kalenderLiturgi/KalenderLiturgi"));
 const CallToAction = dynamic(() => import("@/components/home/CallToAction"));
 const UpcomingEvents = dynamic(() => import("@/components/home/UpcomingEvents"));
 const FAQSection = dynamic(() => import("@/components/home/FAQSection"));
