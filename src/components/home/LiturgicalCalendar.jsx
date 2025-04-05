@@ -92,7 +92,7 @@ function KalenderLiturgi() {
     const daysInMonth = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();  
     const firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1).getDay();  
     // Adjust for Monday as first day
-    const adjustedFirstDay = firstDayOfMonth === 0 ? 6 : firstDayOfMonth - 1;
+    const adjustedFirstDay = firstDayOfMonth === 0 ? 6 : firstDayOfMonth;
 
     const days = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];  
     const dates = [];  
