@@ -1,4 +1,4 @@
-// src\components\laguMisaCard\LaguMisaCard.jsx
+// src\app\lagu-misa\components\LaguMisaCard.jsx
 import React from 'react';
 import Link from 'next/link';
 import { Music, Bookmark } from 'lucide-react';

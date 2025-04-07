@@ -8,42 +8,32 @@ import {
   ArrowLeft,
   Music,
   BookOpen,
-  Copy,
-  ChevronDown,
-  ChevronUp,
   Forward,
 } from "lucide-react";
 import LirikRenderer from "@/components/lirik/LirikRenderer";
 
-import { allLagu } from "@/lib/laguMisaData";
-import { 
-  formatNomorLagu, 
-  getCategoryColor, 
-} from "@/utils/laguMisaHelpers";
+// Import custom hooks untuk Firebase
+import { useLaguById, useRelatedLagu } from "@/hooks/useLaguMisa";
+import { formatNomorLagu, getCategoryColor } from "@/utils/laguMisaHelpers";
 
 const LaguDetailPage = () => {
   const params = useParams();
   const router = useRouter();
-  const [lagu, setLagu] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
   const [fontSize, setFontSize] = useState(16);
   const [copied, setCopied] = useState(false);
   const [showAllRelated, setShowAllRelated] = useState(false);
   const lirikRef = useRef(null);
   const [isClient, setIsClient] = useState(false);
 
+  // Mengambil data lagu dari Firebase
+  const { lagu, loading: loadingLagu } = useLaguById(params.id);
+  
+  // Mengambil lagu terkait (lagu dengan kategori yang sama)
+  const { relatedLagu, loading: loadingRelated } = useRelatedLagu(lagu);
+  
   useEffect(() => {
     setIsClient(true);
-    
-    if (params.id) {
-      // Simulasi loading
-      setTimeout(() => {
-        const foundLagu = allLagu.find((l) => l.id === params.id);
-        setLagu(foundLagu);
-        setIsLoading(false);
-      }, 300);
-    }
-  }, [params.id]);
+  }, []);
 
   const handleBack = () => {
     router.back();
@@ -67,7 +57,7 @@ const LaguDetailPage = () => {
     });
   };
 
-  if (isLoading || !isClient) {
+  if (loadingLagu || !isClient) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-yellow-50">
         <div className="text-center">
@@ -102,10 +92,6 @@ const LaguDetailPage = () => {
       </div>
     );
   }
-
-  // Filter lagu-lagu terkait (sama kategori)
-  const relatedLagu = allLagu
-    .filter((l) => l.kategori === lagu.kategori && l.id !== lagu.id);
 
   // Format nomor lagu dengan awalan PS
   const formattedNomorLagu = formatNomorLagu(lagu.nomorLagu);
@@ -196,29 +182,41 @@ const LaguDetailPage = () => {
             )}
           </div>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {relatedLagu
-              .slice(0, showAllRelated ? relatedLagu.length : 3)
-              .map((relatedLagu) => (
-                <Link
-                  key={relatedLagu.id}
-                  href={`/lagu-misa/${relatedLagu.id}`}
-                  className="block group"
-                >
-                  <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-100 hover:shadow-md hover:border-red-200 transition-all duration-300 relative">
-                    <div className="absolute top-2 right-2 bg-yellow-500 text-white px-2 py-0.5 rounded-full text-xs">
-                      {formatNomorLagu(relatedLagu.nomorLagu)}
-                    </div>
-                    <h3 className="font-medium text-gray-800 mb-1 group-hover:text-red-800 transition-colors">
-                      {relatedLagu.judul}
-                    </h3>
-                    <div className={`mt-2 px-2 py-0.5 rounded-full text-xs inline-block text-white ${getCategoryColor(relatedLagu.kategori)}`}>
-                      {relatedLagu.kategori}
-                    </div>
-                  </div>
-                </Link>
+          {loadingRelated ? (
+            // Loading state untuk lagu terkait
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              {[...Array(3)].map((_, index) => (
+                <div 
+                  key={index}
+                  className="bg-gray-100 animate-pulse h-32 rounded-lg"
+                ></div>
               ))}
-          </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              {relatedLagu
+                .slice(0, showAllRelated ? relatedLagu.length : 3)
+                .map((relatedLagu) => (
+                  <Link
+                    key={relatedLagu.id}
+                    href={`/lagu-misa/${relatedLagu.id}`}
+                    className="block group"
+                  >
+                    <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-100 hover:shadow-md hover:border-red-200 transition-all duration-300 relative">
+                      <div className="absolute top-2 right-2 bg-yellow-500 text-white px-2 py-0.5 rounded-full text-xs">
+                        {formatNomorLagu(relatedLagu.nomorLagu)}
+                      </div>
+                      <h3 className="font-medium text-gray-800 mb-1 group-hover:text-red-800 transition-colors">
+                        {relatedLagu.judul}
+                      </h3>
+                      <div className={`mt-2 px-2 py-0.5 rounded-full text-xs inline-block text-white ${getCategoryColor(relatedLagu.kategori)}`}>
+                        {relatedLagu.kategori}
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+            </div>
+          )}
         </div>
       </div>
     </div>

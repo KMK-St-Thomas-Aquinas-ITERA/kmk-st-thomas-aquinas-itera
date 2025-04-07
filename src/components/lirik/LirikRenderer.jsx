@@ -1,6 +1,44 @@
-// src\components\lirik\LirikRenderer.jsx
+// src\app\lagu-misa\components\LirikRenderer.jsx
 import React, { useState, useEffect } from 'react';
 import { ChevronDown, ChevronUp, Copy, Eye, Music } from 'lucide-react';
+
+// Fungsi bantuan untuk memproses format lirik dengan benar
+const processLirik = (lirik) => {
+  if (!lirik) return [];
+  
+  // Cek berbagai format pemisah bait yang mungkin
+  let processedLirik = lirik;
+  
+  // 1. Jika ada literal \n\n, ganti dengan baris kosong yang sebenarnya
+  if (processedLirik.includes('\\n\\n')) {
+    processedLirik = processedLirik.replace(/\\n\\n/g, "\n\n");
+  }
+  
+  // 2. Jika ada literal \n yang mewakili baris baru
+  if (processedLirik.includes('\\n')) {
+    processedLirik = processedLirik.replace(/\\n/g, "\n");
+  }
+  
+  // Identifikasi pola yang sering muncul pada lirik lagu (bait biasanya memiliki 4-6 baris)
+  // Jika tidak ada pemisah bait yang jelas, coba deteksi pola
+  if (!processedLirik.includes("\n\n")) {
+    const lines = processedLirik.split("\n");
+    
+    // Ini adalah heuristik sederhana: jika lirik panjang (>8 baris), dan tidak ada
+    // pemisah bait, coba buat bait dengan 4 baris per bait
+    if (lines.length > 8) {
+      const newLirik = [];
+      for (let i = 0; i < lines.length; i += 4) {
+        const bait = lines.slice(i, i + 4).join("\n");
+        newLirik.push(bait);
+      }
+      processedLirik = newLirik.join("\n\n");
+    }
+  }
+  
+  // Split string berdasarkan baris kosong (satu atau lebih newline berturut-turut)
+  return processedLirik.split(/\n\n+/).filter(bait => bait.trim() !== '');
+};
 
 const LirikRenderer = ({ lirik, initialFontSize = 16 }) => {
   const [fontSize, setFontSize] = useState(initialFontSize);
@@ -45,7 +83,14 @@ const LirikRenderer = ({ lirik, initialFontSize = 16 }) => {
   };
   
   // Memisahkan lirik menjadi bait-bait
-  const verses = lirik ? lirik.split('\n\n') : [];
+  const verses = processLirik(lirik);
+  
+  // Untuk debug: log format lirik yang dideteksi di konsol
+  useEffect(() => {
+    if (isClient && lirik) {
+      console.log("Format lirik terdeteksi:", verses.length, "bait");
+    }
+  }, [lirik, isClient]);
   
   return (
     <div className="lirik-renderer">
@@ -107,16 +152,28 @@ const LirikRenderer = ({ lirik, initialFontSize = 16 }) => {
           <div className="w-1 absolute left-0 top-0 bottom-0 bg-gradient-to-b from-yellow-600 to-red-800 rounded-full"></div>
           
           <div className="space-y-6 sm:space-y-8" style={{ fontSize: `${fontSize}px` }}>
-            {verses.map((verse, idx) => (
-              <div key={idx} className="verse relative">
+            {verses.length > 0 ? (
+              verses.map((verse, idx) => (
+                <div key={idx} className="verse relative">
+                  <div className="absolute -left-6 sm:-left-8 top-1 w-4 h-4 sm:w-5 sm:h-5 bg-gradient-to-br from-yellow-600 to-red-800 opacity-90 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                    {idx + 1}
+                  </div>
+                  <p className="text-gray-700 leading-relaxed whitespace-pre-line">
+                    {verse}
+                  </p>
+                </div>
+              ))
+            ) : (
+              // Jika tidak ada bait yang terdeteksi, tampilkan lirik asli
+              <div className="verse relative">
                 <div className="absolute -left-6 sm:-left-8 top-1 w-4 h-4 sm:w-5 sm:h-5 bg-gradient-to-br from-yellow-600 to-red-800 opacity-90 rounded-full flex items-center justify-center text-white text-xs font-bold">
-                  {idx + 1}
+                  1
                 </div>
                 <p className="text-gray-700 leading-relaxed whitespace-pre-line">
-                  {verse}
+                  {lirik}
                 </p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       ) : (

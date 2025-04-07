@@ -1,51 +1,38 @@
 // scripts/migrateLaguToFirebase.js
-import { db } from '../config/firebase';
-import { collection, addDoc, writeBatch, doc } from 'firebase/firestore';
-import { allLagu, categories } from '../lib/laguMisaData';
+import { dbAdmin } from "../../config/firebaseAdmin";
+import { collection, doc, setDoc, writeBatch } from "firebase/firestore";
+import { allLagu, categories } from "../../lib/laguMisaData";
 
-async function migrateLaguMisaData() {
+/**
+ * Fungsi untuk migrasi data lagu ke Firestore
+ */
+const migrateLaguToFirebase = async () => {
   try {
-    console.log('Memulai migrasi data lagu misa ke Firestore...');
-    
-    // Menggunakan batch untuk menulis banyak dokumen sekaligus
-    const batch = writeBatch(db);
-    
-    // Referensi koleksi lagu
-    const laguCollectionRef = collection(db, 'laguMisa');
-    
-    // Tambahkan setiap lagu ke batch
-    allLagu.forEach((lagu) => {
-      const docRef = doc(laguCollectionRef);
-      batch.set(docRef, {
-        ...lagu,
-        createdAt: new Date(),
-        updatedAt: new Date()
-      });
-    });
-    
-    // Commit batch write
+    console.log("Memulai migrasi data lagu ke Firebase...");
+    const batch = writeBatch(dbAdmin);
+    const laguCollection = collection(dbAdmin, "laguMisa");
+
+    // Migrasi data lagu
+    for (const lagu of allLagu) {
+      const laguRef = doc(laguCollection, lagu.id);
+      batch.set(laguRef, lagu);
+      console.log(`Menambahkan lagu: ${lagu.judul}`);
+    }
+
+    // Menyimpan dokumen khusus untuk kategori
+    const configRef = doc(dbAdmin, "config", "categories");
+    batch.set(configRef, { categories });
+
+    // Komit batch
     await batch.commit();
-    console.log(`Berhasil memigrasikan ${allLagu.length} lagu ke Firestore!`);
-    
-    // Simpan kategori sebagai dokumen dalam koleksi terpisah
-    const categoryCollectionRef = collection(db, 'laguCategories');
-    const categoryDoc = await addDoc(categoryCollectionRef, { 
-      categories,
-      createdAt: new Date()
-    });
-    
-    console.log(`Kategori lagu berhasil disimpan dengan ID: ${categoryDoc.id}`);
-    console.log('Migrasi data selesai!');
-    
+    console.log("Migrasi data lagu berhasil!");
   } catch (error) {
-    console.error('Error dalam migrasi data:', error);
+    console.error("Error selama migrasi data:", error);
   }
-}
+};
 
 // Jalankan migrasi
-migrateLaguMisaData();
+migrateLaguToFirebase();
 
-// Untuk menjalankan script ini:
-// 1. Buat file baru di folder scripts
-// 2. Pastikan konfigurasi Firebase sudah benar
-// 3. Jalankan dengan: node -r esm scripts/migrateLaguToFirebase.js
+// Untuk menjalankan script: node -r esm scripts/migrateLaguToFirebase.js
+// Pastikan Anda menginstal esm: npm install esm

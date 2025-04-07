@@ -2,26 +2,14 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import {
-  Filter,
-  Music,
-  X,
-  BookOpen,
-  Heart,
-  Grid,
-  List,
-} from "lucide-react";
+import { Filter, Music, X, BookOpen, Heart, Grid, List } from "lucide-react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import SearchFilter from "@/components/search/SearchFilter";
 
-// Import data dan helper functions
-import { allLagu, categories } from "@/lib/laguMisaData";
-import { 
-  formatNomorLagu, 
-  getCategoryColor, 
-  filterLagu 
-} from "@/utils/laguMisaHelpers";
+// Import custom hooks untuk Firebase
+import { useSearchLagu, useCategories } from "@/hooks/useLaguMisa";
+import { formatNomorLagu, getCategoryColor } from "@/utils/laguMisaHelpers";
 
 // Import LaguMisaCard dengan dynamic loading untuk menghindari masalah hydration
 const LaguMisaCard = dynamic(
@@ -38,12 +26,20 @@ const LaguMisaPage = () => {
   // State untuk UI dan filtering
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
-  const [filteredLagu, setFilteredLagu] = useState([]);
   const [showFilters, setShowFilters] = useState(false);
   const [favoriteLagu, setFavoriteLagu] = useState([]);
   const [showFavorites, setShowFavorites] = useState(false);
   const [viewMode, setViewMode] = useState("grid"); // 'grid' atau 'list'
   const [isClient, setIsClient] = useState(false);
+
+  // Mendapatkan data dari Firebase menggunakan custom hooks
+  const { categories } = useCategories();
+  const { filteredLagu, loading: loadingLagu } = useSearchLagu(
+    searchTerm,
+    selectedCategory,
+    favoriteLagu,
+    showFavorites
+  );
 
   // Menandai bahwa kita berada di sisi klien untuk menghindari masalah hydration
   useEffect(() => {
@@ -60,18 +56,6 @@ const LaguMisaPage = () => {
       setFavoriteLagu([]);
     }
   }, []);
-
-  // Filter lagu menggunakan helper function
-  useEffect(() => {
-    const result = filterLagu(
-      allLagu, 
-      searchTerm, 
-      selectedCategory, 
-      favoriteLagu, 
-      showFavorites
-    );
-    setFilteredLagu(result);
-  }, [searchTerm, selectedCategory, showFavorites, favoriteLagu]);
 
   // Reset filter
   const resetFilters = () => {
@@ -241,7 +225,17 @@ const LaguMisaPage = () => {
 
         {/* Client-side rendering untuk menghindari hydration errors */}
         {isClient ? (
-          filteredLagu.length === 0 ? (
+          loadingLagu ? (
+            // Loading state
+            <div className="grid-cols-dynamic">
+              {[...Array(8)].map((_, index) => (
+                <div
+                  key={index}
+                  className="bg-gray-100 animate-pulse skeleton-pulse h-48 sm:h-56 md:h-64 rounded-lg"
+                ></div>
+              ))}
+            </div>
+          ) : filteredLagu.length === 0 ? (
             <div className="text-center py-12 bg-white rounded-lg shadow-sm border border-gray-100">
               <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
                 <Music size={32} className="text-gray-400" />
@@ -267,9 +261,9 @@ const LaguMisaPage = () => {
                     <div
                       key={lagu.id}
                       className="transform transition duration-300 hover:-translate-y-1 fade-in"
-                      style={{ 
+                      style={{
                         // Tambahkan delay animasi berbeda untuk setiap kartu
-                        animationDelay: `${(parseInt(lagu.id) % 10) * 50}ms` 
+                        animationDelay: `${(parseInt(lagu.id) % 10) * 50}ms`,
                       }}
                     >
                       <LaguMisaCard lagu={lagu} />
@@ -336,7 +330,6 @@ const LaguMisaPage = () => {
           </div>
         )}
       </div>
-
     </div>
   );
 };
