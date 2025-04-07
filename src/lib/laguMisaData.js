@@ -1,4 +1,4 @@
-// src\data\laguMisaData.js
+// src\lib\laguMisaData.js
 
 /**
  * Data lagu-lagu misa

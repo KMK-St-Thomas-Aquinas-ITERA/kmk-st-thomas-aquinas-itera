@@ -1,4 +1,4 @@
-// /lib/firebaseAdmin.js - Untuk server-side
+// /config/firebaseAdmin.js - Untuk server-side
 import admin from 'firebase-admin';
 
 // Inisialisasi Firebase Admin hanya jika belum ada app yang terinisialisasi
