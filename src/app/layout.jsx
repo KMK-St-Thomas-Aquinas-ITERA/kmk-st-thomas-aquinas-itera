@@ -7,7 +7,6 @@ import { Analytics } from "@vercel/analytics/next";
 import Footer from "@/components/footer/Footer";
 import AppProvider from "@/components/appProvider/AppProvider";
 import ButtonBringToTop from "@/components/button/BringToTop";
-import NewFeaturePopup from "@/components/popup/NewFeaturePopup";
 
 // Optimisasi font dengan meload subset yang dibutuhkan saja
 const inter = Inter({
@@ -63,9 +62,6 @@ export default function RootLayout({ children }) {
             </div>
             <Footer />
           </div>
-          
-          {/* Popup Fitur Baru */}
-          <NewFeaturePopup />
         </AppProvider>
         <SpeedInsights />
         <Analytics/>
