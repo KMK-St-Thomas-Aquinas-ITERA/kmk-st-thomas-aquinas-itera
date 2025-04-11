@@ -11,57 +11,54 @@ export default function ComingSoonPage() {
   const buttonRef = useRef(null);
 
   useEffect(() => {
-    // Animasi untuk logo dan judul
     anime({
       targets: logoContainerRef.current,
       translateY: [-20, 0],
       opacity: [0, 1],
-      easing: 'easeOutExpo',
-      duration: 800
+      easing: "easeOutExpo",
+      duration: 800,
     });
 
-    // Animasi untuk teks Coming Soon
     anime({
       targets: comingSoonRef.current,
       scale: [0.9, 1],
       opacity: [0, 1],
-      easing: 'easeOutExpo',
+      easing: "easeOutExpo",
       duration: 800,
-      delay: 200
+      delay: 200,
     });
 
-    // Animasi untuk tombol kembali
     anime({
       targets: buttonRef.current,
       translateY: [20, 0],
       opacity: [0, 1],
-      easing: 'easeOutExpo',
+      easing: "easeOutExpo",
       duration: 800,
-      delay: 400
+      delay: 400,
     });
 
-    // Tambahkan animasi hover untuk tombol
     const button = buttonRef.current;
     if (button) {
-      button.addEventListener('mouseenter', () => {
+      button.addEventListener("mouseenter", () => {
         anime({
           targets: button,
           scale: 1.05,
-          boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1)',
-          backgroundColor: '#F0CA45',
+          boxShadow:
+            "0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1)",
+          backgroundColor: "#F0CA45",
           duration: 300,
-          easing: 'easeOutCubic'
+          easing: "easeOutCubic",
         });
       });
 
-      button.addEventListener('mouseleave', () => {
+      button.addEventListener("mouseleave", () => {
         anime({
           targets: button,
           scale: 1,
-          boxShadow: '0 0 0 rgba(0, 0, 0, 0)',
-          backgroundColor: '#E2B732',
+          boxShadow: "0 0 0 rgba(0, 0, 0, 0)",
+          backgroundColor: "#E2B732",
           duration: 300,
-          easing: 'easeOutCubic'
+          easing: "easeOutCubic",
         });
       });
     }
@@ -69,7 +66,6 @@ export default function ComingSoonPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white flex flex-col items-center justify-center font-poppins relative overflow-hidden">
-      {/* Grid Pattern Overlay */}
       <div className="absolute inset-0 z-0 opacity-10">
         <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -105,16 +101,14 @@ export default function ComingSoonPage() {
         </svg>
       </div>
 
-      {/* Decorative Elements */}
       <div className="absolute top-0 left-0 w-64 sm:w-96 h-64 sm:h-96 rounded-full bg-[#A33E3E]/15 blur-3xl"></div>
       <div className="absolute bottom-0 right-0 w-64 sm:w-96 h-64 sm:h-96 rounded-full bg-[#E6C656]/15 blur-3xl"></div>
 
       <div className="container mx-auto px-4 z-10 text-center">
-        {/* Logo and Title */}
-        <div 
+        <div
           ref={logoContainerRef}
           className="mb-8"
-          style={{ opacity: 0, transform: 'translateY(-20px)' }}
+          style={{ opacity: 0, transform: "translateY(-20px)" }}
         >
           <div className="w-32 h-32 sm:w-40 sm:h-40 mx-auto bg-white/10 rounded-full p-2 backdrop-blur-sm mb-4 flex items-center justify-center">
             <Image
@@ -126,15 +120,18 @@ export default function ComingSoonPage() {
               priority
             />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold">KMK St. Thomas Aquinas</h1>
-          <p className="text-sm sm:text-base text-white/80 mt-1">Institut Teknologi Sumatera</p>
+          <h1 className="text-2xl sm:text-3xl font-bold">
+            KMK St. Thomas Aquinas
+          </h1>
+          <p className="text-sm sm:text-base text-white/80 mt-1">
+            Institut Teknologi Sumatera
+          </p>
         </div>
 
-        {/* Coming Soon Text */}
         <div
           ref={comingSoonRef}
           className="my-10"
-          style={{ opacity: 0, transform: 'scale(0.9)' }}
+          style={{ opacity: 0, transform: "scale(0.9)" }}
         >
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
             Coming Soon
@@ -145,15 +142,12 @@ export default function ComingSoonPage() {
           </p>
         </div>
 
-        {/* Back to Home Button */}
-        <div
-          className="mt-8"
-        >
+        <div className="mt-8">
           <Link
             href="/"
             ref={buttonRef}
             className="inline-flex items-center gap-2 px-6 py-3 bg-[#E2B732] text-[#7A1818] rounded-lg font-medium transition-all duration-300"
-            style={{ opacity: 0, transform: 'translateY(20px)' }}
+            style={{ opacity: 0, transform: "translateY(20px)" }}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"

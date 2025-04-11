@@ -1,7 +1,5 @@
-// /config/firebaseAdmin.js - Untuk server-side
 import admin from 'firebase-admin';
 
-// Inisialisasi Firebase Admin hanya jika belum ada app yang terinisialisasi
 function getFirebaseAdmin() {
   if (!admin.apps.length) {
     const base64 = process.env.FIREBASE_SERVICE_ACCOUNT_BASE64;
@@ -21,7 +19,5 @@ function getFirebaseAdmin() {
   return admin;
 }
 
-// Ekspor dbAdmin
 const dbAdmin = getFirebaseAdmin().firestore();
-
 export { dbAdmin, getFirebaseAdmin };

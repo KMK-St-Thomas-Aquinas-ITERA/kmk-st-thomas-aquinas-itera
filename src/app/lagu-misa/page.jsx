@@ -6,12 +6,9 @@ import { Filter, Music, X, BookOpen, Heart, Grid, List } from "lucide-react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import SearchFilter from "@/components/search/SearchFilter";
-
-// Import custom hooks untuk Firebase
 import { useSearchLagu, useCategories } from "@/hooks/useLaguMisa";
 import { formatNomorLagu, getCategoryColor } from "@/utils/laguMisaHelpers";
 
-// Import LaguMisaCard dengan dynamic loading untuk menghindari masalah hydration
 const LaguMisaCard = dynamic(
   () => import("@/components/laguMisaCard/LaguMisaCard"),
   {
@@ -23,16 +20,14 @@ const LaguMisaCard = dynamic(
 );
 
 const LaguMisaPage = () => {
-  // State untuk UI dan filtering
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const [favoriteLagu, setFavoriteLagu] = useState([]);
   const [showFavorites, setShowFavorites] = useState(false);
-  const [viewMode, setViewMode] = useState("grid"); // 'grid' atau 'list'
+  const [viewMode, setViewMode] = useState("grid");
   const [isClient, setIsClient] = useState(false);
 
-  // Mendapatkan data dari Firebase menggunakan custom hooks
   const { categories } = useCategories();
   const { filteredLagu, loading: loadingLagu } = useSearchLagu(
     searchTerm,
@@ -41,11 +36,8 @@ const LaguMisaPage = () => {
     showFavorites
   );
 
-  // Menandai bahwa kita berada di sisi klien untuk menghindari masalah hydration
   useEffect(() => {
     setIsClient(true);
-
-    // Mendapatkan lagu-lagu favorit dari localStorage
     try {
       const storedFavorites = JSON.parse(
         localStorage.getItem("favoriteLagu") || "[]"
@@ -57,7 +49,6 @@ const LaguMisaPage = () => {
     }
   }, []);
 
-  // Reset filter
   const resetFilters = () => {
     setSearchTerm("");
     setSelectedCategory("");
@@ -67,7 +58,6 @@ const LaguMisaPage = () => {
 
   return (
     <div className="min-h-screen bg-yellow-50 pb-20">
-      {/* Hero Section dengan gambar background */}
       <div
         className="relative text-white py-16 md:py-20 bg-cover bg-center"
         style={{
@@ -76,9 +66,7 @@ const LaguMisaPage = () => {
           backgroundPosition: "center",
         }}
       >
-        {/* Overlay gradient untuk memastikan teks tetap terbaca */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70"></div>
-
         <div className="container mx-auto max-w-7xl relative z-10 px-4">
           <div className="flex flex-col items-center justify-center">
             <div className="flex items-center justify-center mb-6">
@@ -94,7 +82,6 @@ const LaguMisaPage = () => {
               lirik lagu sesuai dengan kebutuhan Anda.
             </p>
 
-            {/* Search bar di bagian hero untuk tampilan yang lebih modern */}
             <div className="w-full max-w-xl md:max-w-2xl mx-auto mt-2 md:mt-4">
               <SearchFilter
                 searchTerm={searchTerm}
@@ -107,7 +94,6 @@ const LaguMisaPage = () => {
         </div>
       </div>
 
-      {/* Filter section */}
       {showFilters && (
         <div className="bg-white shadow-md border-b border-gray-200 py-3 md:py-4 sticky top-0 z-10 transition-all duration-300">
           <div className="container mx-auto max-w-7xl px-4">
@@ -119,7 +105,7 @@ const LaguMisaPage = () => {
 
               <div className="flex items-center gap-3">
                 <button
-                  className={`flex items-center gap-1 px-3 py-1.5 text-sm rounded-full ${
+                  className={`flex items-center gap-1 px-3 py-1.5 text-sm rounded-full cursor-pointer ${
                     showFavorites
                       ? "bg-red-800 text-white"
                       : "bg-gray-100 text-gray-700 hover:bg-gray-200"
@@ -131,7 +117,7 @@ const LaguMisaPage = () => {
                 </button>
 
                 <button
-                  className="flex items-center gap-1 px-3 py-1.5 text-sm text-gray-700 hover:text-red-800"
+                  className="flex items-center gap-1 px-3 py-1.5 text-sm text-gray-700 hover:text-red-800 cursor-pointer"
                   onClick={resetFilters}
                 >
                   <X size={14} />
@@ -139,10 +125,9 @@ const LaguMisaPage = () => {
                 </button>
 
                 <div className="border-l border-gray-300 h-6 mx-1"></div>
-
                 <div className="flex items-center border border-gray-200 rounded-lg overflow-hidden">
                   <button
-                    className={`p-2 ${
+                    className={`p-2 cursor-pointer ${
                       viewMode === "grid"
                         ? "bg-red-800 text-white"
                         : "bg-white text-gray-700"
@@ -153,7 +138,7 @@ const LaguMisaPage = () => {
                     <Grid size={18} />
                   </button>
                   <button
-                    className={`p-2 ${
+                    className={`p-2 cursor-pointer ${
                       viewMode === "list"
                         ? "bg-red-800 text-white"
                         : "bg-white text-gray-700"
@@ -170,7 +155,7 @@ const LaguMisaPage = () => {
             <div className="scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent pb-1 overflow-x-auto">
               <div className="flex flex-nowrap md:flex-wrap gap-2 min-w-max md:min-w-0">
                 <button
-                  className={`px-3 py-1.5 rounded-full text-sm whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-full text-sm whitespace-nowrap cursor-pointer ${
                     selectedCategory === ""
                       ? "bg-red-800 text-white"
                       : "bg-gray-100 text-gray-800 hover:bg-gray-200"
@@ -182,7 +167,7 @@ const LaguMisaPage = () => {
                 {categories.map((category) => (
                   <button
                     key={category}
-                    className={`px-3 py-1.5 rounded-full text-sm whitespace-nowrap ${
+                    className={`px-3 py-1.5 rounded-full text-sm whitespace-nowrap cursor-pointer ${
                       selectedCategory === category
                         ? `text-white ${getCategoryColor(category)}`
                         : "bg-gray-100 text-gray-800 hover:bg-gray-200"
@@ -198,7 +183,6 @@ const LaguMisaPage = () => {
         </div>
       )}
 
-      {/* Lagu List Section */}
       <div className="container mx-auto max-w-7xl px-4 py-6 md:py-8">
         <div className="mb-6 md:mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <h2 className="text-xl md:text-2xl font-bold text-gray-800 flex items-center">
@@ -215,7 +199,7 @@ const LaguMisaPage = () => {
 
           {(selectedCategory || showFavorites) && (
             <button
-              className="text-red-800 hover:text-red-900 text-sm font-medium flex items-center"
+              className="text-red-800 hover:text-red-900 text-sm font-medium flex items-center cursor-pointer"
               onClick={resetFilters}
             >
               Lihat semua lagu
@@ -223,10 +207,8 @@ const LaguMisaPage = () => {
           )}
         </div>
 
-        {/* Client-side rendering untuk menghindari hydration errors */}
         {isClient ? (
           loadingLagu ? (
-            // Loading state
             <div className="grid-cols-dynamic">
               {[...Array(8)].map((_, index) => (
                 <div
@@ -248,7 +230,7 @@ const LaguMisaPage = () => {
               </p>
               <button
                 onClick={resetFilters}
-                className="px-4 py-2 bg-red-800 text-white rounded-lg hover:bg-red-900 transition-colors"
+                className="px-4 py-2 bg-red-800 text-white rounded-lg hover:bg-red-900 transition-colors cursor-pointer"
               >
                 Reset Filter
               </button>
@@ -260,9 +242,8 @@ const LaguMisaPage = () => {
                   {filteredLagu.map((lagu) => (
                     <div
                       key={lagu.id}
-                      className="transform transition duration-300 hover:-translate-y-1 fade-in"
+                      className="transform transition duration-300 hover:-translate-y-1 fade-in cursor-pointer"
                       style={{
-                        // Tambahkan delay animasi berbeda untuk setiap kartu
                         animationDelay: `${(parseInt(lagu.id) % 10) * 50}ms`,
                       }}
                     >
@@ -285,7 +266,7 @@ const LaguMisaPage = () => {
                       {filteredLagu.map((lagu) => (
                         <tr
                           key={lagu.id}
-                          className="hover:bg-yellow-50 transition-colors"
+                          className="hover:bg-yellow-50 transition-colors cursor-pointer"
                         >
                           <td className="px-4 py-3 font-medium text-gray-700">
                             {formatNomorLagu(lagu.nomorLagu)}
@@ -305,7 +286,7 @@ const LaguMisaPage = () => {
                           <td className="px-4 py-3 text-right">
                             <Link
                               href={`/lagu-misa/${lagu.id}`}
-                              className="inline-flex items-center gap-1 px-3 py-1 bg-red-800 hover:bg-red-900 text-white text-sm rounded-full"
+                              className="inline-flex items-center gap-1 px-3 py-1 bg-red-800 hover:bg-red-900 text-white text-sm rounded-full cursor-pointer"
                             >
                               Lihat
                             </Link>
@@ -319,7 +300,6 @@ const LaguMisaPage = () => {
             </>
           )
         ) : (
-          // Loading state sebelum client-side rendering
           <div className="grid-cols-dynamic">
             {[...Array(8)].map((_, index) => (
               <div

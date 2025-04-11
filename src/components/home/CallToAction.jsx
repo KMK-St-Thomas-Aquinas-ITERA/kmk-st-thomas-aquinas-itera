@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 
 const CallToAction = ({
@@ -10,7 +8,6 @@ const CallToAction = ({
   bgStartColor = "#8B2E2F",
   bgEndColor = "#AD7E2D",
 }) => {
-  // Untuk menghindari masalah dengan template literals dalam className
   const sectionStyle = {
     backgroundImage: `linear-gradient(to bottom right, ${bgStartColor}, ${bgEndColor})`,
   };

@@ -165,7 +165,7 @@ const ButtonBringToTop = () => {
         <button
           ref={buttonRef}
           onClick={scrollToTop}
-          className="relative flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-[#f8e8b0] to-[#f5df8e] shadow-lg focus:outline-none z-10 border-2 border-[#e6d080] hover:shadow-xl group"
+          className="relative flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-[#f8e8b0] to-[#f5df8e] shadow-lg focus:outline-none z-10 border-2 border-[#e6d080] hover:shadow-xl group cursor-pointer"
           aria-label="Back to top"
         >
           <div ref={chevronRef}>

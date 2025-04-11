@@ -54,7 +54,6 @@ function KalenderLiturgi() {
     fetchLiturgiData(date);  
   }, [date]);  
 
-  // Menentukan warna liturgis yang sesuai
   const getColorClass = (color) => {
     const colorMap = {
       'Warna Liturgi Ungu': 'bg-purple-800',
@@ -65,25 +64,23 @@ function KalenderLiturgi() {
       'Warna Liturgi Merah Muda': 'bg-pink-500'
     };
     
-    return colorMap[color] || 'bg-purple-800'; // Default ke Ungu jika tidak ada
+    return colorMap[color] || 'bg-purple-800'; 
   };
 
   const handleDayClick = (dayNum) => {
-    if (!dayNum) return; // Skip empty day cells
+    if (!dayNum) return;
     
     const newDate = new Date(date.getFullYear(), date.getMonth(), dayNum);
     setDate(newDate);
     fetchLiturgiData(newDate);
     
-    // Scroll ke atas kalender setelah pemilihan tanggal
     if (kalenderRef.current) {
       setTimeout(() => {
-        // Scroll ke posisi yang lebih tinggi dengan menghitung offset
         window.scrollTo({
-          top: kalenderRef.current.offsetTop - 85, // Offset 20px dari atas elemen
+          top: kalenderRef.current.offsetTop - 85,
           behavior: 'smooth'
         });
-      }, 100); // Delay kecil untuk memastikan state terupdate dulu
+      }, 100);
     }
   };
 
@@ -91,18 +88,14 @@ function KalenderLiturgi() {
     const currentMonth = format(date, 'MMMM yyyy', { locale: id });  
     const daysInMonth = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();  
     const firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1).getDay();  
-    // Adjust for Monday as first day
     const adjustedFirstDay = firstDayOfMonth === 0 ? 6 : firstDayOfMonth;
-
     const days = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];  
     const dates = [];  
 
-    // Tambahkan tanggal kosong di awal  
     for (let i = 0; i < adjustedFirstDay; i++) {  
       dates.push(null);  
     }  
 
-    // Tambahkan tanggal aktual  
     for (let i = 1; i <= daysInMonth; i++) {  
       dates.push(i);  
     }  
@@ -115,7 +108,7 @@ function KalenderLiturgi() {
         <div className="flex justify-between items-center mb-4 border-b-2 border-[#d9ba6d] pb-3">  
           <button   
             onClick={() => setDate(new Date(date.getFullYear(), date.getMonth() - 1, 1))}  
-            className="hover:bg-[#fcedc6] p-2 rounded-full text-[#795900] transition-all"  
+            className="hover:bg-[#fcedc6] p-2 rounded-full text-[#795900] transition-all cursor-pointer"  
             aria-label="Bulan sebelumnya"
           >  
             <FaChevronLeft />  
@@ -126,7 +119,7 @@ function KalenderLiturgi() {
           </h2>  
           <button   
             onClick={() => setDate(new Date(date.getFullYear(), date.getMonth() + 1, 1))}  
-            className="hover:bg-[#fcedc6] p-2 rounded-full text-[#795900] transition-all"  
+            className="hover:bg-[#fcedc6] p-2 rounded-full text-[#795900] transition-all cursor-pointer"  
             aria-label="Bulan berikutnya"
           >  
             <FaChevronRight />  
@@ -161,13 +154,11 @@ function KalenderLiturgi() {
     );  
   };
 
-  // Set color based on liturgiData.warna
   const liturgiColor = liturgiData?.warna || 'Ungu';
   const colorClass = getColorClass(liturgiColor);
 
   return (  
     <div ref={kalenderRef} className="bg-white rounded-xl shadow-2xl border-2 border-[#d9ba6d] overflow-hidden font-poppins">  
-      {/* Header dengan desain katolik */}  
       <div className="bg-gradient-to-r from-[#fcedc6] to-[#795900] p-6 text-center relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center">
@@ -177,18 +168,14 @@ function KalenderLiturgi() {
         <div className="relative z-10 flex flex-col items-center justify-center">
           <FaCross className="text-white text-2xl mb-2" />
           <h1 className="text-3xl font-bold text-white tracking-wide mb-2">Kalender Liturgi</h1>
-          
-          {/* Tanggal dipindahkan di bawah judul */}
           <p className="text-xl font-bold text-white">  
             {format(date, 'EEEE, d MMMM yyyy', { locale: id })}  
           </p>  
         </div>
       </div>  
 
-      {/* Informasi Liturgi */}  
       <div className="p-6 bg-white border-b border-[#fcedc6]">
         <div className="flex flex-col gap-4">
-          {/* Perayaan - Horizontal & sekarang di atas */}  
           <div className="bg-[#fcedc6]/30 rounded-lg p-4 shadow-sm border border-[#fcedc6] w-full">  
             <div className="flex items-center justify-center mb-3">  
               <FaChurch className="mr-2 text-[#795900]" />  
@@ -203,7 +190,6 @@ function KalenderLiturgi() {
             </div>  
           </div>  
 
-          {/* Warna Liturgi - Horizontal & sekarang di bawah perayaan */}  
           <div className="bg-[#fcedc6]/30 rounded-lg p-4 shadow-sm border border-[#fcedc6] w-full">  
             <div className="flex items-center justify-center mb-3">  
               <FaPray className="mr-2 text-[#795900]" />  
@@ -215,7 +201,6 @@ function KalenderLiturgi() {
         </div>  
       </div>  
 
-      {/* Bacaan */}  
       <div className="px-6 pt-4 pb-6 bg-[#fcedc6]/20">
         <div className="bg-white rounded-lg p-4 shadow-sm border border-[#fcedc6] w-full">  
           <div className="flex items-center justify-center mb-3">  
@@ -244,12 +229,10 @@ function KalenderLiturgi() {
         </div>  
       </div>  
 
-      {/* Kalender */}  
       <div className="p-6 bg-gradient-to-b from-white to-[#fcedc6]/30">  
         {renderCalendar()}  
       </div>  
       
-      {/* Footer */}
       <div className="px-6 pb-4 text-center">
         <p className="text-xs text-[#795900] italic">sumber: imankatolik.or.id</p>
       </div>

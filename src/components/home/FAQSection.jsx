@@ -1,7 +1,4 @@
-"use client";
-
-import React from 'react';
-import Link from "next/link";
+import React from "react";
 
 const FAQItem = ({ question, answer }) => {
   return (
@@ -22,26 +19,28 @@ const FAQItem = ({ question, answer }) => {
 const FAQSection = ({
   title = "Pertanyaan yang Sering Diajukan",
   description = "Temukan jawaban atas pertanyaan umum seputar KMK St. Thomas Aquinas ITERA.",
-  viewAllText = "Lihat Semua FAQ",
-  viewAllLink = "/faq",
   faqs = [
     {
       question: "Bagaimana cara bergabung dengan KMK St. Thomas Aquinas ITERA?",
-      answer: "Anda dapat bergabung dengan menghubungi pengurus KMK melalui kontak yang tersedia atau datang langsung pada kegiatan rutin kami."
+      answer:
+        "Anda dapat bergabung dengan menghubungi pengurus KMK melalui kontak yang tersedia atau datang langsung pada kegiatan rutin kami.",
     },
     {
       question: "Apa saja kegiatan rutin KMK St. Thomas Aquinas?",
-      answer: "Kegiatan rutin kami meliputi pertemuan mingguan, pendalaman iman, perayaan Ekaristi, kegiatan sosial, dan berbagai kegiatan pengembangan diri."
+      answer:
+        "Kegiatan rutin kami meliputi pertemuan mingguan, pendalaman iman, perayaan Ekaristi, kegiatan sosial, dan berbagai kegiatan pengembangan diri.",
     },
     {
       question: "Dimana lokasi sekretariat KMK St. Thomas Aquinas?",
-      answer: "Sekretariat KMK St. Thomas Aquinas berlokasi di area kampus ITERA, tepatnya di Gedung Student Center lantai 2."
+      answer:
+        "Sekretariat KMK St. Thomas Aquinas berlokasi di area kampus ITERA, tepatnya di Gedung Student Center lantai 2.",
     },
     {
       question: "Apakah ada biaya keanggotaan untuk bergabung?",
-      answer: "Tidak ada biaya keanggotaan wajib. Namun, kami memiliki iuran sukarela untuk mendukung berbagai kegiatan komunitas."
-    }
-  ]
+      answer:
+        "Tidak ada biaya keanggotaan wajib. Namun, kami memiliki iuran sukarela untuk mendukung berbagai kegiatan komunitas.",
+    },
+  ],
 }) => {
   return (
     <section className="py-10 sm:py-16 bg-yellow-50">
@@ -60,29 +59,6 @@ const FAQSection = ({
           {faqs.map((faq, index) => (
             <FAQItem key={index} question={faq.question} answer={faq.answer} />
           ))}
-        </div>
-
-        <div className="mt-6 sm:mt-8 text-center">
-          <Link
-            href={viewAllLink}
-            className="inline-flex items-center px-4 py-2 sm:px-6 sm:py-3 bg-[#FCEDC6] text-[#795900] rounded-lg text-xs sm:text-sm font-medium transition-colors hover:bg-[#d9ba6d]"
-          >
-            {viewAllText}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-3 w-3 sm:h-4 sm:w-4 ml-1 sm:ml-2"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
-            </svg>
-          </Link>
         </div>
       </div>
     </section>

@@ -1,4 +1,3 @@
-
 export const testimonialData = [
     {
       id: 1,
@@ -14,7 +13,7 @@ export const testimonialData = [
       name: "Chandra Budi Wijaya",
       department: "Teknik Sipil",
       batch: "2021",
-      image: "/afen.png", // Placeholder path
+      image: "/afen.png",
       content: "Bergabung dengan KMK menjadi salah satu keputusan terbaik selama masa kuliah saya. Selain menambah teman, saya mendapatkan banyak pengalaman berharga yang membentuk kepribadian dan spiritualitas saya.",
       rating: 5
     },
@@ -23,7 +22,7 @@ export const testimonialData = [
       name: "Agatha Patricia",
       department: "Teknik Kimia",
       batch: "2023",
-      image: "/afen.png", // No image available
+      image: "/afen.png",
       content: "Sebagai mahasiswa baru yang jauh dari rumah, KMK memberikan saya rasa memiliki dan tempat untuk bertumbuh dalam iman. Kegiatan rohani dan sosial membantu saya beradaptasi dengan kehidupan kampus.",
       rating: 4
     },
@@ -32,7 +31,7 @@ export const testimonialData = [
       name: "Yohanes Kristianto",
       department: "Arsitektur",
       batch: "2020",
-      image: "/afen.png", // Placeholder path
+      image: "/afen.png",
       content: "KMK bukan sekadar organisasi mahasiswa katolik, tetapi komunitas yang benar-benar peduli dengan perkembangan iman dan akademik anggotanya. Pengalaman berorganisasi di KMK sangat membantu dalam pengembangan diri.",
       rating: 5
     },

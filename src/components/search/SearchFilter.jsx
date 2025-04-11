@@ -68,7 +68,7 @@ const SearchFilter = ({
         </div>
         <button
           aria-label={showFilters ? "Sembunyikan filter" : "Tampilkan filter"}
-          className="bg-red-800 hover:bg-red-900 text-white h-full px-3 sm:px-4 md:px-6 py-3 sm:py-3.5 md:py-4 flex items-center text-sm font-medium transition-colors duration-200 rounded-r-full"
+          className="bg-red-800 hover:bg-red-900 text-white h-full px-3 sm:px-4 md:px-6 py-3 sm:py-3.5 md:py-4 flex items-center text-sm font-medium transition-colors duration-200 rounded-r-full cursor-pointer"
           onClick={() => setShowFilters(!showFilters)}
         >
           <Filter size={filterIconSize} className={isClient && !isMobile ? "mr-2" : ""} />

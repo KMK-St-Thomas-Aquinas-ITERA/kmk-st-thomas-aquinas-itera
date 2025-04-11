@@ -16,7 +16,6 @@ const CallToAction = dynamic(() => import("@/components/home/CallToAction"));
 const UpcomingEvents = dynamic(() => import("@/components/home/UpcomingEvents"));
 const FAQSection = dynamic(() => import("@/components/home/FAQSection"));
 
-// Lazy load komponen yang tidak perlu muncul saat pertama kali halaman di-load
 const TestimonialSection = dynamic(() => import("@/components/home/TestimonialsSection"), {
   loading: () => <div className="h-96 flex items-center justify-center">Memuat testimonial...</div>
 });
@@ -31,7 +30,6 @@ export default function HomePage() {
     <div className="min-h-screen bg-yellow-50 font-poppins">
       <HeroSection />
       <WelcomeSection />
-      
       <NewsSection news={latestNews} showSidebarOnMobile={true}>
         <div className="space-y-5 sm:space-y-6">
           <Suspense fallback={<div className="h-64 bg-gray-100 rounded-lg animate-pulse"></div>}>

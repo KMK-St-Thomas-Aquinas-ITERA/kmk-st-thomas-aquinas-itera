@@ -1,5 +1,3 @@
-"use client";
-
 import React from 'react';
 import Link from "next/link";
 import Image from "next/image";
@@ -87,7 +85,7 @@ const UpcomingEvents = ({
       date: "30 Mar 2025",
       description: "Perayaan Paskah bersama seluruh anggota KMK St. Thomas Aquinas ITERA.",
       location: "Aula Gereja Santo Yoseph Bandar Lampung",
-      detailLink: "/event/detail-event",
+      detailLink: "/event",
       image: "/image2.webp"
     },
     {
@@ -96,7 +94,7 @@ const UpcomingEvents = ({
       date: "15 Apr 2025",
       description: "Retret untuk memperdalam iman dan spiritualitas mahasiswa katolik ITERA.",
       location: "Wisma Katolik Tanjung Karang",
-      detailLink: "/event/detail-event",
+      detailLink: "/event",
       image: "/galery-2.webp"
     },
     {
@@ -105,7 +103,7 @@ const UpcomingEvents = ({
       date: "22 Apr 2025",
       description: "Kunjungan dan bakti sosial ke Panti Asuhan Santo Vincentius.",
       location: "Panti Asuhan Santo Vincentius",
-      detailLink: "/event/detail-event",
+      detailLink: "/event",
       image: "/galery-3.webp"
     }
   ]

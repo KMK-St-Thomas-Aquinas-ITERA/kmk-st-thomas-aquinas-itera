@@ -61,7 +61,6 @@ const latestNews = [
       "Masa Prapaskah adalah waktu untuk persiapan spiritual menuju perayaan Paskah. KMK St. Thomas Aquinas mengajak semua anggota untuk melakukan refleksi diri, pertobatan, dan berbagi kasih dengan sesama. Kegiatan doa bersama dan renungan akan diadakan setiap Jumat selama masa Prapaskah.",
     slug: "/event",
   },
-
 ];
 
 export default latestNews;

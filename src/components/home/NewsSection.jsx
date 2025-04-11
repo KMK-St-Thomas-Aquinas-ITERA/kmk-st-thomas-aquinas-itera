@@ -4,7 +4,6 @@ import React, { useState, useCallback, memo, useMemo, useEffect, useRef } from "
 import Image from "next/image";
 import Link from "next/link";
 
-// Komponen NewsCard yang dimemoized
 const NewsCard = memo(({ news }) => {
   return (
     <div className="flex flex-col md:flex-row overflow-hidden bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 hover:-translate-y-1">
@@ -68,15 +67,12 @@ const NewsCard = memo(({ news }) => {
 
 NewsCard.displayName = "NewsCard";
 
-// Pagination Component yang dimemoized
 const Pagination = memo(({ currentPage, totalPages, onPageChange }) => {
-  // Memoize pageNumbers untuk menghindari kalkulasi berulang
   const pageNumbers = useMemo(() => 
     [...Array(totalPages).keys()].map((num) => num + 1),
     [totalPages]
   );
 
-  // Fungsi helper untuk menangani navigasi dengan panah
   const handleArrowClick = useCallback((newPage) => {
     if (newPage >= 1 && newPage <= totalPages) {
       onPageChange(newPage);
@@ -91,7 +87,7 @@ const Pagination = memo(({ currentPage, totalPages, onPageChange }) => {
         className={`px-3 py-1 rounded-md flex items-center ${
           currentPage === 1
             ? "bg-gray-200 text-gray-500 cursor-not-allowed"
-            : "bg-[#FCEDC6] text-[#795900] hover:bg-[#d9ba6d]"
+            : "bg-[#FCEDC6] text-[#795900] hover:bg-[#d9ba6d] cursor-pointer"
         }`}
         aria-label="Halaman sebelumnya"
       >
@@ -115,7 +111,7 @@ const Pagination = memo(({ currentPage, totalPages, onPageChange }) => {
         <button
           key={number}
           onClick={() => onPageChange(number)}
-          className={`px-3 py-1 rounded-md transition-colors ${
+          className={`px-3 py-1 rounded-md transition-colors cursor-pointer ${
             currentPage === number
               ? "bg-[#795900] text-white"
               : "bg-[#FCEDC6] text-[#795900] hover:bg-[#d9ba6d]"
@@ -133,7 +129,7 @@ const Pagination = memo(({ currentPage, totalPages, onPageChange }) => {
         className={`px-3 py-1 rounded-md flex items-center ${
           currentPage === totalPages
             ? "bg-gray-200 text-gray-500 cursor-not-allowed"
-            : "bg-[#FCEDC6] text-[#795900] hover:bg-[#d9ba6d]"
+            : "bg-[#FCEDC6] text-[#795900] hover:bg-[#d9ba6d] cursor-pointer"
         }`}
         aria-label="Halaman berikutnya"
       >
