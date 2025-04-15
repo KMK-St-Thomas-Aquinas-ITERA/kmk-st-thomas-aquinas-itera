@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useState, useRef, useMemo, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Navigation, EffectFade } from "swiper/modules";
-import anime from "animejs/lib/anime.es.js"; // Mengimpor versi ES module dari Anime.js V4
+import anime from "animejs/lib/anime.es.js";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
