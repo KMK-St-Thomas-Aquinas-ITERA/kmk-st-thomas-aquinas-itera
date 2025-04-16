@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useMemo, useRef, useEffect, useState } from "react";
 import anime from "animejs/lib/anime.es.js";
 
-// Komponen terpisah untuk Card values
 const ValueCard = ({ icon, title, description }) => (
   <div className="flex flex-col items-center p-4 sm:p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-2 border border-yellow-100">
     <div className="w-12 h-12 sm:w-16 sm:h-16 bg-[#FCEDC6] rounded-full flex items-center justify-center mb-3 sm:mb-4">
@@ -19,14 +18,17 @@ const ValueCard = ({ icon, title, description }) => (
   </div>
 );
 
-// Hook untuk Intersection Observer
 const useIntersectionObserver = (options = {}) => {
   const [isIntersecting, setIsIntersecting] = useState(false);
   const elementRef = useRef(null);
+  const hasAnimated = useRef(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
-      setIsIntersecting(entry.isIntersecting);
+      if (entry.isIntersecting && !hasAnimated.current) {
+        setIsIntersecting(true);
+        hasAnimated.current = true;
+      }
     }, options);
 
     if (elementRef.current) {
@@ -43,7 +45,6 @@ const useIntersectionObserver = (options = {}) => {
   return [elementRef, isIntersecting];
 };
 
-// Komponen untuk gambar patung
 const StatueImage = ({ src, alt, position, isDesktop }) => {
   const [statueRef, isVisible] = useIntersectionObserver({
     threshold: 0.2,
@@ -87,6 +88,7 @@ const StatueImage = ({ src, alt, position, isDesktop }) => {
 
 const WelcomeSection = () => {
   const [isDesktop, setIsDesktop] = useState(false);
+  
   const [sectionRef, isSectionVisible] = useIntersectionObserver({
     threshold: 0.1,
     rootMargin: '0px 0px -100px 0px'
@@ -114,8 +116,16 @@ const WelcomeSection = () => {
   
   const glowRef1 = useRef(null);
   const glowRef2 = useRef(null);
+  
+  const animationsApplied = useRef({
+    altar: false,
+    title: false,
+    description: false,
+    cards: false,
+    mobileCross: false,
+    glow: false
+  });
 
-  // Deteksi desktop pada client-side
   useEffect(() => {
     const checkIfDesktop = () => {
       setIsDesktop(window.innerWidth >= 640);
@@ -127,9 +137,8 @@ const WelcomeSection = () => {
     return () => window.removeEventListener("resize", checkIfDesktop);
   }, []);
 
-  // Animasi untuk altar tengah
   useEffect(() => {
-    if (!isDesktop || !isAltarVisible || !centerAltarRef.current) return;
+    if (!isDesktop || !isAltarVisible || !centerAltarRef.current || animationsApplied.current.altar) return;
 
     anime({
       targets: centerAltarRef.current,
@@ -139,11 +148,12 @@ const WelcomeSection = () => {
       duration: 800,
       delay: 200
     });
+    
+    animationsApplied.current.altar = true;
   }, [isDesktop, isAltarVisible]);
 
-  // Animasi untuk judul
   useEffect(() => {
-    if (!isDesktop || !isTitleVisible || !titleRef.current) return;
+    if (!isDesktop || !isTitleVisible || !titleRef.current || animationsApplied.current.title) return;
 
     anime({
       targets: titleRef.current,
@@ -152,11 +162,12 @@ const WelcomeSection = () => {
       easing: "easeOutQuad",
       duration: 600
     });
+    
+    animationsApplied.current.title = true;
   }, [isDesktop, isTitleVisible]);
 
-  // Animasi untuk deskripsi
   useEffect(() => {
-    if (!isDesktop || !isDescriptionVisible || !descriptionRef.current) return;
+    if (!isDesktop || !isDescriptionVisible || !descriptionRef.current || animationsApplied.current.description) return;
 
     anime({
       targets: descriptionRef.current,
@@ -166,11 +177,12 @@ const WelcomeSection = () => {
       duration: 600,
       delay: 200
     });
+    
+    animationsApplied.current.description = true;
   }, [isDesktop, isDescriptionVisible]);
 
-  // Animasi untuk kartu-kartu
   useEffect(() => {
-    if (!isDesktop || !isCardsVisible || !cardsContainerRef.current) return;
+    if (!isDesktop || !isCardsVisible || !cardsContainerRef.current || animationsApplied.current.cards) return;
 
     anime({
       targets: cardsContainerRef.current.children,
@@ -180,12 +192,12 @@ const WelcomeSection = () => {
       duration: 600,
       delay: anime.stagger(100, {start: 300})
     });
+    
+    animationsApplied.current.cards = true;
   }, [isDesktop, isCardsVisible]);
 
-  // Animasi untuk glow effect
   useEffect(() => {
-    if (!isDesktop || !isAltarVisible) return;
-    if (!glowRef1.current || !glowRef2.current) return;
+    if (!isDesktop || !isAltarVisible || !glowRef1.current || !glowRef2.current || animationsApplied.current.glow) return;
 
     const glowAnimation = anime({
       targets: [glowRef1.current, glowRef2.current],
@@ -195,15 +207,16 @@ const WelcomeSection = () => {
       loop: true,
       autoplay: true
     });
+    
+    animationsApplied.current.glow = true;
 
     return () => {
       glowAnimation.pause();
     };
   }, [isDesktop, isAltarVisible]);
 
-  // Animasi untuk mobile
   useEffect(() => {
-    if (isDesktop || !isMobileCrossVisible || !mobileCrossRef.current) return;
+    if (isDesktop || !isMobileCrossVisible || !mobileCrossRef.current || animationsApplied.current.mobileCross) return;
     
     anime({
       targets: mobileCrossRef.current,
@@ -212,9 +225,10 @@ const WelcomeSection = () => {
       easing: "easeOutQuad",
       duration: 1200
     });
+    
+    animationsApplied.current.mobileCross = true;
   }, [isDesktop, isMobileCrossVisible]);
 
-  // Memoize data untuk cards
   const valueCards = useMemo(() => [
     {
       icon: (
@@ -233,9 +247,9 @@ const WelcomeSection = () => {
           />
         </svg>
       ),
-      title: "Iman & Spiritualitas",
+      title: "Iman",
       description:
-        "\"Segala perkara dapat kutanggung di dalam Dia yang memberi kekuatan kepadaku\" (Filipi 4:13). Bertumbuh dalam iman melalui doa, Ekaristi, dan pendalaman Kitab Suci.",
+        "\"Segala perkara dapat kutanggung di dalam Dia yang memberi kekuatan kepadaku\" (Filipi 4:13). Bertumbuh dalam iman melalui doa dan pendalaman Kitab Suci.",
     },
     {
       icon: (
@@ -287,15 +301,12 @@ const WelcomeSection = () => {
       ref={sectionRef}
       className="py-12 sm:py-16 md:py-20 bg-gradient-to-b from-yellow-50 to-yellow-100/70 relative overflow-hidden"
     >
-      {/* Background decorative elements */}
       <div className="absolute top-12 left-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-r from-yellow-200/30 to-transparent rounded-full blur-3xl"></div>
       <div className="absolute bottom-12 right-0 w-32 sm:w-40 h-32 sm:h-40 bg-gradient-to-l from-yellow-200/30 to-transparent rounded-full blur-3xl"></div>
       
       <div className="container mx-auto px-4 sm:px-6 md:px-10">
-        {/* Desktop images row (hidden on mobile) */}
         <div className="relative w-full max-w-5xl mx-auto mb-8 sm:mb-16 hidden sm:block">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 items-center">
-            {/* Left Statue - St. Joseph */}
             <StatueImage 
               src="/st-joseph.png" 
               alt="Patung Santo Yosef"
@@ -303,7 +314,6 @@ const WelcomeSection = () => {
               isDesktop={isDesktop}
             />
 
-            {/* Center Altar */}
             <div 
               ref={centerAltarRef} 
               className="relative h-64 sm:h-80 md:h-96 z-20"
@@ -339,7 +349,6 @@ const WelcomeSection = () => {
               </div>
             </div>
 
-            {/* Right Statue - Mary */}
             <StatueImage 
               src="/mary.png" 
               alt="Patung Bunda Maria"
@@ -353,7 +362,6 @@ const WelcomeSection = () => {
           </div>
         </div>
 
-        {/* Mobile cross - only visible on small screens */}
         <div className="sm:hidden flex justify-center mb-8">
           <div 
             ref={mobileCrossRef} 
@@ -372,7 +380,6 @@ const WelcomeSection = () => {
           </div>
         </div>
 
-        {/* Section content */}
         <div className="max-w-3xl mx-auto text-center">
           <div ref={titleRef} style={isDesktop ? { opacity: 0 } : {}}>
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6 text-[#261A00]">
@@ -392,7 +399,6 @@ const WelcomeSection = () => {
             </p>
           </div>
 
-          {/* Value cards */}
           <div 
             ref={cardsContainerRef}
             className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 mt-8 sm:mt-12 px-4 sm:px-0"
