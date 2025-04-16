@@ -1,81 +1,60 @@
-import anime from 'animejs/lib/anime.es.js';
-
-// Fungsi untuk membuat efek particles di background
 export const createParticles = (el) => {
-  const particleCount = 40; // Increased for more density
+  // Only create particles on desktop screens to improve mobile performance
+  if (window.innerWidth < 768) return;
+  
+  const particleCount = 15; // Reduced count for better performance
+  const fragment = document.createDocumentFragment();
+  
   for (let i = 0; i < particleCount; i++) {
     const particle = document.createElement("div");
     particle.className = "particle";
     
-    // More random positioning
+    // Random positioning
     particle.style.left = `${Math.random() * 100}%`;
     particle.style.top = `${Math.random() * 100}%`;
     
-    // More varied sizes for dynamic effect
-    const size = Math.random() * 6 + 1; // 1px to 7px
+    // Smaller, more consistent sizes
+    const size = Math.random() * 3 + 1; // 1px to 4px
     particle.style.width = `${size}px`;
     particle.style.height = `${size}px`;
     
-    // Varied opacity for depth effect
-    particle.style.opacity = Math.random() * 0.4 + 0.1; // 0.1 to 0.5
+    // Less varied opacity
+    particle.style.opacity = Math.random() * 0.3 + 0.1; // 0.1 to 0.4
     
-    // Varied animation durations and delays for natural movement
-    particle.style.animationDuration = `${Math.random() * 15 + 10}s`; // 10s to 25s
-    particle.style.animationDelay = `${Math.random() * 8}s`; // 0s to 8s
+    // Longer animation durations for less CPU usage
+    particle.style.animationDuration = `${Math.random() * 10 + 15}s`; // 15s to 25s
+    particle.style.animationDelay = `${Math.random() * 5}s`; // 0s to 5s
     
-    el.appendChild(particle);
+    fragment.appendChild(particle);
   }
+  
+  el.appendChild(fragment);
 };
 
-// Animasi untuk tab content saat pertama kali muncul
+// Simplified animation for initial load
 export const initialAnimations = () => {
-  // Animasi untuk tab content saat pertama kali muncul
-  anime({
-    targets: ".tab-content-active",
-    translateY: [30, 0],
-    opacity: [0, 1],
-    duration: 800,
-    easing: "easeOutExpo",
-  });
+  // Simple CSS transition instead of anime.js
+  setTimeout(() => {
+    const activeTab = document.querySelector(".tab-content-active");
+    if (activeTab) {
+      activeTab.style.opacity = 1;
+      activeTab.style.transform = "translateY(0)";
+    }
 
-  // Animasi untuk section title
-  anime({
-    targets: ".section-title",
-    translateY: [50, 0],
-    opacity: [0, 1],
-    duration: 1200,
-    delay: (el, i) => 300 * i,
-    easing: "easeOutExpo",
-  });
+    const sectionTitles = document.querySelectorAll(".section-title");
+    sectionTitles.forEach((title, index) => {
+      setTimeout(() => {
+        title.style.opacity = 1;
+        title.style.transform = "translateY(0)";
+      }, index * 100);
+    });
 
-  // Animasi untuk section content
-  anime({
-    targets: ".section-content",
-    translateY: [30, 0],
-    opacity: [0, 1],
-    duration: 1000,
-    delay: (el, i) => 400 * i + 300,
-    easing: "easeOutExpo",
-  });
-};
-
-// Animasi saat mengganti tab
-export const tabChangeAnimation = () => {
-  anime({
-    targets: ".tab-content-active",
-    translateY: [20, 0],
-    opacity: [0, 1],
-    duration: 500,
-    easing: "easeOutQuad",
-  });
-};
-
-// Animasi saat mengganti periode kepengurusan
-export const periodChangeAnimation = () => {
-  anime({
-    targets: ".org-period-active",
-    opacity: [0, 1],
-    duration: 500,
-    easing: "easeOutQuad",
-  });
+    const sectionContents = document.querySelectorAll(".section-content");
+    sectionContents.forEach((content, index) => {
+      setTimeout(() => {
+        content.style.opacity = 1;
+        content.style.transform = "translateY(0)";
+      }, index * 100 + 200);
+    });
+  }, 100);
 };

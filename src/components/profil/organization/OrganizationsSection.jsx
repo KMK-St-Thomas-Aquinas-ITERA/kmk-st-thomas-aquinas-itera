@@ -1,31 +1,28 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback, memo, lazy, Suspense } from 'react';
 import PeriodToggle from '../../../components/profil/PeriodToggle';
-import OrganizationStructure from '../organization/OrganizationStructure';
 import MemberDetailModal from '../organization/MemberDetailModal';
 import { availablePeriods, boardMembers20252026 } from '../../../lib/boardMembers';
 import { boardMembers20242025 } from '../../../lib/boardMembers20242025';
 
-const OrganizationsSection = () => {
+const OrganizationStructure = lazy(() => import('./OrganizationStructure'));
+
+const OrganizationsSection = memo(() => {
   const [activePeriod, setActivePeriod] = useState("2025-2026");
   const [selectedMember, setSelectedMember] = useState(null);
   
-  // Handle period change
-  const handlePeriodChange = (period) => {
+  const handlePeriodChange = useCallback((period) => {
     setActivePeriod(period);
-  };
+  }, []);
   
-  // Handle member click
-  const handleMemberClick = (member) => {
+  const handleMemberClick = useCallback((member) => {
     setSelectedMember(member);
-  };
+  }, []);
   
-  // Close modal
-  const handleCloseModal = () => {
+  const handleCloseModal = useCallback(() => {
     setSelectedMember(null);
-  };
+  }, []);
   
-  // Get current board data based on active period
-  const getCurrentBoardData = () => {
+  const getCurrentBoardData = useCallback(() => {
     switch(activePeriod) {
       case "2026-2027":
         return boardMembers20242025;
@@ -34,44 +31,42 @@ const OrganizationsSection = () => {
       default:
         return boardMembers20242025;
     }
-  };
+  }, [activePeriod]);
   
   return (
-    <section className="mb-12 md:mb-16">
-      <h2 className="section-title text-3xl md:text-4xl font-bold text-primary mb-6 md:mb-10 text-center">
-        Struktur Organisasi
-      </h2>
-      
-      <div className="text-center mb-6 md:mb-10 max-w-3xl mx-auto px-4">
-        <p className="text-gray-700 text-base md:text-lg">
-          Kepengurusan KMK St. Thomas Aquinas dijalankan oleh mahasiswa-mahasiswa 
-          dengan semangat pelayanan dan dedikasi tinggi. Berikut adalah struktur 
-          kepengurusan organisasi kami.
-        </p>
-      </div>
-      
-      {/* Period Toggle */}
+    <section className="mb-12 md:mb-16" id="struktur-organisasi">
       <PeriodToggle 
         activePeriod={activePeriod}
         handlePeriodChange={handlePeriodChange}
         periods={availablePeriods}
       />
       
-      {/* Member Detail Modal */}
-      <MemberDetailModal 
-        member={selectedMember}
-        onClose={handleCloseModal}
-      />
-      
-      {/* Organization Structure */}
-      <div className="bg-white rounded-xl shadow-lg p-4 md:p-8 max-w-6xl mx-auto">
-        <OrganizationStructure 
-          boardData={getCurrentBoardData()}
-          onMemberClick={handleMemberClick}
+      {selectedMember && (
+        <MemberDetailModal 
+          member={selectedMember}
+          onClose={handleCloseModal}
         />
+      )}
+      
+      <div className="bg-white rounded-xl shadow-lg p-4 md:p-8 max-w-6xl mx-auto">
+        <Suspense fallback={
+          <div className="text-center py-12">
+            <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-primary border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]" role="status">
+              <span className="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">Loading...</span>
+            </div>
+            <p className="mt-4 text-gray-600">Memuat struktur organisasi...</p>
+          </div>
+        }>
+          <OrganizationStructure 
+            boardData={getCurrentBoardData()}
+            onMemberClick={handleMemberClick}
+          />
+        </Suspense>
       </div>
     </section>
   );
-};
+});
+
+OrganizationsSection.displayName = 'OrganizationsSection';
 
 export default OrganizationsSection;

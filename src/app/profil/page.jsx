@@ -1,70 +1,69 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, lazy, Suspense } from "react";
 import Head from "next/head";
 
-// Component imports
 import HeroBanner from "../../components/profil/HeroBanner";
 import TabNavigation from "../../components/profil/TabNavigation";
 import HistorySection from "../../components/profil/HistorySection";
 import VisionSection from "../../components/profil/VisionSection";
 import MissionSection from "../../components/profil/MissionSection";
 import QuoteSection from "../../components/profil/QuoteSection";
-import OrganizationsSection from "../../components/profil/organization/OrganizationsSection";
 
-// Utils imports
-import { 
-  createParticles, 
-  initialAnimations, 
-  tabChangeAnimation
-} from "../../utils/animations";
+const OrganizationsSection = lazy(() => import("../../components/profil/organization/OrganizationsSection"));
 
-// Styles import
+import { initialAnimations } from "../../utils/animations";
 import ProfileStyles from "../../components/profil/profileStyles";
 
 const ProfilePage = () => {
-  // Refs for sections
   const historyRef = useRef(null);
   const visionRef = useRef(null);
   const missionRef = useRef(null);
   
-  // State management
   const [activeTab, setActiveTab] = useState("history");
+  const [isOrganizationVisible, setIsOrganizationVisible] = useState(false);
 
-  // Initial animations on component mount
   useEffect(() => {
     initialAnimations();
-
-    // Particle background effect
-    const particlesEl = document.querySelector(".particles-bg");
-    if (particlesEl) {
-      createParticles(particlesEl);
+    
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsOrganizationVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    
+    const organizationSection = document.querySelector('.tab-content');
+    if (organizationSection) {
+      observer.observe(organizationSection);
     }
-
-    // Clean up event listeners on unmount
+    
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      observer.disconnect();
     };
   }, []);
 
-  // Tab change animations
   useEffect(() => {
-    tabChangeAnimation();
+    if (activeTab) {
+      const tabElement = document.querySelector(`.tab-content-active`);
+      if (tabElement) {
+        tabElement.style.opacity = 0;
+        setTimeout(() => {
+          tabElement.style.opacity = 1;
+        }, 50);
+      }
+    }
   }, [activeTab]);
 
-  // Scroll handler
-  const handleScroll = () => {
-    // Animation for scroll could be added here if needed
-  };
-
-  // Tab change handler
   const handleTabChange = (tab) => {
     setActiveTab(tab);
   };
 
   return (
     <>
-      {/* Metadata */}
       <Head>
         <title>Profil | KMK St. Thomas Aquinas ITERA</title>
         <meta
@@ -75,48 +74,59 @@ const ProfilePage = () => {
       </Head>
 
       <div className="profile-page">
-        {/* Combined Hero Banner + Tab Section */}
         <div className="hero-with-tabs">
-          {/* Hero Banner with Reduced Height */}
           <HeroBanner 
             title="Profil KMK St. Thomas Aquinas ITERA" 
             subtitle="Mengenal lebih dekat tentang kami" 
-            createParticles={createParticles}
           />
 
-          {/* Container for all content - Pulled up into hero */}
           <div className="container mx-auto px-4 py-8 md:py-12">
-            {/* Navigation Tabs - Overlapping with Hero */}
             <TabNavigation 
               activeTab={activeTab} 
               handleTabChange={handleTabChange} 
             />
 
-            {/* Tab Content */}
             <div className="tab-content mb-8 md:mb-10">
-              {/* Sejarah Tab */}
               <HistorySection 
                 ref={historyRef} 
                 isActive={activeTab === "history"} 
               />
 
-              {/* Visi Tab */}
               <VisionSection 
                 ref={visionRef} 
                 isActive={activeTab === "vision"} 
               />
 
-              {/* Misi Tab */}
               <MissionSection 
                 ref={missionRef} 
                 isActive={activeTab === "mission"} 
               />
             </div>
 
-            {/* Section: Struktur Organisasi / Organigram */}
-            <OrganizationsSection />
+            {/* Struktur Organisasi ditampilkan tanpa kondisi loading */}
+            <h2 className="section-title text-3xl md:text-4xl font-bold text-primary mb-6 md:mb-10 text-center" style={{ opacity: 1, transform: 'translateY(0)' }}>
+              Struktur Organisasi
+            </h2>
+            
+            <div className="text-center mb-6 md:mb-10 max-w-3xl mx-auto px-4">
+              <p className="text-gray-700 text-base md:text-lg">
+                Kepengurusan KMK St. Thomas Aquinas dijalankan oleh mahasiswa-mahasiswa 
+                dengan semangat pelayanan dan dedikasi tinggi. Berikut adalah struktur 
+                kepengurusan organisasi kami.
+              </p>
+            </div>
+            
+            <Suspense fallback={
+              <div className="text-center py-12 bg-white rounded-xl shadow-lg p-4 md:p-8 max-w-6xl mx-auto mb-12">
+                <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-primary border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]" role="status">
+                  <span className="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">Loading...</span>
+                </div>
+                <p className="mt-4 text-gray-600">Memuat struktur organisasi...</p>
+              </div>
+            }>
+              {isOrganizationVisible && <OrganizationsSection />}
+            </Suspense>
 
-            {/* Section: Quote */}
             <QuoteSection 
               quote="Iman dan ilmu pengetahuan seperti dua sayap yang memungkinkan kita terbang menuju kebenaran."
               author="St. Thomas Aquinas"
@@ -125,7 +135,6 @@ const ProfilePage = () => {
         </div>
       </div>
 
-      {/* Globally scoped styles */}
       <style jsx global>
         {ProfileStyles}
       </style>

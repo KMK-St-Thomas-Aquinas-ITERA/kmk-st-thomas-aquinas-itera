@@ -1,7 +1,7 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, memo } from 'react';
 import Image from "next/image";
 
-const HistorySection = forwardRef(({ isActive }, ref) => {
+const HistorySection = memo(forwardRef(({ isActive }, ref) => {
   return (
     <section
       ref={ref}
@@ -15,8 +15,8 @@ const HistorySection = forwardRef(({ isActive }, ref) => {
           <h2 className="section-title text-3xl md:text-4xl font-bold text-primary mb-6 md:mb-8">
             Sejarah Kami
           </h2>
-          <div className="content-with-image flex flex-col md:flex-row items-center gap-6 md:gap-8">
-            <div className="content-text flex-1">
+          <div className="content-with-image flex flex-col-reverse md:flex-row items-center gap-6 md:gap-8">
+            <div className="content-text flex-1 mt-6 md:mt-0">
               <p className="text-gray-700 leading-relaxed text-base md:text-lg">
                 KMK St. Thomas Aquinas ITERA didirikan pada tahun 2015
                 sebagai wadah berkumpulnya mahasiswa Katolik di Institut
@@ -39,11 +39,13 @@ const HistorySection = forwardRef(({ isActive }, ref) => {
                 sesuai dengan semangat mahasiswa di institut teknologi.
               </p>
             </div>
-            <div className="content-image relative w-full md:w-1/3 h-64 md:h-80 rounded-lg overflow-hidden shadow-lg mt-6 md:mt-0">
+            <div className="content-image relative w-full md:w-1/3 h-64 md:h-80 rounded-lg overflow-hidden shadow-lg">
               <Image
                 src="/image2.webp"
                 alt="Sejarah KMK St. Thomas Aquinas"
                 fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                priority={isActive}
                 style={{ objectFit: "cover" }}
                 className="transition-transform duration-700 hover:scale-110"
               />
@@ -60,7 +62,7 @@ const HistorySection = forwardRef(({ isActive }, ref) => {
       </div>
     </section>
   );
-});
+}));
 
 HistorySection.displayName = 'HistorySection';
 

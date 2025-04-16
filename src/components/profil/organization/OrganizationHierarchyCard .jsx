@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { memo } from 'react';
 import Image from 'next/image';
 
-const OrganizationHierarchyCard = ({ member, type = 'default', onClick }) => {
+const OrganizationHierarchyCard = memo(({ member, type = 'default', onClick }) => {
   if (!member) return null;
 
   const getCardClasses = () => {
@@ -62,6 +62,25 @@ const OrganizationHierarchyCard = ({ member, type = 'default', onClick }) => {
     }
   };
 
+  // Image size for the next/image sizing prop
+  const getImageSizes = () => {
+    switch (type) {
+      case 'chairman':
+        return '96px';
+      case 'secretary-general':
+        return '80px';
+      case 'core-team':
+      case 'department-head':
+        return '64px';
+      case 'division-head':
+        return '56px';
+      case 'staff':
+        return '48px';
+      default:
+        return '48px';
+    }
+  };
+
   return (
     <div
       className={getCardClasses()}
@@ -73,6 +92,8 @@ const OrganizationHierarchyCard = ({ member, type = 'default', onClick }) => {
             src={member.photo || "/avatar.png"}
             alt={member.name}
             fill
+            sizes={getImageSizes()}
+            loading="lazy"
             style={{ objectFit: "cover" }}
           />
         </div>
@@ -92,6 +113,8 @@ const OrganizationHierarchyCard = ({ member, type = 'default', onClick }) => {
       </div>
     </div>
   );
-};
+});
+
+OrganizationHierarchyCard.displayName = 'OrganizationHierarchyCard';
 
 export default OrganizationHierarchyCard;

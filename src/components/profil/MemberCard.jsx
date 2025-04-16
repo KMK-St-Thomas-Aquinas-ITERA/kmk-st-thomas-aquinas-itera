@@ -1,8 +1,7 @@
-import React from 'react';
+import React, { memo } from 'react';
 import Image from "next/image";
 
-// Tipe kartu: 'chairman', 'head', 'member'
-const MemberCard = ({ member, type = 'member', onClick }) => {
+const MemberCard = memo(({ member, type = 'member', onClick }) => {
   const getBorderClass = () => {
     switch (type) {
       case 'chairman': return 'border-4 border-primary';
@@ -49,7 +48,9 @@ const MemberCard = ({ member, type = 'member', onClick }) => {
           src={member.photo}
           alt={member.name}
           fill
+          sizes="(max-width: 768px) 100px, 200px"
           style={{ objectFit: "cover" }}
+          loading="lazy"
         />
         {type === 'head' && (
           <div className="avatar-ring absolute inset-0 border-2 border-secondary/30 rounded-full"></div>
@@ -66,6 +67,8 @@ const MemberCard = ({ member, type = 'member', onClick }) => {
       </p>
     </div>
   );
-};
+});
+
+MemberCard.displayName = 'MemberCard';
 
 export default MemberCard;
