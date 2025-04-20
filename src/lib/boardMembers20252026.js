@@ -1,4 +1,3 @@
-// Data pengurus KMK untuk periode 2025/2026 berdasarkan tabel
 export const availablePeriods = [
   { id: "2023-2024", label: "Periode 2023/2024" },
   { id: "2024-2025", label: "Periode 2024/2025" },
@@ -26,7 +25,7 @@ export const boardMembers20252026 = {
     {
       name: "Sesilia Doloksaribu",
       position: "Sekretaris Umum",
-      photo: "/images/default-avatar.png",
+      photo: "/bph2024/sesil.png",
       nim: "122370160",
       prodi: "Teknik Pertambangan",
       instagram: "sesilia_doloksaribu",
@@ -42,7 +41,7 @@ export const boardMembers20252026 = {
     {
       name: "Novita Kristin Sinaga",
       position: "Bendahara Umum",
-      photo: "/images/default-avatar.png",
+      photo: "/bph2024/novita.png",
       nim: "122130141",
       prodi: "Teknik Elektro",
       instagram: "novita.kristin",
