@@ -2,16 +2,13 @@
 
 import React, { useEffect, useRef, useState, lazy, Suspense } from "react";
 import Head from "next/head";
-
 import HeroBanner from "../../components/profil/HeroBanner";
 import TabNavigation from "../../components/profil/TabNavigation";
 import HistorySection from "../../components/profil/HistorySection";
 import VisionSection from "../../components/profil/VisionSection";
 import MissionSection from "../../components/profil/MissionSection";
 import QuoteSection from "../../components/profil/QuoteSection";
-
 const OrganizationsSection = lazy(() => import("../../components/profil/organization/OrganizationsSection"));
-
 import { initialAnimations } from "../../utils/animations";
 import ProfileStyles from "../../components/profil/profileStyles";
 

@@ -7,8 +7,8 @@ const PeriodToggle = ({ activePeriod, handlePeriodChange, periods }) => {
         <p className="text-gray-700 font-medium">
           Pilih Periode Kepengurusan:
         </p>
-        <div className="flex p-1 bg-gray-100 rounded-xl">
-          {periods.map((period) => (
+        <div className="flex p-1 bg-gray-100 rounded-xl ">
+          {[...periods].reverse().map((period) => (
             <button
               key={period.id}
               className={`period-btn px-4 py-2 rounded-lg text-sm md:text-base font-medium transition-all cursor-pointer ${

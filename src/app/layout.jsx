@@ -1,4 +1,3 @@
-// src/app/layout.jsx - Updated with Popup
 import Navbar from "@/components/navbar/Navbar";
 import { Inter, Rubik, Poppins } from "next/font/google";
 import "./globals.css";
@@ -8,7 +7,6 @@ import Footer from "@/components/footer/Footer";
 import AppProvider from "@/components/appProvider/AppProvider";
 import ButtonBringToTop from "@/components/button/BringToTop";
 
-// Optimisasi font dengan meload subset yang dibutuhkan saja
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",

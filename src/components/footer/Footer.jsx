@@ -8,7 +8,6 @@ import { usePathname } from "next/navigation";
 
 function Footer() {
   const pathname = usePathname();
-
   if (pathname.includes("/admin") || pathname.includes("/login")) return null;
 
   return (
@@ -62,7 +61,7 @@ function Footer() {
                 </svg>
                 Hubungi Kami
               </h3>
-              <p className="text-sm text-gray-700 hover:text-[#FC696D] transition-colors duration-300 flex items-center">
+              <p className="text-sm text-gray-700 hover:text-[#FC696D] transition-colors duration-300 flex items-center cursor-pointer">
                 <span className="inline-block">imtekkmkitera@gmail.com</span>
               </p>
             </div>
@@ -134,7 +133,7 @@ function Footer() {
                 className="group"
                 aria-label="Instagram"
               >
-                <div className="bg-white p-1.5 sm:p-2 rounded-full shadow-md transition-transform transform group-hover:scale-110 duration-300">
+                <div className="bg-[#fff8eb] p-1.5 sm:p-2 rounded-full shadow-md transition-transform transform group-hover:scale-110 duration-300">
                   <Image
                     src="/instagram.png"
                     width={24}
@@ -151,7 +150,7 @@ function Footer() {
                 className="group"
                 aria-label="Spotify"
               >
-                <div className="bg-white p-1.5 sm:p-2 rounded-full shadow-md transition-transform transform group-hover:scale-110 duration-300">
+                <div className="bg-[#fff8eb] p-1.5 sm:p-2 rounded-full shadow-md transition-transform transform group-hover:scale-110 duration-300">
                   <Image
                     src="/spotify.png"
                     width={24}
@@ -168,7 +167,7 @@ function Footer() {
                 className="group"
                 aria-label="TikTok"
               >
-                <div className="bg-white p-1.5 sm:p-2 rounded-full shadow-md transition-transform transform group-hover:scale-110 duration-300">
+                <div className="bg-[#fff8eb] p-1.5 sm:p-2 rounded-full shadow-md transition-transform transform group-hover:scale-110 duration-300">
                   <div className="bg-black p-0.5 sm:p-1 rounded-full">
                     <Image
                       src="/tiktok.png"
@@ -187,7 +186,7 @@ function Footer() {
                 className="group"
                 aria-label="YouTube"
               >
-                <div className="bg-white p-1.5 sm:p-2 rounded-full shadow-md transition-transform transform group-hover:scale-110 duration-300">
+                <div className="bg-[#fff8eb] p-1.5 sm:p-2 rounded-full shadow-md transition-transform transform group-hover:scale-110 duration-300">
                   <Image
                     src="/youtube.png"
                     width={24}

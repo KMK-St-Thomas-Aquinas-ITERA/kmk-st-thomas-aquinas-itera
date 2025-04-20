@@ -1,4 +1,10 @@
 // Data pengurus KMK untuk periode 2025/2026 berdasarkan tabel
+export const availablePeriods = [
+  { id: "2023-2024", label: "Periode 2023/2024" },
+  { id: "2024-2025", label: "Periode 2024/2025" },
+  { id: "2025-2026", label: "Periode 2025/2026" },
+];
+
 export const boardMembers20252026 = {
   chairman: {
     name: "Ripai Septian Turnip",
@@ -802,9 +808,3 @@ export const boardMembers20252026 = {
     },
   ],
 };
-
-// Daftar periode yang tersedia
-export const availablePeriods = [
-  { id: "2024-2025", label: "Periode 2024/2025" },
-  { id: "2025-2026", label: "Periode 2025/2026" }
-];
