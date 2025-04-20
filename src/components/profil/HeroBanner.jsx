@@ -7,7 +7,7 @@ const HeroBanner = memo(({ title, subtitle }) => {
       <div className="absolute inset-0 bg-pattern opacity-5"></div>
       
       <div className="container mx-auto px-4 h-full flex items-center">
-        <div className="hero-content w-full md:w-3/5 lg:w-1/2 py-8 md:py-10 lg:py-12 relative z-10">
+        <div className="hero-content w-full lg:ml-16 md:w-3/5 lg:w-1/2 py-8 md:py-10 lg:py-12 relative z-10">
           <div className="mb-3 md:mb-4">
             <div className="inline-flex items-center justify-center">
               <div className="relative w-6 h-6 md:w-8 md:h-8">

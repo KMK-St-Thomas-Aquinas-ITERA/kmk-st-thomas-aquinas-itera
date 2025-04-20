@@ -5,9 +5,7 @@ const HistorySection = memo(forwardRef(({ isActive }, ref) => {
   return (
     <section
       ref={ref}
-      className={`tab-content-section ${
-        isActive ? "tab-content-active" : "hidden"
-      }`}
+      className={`tab-content-section ${isActive ? "tab-content-active" : "hidden"}`}
     >
       <div className="relative">
         <div className="section-decoration absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-primary to-secondary"></div>
@@ -41,20 +39,22 @@ const HistorySection = memo(forwardRef(({ isActive }, ref) => {
             </div>
             <div className="content-image relative w-full md:w-1/3 h-64 md:h-80 rounded-lg overflow-hidden shadow-lg">
               <Image
-                src="/image2.webp"
+                src="/logokmk.png"
                 alt="Sejarah KMK St. Thomas Aquinas"
                 fill
-                sizes="(max-width: 768px) 100vw, 33vw"
                 priority={isActive}
-                style={{ objectFit: "cover" }}
-                className="transition-transform duration-700 hover:scale-110"
+                style={{
+                  objectFit: "contain",
+                  objectPosition: "top center",
+                  maxHeight: "265px",
+                }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
               <div className="absolute bottom-0 left-0 w-full p-4 text-white">
                 <p className="font-semibold">
-                  Pendirian KMK St. Thomas Aquinas
+                  KMK St. Thomas Aquinas
                 </p>
-                <p className="text-sm">2015</p>
+                <p className="text-sm">Sejak 2015</p>
               </div>
             </div>
           </div>
@@ -65,5 +65,4 @@ const HistorySection = memo(forwardRef(({ isActive }, ref) => {
 }));
 
 HistorySection.displayName = 'HistorySection';
-
 export default HistorySection;

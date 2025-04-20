@@ -134,7 +134,7 @@ const OrganizationStructure = memo(({ boardData, onMemberClick }) => {
             {activeDepartmentData.staff && activeDepartmentData.staff.length > 0 && (
               <div className="staff-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
                 <h4 className="text-sm text-gray-600 mb-2 font-medium col-span-full">
-                  Staf {activeDepartmentData.name}:
+                  Staf {activeDepartmentData.name}
                 </h4>
                 {activeDepartmentData.staff.map((staffMember, idx) => (
                   <OrganizationHierarchyCard
