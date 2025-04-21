@@ -8,7 +8,7 @@ export const boardMembers20252026 = {
   chairman: {
     name: "Ripai Septian Turnip",
     position: "Ketua Umum",
-    photo: "/images/default-avatar.png",
+    photo: "/bph20252026/ripai.png",
     nim: "122370168",
     prodi: "Teknik Pertambangan",
     instagram: "ripai.septian",
@@ -16,7 +16,7 @@ export const boardMembers20252026 = {
   secretary_general: {
     name: "Dyo Dwi Carol Bukit",
     position: "Sekretaris Jendral",
-    photo: "/images/default-avatar.png",
+    photo: "/bph20252026/dyo.png",
     nim: "122140145",
     prodi: "Teknik Informatika",
     instagram: "dyo.carol",
@@ -25,7 +25,7 @@ export const boardMembers20252026 = {
     {
       name: "Sesilia Doloksaribu",
       position: "Sekretaris Umum",
-      photo: "/bph2024/sesil.png",
+      photo: "/bph20252026/sesil.png",
       nim: "122370160",
       prodi: "Teknik Pertambangan",
       instagram: "sesilia_doloksaribu",
@@ -33,7 +33,7 @@ export const boardMembers20252026 = {
     {
       name: "Leoni Cindi",
       position: "Wakil Sekretaris Umum",
-      photo: "/images/default-avatar.png",
+      photo: "/bph20252026/leoni.png",
       nim: "123480073",
       prodi: "Rekayasa Minyak dan Gas",
       instagram: "leoni.cindi",
@@ -41,7 +41,7 @@ export const boardMembers20252026 = {
     {
       name: "Novita Kristin Sinaga",
       position: "Bendahara Umum",
-      photo: "/bph2024/novita.png",
+      photo: "/bph20252026/novita.png",
       nim: "122130141",
       prodi: "Teknik Elektro",
       instagram: "novita.kristin",
@@ -49,7 +49,7 @@ export const boardMembers20252026 = {
     {
       name: "Imel Br Ginting",
       position: "Wakil Bendahara Umum",
-      photo: "/images/default-avatar.png",
+      photo: "/bph20252026/imel.png",
       nim: "123350014",
       prodi: "Teknologi Pangan",
       instagram: "imel.ginting",
@@ -64,7 +64,7 @@ export const boardMembers20252026 = {
       head: {
         name: "Eichal Elphindo Ginting",
         position: "Kepala Badan Rumah Tangga",
-        photo: "/images/default-avatar.png",
+        photo: "/bph20252026/default-avatar.jpg",
         nim: "122140165",
         prodi: "Teknik Informatika",
         instagram: "eichal.ginting",
@@ -73,7 +73,7 @@ export const boardMembers20252026 = {
         {
           name: "Aditya Hot Martua Sihite",
           position: "Staf Badan Rumah Tangga",
-          photo: "/images/default-avatar.png",
+          photo: "/bph20252026/default-avatar.jpg",
           nim: "123140114",
           prodi: "Teknik Informatika",
           instagram: "aditya.sihite",
@@ -81,7 +81,7 @@ export const boardMembers20252026 = {
         {
           name: "Srylius Bernadus",
           position: "Staf Badan Rumah Tangga",
-          photo: "/images/default-avatar.png",
+          photo: "/bph20252026/default-avatar.jpg",
           nim: "123170018",
           prodi: "Teknik Mesin",
           instagram: "srylius.bernadus",
@@ -89,7 +89,7 @@ export const boardMembers20252026 = {
         {
           name: "Rafael Abimanyu Ratmoko",
           position: "Staf Badan Rumah Tangga",
-          photo: "/images/default-avatar.png",
+          photo: "/bph20252026/default-avatar.jpg",
           nim: "123140134",
           prodi: "Teknik Informatika",
           instagram: "rafael.ratmoko",
@@ -97,7 +97,7 @@ export const boardMembers20252026 = {
         {
           name: "Florensia Benedikta Sinaga",
           position: "Staf Badan Rumah Tangga",
-          photo: "/images/default-avatar.png",
+          photo: "/bph20252026/default-avatar.jpg",
           nim: "123250014",
           prodi: "Teknik Lingkungan",
           instagram: "florben.sinaga",
@@ -105,7 +105,7 @@ export const boardMembers20252026 = {
         {
           name: "Christine",
           position: "Staf Badan Rumah Tangga",
-          photo: "/images/default-avatar.png",
+          photo: "/bph20252026/default-avatar.jpg",
           nim: "122350061",
           prodi: "Teknologi Pangan",
           instagram: "christine_",
@@ -119,7 +119,7 @@ export const boardMembers20252026 = {
       head: {
         name: "Krisna Wati Lubis",
         position: "Kepala Biro Kewirausahaan",
-        photo: "/images/default-avatar.png",
+        photo: "/bph20252026/default-avatar.jpg",
         nim: "123420037",
         prodi: "Rekayasa Kehutanan",
         instagram: "krisnawati.lubis",
@@ -128,7 +128,7 @@ export const boardMembers20252026 = {
         {
           name: "Ropindo Philipus Sinaga",
           position: "Staf Biro Kewirausahaan",
-          photo: "/images/default-avatar.png",
+          photo: "/bph20252026/default-avatar.jpg",
           nim: "123420048",
           prodi: "Rekayasa Kehutanan",
           instagram: "ropindo.sinaga",
@@ -136,7 +136,7 @@ export const boardMembers20252026 = {
         {
           name: "Varen Stephania Haloho",
           position: "Staf Biro Kewirausahaan",
-          photo: "/images/default-avatar.png",
+          photo: "/bph20252026/default-avatar.jpg",
           nim: "123420052",
           prodi: "Rekayasa Kehutanan",
           instagram: "varen.haloho",
@@ -150,7 +150,7 @@ export const boardMembers20252026 = {
       head: {
         name: "Marini Fransiska Situmorang",
         position: "Kepala Departemen Internal",
-        photo: "/images/default-avatar.png",
+        photo: "/bph20252026/default-avatar.jpg",
         nim: "122430101",
         prodi: "Teknik Biomedis",
         instagram: "marini.fransiska",
@@ -158,7 +158,7 @@ export const boardMembers20252026 = {
       secretary: {
         name: "Fidelina Yuniernanda Sitanggang",
         position: "Sekretaris Departemen Internal",
-        photo: "/images/default-avatar.png",
+        photo: "/bph20252026/default-avatar.jpg",
         nim: "123430066",
         prodi: "Teknik Biomedis",
         instagram: "fidelina.yunier",
@@ -170,7 +170,7 @@ export const boardMembers20252026 = {
           head: {
             name: "Perpetua Natasha Benita",
             position: "Kepala Divisi Kekeluargaan",
-            photo: "/images/default-avatar.png",
+            photo: "/bph20252026/default-avatar.jpg",
             nim: "123250088",
             prodi: "Teknik Lingkungan",
             instagram: "perpetua.natasha",
@@ -179,7 +179,7 @@ export const boardMembers20252026 = {
             {
               name: "Gresia Enzelina Hutahaean",
               position: "Staf Divisi Kekeluargaan",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123250085",
               prodi: "Teknik Lingkungan",
               instagram: "gresia.enzelina",
@@ -187,7 +187,7 @@ export const boardMembers20252026 = {
             {
               name: "Johannes Leonardo Sihombing",
               position: "Staf Divisi Kekeluargaan",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123370046",
               prodi: "Teknik Pertambangan",
               instagram: "johannes.leo",
@@ -195,7 +195,7 @@ export const boardMembers20252026 = {
             {
               name: "Hosea Febryan Gultom",
               position: "Staf Divisi Kekeluargaan",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123520021",
               prodi: "Pariwisata",
               instagram: "hosea.febryan",
@@ -203,7 +203,7 @@ export const boardMembers20252026 = {
             {
               name: "Armando Andika Putra Silaban",
               position: "Staf Divisi Kekeluargaan",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123360013",
               prodi: "Teknik Material",
               instagram: "armando.silaban",
@@ -216,7 +216,7 @@ export const boardMembers20252026 = {
           head: {
             name: "Rafael Denny Sihotang",
             position: "Kepala Divisi Operasional",
-            photo: "/images/default-avatar.png",
+            photo: "/bph20252026/default-avatar.jpg",
             nim: "122280019",
             prodi: "Teknik Kimia",
             instagram: "rafael.denny",
@@ -225,7 +225,7 @@ export const boardMembers20252026 = {
             {
               name: "Pilipus Simanjuntak",
               position: "Staf Divisi Operasional",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123370173",
               prodi: "Teknik Pertambangan",
               instagram: "pilipus.simanjuntak",
@@ -233,7 +233,7 @@ export const boardMembers20252026 = {
             {
               name: "Andreas Edwin Hutamanik",
               position: "Staf Divisi Operasional",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "122330106",
               prodi: "Teknologi Industri Pertanian",
               instagram: "andreas.edwin",
@@ -241,7 +241,7 @@ export const boardMembers20252026 = {
             {
               name: "Wildo Cristopher Sinaga",
               position: "Staf Divisi Operasional",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "122460089",
               prodi: "Teknik Perkeretaapian",
               instagram: "wildo.sinaga",
@@ -256,7 +256,7 @@ export const boardMembers20252026 = {
       head: {
         name: "Phaskalis Putra Situmorang",
         position: "Kepala Departemen Kerohanian",
-        photo: "/images/default-avatar.png",
+        photo: "/bph20252026/default-avatar.jpg",
         nim: "122250100",
         prodi: "Teknik Lingkungan",
         instagram: "phaskalis.putra",
@@ -264,7 +264,7 @@ export const boardMembers20252026 = {
       secretary: {
         name: "Brigita Zabrina Zefanya",
         position: "Sekretaris Departemen Kerohanian",
-        photo: "/images/default-avatar.png",
+        photo: "/bph20252026/default-avatar.jpg",
         nim: "123370135",
         prodi: "Teknik Pertambangan",
         instagram: "brigita.zabrina",
@@ -276,7 +276,7 @@ export const boardMembers20252026 = {
           head: {
             name: "Jona Batu Tarigan",
             position: "Kepala Divisi Liturgi",
-            photo: "/images/default-avatar.png",
+            photo: "/bph20252026/default-avatar.jpg",
             nim: "123370063",
             prodi: "Teknik Pertambangan",
             instagram: "jona.tarigan",
@@ -285,7 +285,7 @@ export const boardMembers20252026 = {
             {
               name: "Patrick Purba",
               position: "Staf Divisi Liturgi",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123370073",
               prodi: "Teknik Pertambangan",
               instagram: "patrick.purba",
@@ -293,7 +293,7 @@ export const boardMembers20252026 = {
             {
               name: "Gita Febriany Lingga",
               position: "Staf Divisi Liturgi",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123220067",
               prodi: "PWK",
               instagram: "gita.febriany",
@@ -301,7 +301,7 @@ export const boardMembers20252026 = {
             {
               name: "Putri Ajelika Manalu",
               position: "Staf Divisi Liturgi",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123120044",
               prodi: "Teknik Geofisika",
               instagram: "putri.ajelika",
@@ -309,7 +309,7 @@ export const boardMembers20252026 = {
             {
               name: "Juliana Sitinjak",
               position: "Staf Divisi Liturgi",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123320016",
               prodi: "Teknik Fisika",
               instagram: "juliana.sitinjak",
@@ -322,7 +322,7 @@ export const boardMembers20252026 = {
           head: {
             name: "Pius Windu Abimanyu Wicaksono",
             position: "Kepala Divisi Pelayanan",
-            photo: "/images/default-avatar.png",
+            photo: "/bph20252026/default-avatar.jpg",
             nim: "122250123",
             prodi: "Teknik Lingkungan",
             instagram: "pius.windu",
@@ -331,7 +331,7 @@ export const boardMembers20252026 = {
             {
               name: "Theresia Shintia",
               position: "Staf Divisi Pelayanan",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123500017",
               prodi: "Rekayasa Kosmetik",
               instagram: "theresia.shintia",
@@ -346,7 +346,7 @@ export const boardMembers20252026 = {
       head: {
         name: "Togi Arifin Sinaga",
         position: "Kepala Departemen Pengembangan Sumberdaya Anggota",
-        photo: "/images/default-avatar.png",
+        photo: "/bph20252026/default-avatar.jpg",
         nim: "122370118",
         prodi: "Teknik Pertambangan",
         instagram: "togi.arifin",
@@ -354,7 +354,7 @@ export const boardMembers20252026 = {
       secretary: {
         name: "Victoria Valentina Sirait",
         position: "Sekretaris Departemen Pengembangan Sumber Daya Anggota",
-        photo: "/images/default-avatar.png",
+        photo: "/bph20252026/default-avatar.jpg",
         nim: "123190070",
         prodi: "Teknik Industri",
         instagram: "victoria.valentina",
@@ -366,7 +366,7 @@ export const boardMembers20252026 = {
           head: {
             name: "Mellyana Br Sembiring",
             position: "Kepala Divisi Pengembangan",
-            photo: "/images/default-avatar.png",
+            photo: "/bph20252026/default-avatar.jpg",
             nim: "122120140",
             prodi: "Teknik Geofisika",
             instagram: "mellyana.sembiring",
@@ -375,7 +375,7 @@ export const boardMembers20252026 = {
             {
               name: "Olohite Sipangkar",
               position: "Staf Divisi Pengembangan",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123210138",
               prodi: "Teknik Sipil",
               instagram: "olohite.sipangkar",
@@ -383,7 +383,7 @@ export const boardMembers20252026 = {
             {
               name: "Ferdinan Juarta Ginting",
               position: "Staf Divisi Pengembangan",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "122190118",
               prodi: "Teknik Industri",
               instagram: "ferdinan.ginting",
@@ -391,7 +391,7 @@ export const boardMembers20252026 = {
             {
               name: "Nanda Marcerita Barutu",
               position: "Staf Divisi Pengembangan",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123120100",
               prodi: "Teknik Geofisika",
               instagram: "nanda.marcerita",
@@ -404,7 +404,7 @@ export const boardMembers20252026 = {
           head: {
             name: "Louis Y. H Simbolon",
             position: "Kepala Divisi Mutu Anggota",
-            photo: "/images/default-avatar.png",
+            photo: "/bph20252026/default-avatar.jpg",
             nim: "122370157",
             prodi: "Teknik Pertambangan",
             instagram: "louis.simbolon",
@@ -413,7 +413,7 @@ export const boardMembers20252026 = {
             {
               name: "Dorito Agnes Sihombing",
               position: "Staf Divisi Mutu Anggota",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123490011",
               prodi: "Rekayasa Instrumentasi",
               instagram: "dorito.agnes",
@@ -421,7 +421,7 @@ export const boardMembers20252026 = {
             {
               name: "Angel Sabrina Saragih",
               position: "Staf Divisi Mutu Anggota",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123350116",
               prodi: "Teknologi Pangan",
               instagram: "angel.sabrina",
@@ -429,7 +429,7 @@ export const boardMembers20252026 = {
             {
               name: "Bonifasius Ezra Mariano",
               position: "Staf Divisi Mutu Anggota",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123140196",
               prodi: "Teknik Informatika",
               instagram: "bonifasius.ezra",
@@ -444,7 +444,7 @@ export const boardMembers20252026 = {
       head: {
         name: "Chandra Budi Wijaya",
         position: "Kepala Departemen Medkomvis",
-        photo: "/images/default-avatar.png",
+        photo: "/bph20252026/default-avatar.jpg",
         nim: "122140093",
         prodi: "Teknik Informatika",
         instagram: "chandra.wijaya",
@@ -452,7 +452,7 @@ export const boardMembers20252026 = {
       secretary: {
         name: "Winky Apriyani",
         position: "Sekretaris Departemen Medkomvis",
-        photo: "/images/default-avatar.png",
+        photo: "/bph20252026/default-avatar.jpg",
         nim: "123290006",
         prodi: "SAP",
         instagram: "winky.apriyani",
@@ -464,7 +464,7 @@ export const boardMembers20252026 = {
           head: {
             name: "Rustian Afencius Marbun",
             position: "Kepala Divisi Implementasi Teknologi",
-            photo: "/images/default-avatar.png",
+            photo: "/bph20252026/default-avatar.jpg",
             nim: "122140155",
             prodi: "Teknik Informatika",
             instagram: "rustian.marbun",
@@ -473,7 +473,7 @@ export const boardMembers20252026 = {
             {
               name: "Martino Kelvin",
               position: "Staf Divisi Implementasi Teknologi",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123140165",
               prodi: "Teknik Informatika",
               instagram: "martino.kelvin",
@@ -481,7 +481,7 @@ export const boardMembers20252026 = {
             {
               name: "Michael Mathew",
               position: "Staf Divisi Implementasi Teknologi",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123140101",
               prodi: "Teknik Informatika",
               instagram: "michael.mathew",
@@ -489,7 +489,7 @@ export const boardMembers20252026 = {
             {
               name: "George Haansraj",
               position: "Staf Divisi Implementasi Teknologi",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123140001",
               prodi: "Teknik Informatika",
               instagram: "george.haansraj",
@@ -502,7 +502,7 @@ export const boardMembers20252026 = {
           head: {
             name: "Margaretta Angela Manulang",
             position: "Kepala Divisi Publikasi Dokumentasi",
-            photo: "/images/default-avatar.png",
+            photo: "/bph20252026/default-avatar.jpg",
             nim: "123140010",
             prodi: "Teknik Informatika",
             instagram: "margaretta.angela",
@@ -511,7 +511,7 @@ export const boardMembers20252026 = {
             {
               name: "Nurlia Pakpahan",
               position: "Staf Divisi Publikasi Dokumentasi",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123210112",
               prodi: "Teknik Sipil",
               instagram: "nurlia.pakpahan",
@@ -519,7 +519,7 @@ export const boardMembers20252026 = {
             {
               name: "Steviani Angelicakristi Hensel Butar-Butar",
               position: "Staf Divisi Publikasi Dokumentasi",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123340073",
               prodi: "Teknik Sistem Energi",
               instagram: "steviani_angelica",
@@ -527,7 +527,7 @@ export const boardMembers20252026 = {
             {
               name: "Natasya Felisita Br Ginting",
               position: "Staf Divisi Publikasi Dokumentasi",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123140017",
               prodi: "Teknik Informatika",
               instagram: "natasya.felisita",
@@ -535,7 +535,7 @@ export const boardMembers20252026 = {
             {
               name: "Angel Clarisa Pandiangan",
               position: "Staf Divisi Publikasi Dokumentasi",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123430015",
               prodi: "Teknik Biomedis",
               instagram: "angel.clarisa",
@@ -548,7 +548,7 @@ export const boardMembers20252026 = {
           head: {
             name: "Joy Yosephine Oppusunggu",
             position: "Kepala Divisi Desain",
-            photo: "/images/default-avatar.png",
+            photo: "/bph20252026/default-avatar.jpg",
             nim: "122410141",
             prodi: "Sains Aktuaria",
             instagram: "joy.yosephine",
@@ -557,7 +557,7 @@ export const boardMembers20252026 = {
             {
               name: "Emia Hosana br Ginting",
               position: "Staf Divisi Desain",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123220045",
               prodi: "PWK",
               instagram: "emia.hosana",
@@ -565,7 +565,7 @@ export const boardMembers20252026 = {
             {
               name: "Anselmus Hasugian",
               position: "Staf Divisi Desain",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123140020",
               prodi: "Teknik Informatika",
               instagram: "anselmus.hasugian",
@@ -573,7 +573,7 @@ export const boardMembers20252026 = {
             {
               name: "Delfino Felix Adrian",
               position: "Staf Divisi Desain",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "122380068",
               prodi: "DKV",
               instagram: "delfino.felix",
@@ -581,7 +581,7 @@ export const boardMembers20252026 = {
             {
               name: "Mariana Swasti Pratiwi",
               position: "Staf Divisi Desain",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123380002",
               prodi: "DKV",
               instagram: "mariana.swasti",
@@ -596,7 +596,7 @@ export const boardMembers20252026 = {
       head: {
         name: "Herlita Putri F. Sidabalo",
         position: "Kepala Departemen Eksternal",
-        photo: "/images/default-avatar.png",
+        photo: "/bph20252026/default-avatar.jpg",
         nim: "122430096",
         prodi: "Teknik Biomedis",
         instagram: "herlita.putri",
@@ -604,7 +604,7 @@ export const boardMembers20252026 = {
       secretary: {
         name: "Viyola Teresia Br Ginting",
         position: "Sekretaris Departemen Eksternal",
-        photo: "/images/default-avatar.png",
+        photo: "/bph20252026/default-avatar.jpg",
         nim: "123350053",
         prodi: "Teknologi Pangan",
         instagram: "viyola.teresia",
@@ -616,7 +616,7 @@ export const boardMembers20252026 = {
           head: {
             name: "Sri Ayu Lumbantoruan",
             position: "Kepala Divisi Sosial Masyarakat",
-            photo: "/images/default-avatar.png",
+            photo: "/bph20252026/default-avatar.jpg",
             nim: "122180069",
             prodi: "Biologi",
             instagram: "sri.ayu.lumban",
@@ -625,7 +625,7 @@ export const boardMembers20252026 = {
             {
               name: "Srifina Pane",
               position: "Staf Divisi Sosial Masyarakat",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123500025",
               prodi: "Rekayasa Kosmetik",
               instagram: "srifina.pane",
@@ -633,7 +633,7 @@ export const boardMembers20252026 = {
             {
               name: "Paulina Gumilang Sirait",
               position: "Staf Divisi Sosial Masyarakat",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123270040",
               prodi: "Kimia",
               instagram: "paulina.gumilang",
@@ -641,7 +641,7 @@ export const boardMembers20252026 = {
             {
               name: "Ramses Christian A.P. Sinurat",
               position: "Staf Divisi Sosial Masyarakat",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123210154",
               prodi: "Teknik Elektro",
               instagram: "ramses.christian",
@@ -649,7 +649,7 @@ export const boardMembers20252026 = {
             {
               name: "Betrix Renita Agustina Limbong",
               position: "Staf Divisi Sosial Masyarakat",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "122190145",
               prodi: "Teknik Industri",
               instagram: "betrix.renita",
@@ -662,7 +662,7 @@ export const boardMembers20252026 = {
           head: {
             name: "Eykel Brena KS",
             position: "Kepala Divisi Ekstra Kampus",
-            photo: "/images/default-avatar.png",
+            photo: "/bph20252026/default-avatar.jpg",
             nim: "122170047",
             prodi: "Teknik Mesin",
             instagram: "eykel.brena",
@@ -671,7 +671,7 @@ export const boardMembers20252026 = {
             {
               name: "Yohanes Cristiano Situmorang",
               position: "Staf Divisi Ekstra Kampus",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123130061",
               prodi: "Teknik Elektro",
               instagram: "yohanes.cristiano",
@@ -679,7 +679,7 @@ export const boardMembers20252026 = {
             {
               name: "Ridho Alvianus Sitepu",
               position: "Staf Divisi Ekstra Kampus",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123130047",
               prodi: "Teknik Elektro",
               instagram: "ridho.alvianus",
@@ -687,7 +687,7 @@ export const boardMembers20252026 = {
             {
               name: "S.Anggicha Laluna Betsy",
               position: "Staf Divisi Ekstra Kampus",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123260100",
               prodi: "Farmasi",
               instagram: "anggicha.laluna",
@@ -695,7 +695,7 @@ export const boardMembers20252026 = {
             {
               name: "Dirga Anugrah Tarigan",
               position: "Staf Divisi Ekstra Kampus",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123130006",
               prodi: "Teknik Elektro",
               instagram: "dirga.anugrah",
@@ -708,7 +708,7 @@ export const boardMembers20252026 = {
           head: {
             name: "Angela Aditia Putri Larasati",
             position: "Kepala Divisi Intra Kampus",
-            photo: "/images/default-avatar.png",
+            photo: "/bph20252026/default-avatar.jpg",
             nim: "122160016",
             prodi: "Matematika",
             instagram: "angela.aditia",
@@ -717,7 +717,7 @@ export const boardMembers20252026 = {
             {
               name: "Andreas Henrik Marsada Barutu",
               position: "Staf Divisi Intra Kampus",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123360091",
               prodi: "Teknik Material",
               instagram: "andreas.henrik",
@@ -725,7 +725,7 @@ export const boardMembers20252026 = {
             {
               name: "Gracenny Nainggolan",
               position: "Staf Divisi Intra Kampus",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123120142",
               prodi: "Teknik Geofisika",
               instagram: "gracenny",
@@ -733,7 +733,7 @@ export const boardMembers20252026 = {
             {
               name: "Ryan Pratama P. Simarmata",
               position: "Staf Divisi Intra Kampus",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123130079",
               prodi: "Teknik Elektro",
               instagram: "ryan.pratama",
@@ -741,7 +741,7 @@ export const boardMembers20252026 = {
             {
               name: "Gizza Laveria Ananta",
               position: "Staf Divisi Intra Kampus",
-              photo: "/images/default-avatar.png",
+              photo: "/bph20252026/default-avatar.jpg",
               nim: "123170005",
               prodi: "Teknik Mesin",
               instagram: "gizza.laveria",
@@ -756,7 +756,7 @@ export const boardMembers20252026 = {
       head: {
         name: "David Boby C. Nainggolan",
         position: "Ketua Badan Semi Otonom",
-        photo: "/images/default-avatar.png",
+        photo: "/bph20252026/default-avatar.jpg",
         nim: "122450048",
         prodi: "Sains Data",
         instagram: "david.boby",
@@ -765,7 +765,7 @@ export const boardMembers20252026 = {
         {
           name: "Ignasia Daradewari Winora Simbolon",
           position: "Staf Badan Semi Otonom",
-          photo: "/images/default-avatar.png",
+          photo: "/bph20252026/default-avatar.jpg",
           nim: "122410085",
           prodi: "Sains Aktuaria",
           instagram: "ignasia.daradewari",
@@ -773,7 +773,7 @@ export const boardMembers20252026 = {
         {
           name: "Haikal Fransisko Simbolon",
           position: "Staf Badan Semi Otonom",
-          photo: "/images/default-avatar.png",
+          photo: "/bph20252026/default-avatar.jpg",
           nim: "123450106",
           prodi: "Sains Data",
           instagram: "haikal.fransisko",
@@ -781,7 +781,7 @@ export const boardMembers20252026 = {
         {
           name: "Romauli Oktavia Silaban",
           position: "Staf Badan Semi Otonom",
-          photo: "/images/default-avatar.png",
+          photo: "/bph20252026/default-avatar.jpg",
           nim: "123450014",
           prodi: "Sains Data",
           instagram: "romauli.oktavia",
@@ -789,7 +789,7 @@ export const boardMembers20252026 = {
         {
           name: "Brigita Angeline Putri Pracoyo",
           position: "Staf Badan Semi Otonom",
-          photo: "/images/default-avatar.png",
+          photo: "/bph20252026/default-avatar.jpg",
           nim: "123390001",
           prodi: "Arsitektur Lanskap",
           instagram: "brigita.angeline",
@@ -797,7 +797,7 @@ export const boardMembers20252026 = {
         {
           name: "Yohana Dea Pratiwi",
           position: "Staf Badan Semi Otonom",
-          photo: "/images/default-avatar.png",
+          photo: "/bph20252026/default-avatar.jpg",
           nim: "123270033",
           prodi: "Kimia",
           instagram: "yohana.dea",

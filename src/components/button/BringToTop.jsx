@@ -7,8 +7,6 @@ import anime from 'animejs/lib/anime.es.js';
 const ButtonBringToTop = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  
-  // Refs untuk animasi
   const containerRef = useRef(null);
   const buttonRef = useRef(null);
   const chevronRef = useRef(null);
