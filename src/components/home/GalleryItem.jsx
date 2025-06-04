@@ -4,31 +4,31 @@ import Link from "next/link";
 
 export default function GalleryItem({ item }) {
   const { id, title, image, category, date } = item;
-  
+
   return (
-    <Link href={`/event`} className="block">
+    <Link href={`/event/${id}`} className="block">
       <div className="relative overflow-hidden group rounded-lg aspect-square hover:scale-[1.03] transition-transform duration-300">
         {/* Overlay pada hover */}
-        <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex flex-col items-center justify-center p-3">
-          <span className="text-xs sm:text-sm text-white font-medium text-center">
+        <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex flex-col items-center justify-center p-2 sm:p-3">
+          <span className="text-xs sm:text-sm text-white font-medium text-center line-clamp-2 mb-1">
             {title}
           </span>
           {date && (
-            <span className="text-xs text-white/80 mt-1">
+            <span className="text-xs text-white/80 mb-1 sm:mb-2 text-center">
               {date}
             </span>
           )}
           {category && (
-            <span className="mt-2 px-2 py-1 bg-[#795900]/70 text-white text-xs rounded-full">
+            <span className="px-2 py-1 bg-[#795900]/70 text-white text-xs rounded-full text-center truncate max-w-full">
               {category}
             </span>
           )}
         </div>
-        
+
         {/* Image */}
         {image ? (
-          <Image 
-            src={image} 
+          <Image
+            src={image}
             alt={title}
             width={400}
             height={400}
@@ -38,7 +38,7 @@ export default function GalleryItem({ item }) {
           <div className="w-full h-full bg-gray-200 group-hover:scale-110 transition-transform duration-500 flex items-center justify-center">
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="h-10 w-10 text-gray-400"
+              className="h-8 w-8 sm:h-10 sm:w-10 text-gray-400"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"

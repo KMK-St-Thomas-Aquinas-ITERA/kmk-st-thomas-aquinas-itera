@@ -1,157 +1,97 @@
 "use client";
 
-import Link from "next/link";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { Calendar, MapPin, Users, Eye } from "lucide-react";
 import anime from "animejs/lib/anime.es.js";
+import { galleryData } from "@/lib/galleryData";
 
-export default function ComingSoonPage() {
-  const logoContainerRef = useRef(null);
-  const comingSoonRef = useRef(null);
-  const buttonRef = useRef(null);
+const EventCard = ({ event, index }) => {
+  const cardRef = useRef(null);
 
   useEffect(() => {
-    anime({
-      targets: logoContainerRef.current,
-      translateY: [-20, 0],
-      opacity: [0, 1],
-      easing: "easeOutExpo",
-      duration: 800,
-    });
-
-    anime({
-      targets: comingSoonRef.current,
-      scale: [0.9, 1],
-      opacity: [0, 1],
-      easing: "easeOutExpo",
-      duration: 800,
-      delay: 200,
-    });
-
-    anime({
-      targets: buttonRef.current,
-      translateY: [20, 0],
-      opacity: [0, 1],
-      easing: "easeOutExpo",
-      duration: 800,
-      delay: 400,
-    });
-
-    const button = buttonRef.current;
-    if (button) {
-      button.addEventListener("mouseenter", () => {
-        anime({
-          targets: button,
-          scale: 1.05,
-          boxShadow:
-            "0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1)",
-          backgroundColor: "#F0CA45",
-          duration: 300,
-          easing: "easeOutCubic",
-        });
-      });
-
-      button.addEventListener("mouseleave", () => {
-        anime({
-          targets: button,
-          scale: 1,
-          boxShadow: "0 0 0 rgba(0, 0, 0, 0)",
-          backgroundColor: "#E2B732",
-          duration: 300,
-          easing: "easeOutCubic",
-        });
+    if (cardRef.current) {
+      anime({
+        targets: cardRef.current,
+        translateY: [50, 0],
+        opacity: [0, 1],
+        easing: "easeOutExpo",
+        duration: 800,
+        delay: index * 100,
       });
     }
-  }, []);
+  }, [index]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white flex flex-col items-center justify-center font-poppins relative overflow-hidden">
-      <div className="absolute inset-0 z-0 opacity-10">
-        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern
-              id="smallGrid"
-              width="10"
-              height="10"
-              patternUnits="userSpaceOnUse"
+    <div
+      ref={cardRef}
+      className="group bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition-all duration-500 border border-gray-100"
+      style={{ opacity: 0, transform: "translateY(50px)" }}
+    >
+      <div className="relative h-48 sm:h-56 md:h-64 lg:h-72 overflow-hidden">
+        <Image
+          src={event.image}
+          alt={event.title}
+          fill
+          className="object-cover group-hover:scale-110 transition-transform duration-700"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+        {/* Badge kategori */}
+        <div className="absolute top-4 left-4 bg-[#FC696D] text-white px-3 py-1 rounded-full text-sm font-medium">
+          {event.category}
+        </div>
+
+        {/* Overlay dengan informasi tambahan */}
+        <div className="absolute bottom-2 sm:bottom-4 left-2 sm:left-4 right-2 sm:right-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <div className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm mb-1 sm:mb-2">
+            <Calendar size={14} className="sm:w-4 sm:h-4" />
+            <span className="truncate">{event.date}</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm">
+              <Users size={14} className="sm:w-4 sm:h-4" />
+              <span className="hidden sm:inline">
+                {event.participants || "50+"} peserta
+              </span>
+              <span className="sm:hidden">{event.participants || "50+"}+</span>
+            </div>
+            <Link
+              href={`/event/${event.id}`}
+              className="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm transition-colors duration-200 flex items-center gap-1"
             >
-              <path
-                d="M 10 0 L 0 0 0 10"
-                fill="none"
-                stroke="white"
-                strokeWidth="0.5"
-              />
-            </pattern>
-            <pattern
-              id="grid"
-              width="100"
-              height="100"
-              patternUnits="userSpaceOnUse"
-            >
-              <rect width="100" height="100" fill="url(#smallGrid)" />
-              <path
-                d="M 100 0 L 0 0 0 100"
-                fill="none"
-                stroke="white"
-                strokeWidth="1"
-              />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#grid)" />
-        </svg>
+              <Eye size={12} className="sm:w-3.5 sm:h-3.5" />
+              <span className="hidden sm:inline">Lihat Detail</span>
+              <span className="sm:hidden">Detail</span>
+            </Link>
+          </div>
+        </div>
       </div>
 
-      <div className="absolute top-0 left-0 w-64 sm:w-96 h-64 sm:h-96 rounded-full bg-[#A33E3E]/15 blur-3xl"></div>
-      <div className="absolute bottom-0 right-0 w-64 sm:w-96 h-64 sm:h-96 rounded-full bg-[#E6C656]/15 blur-3xl"></div>
+      <div className="p-4 sm:p-6">
+        <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3 group-hover:text-[#FC696D] transition-colors duration-300 line-clamp-2">
+          {event.title}
+        </h3>
+        <p className="text-gray-600 text-sm leading-relaxed mb-3 sm:mb-4 line-clamp-2 sm:line-clamp-3">
+          {event.description ||
+            "Dokumentasi kegiatan KMK St. Thomas Aquinas ITERA yang penuh makna dan kebersamaan."}
+        </p>
 
-      <div className="container mx-auto px-4 z-10 text-center">
-        <div
-          ref={logoContainerRef}
-          className="mb-8"
-          style={{ opacity: 0, transform: "translateY(-20px)" }}
-        >
-          <div className="w-32 h-32 sm:w-40 sm:h-40 mx-auto bg-white/10 rounded-full p-2 backdrop-blur-sm mb-4 flex items-center justify-center">
-            <Image
-              src="/logokmk.png"
-              alt="Logo KMK St. Thomas Aquinas"
-              width={150}
-              height={150}
-              className="rounded-full"
-              priority
-            />
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
+          <div className="flex items-center gap-2 text-gray-500 text-sm">
+            <MapPin size={14} className="flex-shrink-0" />
+            <span className="truncate">{event.location || "ITERA"}</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold">
-            KMK St. Thomas Aquinas
-          </h1>
-          <p className="text-sm sm:text-base text-white/80 mt-1">
-            Institut Teknologi Sumatera
-          </p>
-        </div>
-
-        <div
-          ref={comingSoonRef}
-          className="my-10"
-          style={{ opacity: 0, transform: "scale(0.9)" }}
-        >
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
-            Coming Soon
-          </h2>
-          <div className="h-1 w-24 md:w-32 bg-[#E6C656] mx-auto mb-6"></div>
-          <p className="text-lg sm:text-xl text-white/80 max-w-lg mx-auto">
-            Halaman ini sedang dalam pengembangan dan akan segera hadir.
-          </p>
-        </div>
-
-        <div className="mt-8">
           <Link
-            href="/"
-            ref={buttonRef}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#E2B732] text-[#7A1818] rounded-lg font-medium transition-all duration-300"
-            style={{ opacity: 0, transform: "translateY(20px)" }}
+            href={`/event/${event.id}`}
+            className="inline-flex items-center justify-center gap-2 bg-[#FCEDC6] hover:bg-[#FC696D] hover:text-white text-[#795900] px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 w-full sm:w-auto"
           >
+            <span className="sm:hidden">Galeri</span>
+            <span className="hidden sm:inline">Lihat Galeri</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
+              className="h-4 w-4"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -160,11 +100,192 @@ export default function ComingSoonPage() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth={2}
-                d="M10 19l-7-7m0 0l7-7m-7 7h18"
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
               />
             </svg>
-            <span>Kembali ke Beranda</span>
           </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const FilterButton = ({ category, isActive, onClick, count }) => (
+  <button
+    onClick={() => onClick(category)}
+    className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap ${
+      isActive
+        ? "bg-[#FC696D] text-white shadow-md"
+        : "bg-gray-100 hover:bg-gray-200 text-gray-700"
+    }`}
+  >
+    {category === "all" ? "Semua" : category}
+    <span className="ml-2 opacity-75">({count})</span>
+  </button>
+);
+
+export default function EventPage() {
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [filteredEvents, setFilteredEvents] = useState(galleryData);
+  const heroRef = useRef(null);
+  const titleRef = useRef(null);
+  const subtitleRef = useRef(null);
+
+  // Get unique categories
+  const categories = [
+    "all",
+    ...new Set(galleryData.map((item) => item.category)),
+  ];
+
+  // Get category counts
+  const getCategoryCount = (category) => {
+    if (category === "all") return galleryData.length;
+    return galleryData.filter((item) => item.category === category).length;
+  };
+
+  useEffect(() => {
+    if (selectedCategory === "all") {
+      setFilteredEvents(galleryData);
+    } else {
+      setFilteredEvents(
+        galleryData.filter((item) => item.category === selectedCategory)
+      );
+    }
+  }, [selectedCategory]);
+
+  useEffect(() => {
+    // Hero section animation
+    anime({
+      targets: heroRef.current,
+      opacity: [0, 1],
+      easing: "easeOutExpo",
+      duration: 1000,
+    });
+
+    // Title animation
+    anime({
+      targets: titleRef.current,
+      translateY: [30, 0],
+      opacity: [0, 1],
+      easing: "easeOutExpo",
+      duration: 800,
+      delay: 200,
+    });
+
+    // Subtitle animation
+    anime({
+      targets: subtitleRef.current,
+      translateY: [20, 0],
+      opacity: [0, 1],
+      easing: "easeOutExpo",
+      duration: 800,
+      delay: 400,
+    });
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-yellow-50">
+      {/* Hero Section */}
+      <div
+        ref={heroRef}
+        className="relative bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white py-16 sm:py-20 md:py-24 overflow-hidden"
+        style={{ opacity: 0 }}
+      >
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern
+                id="eventGrid"
+                width="40"
+                height="40"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle cx="20" cy="20" r="2" fill="white" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#eventGrid)" />
+          </svg>
+        </div>
+
+        {/* Decorative Elements */}
+        <div className="absolute top-10 left-10 w-32 h-32 rounded-full bg-white/10 blur-3xl"></div>
+        <div className="absolute bottom-10 right-10 w-40 h-40 rounded-full bg-yellow-300/20 blur-3xl"></div>
+
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center max-w-4xl mx-auto">
+            <div
+              ref={titleRef}
+              className="mb-4 sm:mb-6"
+              style={{ opacity: 0, transform: "translateY(30px)" }}
+            >
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4">
+                Galeri Kegiatan
+              </h1>
+              <div className="h-1 w-16 sm:w-24 md:w-32 bg-yellow-300 mx-auto mb-4 sm:mb-6"></div>
+            </div>
+
+            <div
+              ref={subtitleRef}
+              style={{ opacity: 0, transform: "translateY(20px)" }}
+            >
+              <p className="text-lg sm:text-xl md:text-2xl text-yellow-100 mb-6 sm:mb-8 leading-relaxed px-4">
+                Dokumentasi perjalanan iman dan kebersamaan <br /> KMK St. Thomas Aquinas ITERA
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        {/* Main Gallery Section */}
+        <div>
+          {/* Filter Section */}
+          <div className="mb-6 sm:mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 sm:mb-6 gap-4 sm:gap-0">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">
+                Dokumentasi Kegiatan
+              </h2>
+              <div className="text-gray-600 text-sm sm:text-base">
+                {filteredEvents.length} kegiatan
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2 sm:gap-3 mb-4 sm:mb-6 overflow-x-auto pb-2">
+              {categories.map((category) => (
+                <FilterButton
+                  key={category}
+                  category={category}
+                  isActive={selectedCategory === category}
+                  onClick={setSelectedCategory}
+                  count={getCategoryCount(category)}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Events Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
+            {filteredEvents.map((event, index) => (
+              <EventCard key={event.id} event={event} index={index} />
+            ))}
+          </div>
+
+          {/* Empty State */}
+          {filteredEvents.length === 0 && (
+            <div className="text-center py-12 bg-white rounded-xl border border-gray-100">
+              <div className="w-20 h-20 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
+                <Calendar size={40} className="text-gray-400" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-700 mb-2">
+                Belum Ada Kegiatan
+              </h3>
+              <p className="text-gray-500">
+                Tidak ada kegiatan dalam kategori yang dipilih
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </div>
