@@ -10,7 +10,7 @@ const HistorySection = memo(forwardRef(({ isActive }, ref) => {
       <div className="relative">
         <div className="section-decoration absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-primary to-secondary"></div>
         <div className="section-content bg-white rounded-lg shadow-lg p-4 md:p-8 ml-4">
-          <h2 className="section-title text-3xl md:text-4xl font-bold text-primary mb-6 md:mb-8">
+          <h2 className="section-title text-2xl md:text-4xl font-bold text-primary mb-6 md:mb-8">
             Sejarah Kami
           </h2>
           <div className="content-with-image flex flex-col-reverse md:flex-row items-center gap-6 md:gap-8">
@@ -37,7 +37,7 @@ const HistorySection = memo(forwardRef(({ isActive }, ref) => {
                 sesuai dengan semangat mahasiswa di institut teknologi.
               </p>
             </div>
-            <div className="content-image relative w-full md:w-1/3 h-64 md:h-80 rounded-lg overflow-hidden shadow-lg">
+            <div className="content-image relative w-full md:w-1/3 h-48 md:h-80 rounded-lg overflow-hidden shadow-lg">
               <Image
                 src="/logokmk.png"
                 alt="Sejarah KMK St. Thomas Aquinas"
