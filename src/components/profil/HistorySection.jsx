@@ -14,7 +14,7 @@ const HistorySection = memo(forwardRef(({ isActive }, ref) => {
             Sejarah Kami
           </h2>
           <div className="content-with-image flex flex-col-reverse md:flex-row items-center gap-6 md:gap-8">
-            <div className="content-text flex-1 mt-6 md:mt-0">
+            <div className="content-text flex-1">
               <p className="text-gray-700 leading-relaxed text-base md:text-lg">
                 KMK St. Thomas Aquinas ITERA didirikan pada tahun 2015
                 sebagai wadah berkumpulnya mahasiswa Katolik di Institut
