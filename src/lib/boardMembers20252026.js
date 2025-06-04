@@ -64,7 +64,7 @@ export const boardMembers20252026 = {
       head: {
         name: "Eichal Elphindo Ginting",
         position: "Kepala Badan Rumah Tangga",
-        photo: "/bph20252026/default-avatar.jpg",
+        photo: "/bph20252026/eichal.png",
         nim: "122140165",
         prodi: "Teknik Informatika",
         instagram: "eichal.ginting",
