@@ -1,31 +1,21 @@
-// src\app\lagu-misa\components\LirikRenderer.jsx
 import React, { useState, useEffect } from 'react';
 import { ChevronDown, ChevronUp, Copy, Eye, Music } from 'lucide-react';
 
-// Fungsi bantuan untuk memproses format lirik dengan benar
 const processLirik = (lirik) => {
   if (!lirik) return [];
-  
-  // Cek berbagai format pemisah bait yang mungkin
   let processedLirik = lirik;
-  
-  // 1. Jika ada literal \n\n, ganti dengan baris kosong yang sebenarnya
+
   if (processedLirik.includes('\\n\\n')) {
     processedLirik = processedLirik.replace(/\\n\\n/g, "\n\n");
   }
   
-  // 2. Jika ada literal \n yang mewakili baris baru
   if (processedLirik.includes('\\n')) {
     processedLirik = processedLirik.replace(/\\n/g, "\n");
   }
   
-  // Identifikasi pola yang sering muncul pada lirik lagu (bait biasanya memiliki 4-6 baris)
-  // Jika tidak ada pemisah bait yang jelas, coba deteksi pola
   if (!processedLirik.includes("\n\n")) {
     const lines = processedLirik.split("\n");
     
-    // Ini adalah heuristik sederhana: jika lirik panjang (>8 baris), dan tidak ada
-    // pemisah bait, coba buat bait dengan 4 baris per bait
     if (lines.length > 8) {
       const newLirik = [];
       for (let i = 0; i < lines.length; i += 4) {
@@ -35,8 +25,6 @@ const processLirik = (lirik) => {
       processedLirik = newLirik.join("\n\n");
     }
   }
-  
-  // Split string berdasarkan baris kosong (satu atau lebih newline berturut-turut)
   return processedLirik.split(/\n\n+/).filter(bait => bait.trim() !== '');
 };
 
