@@ -96,7 +96,7 @@ const LirikRenderer = ({ lirik, initialFontSize = 16 }) => {
     <div className="lirik-renderer">
       {/* Control toolbar - dengan scroll horizontal di mobile */}
       <div className="overflow-x-auto hide-scrollbar pb-2 mb-4 print:hidden">
-        <div className="flex items-center justify-between min-w-[320px]">
+        <div className="flex items-center justify-between min-w-[290px]">
           <div className="flex items-center">
             <button 
               className={`flex items-center gap-1 px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm rounded-lg mr-2 transition-colors whitespace-nowrap ${viewMode === 'verse' ? 'bg-red-800 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
