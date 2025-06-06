@@ -9,8 +9,10 @@ import {
   Music,
   BookOpen,
   Forward,
+  FileText
 } from "lucide-react";
 import LirikRenderer from "@/components/lirik/LirikRenderer";
+import SheetMusicModal from "@/components/laguMisa/SheetMusicModal";
 
 // Import custom hooks untuk Firebase
 import { useLaguById, useRelatedLagu } from "@/hooks/useLaguMisa";
@@ -24,12 +26,9 @@ const LaguDetailPage = () => {
   const [showAllRelated, setShowAllRelated] = useState(false);
   const lirikRef = useRef(null);
   const [isClient, setIsClient] = useState(false);
-
-  // Mengambil data lagu dari Firebase
   const { lagu, loading: loadingLagu } = useLaguById(params.id);
-  
-  // Mengambil lagu terkait (lagu dengan kategori yang sama)
   const { relatedLagu, loading: loadingRelated } = useRelatedLagu(lagu);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   
   useEffect(() => {
     setIsClient(true);
@@ -148,12 +147,22 @@ const LaguDetailPage = () => {
               {lagu.judul}
             </h1>
             
-            <div className="border-t border-gray-100 pt-4 mt-2">
-              <div className="flex items-center justify-between">
+            <div className="border-t border-gray-100 pt-4 mt-6">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <h2 className="flex items-center text-xl font-semibold text-gray-800">
                   <BookOpen size={20} className="mr-2 text-red-800" />
                   Lirik Lagu
                 </h2>
+                {/* Tombol Lihat Partitur */}
+                {lagu.sheetMusicUrl && (
+                  <button
+                    onClick={() => setIsModalOpen(true)}
+                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-red-700 text-white rounded-lg hover:bg-red-800 transition-colors duration-200 shadow-md"
+                  >
+                    <FileText size={16} />
+                    <span className="font-medium">Lihat Partitur</span>
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -219,6 +228,15 @@ const LaguDetailPage = () => {
           )}
         </div>
       </div>
+            {/* Render Modal */}
+      {lagu.sheetMusicUrl && (
+        <SheetMusicModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          imageUrl={lagu.sheetMusicUrl}
+          title={lagu.judul}
+        />
+      )}
     </div>
   );
 };

@@ -43,7 +43,7 @@ const processLirik = (lirik) => {
 const LirikRenderer = ({ lirik, initialFontSize = 16 }) => {
   const [fontSize, setFontSize] = useState(initialFontSize);
   const [copied, setCopied] = useState(false);
-  const [viewMode, setViewMode] = useState('verse'); // 'verse' atau 'plain'
+  const [viewMode, setViewMode] = useState('verse');
   const [isMobile, setIsMobile] = useState(false);
   const [isClient, setIsClient] = useState(false);
   
@@ -104,13 +104,6 @@ const LirikRenderer = ({ lirik, initialFontSize = 16 }) => {
             >
               <Music size={12} className="sm:w-3.5 sm:h-3.5" />
               <span>Bait</span>
-            </button>
-            <button 
-              className={`flex items-center gap-1 px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm rounded-lg transition-colors whitespace-nowrap ${viewMode === 'plain' ? 'bg-red-800 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
-              onClick={() => setViewMode('plain')}
-            >
-              <Eye size={12} className="sm:w-3.5 sm:h-3.5" />
-              <span>Plain</span>
             </button>
           </div>
           
