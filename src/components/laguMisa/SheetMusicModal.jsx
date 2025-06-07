@@ -8,18 +8,15 @@ const SheetMusicModal = ({ isOpen, onClose, imageUrl, title }) => {
   const modalContentRef = useRef(null);
   const imageRef = useRef(null);
   
-  // State baru untuk zoom dan pan
   const [zoom, setZoom] = useState(1);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [startPos, setStartPos] = useState({ x: 0, y: 0 });
 
-  // Fungsi untuk handle zoom
   const handleZoom = (direction) => {
     const zoomStep = 0.2;
     setZoom(prevZoom => {
         const newZoom = direction === 'in' ? prevZoom + zoomStep : prevZoom - zoomStep;
-        // Batasi zoom antara 50% hingga 300%
         return Math.max(0.5, Math.min(newZoom, 3));
     });
   };
@@ -29,7 +26,7 @@ const SheetMusicModal = ({ isOpen, onClose, imageUrl, title }) => {
     setPosition({ x: 0, y: 0 });
   };
 
-  // Fungsi untuk handle panning/dragging
+  // --- Handlers untuk Mouse ---
   const handleMouseDown = (e) => {
     if (zoom > 1) {
       e.preventDefault();
@@ -55,12 +52,36 @@ const SheetMusicModal = ({ isOpen, onClose, imageUrl, title }) => {
     setIsDragging(false);
   };
   
-  // Reset zoom dan posisi saat gambar berubah
+  // --- Handlers untuk Touch (BARU) ---
+  const handleTouchStart = (e) => {
+    if (zoom > 1 && e.touches.length === 1) {
+        // Tidak perlu e.preventDefault() di sini agar fitur pinch-to-zoom bawaan browser tidak terganggu
+        setIsDragging(true);
+        setStartPos({
+            x: e.touches[0].clientX - position.x,
+            y: e.touches[0].clientY - position.y,
+        });
+    }
+  };
+
+  const handleTouchMove = (e) => {
+      if (isDragging && zoom > 1 && e.touches.length === 1) {
+          e.preventDefault(); // Cegah scrolling halaman saat menggeser gambar
+          setPosition({
+              x: e.touches[0].clientX - startPos.x,
+              y: e.touches[0].clientY - startPos.y,
+          });
+      }
+  };
+
+  const handleTouchEnd = () => {
+      setIsDragging(false);
+  };
+
   useEffect(() => {
     handleReset();
   }, [imageUrl]);
 
-  // Efek untuk menutup modal dan reset state
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape") onClose();
@@ -69,10 +90,7 @@ const SheetMusicModal = ({ isOpen, onClose, imageUrl, title }) => {
       document.body.style.overflow = "hidden";
       window.addEventListener("keydown", handleKeyDown);
     } else {
-        // Reset state saat modal ditutup
-        setTimeout(() => {
-            handleReset();
-        }, 200); // Beri sedikit jeda untuk animasi keluar
+        setTimeout(() => handleReset(), 200);
     }
     return () => {
       document.body.style.overflow = "unset";
@@ -103,9 +121,12 @@ const SheetMusicModal = ({ isOpen, onClose, imageUrl, title }) => {
   return (
     <div 
       className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 animate-fadeIn" 
+      // Tambahkan event mouse dan touch ke overlay utama
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
       onMouseLeave={handleMouseUp}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
       onClick={onClose}
     >
       <div 
@@ -116,7 +137,6 @@ const SheetMusicModal = ({ isOpen, onClose, imageUrl, title }) => {
         <header className="flex items-center justify-between p-3 border-b bg-gray-50 rounded-t-lg flex-shrink-0">
           <h3 className="font-semibold text-gray-800 truncate pl-2">{title || "Partitur Lagu"}</h3>
           <div className="flex items-center gap-1">
-            {/* Tombol Kontrol Zoom */}
             <button onClick={() => handleZoom('out')} title="Zoom Out" className="p-2 text-gray-600 hover:bg-gray-200 rounded-full disabled:opacity-50" disabled={zoom <= 0.5}>
               <ZoomOut size={20} />
             </button>
@@ -144,9 +164,12 @@ const SheetMusicModal = ({ isOpen, onClose, imageUrl, title }) => {
                 width: '100%', 
                 height: '100%',
                 transform: `translate(${position.x}px, ${position.y}px) scale(${zoom})`,
-                cursor: isDragging ? 'grabbing' : (zoom > 1 ? 'grab' : 'default')
+                cursor: isDragging ? 'grabbing' : (zoom > 1 ? 'grab' : 'default'),
+                touchAction: 'none' // Mencegah aksi sentuhan default dari browser
             }}
+            // Tambahkan event mouse dan touch ke gambar
             onMouseDown={handleMouseDown}
+            onTouchStart={handleTouchStart}
           >
             <Image 
               src={imageUrl} 
