@@ -6,7 +6,7 @@ import { formatNomorLagu, getCategoryColor } from '@/utils/laguMisaHelpers';
 
 const LaguMisaCard = ({ lagu }) => {
   const categoryColorClass = getCategoryColor(lagu.kategori);
-  const formattedNumber = formatNomorLagu(lagu.nomorLagu);
+  const formattedNumber = formatNomorLagu(lagu.nomorLagu, lagu.tipe);
   
   return (
     <Link href={`/lagu-misa/${lagu.id}`} className="block h-full">

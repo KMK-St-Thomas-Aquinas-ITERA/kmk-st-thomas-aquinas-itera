@@ -1,5 +1,12 @@
-export const formatNomorLagu = (nomor) => {
-  return `PS ${nomor}`;
+export const formatNomorLagu = (nomor, tipe = "PS") => {
+  const songType = (tipe || "PS").toUpperCase();
+  
+  if (typeof nomor === 'string' && nomor.startsWith(`${songType}-`)) {
+    const numberPart = nomor.substring(songType.length + 1);
+    return `${songType} ${numberPart}`;
+  }
+  
+  return `${songType} ${nomor}`;
 };
 
 export const getCategoryColor = (kategori) => {
@@ -53,8 +60,8 @@ export const filterLagu = (
     filteredList = filteredList.filter(
       (lagu) =>
         lagu.judul.toLowerCase().includes(searchLower) ||
-        lagu.lirik.toLowerCase().includes(searchLower) ||
-        formatNomorLagu(lagu.nomorLagu).toLowerCase().includes(searchLower) ||
+        (lagu.lirik && lagu.lirik.toLowerCase().includes(searchLower)) ||
+        formatNomorLagu(lagu.nomorLagu, lagu.tipe).toLowerCase().includes(searchLower) ||
         lagu.nomorLagu.includes(searchTerm)
     );
   }

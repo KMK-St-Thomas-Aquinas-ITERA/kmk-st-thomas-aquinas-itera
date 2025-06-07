@@ -1,20 +1,11 @@
-// src\app\lagu-misa\[id]\page.jsx
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Music,
-  BookOpen,
-  Forward,
-  FileText
-} from "lucide-react";
+import { ArrowLeft, Music, BookOpen, Forward, FileText } from "lucide-react";
 import LirikRenderer from "@/components/lirik/LirikRenderer";
 import SheetMusicModal from "@/components/laguMisa/SheetMusicModal";
-
-// Import custom hooks untuk Firebase
 import { useLaguById, useRelatedLagu } from "@/hooks/useLaguMisa";
 import { formatNomorLagu, getCategoryColor } from "@/utils/laguMisaHelpers";
 
@@ -29,7 +20,7 @@ const LaguDetailPage = () => {
   const { lagu, loading: loadingLagu } = useLaguById(params.id);
   const { relatedLagu, loading: loadingRelated } = useRelatedLagu(lagu);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  
+
   useEffect(() => {
     setIsClient(true);
   }, []);
@@ -37,20 +28,21 @@ const LaguDetailPage = () => {
   const handleBack = () => {
     router.back();
   };
-  
+
   const handleCopyLirik = () => {
     if (lagu) {
-      navigator.clipboard.writeText(lagu.lirik)
+      navigator.clipboard
+        .writeText(lagu.lirik)
         .then(() => {
           setCopied(true);
           setTimeout(() => setCopied(false), 2000);
         })
-        .catch(err => console.error("Gagal menyalin lirik: ", err));
+        .catch((err) => console.error("Gagal menyalin lirik: ", err));
     }
   };
-  
+
   const handleFontSizeChange = (increment) => {
-    setFontSize(prevSize => {
+    setFontSize((prevSize) => {
       const newSize = prevSize + increment;
       return Math.min(Math.max(newSize, 14), 24); // Min 14, max 24
     });
@@ -92,9 +84,7 @@ const LaguDetailPage = () => {
     );
   }
 
-  // Format nomor lagu dengan awalan PS
-  const formattedNomorLagu = formatNomorLagu(lagu.nomorLagu);
-
+  const formattedNomorLagu = formatNomorLagu(lagu.nomorLagu, lagu.tipe);
   return (
     <div className="min-h-screen mt-4 bg-yellow-50 pb-20">
       {/* Header dengan warna gradient */}
@@ -142,11 +132,11 @@ const LaguDetailPage = () => {
                 {lagu.kategori}
               </div>
             </div>
-            
+
             <h1 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">
               {lagu.judul}
             </h1>
-            
+
             <div className="border-t border-gray-100 pt-4 mt-6">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <h2 className="flex items-center text-xl font-semibold text-gray-800">
@@ -166,7 +156,7 @@ const LaguDetailPage = () => {
               </div>
             </div>
           </div>
-          
+
           {/* Lirik dengan LirikRenderer */}
           <div className="px-6 md:px-8 py-4" ref={lirikRef}>
             <LirikRenderer lirik={lagu.lirik} initialFontSize={fontSize} />
@@ -180,22 +170,22 @@ const LaguDetailPage = () => {
               <Forward size={20} className="mr-2 text-red-800" />
               Lagu Lainnya dalam Kategori {lagu.kategori}
             </h2>
-            
+
             {relatedLagu.length > 3 && (
-              <button 
+              <button
                 onClick={() => setShowAllRelated(!showAllRelated)}
                 className="text-sm text-red-800 hover:text-red-900 underline"
               >
-                {showAllRelated ? 'Tampilkan Lebih Sedikit' : 'Lihat Semua'}
+                {showAllRelated ? "Tampilkan Lebih Sedikit" : "Lihat Semua"}
               </button>
             )}
           </div>
-          
+
           {loadingRelated ? (
             // Loading state untuk lagu terkait
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               {[...Array(3)].map((_, index) => (
-                <div 
+                <div
                   key={index}
                   className="bg-gray-100 animate-pulse h-32 rounded-lg"
                 ></div>
@@ -218,7 +208,11 @@ const LaguDetailPage = () => {
                       <h3 className="font-medium text-gray-800 mb-1 group-hover:text-red-800 transition-colors">
                         {relatedLagu.judul}
                       </h3>
-                      <div className={`mt-2 px-2 py-0.5 rounded-full text-xs inline-block text-white ${getCategoryColor(relatedLagu.kategori)}`}>
+                      <div
+                        className={`mt-2 px-2 py-0.5 rounded-full text-xs inline-block text-white ${getCategoryColor(
+                          relatedLagu.kategori
+                        )}`}
+                      >
                         {relatedLagu.kategori}
                       </div>
                     </div>
@@ -228,7 +222,7 @@ const LaguDetailPage = () => {
           )}
         </div>
       </div>
-            {/* Render Modal */}
+      {/* Render Modal */}
       {lagu.sheetMusicUrl && (
         <SheetMusicModal
           isOpen={isModalOpen}

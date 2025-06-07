@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import { db } from "@/config/firebase"; // Pastikan path ini benar
+import { db } from "@/config/firebase";
 import {
   collection,
   getDocs,
+  getDoc,
   setDoc,
   updateDoc,
   deleteDoc,
@@ -23,8 +24,9 @@ import {
   Ban,
   AlertTriangle,
   UploadCloud,
-  LinkIcon
+  LinkIcon,
 } from "lucide-react";
+import { formatNomorLagu } from "@/utils/laguMisaHelpers";
 
 // --- Komponen LaguMisaForm ---
 const LaguMisaForm = ({
@@ -35,6 +37,7 @@ const LaguMisaForm = ({
   serverError,
 }) => {
   const [formData, setFormData] = useState({
+    tipe: "PS",
     nomorLagu: "",
     judul: "",
     kategori: "",
@@ -49,6 +52,7 @@ const LaguMisaForm = ({
   useEffect(() => {
     if (currentLagu) {
       setFormData({
+        tipe: currentLagu.tipe || "PS",
         nomorLagu: currentLagu.nomorLagu || "",
         judul: currentLagu.judul || "",
         kategori: currentLagu.kategori || "",
@@ -60,6 +64,7 @@ const LaguMisaForm = ({
       });
     } else {
       setFormData({
+        tipe: "PS",
         nomorLagu: "",
         judul: "",
         kategori: "",
@@ -68,7 +73,7 @@ const LaguMisaForm = ({
         sheetMusicUrl: "",
       });
     }
-    setFormError(""); // Reset error setiap kali form dibuka/data berubah
+    setFormError("");
   }, [currentLagu]);
 
   useEffect(() => {
@@ -144,14 +149,12 @@ const LaguMisaForm = ({
     }
 
     let dataToSubmit = { ...formData };
-    // Lirik disimpan dengan literal \n untuk konsistensi database
     dataToSubmit.lirik = dataToSubmit.lirik.replace(/\n/g, "\\n");
 
     if (!dataToSubmit.lirikPreview && formData.lirik) {
-      dataToSubmit.lirikPreview = generateLirikPreview(formData.lirik); // Gunakan lirik asli (dengan \n) untuk preview
+      dataToSubmit.lirikPreview = generateLirikPreview(formData.lirik);
     }
 
-    // Hapus field lirikPreview jika kosong setelah generate (misal lirik kosong)
     if (dataToSubmit.lirikPreview === "") {
       delete dataToSubmit.lirikPreview;
     }
@@ -183,8 +186,28 @@ const LaguMisaForm = ({
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div>
+          <label
+            htmlFor="tipe"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
+            Tipe Lagu <span className="text-red-500">*</span>
+          </label>
+          <select
+            name="tipe"
+            id="tipe"
+            value={formData.tipe}
+            onChange={handleChange}
+            className="w-full px-4 py-2.5 border border-gray-300 rounded-lg ..."
+            required
+            disabled={isLoading || !!currentLagu} // Nonaktifkan jika edit
+          >
+            <option value="PS">PS (Puji Syukur)</option>
+            <option value="MB">MB (Madah Bakti)</option>
+          </select>
+        </div>
+        <div className="md:col-span-2">
           <label
             htmlFor="nomorLagu"
             className="block text-sm font-medium text-gray-700 mb-1"
@@ -197,7 +220,7 @@ const LaguMisaForm = ({
             id="nomorLagu"
             value={formData.nomorLagu}
             onChange={handleChange}
-            className="w-full px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors"
+            className="w-full px-4 py-2.5 border border-gray-300 rounded-lg ..."
             required
             disabled={isLoading || !!currentLagu}
             placeholder="Masukkan nomor lagu"
@@ -429,48 +452,41 @@ export default function AdminLaguMisaPage() {
 
   const handleSaveLagu = async (laguDataFromForm, firestoreId) => {
     setIsSubmitting(true);
-    setFormServerError(""); // Reset error form sebelum mencoba save
+    setFormServerError("");
     try {
       const nomorLaguStr = String(laguDataFromForm.nomorLagu).trim();
-
-      // Data yang akan disimpan, selalu sertakan id dan nomorLagu
+      const documentId = `${laguDataFromForm.tipe}-${nomorLaguStr}`;
       const dataToFirestore = {
-        id: nomorLaguStr,
+        ...laguDataFromForm,
+        id: documentId,
         nomorLagu: nomorLaguStr,
-        judul: laguDataFromForm.judul,
-        kategori: laguDataFromForm.kategori,
-        lirik: laguDataFromForm.lirik.replace(/\n/g, "\\n"), // Format untuk DB
-        lirikPreview: laguDataFromForm.lirikPreview,
-        sheetMusicUrl: laguDataFromForm.sheetMusicUrl || "", // Pastikan field ini ada
+        tipe: laguDataFromForm.tipe,
         updatedAt: new Date().toISOString(),
       };
+      delete dataToFirestore.lirikPreview;
+      if (!dataToFirestore.lirikPreview && dataToFirestore.lirik) {
+        const lirikAsli = dataToFirestore.lirik.replace(/\\n/g, "\n");
+        dataToFirestore.lirikPreview =
+          lirikAsli.split("\n").slice(0, 2).join("\n") +
+          (lirikAsli.split("\n").length > 2 ? "..." : "");
+      }
 
+      dataToFirestore.lirik = dataToFirestore.lirik.replace(/\n/g, "\\n");
       if (firestoreId) {
-        // Mode UPDATE
         const laguDocRef = doc(db, "lagu-misa", firestoreId);
-        // `nomorLagu` tidak diubah saat edit (karena field di-disable), jadi ID dokumen tetap sama.
         await updateDoc(laguDocRef, dataToFirestore);
         alert("Lagu berhasil diperbarui!");
       } else {
-        // Mode CREATE
-        // Cek duplikasi nomorLagu SEBELUM menyimpan
-        const checkNomorLaguQuery = query(
-          laguMisaCollectionRef,
-          where("nomorLagu", "==", nomorLaguStr)
-        );
-        const querySnapshot = await getDocs(checkNomorLaguQuery);
-        if (!querySnapshot.empty) {
+        const newLaguDocRef = doc(laguMisaCollectionRef, documentId);
+        const docSnap = await getDoc(newLaguDocRef);
+        if (docSnap.exists()) {
           throw new Error(
-            `Nomor lagu ${nomorLaguStr} sudah terdaftar. Silakan gunakan nomor lain.`
+            `Lagu ${dataToFirestore.tipe} ${nomorLaguStr} sudah terdaftar.`
           );
         }
-
-        // ID dokumen di Firestore akan sama dengan nomorLaguStr
-        const newLaguDocRef = doc(laguMisaCollectionRef, nomorLaguStr);
         await setDoc(newLaguDocRef, dataToFirestore);
         alert("Lagu berhasil ditambahkan!");
       }
-
       setShowForm(false);
       setEditingLagu(null);
       fetchLaguMisa(); // Refresh list setelah save
@@ -688,11 +704,11 @@ export default function AdminLaguMisaPage() {
                   ) : (
                     laguMisaList.map((lagu) => (
                       <tr
-                        key={lagu.firestoreId || lagu.nomorLagu}
+                        key={lagu.firestoreId}
                         className="bg-white hover:bg-red-50/30 transition-colors duration-150"
                       >
                         <td className="px-6 py-4 font-semibold text-red-700 whitespace-nowrap">
-                          PS {lagu.nomorLagu}
+                          {formatNomorLagu(lagu.nomorLagu, lagu.tipe)}
                         </td>
                         <td className="px-6 py-4 font-medium text-gray-900">
                           {lagu.judul}
