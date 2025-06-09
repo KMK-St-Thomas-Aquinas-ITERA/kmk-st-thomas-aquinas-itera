@@ -1227,7 +1227,7 @@ export default function AdminDashboardPage() {
                 </p>
               </div>
               <div className="bg-red-100 text-red-800 text-xs font-bold px-2 py-1 rounded-md ml-4 hidden lg:block">
-                ADMIN
+                ADMIN DASHBOARD
               </div>
             </div>
 
