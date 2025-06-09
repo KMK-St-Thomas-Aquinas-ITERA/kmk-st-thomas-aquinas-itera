@@ -3,9 +3,10 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Calendar, MapPin, Users, Eye } from "lucide-react";
+import { Calendar, MapPin, Users, Eye, ImageIcon } from "lucide-react";
 import anime from "animejs/lib/anime.es.js";
 import { galleryData } from "@/lib/galleryData";
+import { useEvents } from "@/hooks/useEvents";
 
 const EventCard = ({ event, index }) => {
   const cardRef = useRef(null);
@@ -30,14 +31,20 @@ const EventCard = ({ event, index }) => {
       style={{ opacity: 0, transform: "translateY(50px)" }}
     >
       <div className="relative h-48 sm:h-56 md:h-64 lg:h-72 overflow-hidden">
-        <Image
-          src={event.image}
-          alt={event.title}
-          fill
-          className="object-cover group-hover:scale-110 transition-transform duration-700"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-
+        {event.imageUrl ? (
+          <Image
+            src={event.imageUrl}
+            alt={event.title}
+            fill
+            className="object-cover group-hover:scale-110 transition-transform duration-700"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          />
+        ) : (
+          // Tampilkan placeholder jika tidak ada gambar
+          <div className="w-full h-full flex items-center justify-center">
+            <ImageIcon className="w-12 h-12 text-gray-300" />
+          </div>
+        )}
         {/* Badge kategori */}
         <div className="absolute top-4 left-4 bg-[#FC696D] text-white px-3 py-1 rounded-full text-sm font-medium">
           {event.category}
@@ -125,36 +132,36 @@ const FilterButton = ({ category, isActive, onClick, count }) => (
 );
 
 export default function EventPage() {
+  const { events: allEvents, loading, error } = useEvents();
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [filteredEvents, setFilteredEvents] = useState(galleryData);
   const heroRef = useRef(null);
   const titleRef = useRef(null);
   const subtitleRef = useRef(null);
 
-  // Get unique categories
   const categories = [
     "all",
-    ...new Set(galleryData.map((item) => item.category)),
+    ...new Set(allEvents.map((item) => item.category)),
   ];
 
-  // Get category counts
   const getCategoryCount = (category) => {
-    if (category === "all") return galleryData.length;
-    return galleryData.filter((item) => item.category === category).length;
+    if (category === "all") return allEvents.length;
+    return allEvents.filter((item) => item.category === category).length;
   };
 
   useEffect(() => {
-    if (selectedCategory === "all") {
-      setFilteredEvents(galleryData);
-    } else {
-      setFilteredEvents(
-        galleryData.filter((item) => item.category === selectedCategory)
-      );
+    if (!loading) {
+      if (selectedCategory === "all") {
+        setFilteredEvents(allEvents);
+      } else {
+        setFilteredEvents(
+          allEvents.filter((item) => item.category === selectedCategory)
+        );
+      }
     }
-  }, [selectedCategory]);
+  }, [selectedCategory, allEvents, loading]);
 
   useEffect(() => {
-    // Hero section animation
     anime({
       targets: heroRef.current,
       opacity: [0, 1],
@@ -162,7 +169,6 @@ export default function EventPage() {
       duration: 1000,
     });
 
-    // Title animation
     anime({
       targets: titleRef.current,
       translateY: [30, 0],
@@ -172,7 +178,6 @@ export default function EventPage() {
       delay: 200,
     });
 
-    // Subtitle animation
     anime({
       targets: subtitleRef.current,
       translateY: [20, 0],
@@ -230,7 +235,8 @@ export default function EventPage() {
               style={{ opacity: 0, transform: "translateY(20px)" }}
             >
               <p className="text-lg sm:text-xl md:text-2xl text-yellow-100 mb-6 sm:mb-8 leading-relaxed px-4">
-                Dokumentasi perjalanan iman dan kebersamaan <br /> KMK St. Thomas Aquinas ITERA
+                Dokumentasi perjalanan iman dan kebersamaan <br /> KMK St.
+                Thomas Aquinas ITERA
               </p>
             </div>
           </div>
@@ -239,54 +245,57 @@ export default function EventPage() {
 
       {/* Main Content */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        {/* Main Gallery Section */}
-        <div>
-          {/* Filter Section */}
-          <div className="mb-6 sm:mb-8">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 sm:mb-6 gap-4 sm:gap-0">
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900">
-                Dokumentasi Kegiatan
-              </h2>
-              <div className="text-gray-600 text-sm sm:text-base">
-                {filteredEvents.length} kegiatan
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2 sm:gap-3 mb-4 sm:mb-6 overflow-x-auto pb-2">
-              {categories.map((category) => (
-                <FilterButton
-                  key={category}
-                  category={category}
-                  isActive={selectedCategory === category}
-                  onClick={setSelectedCategory}
-                  count={getCategoryCount(category)}
-                />
-              ))}
-            </div>
+        <div className="mb-6 sm:mb-8">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+            Dokumentasi Kegiatan
+          </h2>
+          <div className="flex flex-wrap gap-2 sm:gap-3 mb-4 sm:mb-6 overflow-x-auto pb-2">
+            {categories.map((category) => (
+              <FilterButton
+                key={category}
+                category={category}
+                isActive={selectedCategory === category}
+                onClick={setSelectedCategory}
+                count={getCategoryCount(category)}
+              />
+            ))}
           </div>
+        </div>
 
-          {/* Events Grid */}
+        {loading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            {[...Array(6)].map((_, i) => (
+              <div
+                key={i}
+                className="bg-gray-200 h-96 rounded-xl animate-pulse"
+              ></div>
+            ))}
+          </div>
+        ) : error ? (
+          <div className="text-center py-12 text-red-500">
+            Gagal memuat data event. Silakan coba lagi.
+          </div>
+        ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
             {filteredEvents.map((event, index) => (
               <EventCard key={event.id} event={event} index={index} />
             ))}
           </div>
+        )}
 
-          {/* Empty State */}
-          {filteredEvents.length === 0 && (
-            <div className="text-center py-12 bg-white rounded-xl border border-gray-100">
-              <div className="w-20 h-20 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-                <Calendar size={40} className="text-gray-400" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-700 mb-2">
-                Belum Ada Kegiatan
-              </h3>
-              <p className="text-gray-500">
-                Tidak ada kegiatan dalam kategori yang dipilih
-              </p>
+        {!loading && filteredEvents.length === 0 && (
+          <div className="text-center py-12 bg-white rounded-xl border border-gray-100">
+            <div className="w-20 h-20 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
+              <Calendar size={40} className="text-gray-400" />
             </div>
-          )}
-        </div>
+            <h3 className="text-xl font-semibold text-gray-700 mb-2">
+              Belum Ada Kegiatan
+            </h3>
+            <p className="text-gray-500">
+              Tidak ada kegiatan dalam kategori yang dipilih.
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

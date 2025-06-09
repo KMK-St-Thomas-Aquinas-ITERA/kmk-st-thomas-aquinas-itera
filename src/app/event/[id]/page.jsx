@@ -12,9 +12,10 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  FolderArchive,
 } from "lucide-react";
 import anime from "animejs/lib/anime.es.js";
-import { galleryData } from "@/lib/galleryData";
+import { useEventById, useEvents } from "@/hooks/useEvents";
 
 const ImageModal = ({
   isOpen,
@@ -173,30 +174,18 @@ const GalleryImage = ({ src, alt, index, onClick }) => {
 
 export default function EventDetailPage() {
   const params = useParams();
-  const router = useRouter();
-  const [event, setEvent] = useState(null);
+  const { event, loading } = useEventById(params.id);
+  const { events: allEvents } = useEvents();
   const [modalOpen, setModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [allImages, setAllImages] = useState([]);
-
   const headerRef = useRef(null);
   const contentRef = useRef(null);
 
-  useEffect(() => {
-    const foundEvent = galleryData.find(
-      (item) => item.id === parseInt(params.id)
-    );
-    if (foundEvent) {
-      setEvent(foundEvent);
-      // Generate multiple images for demo (in real app, this would come from your data)
-      const images = [
-        foundEvent.image,
-        // Add more images here - for demo purposes, using the same image
-        ...Array(5).fill(foundEvent.image),
-      ];
-      setAllImages(images);
-    }
-  }, [params.id]);
+  const relatedEvents = allEvents
+    .filter(
+      (item) => item.category === event?.category && item.id !== event?.id
+    )
+    .slice(0, 3);
 
   useEffect(() => {
     if (event) {
@@ -219,57 +208,61 @@ export default function EventDetailPage() {
     }
   }, [event]);
 
-  const openModal = (index) => {
-    setCurrentImageIndex(index);
-    setModalOpen(true);
-  };
-
-  if (!event) {
+  if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-yellow-50">
         <div className="text-center">
           <div className="w-16 h-16 mx-auto mb-4 relative">
             <div className="absolute inset-0 rounded-full border-4 border-t-[#FC696D] border-r-yellow-500 border-b-[#FC696D] border-l-yellow-500 animate-spin"></div>
           </div>
-          <p className="text-gray-700 font-medium">Memuat galeri...</p>
+          <p className="text-gray-700 font-medium">Memuat detail event...</p>
         </div>
       </div>
     );
   }
 
+  if (!event) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-yellow-50 p-4 text-center">
+        <h1 className="text-2xl font-bold text-gray-800 mb-4">
+          Event Tidak Ditemukan
+        </h1>
+        <p className="text-gray-600 mb-6">
+          Maaf, event yang Anda cari tidak tersedia.
+        </p>
+        <Link
+          href="/event"
+          className="px-4 py-2 bg-red-700 text-white rounded-lg hover:bg-red-800 transition-colors"
+        >
+          Kembali ke Halaman Event
+        </Link>
+      </div>
+    );
+  }
+
+  const galleryImages =
+    event.galleryImageUrls && event.galleryImageUrls.length > 0
+      ? event.galleryImageUrls
+      : [event.imageUrl];
+
+  const openModal = (index) => {
+    setCurrentImageIndex(index);
+    setModalOpen(true);
+  };
+
   return (
     <div className="min-h-screen bg-yellow-50">
-      {/* Header Section */}
       <div
         ref={headerRef}
         className="relative bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white py-12 sm:py-16 md:py-20 overflow-hidden"
         style={{ opacity: 0, transform: "translateY(-30px)" }}
       >
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern
-                id="detailGrid"
-                width="60"
-                height="60"
-                patternUnits="userSpaceOnUse"
-              >
-                <circle cx="30" cy="30" r="3" fill="white" />
-                <circle cx="10" cy="10" r="1" fill="white" />
-                <circle cx="50" cy="50" r="1" fill="white" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#detailGrid)" />
-          </svg>
-        </div>
-
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-col lg:flex-row items-start gap-6 sm:gap-8">
             <div className="w-full lg:w-1/3">
               <div className="relative h-48 sm:h-64 md:h-80 rounded-xl overflow-hidden shadow-2xl mx-auto max-w-sm lg:max-w-none">
                 <Image
-                  src={event.image}
+                  src={event.imageUrl}
                   alt={event.title}
                   fill
                   className="object-cover"
@@ -279,71 +272,43 @@ export default function EventDetailPage() {
                 </div>
               </div>
             </div>
-
             <div className="w-full lg:w-2/3">
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4">
                 {event.title}
               </h1>
               <div className="h-1 w-16 sm:w-24 bg-yellow-300 mb-4 sm:mb-6"></div>
-
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-4 sm:mb-6">
                 <div className="flex items-center gap-3 text-yellow-100">
                   <Calendar size={18} className="sm:w-5 sm:h-5 flex-shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-xs sm:text-sm opacity-80">Tanggal</p>
-                    <p className="font-semibold text-sm sm:text-base truncate">
-                      {event.date}
-                    </p>
-                  </div>
+                  <p>{event.date}</p>
                 </div>
                 <div className="flex items-center gap-3 text-yellow-100">
                   <MapPin size={18} className="sm:w-5 sm:h-5 flex-shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-xs sm:text-sm opacity-80">Lokasi</p>
-                    <p className="font-semibold text-sm sm:text-base truncate">
-                      ITERA Campus
-                    </p>
-                  </div>
+                  <p>{event.location}</p>
                 </div>
                 <div className="flex items-center gap-3 text-yellow-100">
                   <Users size={18} className="sm:w-5 sm:h-5 flex-shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-xs sm:text-sm opacity-80">Peserta</p>
-                    <p className="font-semibold text-sm sm:text-base">
-                      50+ Anggota
-                    </p>
-                  </div>
+                  <p>{event.participants}+ Peserta</p>
                 </div>
               </div>
-
               <p className="text-base sm:text-lg text-yellow-100 leading-relaxed max-w-2xl">
-                Dokumentasi lengkap dari kegiatan {event.title} yang menunjukkan
-                semangat kebersamaan dan dedikasi anggota KMK St. Thomas Aquinas
-                ITERA dalam membangun komunitas yang solid.
+                {event.description}
               </p>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Content Section */}
       <div
         ref={contentRef}
         className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"
         style={{ opacity: 0, transform: "translateY(50px)" }}
       >
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 sm:mb-8 gap-4 sm:gap-0">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
-            Galeri Foto
-          </h2>
-          <div className="text-gray-600 text-sm sm:text-base">
-            {allImages.length} foto tersedia
-          </div>
-        </div>
-
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4 mb-8 sm:mb-12">
-          {allImages.map((image, index) => (
+        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 sm:mb-8">
+          Galeri Foto
+        </h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4 ...">
+          {galleryImages.map((image, index) => (
             <GalleryImage
               key={index}
               src={image}
@@ -354,19 +319,27 @@ export default function EventDetailPage() {
           ))}
         </div>
 
-        {/* Related Events */}
-        <div className="border-t border-gray-200 pt-6 sm:pt-8">
-          <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-6">
-            Kegiatan Serupa
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {galleryData
-              .filter(
-                (item) =>
-                  item.category === event.category && item.id !== event.id
-              )
-              .slice(0, 3)
-              .map((relatedEvent) => (
+         {event.gdriveUrl && (
+          <div className="text-center mt-8 pt-8 border-t border-gray-200">
+            <a
+              href={event.gdriveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 px-6 py-3 bg-white text-[#4285F4] rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-1 border border-gray-200"
+            >
+              <Image src="/gdrive-logo.png" width={24} height={24} alt="Google Drive Logo"/>
+              <span>Lihat Dokumentasi Lengkap di Google Drive</span>
+            </a>
+          </div>
+        )}
+
+        {relatedEvents.length > 0 && (
+          <div className="border-t border-gray-200 pt-6 sm:pt-8">
+            <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-6">
+              Kegiatan Terkait
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+              {relatedEvents.map((relatedEvent) => (
                 <Link
                   key={relatedEvent.id}
                   href={`/event/${relatedEvent.id}`}
@@ -374,7 +347,7 @@ export default function EventDetailPage() {
                 >
                   <div className="relative h-36 sm:h-48">
                     <Image
-                      src={relatedEvent.image}
+                      src={relatedEvent.imageUrl}
                       alt={relatedEvent.title}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
@@ -389,20 +362,20 @@ export default function EventDetailPage() {
                         size={12}
                         className="sm:w-3.5 sm:h-3.5 flex-shrink-0"
                       />
-                      <span className="truncate">{relatedEvent.date}</span>
+                      <span>{relatedEvent.date}</span>
                     </div>
                   </div>
                 </Link>
               ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
-      {/* Image Modal */}
       <ImageModal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
-        images={allImages}
+        images={galleryImages}
         currentIndex={currentImageIndex}
         setCurrentIndex={setCurrentImageIndex}
       />
