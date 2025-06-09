@@ -1,10 +1,7 @@
-// src/hooks/useEvents.js
-
 import { useState, useEffect, useCallback } from "react";
 import { collection, getDocs, doc, getDoc, query, orderBy } from "firebase/firestore";
 import { db } from "@/config/firebase";
 
-// Hook untuk mengambil SEMUA event
 export const useEvents = () => {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -15,11 +12,10 @@ export const useEvents = () => {
     setError(null);
     try {
       const eventsCollection = collection(db, "events");
-      // Mengurutkan event berdasarkan tanggal pembuatan (terbaru dulu)
       const q = query(eventsCollection, orderBy("createdAt", "desc"));
       const eventsSnapshot = await getDocs(q);
       const eventsList = eventsSnapshot.docs.map(doc => ({
-        id: doc.id, // Menyimpan ID unik dari Firestore
+        id: doc.id,
         ...doc.data()
       }));
       setEvents(eventsList);
@@ -35,11 +31,9 @@ export const useEvents = () => {
     fetchEvents();
   }, [fetchEvents]);
 
-  // Kembalikan juga fungsi `refetch` jika ingin memuat ulang data dari luar
   return { events, loading, error, refetch: fetchEvents };
 };
 
-// Hook untuk mengambil SATU event berdasarkan ID-nya
 export const useEventById = (id) => {
   const [event, setEvent] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -59,7 +53,7 @@ export const useEventById = (id) => {
         if (docSnap.exists()) {
           setEvent({ id: docSnap.id, ...docSnap.data() });
         } else {
-          setEvent(null); // Event tidak ditemukan
+          setEvent(null);
           console.log("No such document!");
         }
       } catch (err) {

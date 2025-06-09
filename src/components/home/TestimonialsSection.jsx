@@ -3,9 +3,23 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 import TestimonialCard from "./TestimonialCard";
-import { testimonialData } from "@/lib/testimonialData";
+import { useTestimonials } from "@/hooks/useTestimonials";
 
 export default function TestimonialSection() {
+  const { testimonials, loading } = useTestimonials();
+
+  if (loading) {
+    return (
+      <section className="py-12 sm:py-16 md:py-20 bg-yellow-50">
+        <div className="container mx-auto px-4">
+          <div className="h-96 flex items-center justify-center text-gray-500">
+            Memuat testimoni...
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="py-12 sm:py-16 md:py-20 bg-yellow-50">
       <div className="container mx-auto px-4 sm:px-6 md:px-10">
@@ -25,7 +39,7 @@ export default function TestimonialSection() {
             spaceBetween={20}
             centeredSlides={false}
             autoplay={{
-              delay: 5000,
+              delay: 2000,
               disableOnInteraction: false,
             }}
             pagination={{
@@ -52,9 +66,11 @@ export default function TestimonialSection() {
             modules={[Autoplay, Pagination]}
             className="testimonialSwiper px-1 sm:px-0"
           >
-            {testimonialData.map((testimonial) => (
+            {testimonials.map((testimonial) => (
               <SwiperSlide key={testimonial.id}>
-                <TestimonialCard testimonial={testimonial} />
+                <TestimonialCard
+                  testimonial={{ ...testimonial, image: testimonial.imageUrl }}
+                />
               </SwiperSlide>
             ))}
           </Swiper>
