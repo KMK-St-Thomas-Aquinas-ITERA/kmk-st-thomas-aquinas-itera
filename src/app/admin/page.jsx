@@ -688,7 +688,7 @@ const LaguMisaManagement = () => {
 
   const handleSave = async (data, id) => {
     setIsLoading(true);
-    const docId = id || `${data.tipe}_${data.nomorLagu}`;
+    const docId = id || `${data.tipe}-${data.nomorLagu}`;
     const docRef = doc(db, "lagu-misa", docId);
 
     const lirikAsli = data.lirik;
