@@ -58,13 +58,11 @@ export default function RootLayout({ children }) {
       >
         <AuthProvider>
           <AppProvider>
-            <AppShell>
-              {children}
-              <SpeedInsights />
-            </AppShell>
-            <Analytics />
+            <AppShell>{children}</AppShell>
           </AppProvider>
         </AuthProvider>
+        <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   );
