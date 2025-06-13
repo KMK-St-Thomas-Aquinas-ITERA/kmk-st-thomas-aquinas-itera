@@ -48,26 +48,6 @@ const EventCard = ({ event }) => {
           </svg>
           <span className="text-xs">{event.location}</span>
         </div>
-        <Link
-          href={event.detailLink}
-          className="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 bg-[#795900] text-[#FFDF9E] rounded-lg text-xs sm:text-sm font-medium transition-colors hover:bg-[#57503e]"
-        >
-          Detail Acara
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-3 w-3 sm:h-4 sm:w-4 ml-1 sm:ml-2"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M14 5l7 7m0 0l-7 7m7-7H3"
-            />
-          </svg>
-        </Link>
       </div>
     </div>
   );
@@ -76,8 +56,6 @@ const EventCard = ({ event }) => {
 const UpcomingEvents = ({
   title = "Acara Mendatang",
   description = "Jangan lewatkan kegiatan-kegiatan menarik dari KMK St. Thomas Aquinas ITERA.",
-  viewAllText = "Semua Acara",
-  viewAllLink = "/event",
   events = [
     {
       id: 1,
@@ -121,26 +99,6 @@ const UpcomingEvents = ({
               {description}
             </p>
           </div>
-          <Link
-            href={viewAllLink}
-            className="mt-4 md:mt-0 inline-flex items-center px-4 py-2 sm:px-6 sm:py-3 bg-[#261A00] text-white rounded-lg text-xs sm:text-sm font-medium transition-colors hover:bg-[#3d2a00]"
-          >
-            {viewAllText}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-3 w-3 sm:h-4 sm:w-4 ml-1 sm:ml-2"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
-            </svg>
-          </Link>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
