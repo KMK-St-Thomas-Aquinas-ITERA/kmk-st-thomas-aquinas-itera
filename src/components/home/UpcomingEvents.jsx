@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { db } from "@/config/firebase";
 import { collection, getDocs, query, orderBy, limit } from "firebase/firestore";
+import { CalendarX } from 'lucide-react';
 
 const EventCard = ({ event }) => {
   return (
@@ -126,8 +127,16 @@ export default function UpcomingEvents({
             ))}
           </div>
         ) : (
-          <div className="text-center py-10 bg-white rounded-xl shadow-sm">
-            <p className="text-gray-600">Belum ada acara mendatang.</p>
+          <div className="text-center py-16 bg-white rounded-xl shadow-sm border border-gray-100">
+            <div className="flex justify-center mb-4">
+              <CalendarX className="w-12 h-12 text-gray-300" />
+            </div>
+            <p className="text-gray-600 font-medium">
+              Tidak ada acara yang dijadwalkan dalam waktu dekat.
+            </p>
+            <p className="text-sm text-gray-400 mt-1">
+              Silakan periksa kembali nanti.
+            </p>
           </div>
         )}
       </div>
