@@ -98,13 +98,13 @@ export default function UpcomingEvents({
   return (
     <section className="py-10 sm:py-16 bg-yellow-50">
       <div className="container mx-auto px-4 sm:px-6 md:px-10">
-        <div className="flex flex-col md:flex-row items-center justify-between mb-8 sm:mb-12">
-          <div>
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-[#261A00] mb-3 sm:mb-4 text-center md:text-left">
+        <div className="flex flex-col items-center justify-center mb-8 sm:mb-12">
+          <div className="text-center">
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-[#261A00] mb-3 sm:mb-4">
               {title}
             </h2>
-            <div className="h-1 w-16 sm:w-24 bg-[#FC696D] mb-3 sm:mb-4 mx-auto md:mx-0"></div>
-            <p className="text-sm sm:text-base md:text-lg text-gray-700 max-w-xl text-center md:text-left">
+            <div className="h-1 w-16 sm:w-24 bg-[#FC696D] mb-3 sm:mb-4 mx-auto"></div>
+            <p className="text-sm sm:text-base md:text-lg text-gray-700 max-w-xl">
               {description}
             </p>
           </div>
