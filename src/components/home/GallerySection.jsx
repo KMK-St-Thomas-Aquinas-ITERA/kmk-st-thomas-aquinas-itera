@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import GalleryItem from "./GalleryItem";
-import { galleryData } from "@/lib/galleryData";
 import { useEvents } from "@/hooks/useEvents";
 
 const SkeletonLoader = () => (

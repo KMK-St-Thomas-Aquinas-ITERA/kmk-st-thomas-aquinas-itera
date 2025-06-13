@@ -1,4 +1,3 @@
-// components/home/GalleryItem.jsx
 import Image from "next/image";
 import Link from "next/link";
 
@@ -8,7 +7,6 @@ export default function GalleryItem({ item }) {
   return (
     <Link href={`/event/${id}`} className="block">
       <div className="relative overflow-hidden group rounded-lg aspect-square hover:scale-[1.03] transition-transform duration-300">
-        {/* Overlay pada hover */}
         <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex flex-col items-center justify-center p-2 sm:p-3">
           <span className="text-xs sm:text-sm text-white font-medium text-center line-clamp-2 mb-1">
             {title}
@@ -25,7 +23,6 @@ export default function GalleryItem({ item }) {
           )}
         </div>
 
-        {/* Image */}
         {image ? (
           <Image
             src={image}

@@ -4,7 +4,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Music, BookOpen, Forward, FileText } from "lucide-react";
-import LirikRenderer from "@/components/lirik/LirikRenderer";
+import LirikRenderer from "@/components/laguMisa/LirikRenderer";
 import SheetMusicModal from "@/components/laguMisa/SheetMusicModal";
 import { useLaguById, useRelatedLagu } from "@/hooks/useLaguMisa";
 import { formatNomorLagu, getCategoryColor } from "@/utils/laguMisaHelpers";

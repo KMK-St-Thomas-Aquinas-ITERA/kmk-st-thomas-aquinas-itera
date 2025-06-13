@@ -10,7 +10,7 @@ import { useSearchLagu, useCategories } from "@/hooks/useLaguMisa";
 import { formatNomorLagu, getCategoryColor } from "@/utils/laguMisaHelpers";
 
 const LaguMisaCard = dynamic(
-  () => import("@/components/laguMisaCard/LaguMisaCard"),
+  () => import("@/components/laguMisa/LaguMisaCard"),
   {
     ssr: false,
     loading: () => (

@@ -17,12 +17,10 @@ export default function AppShell({ children }) {
   return (
     <div className="flex flex-col justify-between min-h-screen">
       {showNavAndFooter && <Navbar />}
-      
       <main className={mainContentClass}>
         {children}
         <ButtonBringToTop />
       </main>
-
       {showNavAndFooter && <Footer />}
     </div>
   );

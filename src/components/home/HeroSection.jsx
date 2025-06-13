@@ -15,7 +15,6 @@ const HeroSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const swiperRef = useRef(null);
   const slideRefs = useRef([]);
-  const titleRefs = useRef([]);
   const subtitleRefs = useRef([]);
   const descriptionRefs = useRef([]);
   const dividerRefs = useRef([]);
@@ -23,77 +22,88 @@ const HeroSection = () => {
   const navPrevRef = useRef(null);
   const navNextRef = useRef(null);
 
-  // Data statis didefinisikan sebagai konstanta di luar komponen atau di-memoize jika di dalam komponen
-  const heroSlides = useMemo(() => [
-    {
-      image: "/bg-02.webp",
-      title: "KMK St. Thomas Aquinas",
-      subtitle: "Unit Kegiatan Mahasiswa Katolik Institut Teknologi Sumatera",
-      description:
-        "Bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan.",
-    },
-    {
-      image: "/bg-01.webp",
-      title: "Kegiatan Kami",
-      subtitle: "Mengembangkan Iman & Persaudaraan",
-      description:
-        "Berbagai kegiatan rohani, sosial, dan pengembangan diri yang memperkuat iman dan persaudaraan.",
-    },
-    {
-      image: "/bg-03.webp",
-      title: "Pelayanan Rohani",
-      subtitle: "Berbagi Kasih & Kebaikan",
-      description:
-        "Menghidupkan nilai Katolik melalui pelayanan kepada sesama dan komunitas kampus.",
-    },
-    {
-      image: "/bg-04.webp",
-      title: "Komunitas Mahasiswa",
-      subtitle: "Persaudaraan dalam Keberagaman",
-      description:
-        "Membangun relasi dan persahabatan yang menghormati perbedaan di lingkungan kampus.",
-    },
-    {
-      image: "/bg-05.webp",
-      title: "Pengembangan Talenta",
-      subtitle: "Talenta untuk Kemuliaan Tuhan",
-      description:
-        "Mengembangkan potensi dan bakat mahasiswa untuk melayani dan berbagi dengan sesama.",
-    },
-  ], []);
+  const heroSlides = useMemo(
+    () => [
+      {
+        image: "/bg-02.webp",
+        title: "KMK St. Thomas Aquinas",
+        subtitle: "Unit Kegiatan Mahasiswa Katolik Institut Teknologi Sumatera",
+        description:
+          "Bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan.",
+      },
+      {
+        image: "/bg-01.webp",
+        title: "Kegiatan Kami",
+        subtitle: "Mengembangkan Iman & Persaudaraan",
+        description:
+          "Berbagai kegiatan rohani, sosial, dan pengembangan diri yang memperkuat iman dan persaudaraan.",
+      },
+      {
+        image: "/bg-03.webp",
+        title: "Pelayanan Rohani",
+        subtitle: "Berbagi Kasih & Kebaikan",
+        description:
+          "Menghidupkan nilai Katolik melalui pelayanan kepada sesama dan komunitas kampus.",
+      },
+      {
+        image: "/bg-04.webp",
+        title: "Komunitas Mahasiswa",
+        subtitle: "Persaudaraan dalam Keberagaman",
+        description:
+          "Membangun relasi dan persahabatan yang menghormati perbedaan di lingkungan kampus.",
+      },
+      {
+        image: "/bg-05.webp",
+        title: "Pengembangan Talenta",
+        subtitle: "Talenta untuk Kemuliaan Tuhan",
+        description:
+          "Mengembangkan potensi dan bakat mahasiswa untuk melayani dan berbagi dengan sesama.",
+      },
+    ],
+    []
+  );
 
-  const splitSubtitle = useMemo(() => (subtitle) => {
-    const splitIndex = subtitle.indexOf("Institut");
-    if (splitIndex !== -1) {
-      const firstLine = subtitle.substring(0, splitIndex).trim();
-      const secondLine = subtitle.substring(splitIndex).trim();
-      return (
-        <>
-          <span>{firstLine}</span>
-          <br />
-          <span>{secondLine}</span>
-        </>
-      );
-    }
-    return subtitle;
-  }, []);
+  const splitSubtitle = useMemo(
+    () => (subtitle) => {
+      const splitIndex = subtitle.indexOf("Institut");
+      if (splitIndex !== -1) {
+        const firstLine = subtitle.substring(0, splitIndex).trim();
+        const secondLine = subtitle.substring(splitIndex).trim();
+        return (
+          <>
+            <span>{firstLine}</span>
+            <br />
+            <span>{secondLine}</span>
+          </>
+        );
+      }
+      return subtitle;
+    },
+    []
+  );
 
   // Komponen AnimatedText yang menggunakan anime.js
-  const AnimatedText = ({ text, delay = 0, className = "", charClassName = "", index }) => {
+  const AnimatedText = ({
+    text,
+    delay = 0,
+    className = "",
+    charClassName = "",
+    index,
+  }) => {
     const containerRef = useRef(null);
-    
+
     useEffect(() => {
       if (activeIndex === index && containerRef.current) {
-        const chars = containerRef.current.querySelectorAll('.char');
-        
+        const chars = containerRef.current.querySelectorAll(".char");
+
         anime.remove(chars);
         anime({
           targets: chars,
           opacity: [0, 1],
           translateY: [30, 0],
-          easing: 'cubicBezier(0.2, 0.65, 0.3, 0.9)',
+          easing: "cubicBezier(0.2, 0.65, 0.3, 0.9)",
           duration: 300,
-          delay: anime.stagger(25, {start: delay * 1000})
+          delay: anime.stagger(25, { start: delay * 1000 }),
         });
       }
     }, [activeIndex, index, delay, text]);
@@ -106,7 +116,7 @@ const HeroSection = () => {
             className={`inline-block char ${charClassName} ${
               char === " " ? "mr-1.5" : ""
             }`}
-            style={{ opacity: 0, transform: 'translateY(30px)' }}
+            style={{ opacity: 0, transform: "translateY(30px)" }}
           >
             {char}
           </span>
@@ -115,39 +125,45 @@ const HeroSection = () => {
     );
   };
 
-  const navigationHandlers = useMemo(() => ({
-    goToNextSlide: () => {
-      if (swiperRef.current?.swiper) {
-        swiperRef.current.swiper.slideNext();
-      }
-    },
-    goToPrevSlide: () => {
-      if (swiperRef.current?.swiper) {
-        swiperRef.current.swiper.slidePrev();
-      }
-    },
-    goToSlide: (index) => {
-      if (swiperRef.current?.swiper) {
-        swiperRef.current.swiper.slideTo(index + 1);
-      }
-    }
-  }), []);
+  const navigationHandlers = useMemo(
+    () => ({
+      goToNextSlide: () => {
+        if (swiperRef.current?.swiper) {
+          swiperRef.current.swiper.slideNext();
+        }
+      },
+      goToPrevSlide: () => {
+        if (swiperRef.current?.swiper) {
+          swiperRef.current.swiper.slidePrev();
+        }
+      },
+      goToSlide: (index) => {
+        if (swiperRef.current?.swiper) {
+          swiperRef.current.swiper.slideTo(index + 1);
+        }
+      },
+    }),
+    []
+  );
 
   // Memoize pagination bullets untuk performa
-  const paginationBullets = useMemo(() => (
-    <div className="flex items-center space-x-2">
-      {heroSlides.map((_, index) => (
-        <button
-          key={index}
-          onClick={() => navigationHandlers.goToSlide(index)}
-          className={`w-2 h-2 rounded-full transition-all ${
-            activeIndex === index ? "bg-white w-4" : "bg-white/50"
-          }`}
-          aria-label={`Go to slide ${index + 1}`}
-        />
-      ))}
-    </div>
-  ), [heroSlides, activeIndex, navigationHandlers]);
+  const paginationBullets = useMemo(
+    () => (
+      <div className="flex items-center space-x-2">
+        {heroSlides.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => navigationHandlers.goToSlide(index)}
+            className={`w-2 h-2 rounded-full transition-all ${
+              activeIndex === index ? "bg-white w-4" : "bg-white/50"
+            }`}
+            aria-label={`Go to slide ${index + 1}`}
+          />
+        ))}
+      </div>
+    ),
+    [heroSlides, activeIndex, navigationHandlers]
+  );
 
   // Efek animasi untuk navigasi
   useEffect(() => {
@@ -155,10 +171,10 @@ const HeroSection = () => {
       anime({
         targets: [navPrevRef.current, navNextRef.current],
         opacity: [0, 1],
-        translateX: (el, i) => [(i === 0 ? -20 : 20), 0],
-        easing: 'easeOutExpo',
+        translateX: (el, i) => [i === 0 ? -20 : 20, 0],
+        easing: "easeOutExpo",
         duration: 700,
-        delay: 1600
+        delay: 1600,
       });
     }
   }, []);
@@ -168,32 +184,33 @@ const HeroSection = () => {
     if (slideRefs.current[activeIndex]) {
       // Animasi gambar background
       anime({
-        targets: slideRefs.current[activeIndex].querySelector('.bg-image'),
+        targets: slideRefs.current[activeIndex].querySelector(".bg-image"),
         scale: [1.1, 1],
         opacity: [0.8, 1],
-        easing: 'easeOutExpo',
-        duration: 5000
+        easing: "easeOutExpo",
+        duration: 5000,
       });
 
       // Animasi divider
       anime({
         targets: dividerRefs.current[activeIndex],
-        width: [0, '4rem'],
+        width: [0, "4rem"],
         opacity: [0, 1],
-        easing: 'easeOutExpo',
+        easing: "easeOutExpo",
         duration: 800,
-        delay: 800
+        delay: 800,
       });
 
       // Animasi divider shine effect
-      const dividerShine = dividerRefs.current[activeIndex]?.querySelector('.divider-shine');
+      const dividerShine =
+        dividerRefs.current[activeIndex]?.querySelector(".divider-shine");
       if (dividerShine) {
         anime({
           targets: dividerShine,
-          translateX: ['0%', '100%', '0%'],
-          easing: 'easeInOutSine',
+          translateX: ["0%", "100%", "0%"],
+          easing: "easeInOutSine",
           duration: 3000,
-          loop: true
+          loop: true,
         });
       }
 
@@ -202,9 +219,9 @@ const HeroSection = () => {
         targets: subtitleRefs.current[activeIndex],
         translateY: [30, 0],
         opacity: [0, 1],
-        easing: 'easeOutExpo',
+        easing: "easeOutExpo",
         duration: 800,
-        delay: 1000
+        delay: 1000,
       });
 
       // Animasi deskripsi
@@ -212,19 +229,19 @@ const HeroSection = () => {
         targets: descriptionRefs.current[activeIndex],
         translateX: [-50, 0],
         opacity: [0, 1],
-        easing: 'easeOutExpo',
+        easing: "easeOutExpo",
         duration: 800,
-        delay: 1200
+        delay: 1200,
       });
 
       // Animasi tombol
       anime({
-        targets: buttonRefs.current[activeIndex]?.querySelectorAll('.button'),
+        targets: buttonRefs.current[activeIndex]?.querySelectorAll(".button"),
         opacity: [0, 1],
         translateY: [20, 0],
-        easing: 'easeOutExpo',
+        easing: "easeOutExpo",
         duration: 800,
-        delay: anime.stagger(100, {start: 1400})
+        delay: anime.stagger(100, { start: 1400 }),
       });
     }
   }, [activeIndex]);
@@ -306,14 +323,14 @@ const HeroSection = () => {
         loop={true}
         lazy={{
           loadPrevNext: true,
-          loadPrevNextAmount: 2
+          loadPrevNextAmount: 2,
         }}
       >
         {heroSlides.map((slide, index) => (
           <SwiperSlide key={index} className="relative">
-            <div 
+            <div
               className="absolute inset-0 z-0 overflow-hidden"
-              ref={el => slideRefs.current[index] = el}
+              ref={(el) => (slideRefs.current[index] = el)}
             >
               <div className="w-full h-full">
                 <div className="relative" />
@@ -324,7 +341,7 @@ const HeroSection = () => {
                   priority={index === 0}
                   sizes="100vw"
                   style={{
-                    objectFit: "cover"
+                    objectFit: "cover",
                   }}
                   className="z-0 bg-image"
                 />
@@ -349,22 +366,20 @@ const HeroSection = () => {
                     </h1>
                   </div>
 
-                  <div 
-                    ref={el => dividerRefs.current[index] = el}
+                  <div
+                    ref={(el) => (dividerRefs.current[index] = el)}
                     className="h-0.5 sm:h-1.5 bg-[#FC696D] mb-1.5 sm:mb-6 shadow-lg overflow-hidden"
                     style={{ width: 0, opacity: 0 }}
                   >
-                    <div 
-                      className="h-full w-1/3 bg-white/50 blur-sm divider-shine"
-                    />
+                    <div className="h-full w-1/3 bg-white/50 blur-sm divider-shine" />
                   </div>
 
                   {/* Animasi Text untuk subtitle dengan efek reveal */}
                   <div className="overflow-hidden mb-1 sm:mb-6">
                     <p
-                      ref={el => subtitleRefs.current[index] = el}
+                      ref={(el) => (subtitleRefs.current[index] = el)}
                       className="text-xs sm:text-lg md:text-xl lg:text-2xl font-light drop-shadow"
-                      style={{ opacity: 0, transform: 'translateY(30px)' }}
+                      style={{ opacity: 0, transform: "translateY(30px)" }}
                     >
                       {splitSubtitle(slide.subtitle)}
                     </p>
@@ -373,48 +388,46 @@ const HeroSection = () => {
                   {/* Animasi untuk deskripsi dengan efek teks muncul dari kiri */}
                   <div className="overflow-hidden mb-2 sm:mb-8">
                     <p
-                      ref={el => descriptionRefs.current[index] = el}
+                      ref={(el) => (descriptionRefs.current[index] = el)}
                       className="text-[10px] sm:text-sm md:text-base lg:text-lg max-w-lg opacity-90 drop-shadow relative pl-3 border-l-2 border-[#FC696D]/70"
-                      style={{ opacity: 0, transform: 'translateX(-50px)' }}
+                      style={{ opacity: 0, transform: "translateX(-50px)" }}
                     >
                       {slide.description}
                     </p>
                   </div>
 
                   <div
-                    ref={el => buttonRefs.current[index] = el}
+                    ref={(el) => (buttonRefs.current[index] = el)}
                     className="flex flex-wrap gap-2 sm:gap-4"
                   >
                     <Link
                       href="/profil"
                       className="button group relative overflow-hidden px-3 py-1.5 sm:px-6 sm:py-3 bg-[#FC696D] text-white rounded-lg text-[10px] sm:text-sm font-medium transition-all duration-300 hover:shadow-xl flex items-center"
-                      style={{ opacity: 0, transform: 'translateY(20px)' }}
+                      style={{ opacity: 0, transform: "translateY(20px)" }}
                       onMouseEnter={(e) => {
-                        const arrow = e.currentTarget.querySelector('.arrow');
+                        const arrow = e.currentTarget.querySelector(".arrow");
                         anime({
                           targets: arrow,
                           translateX: [3, 8, 3],
-                          easing: 'easeInOutSine',
+                          easing: "easeInOutSine",
                           duration: 600,
-                          loop: true
+                          loop: true,
                         });
                       }}
                       onMouseLeave={(e) => {
-                        const arrow = e.currentTarget.querySelector('.arrow');
+                        const arrow = e.currentTarget.querySelector(".arrow");
                         anime.remove(arrow);
                         anime({
                           targets: arrow,
                           translateX: 3,
-                          duration: 300
+                          duration: 300,
                         });
                       }}
                     >
-                      <span className="relative z-10">
-                        Tentang Kami
-                      </span>
+                      <span className="relative z-10">Tentang Kami</span>
                       <span
                         className="relative z-10 ml-1 sm:ml-2 arrow"
-                        style={{ transform: 'translateX(3px)' }}
+                        style={{ transform: "translateX(3px)" }}
                       >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -436,30 +449,32 @@ const HeroSection = () => {
                     <Link
                       href="/event"
                       className="button relative overflow-hidden px-3 py-1.5 sm:px-6 sm:py-3 bg-white text-[#261A00] rounded-lg text-[10px] sm:text-sm font-medium transition-all duration-300 hover:shadow-xl group"
-                      style={{ opacity: 0, transform: 'translateY(20px)' }}
+                      style={{ opacity: 0, transform: "translateY(20px)" }}
                       onMouseEnter={(e) => {
-                        const gradient = e.currentTarget.querySelector('.gradient');
+                        const gradient =
+                          e.currentTarget.querySelector(".gradient");
                         anime({
                           targets: gradient,
-                          width: ['0%', '100%'],
-                          easing: 'easeOutExpo',
-                          duration: 500
+                          width: ["0%", "100%"],
+                          easing: "easeOutExpo",
+                          duration: 500,
                         });
                       }}
                       onMouseLeave={(e) => {
-                        const gradient = e.currentTarget.querySelector('.gradient');
+                        const gradient =
+                          e.currentTarget.querySelector(".gradient");
                         anime({
                           targets: gradient,
-                          width: '0%',
-                          easing: 'easeOutExpo',
-                          duration: 500
+                          width: "0%",
+                          easing: "easeOutExpo",
+                          duration: 500,
                         });
                       }}
                     >
                       <span className="relative z-10">Kegiatan</span>
-                      <span 
+                      <span
                         className="absolute inset-0 bg-gradient-to-r from-yellow-100 to-yellow-200 transform origin-left z-0 gradient"
-                        style={{ width: '0%' }}
+                        style={{ width: "0%" }}
                       ></span>
                     </Link>
                   </div>

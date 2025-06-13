@@ -213,8 +213,8 @@ function Footer() {
       <div className="bg-transparent py-4">
         <div className="container mx-auto max-w-screen-xl px-4 sm:px-6 text-center">
           <p className="font-poppins text-xs sm:text-sm text-gray-700">
-            © {new Date().getFullYear()} Divisi Implementasi Teknologi • Departemen Media Komunikasi Visual • KMK
-            St. Thomas Aquinas ITERA
+            © {new Date().getFullYear()} Divisi Implementasi Teknologi •
+            Departemen Media Komunikasi Visual • KMK St. Thomas Aquinas ITERA
           </p>
         </div>
       </div>

@@ -12,7 +12,7 @@ const OrganizationsSection = lazy(() =>
   import("../../components/profil/organization/OrganizationsSection")
 );
 import { initialAnimations } from "../../utils/animations";
-import ProfileStyles from "../../components/profil/profileStyles";
+import ProfileStyles from "../../utils/profileStyles";
 import anime from "animejs/lib/anime.es.js";
 
 const ProfilePage = () => {

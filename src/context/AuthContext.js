@@ -1,10 +1,8 @@
-// src/context/AuthContext.js
-
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { onAuthStateChanged, getAuth } from 'firebase/auth';
-import { auth } from '@/config/firebase'; // Pastikan path ini benar
+import { onAuthStateChanged } from 'firebase/auth';
+import { auth } from '@/config/firebase';
 
 const AuthContext = createContext();
 
@@ -15,16 +13,13 @@ export const AuthProvider = ({ children }) => {
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
-                // Pengguna sudah login
                 setUser(user);
             } else {
-                // Pengguna belum login
                 setUser(null);
             }
             setLoading(false);
         });
 
-        // Cleanup subscription on unmount
         return () => unsubscribe();
     }, []);
 
@@ -35,5 +30,4 @@ export const AuthProvider = ({ children }) => {
     );
 };
 
-// Custom hook untuk menggunakan konteks ini
 export const useAuth = () => useContext(AuthContext);
