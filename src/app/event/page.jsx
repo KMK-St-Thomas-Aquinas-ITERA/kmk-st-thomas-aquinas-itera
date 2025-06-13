@@ -1,9 +1,18 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Calendar, MapPin, Users, Eye, ImageIcon } from "lucide-react";
+import {
+  Calendar,
+  MapPin,
+  Users,
+  Eye,
+  ImageIcon,
+  Search,
+  ChevronDown,
+  ListFilter,
+} from "lucide-react";
 import anime from "animejs/lib/anime.es.js";
 import { galleryData } from "@/lib/galleryData";
 import { useEvents } from "@/hooks/useEvents";
@@ -40,17 +49,14 @@ const EventCard = ({ event, index }) => {
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
         ) : (
-          // Tampilkan placeholder jika tidak ada gambar
           <div className="w-full h-full flex items-center justify-center">
             <ImageIcon className="w-12 h-12 text-gray-300" />
           </div>
         )}
-        {/* Badge kategori */}
         <div className="absolute top-4 left-4 bg-[#FC696D] text-white px-3 py-1 rounded-full text-sm font-medium">
           {event.category}
         </div>
 
-        {/* Overlay dengan informasi tambahan */}
         <div className="absolute bottom-2 sm:bottom-4 left-2 sm:left-4 right-2 sm:right-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           <div className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm mb-1 sm:mb-2">
             <Calendar size={14} className="sm:w-4 sm:h-4" />
@@ -117,49 +123,87 @@ const EventCard = ({ event, index }) => {
   );
 };
 
-const FilterButton = ({ category, isActive, onClick, count }) => (
-  <button
-    onClick={() => onClick(category)}
-    className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap ${
-      isActive
-        ? "bg-[#FC696D] text-white shadow-md"
-        : "bg-gray-100 hover:bg-gray-200 text-gray-700"
-    }`}
-  >
-    {category === "all" ? "Semua" : category}
-    <span className="ml-2 opacity-75">({count})</span>
-  </button>
-);
+const Pagination = ({ currentPage, totalPages, onPageChange }) => {
+  if (totalPages <= 1) return null;
+
+  const pageNumbers = [];
+  for (let i = 1; i <= totalPages; i++) {
+    pageNumbers.push(i);
+  }
+
+  return (
+    <nav className="flex justify-center items-center gap-2 mt-12">
+      <button
+        onClick={() => onPageChange(currentPage - 1)}
+        disabled={currentPage === 1}
+        className="px-3 py-1 text-sm bg-white border rounded-md disabled:opacity-50"
+      >
+        &laquo; Prev
+      </button>
+      {pageNumbers.map((number) => (
+        <button
+          key={number}
+          onClick={() => onPageChange(number)}
+          className={`px-3 py-1 text-sm border rounded-md ${
+            currentPage === number
+              ? "bg-red-700 text-white border-red-700"
+              : "bg-white"
+          }`}
+        >
+          {number}
+        </button>
+      ))}
+      <button
+        onClick={() => onPageChange(currentPage + 1)}
+        disabled={currentPage === totalPages}
+        className="px-3 py-1 text-sm bg-white border rounded-md disabled:opacity-50"
+      >
+        Next &raquo;
+      </button>
+    </nav>
+  );
+};
+
+const parseDate = (dateString) => {
+  const monthMap = {
+    Jan: 0,
+    Feb: 1,
+    Mar: 2,
+    Apr: 3,
+    Mei: 4,
+    Jun: 5,
+    Jul: 6,
+    Agu: 7,
+    Sep: 8,
+    Okt: 9,
+    Nov: 10,
+    Des: 11,
+  };
+  const parts = dateString.split(" ");
+  if (parts.length !== 3) return new Date(0);
+  const day = parseInt(parts[0], 10);
+  const month = monthMap[parts[1]];
+  const year = parseInt(parts[2], 10);
+  return new Date(year, month, day);
+};
 
 export default function EventPage() {
   const { events: allEvents, loading, error } = useEvents();
-  const [selectedCategory, setSelectedCategory] = useState("all");
-  const [filteredEvents, setFilteredEvents] = useState(galleryData);
   const heroRef = useRef(null);
   const titleRef = useRef(null);
   const subtitleRef = useRef(null);
+  const itemsPerPage = 9;
+  const [searchTerm, setSearchTerm] = useState("");
+  const [sortConfig, setSortConfig] = useState({
+    key: "createdAt",
+    direction: "descending",
+  });
+  const [currentPage, setCurrentPage] = useState(1);
 
   const categories = [
     "all",
     ...new Set(allEvents.map((item) => item.category)),
   ];
-
-  const getCategoryCount = (category) => {
-    if (category === "all") return allEvents.length;
-    return allEvents.filter((item) => item.category === category).length;
-  };
-
-  useEffect(() => {
-    if (!loading) {
-      if (selectedCategory === "all") {
-        setFilteredEvents(allEvents);
-      } else {
-        setFilteredEvents(
-          allEvents.filter((item) => item.category === selectedCategory)
-        );
-      }
-    }
-  }, [selectedCategory, allEvents, loading]);
 
   useEffect(() => {
     anime({
@@ -188,15 +232,73 @@ export default function EventPage() {
     });
   }, []);
 
+  const processedEvents = useMemo(() => {
+    let processableItems = [...allEvents];
+
+    if (searchTerm) {
+      const lowercasedFilter = searchTerm.toLowerCase();
+      processableItems = processableItems.filter(
+        (item) =>
+          (item.title && item.title.toLowerCase().includes(lowercasedFilter)) ||
+          (item.category &&
+            item.category.toLowerCase().includes(lowercasedFilter))
+      );
+    }
+
+    if (sortConfig.key) {
+      processableItems.sort((a, b) => {
+        let aValue = a[sortConfig.key];
+        let bValue = b[sortConfig.key];
+
+        if (sortConfig.key === "date") {
+          aValue = parseDate(a.date);
+          bValue = parseDate(b.date);
+        }
+
+        if (aValue < bValue)
+          return sortConfig.direction === "ascending" ? -1 : 1;
+        if (aValue > bValue)
+          return sortConfig.direction === "ascending" ? 1 : -1;
+        return 0;
+      });
+    }
+    return processableItems;
+  }, [allEvents, searchTerm, sortConfig]);
+
+  const indexOfLastItem = currentPage * itemsPerPage;
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const currentItems = processedEvents.slice(indexOfFirstItem, indexOfLastItem);
+  const totalPages = Math.ceil(processedEvents.length / itemsPerPage);
+
+  const paginate = (pageNumber) => {
+    if (pageNumber > 0 && pageNumber <= totalPages) {
+      setCurrentPage(pageNumber);
+    }
+  };
+
+  const groupedItems = useMemo(() => {
+    if (sortConfig.key !== "category") return null;
+    return currentItems.reduce((acc, event) => {
+      const key = event.category;
+      if (!acc[key]) acc[key] = [];
+      acc[key].push(event);
+      return acc;
+    }, {});
+  }, [currentItems, sortConfig.key]);
+
+  const handleSortChange = (e) => {
+    const [key, direction] = e.target.value.split(":");
+    setSortConfig({ key, direction });
+    setCurrentPage(1);
+  };
+
   return (
     <div className="min-h-screen bg-yellow-50">
-      {/* Hero Section */}
       <div
         ref={heroRef}
         className="relative bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white py-16 sm:py-20 md:py-24 overflow-hidden"
         style={{ opacity: 0 }}
       >
-        {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
           <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -213,7 +315,6 @@ export default function EventPage() {
           </svg>
         </div>
 
-        {/* Decorative Elements */}
         <div className="absolute top-10 left-10 w-32 h-32 rounded-full bg-white/10 blur-3xl"></div>
         <div className="absolute bottom-10 right-10 w-40 h-40 rounded-full bg-yellow-300/20 blur-3xl"></div>
 
@@ -243,27 +344,74 @@ export default function EventPage() {
         </div>
       </div>
 
-      {/* Main Content */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <div className="mb-6 sm:mb-8">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-            Dokumentasi Kegiatan
-          </h2>
-          <div className="flex flex-wrap gap-2 sm:gap-3 mb-4 sm:mb-6 overflow-x-auto pb-2">
-            {categories.map((category) => (
-              <FilterButton
-                key={category}
-                category={category}
-                isActive={selectedCategory === category}
-                onClick={setSelectedCategory}
-                count={getCategoryCount(category)}
-              />
-            ))}
+        <div className="mb-10 p-6 bg-white rounded-2xl shadow-lg border border-gray-200/50">
+          <div className="flex items-center gap-3 mb-4">
+            <ListFilter className="text-red-700" size={24} />
+            <h2 className="text-xl font-bold text-gray-800">
+              Filter & Urutkan Event
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+            <div className="md:col-span-3">
+              <label
+                htmlFor="search-event"
+                className="block text-sm font-semibold text-gray-700 mb-1"
+              >
+                Cari Event
+              </label>
+              <div className="relative">
+                <Search
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+                  size={20}
+                />
+                <input
+                  id="search-event"
+                  type="text"
+                  placeholder="Ketik judul atau kategori..."
+                  onChange={(e) => {
+                    setSearchTerm(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  className="w-full pl-11 pr-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FC696D] focus:border-transparent transition-shadow"
+                />
+              </div>
+            </div>
+
+            <div className="md:col-span-2">
+              <label
+                htmlFor="sort-event"
+                className="block text-sm font-semibold text-gray-700 mb-1"
+              >
+                Urutkan Berdasarkan
+              </label>
+              <div className="relative">
+                <select
+                  id="sort-event"
+                  onChange={handleSortChange}
+                  className="w-full appearance-none bg-gray-50 border border-gray-300 rounded-lg py-2.5 px-4 pr-10 focus:outline-none focus:ring-2 focus:ring-[#FC696D] focus:border-transparent transition"
+                >
+                  <option value="createdAt:descending">
+                    Terbaru (Default)
+                  </option>
+                  <option value="createdAt:ascending">Terlama</option>
+                  <option value="title:ascending">Judul (A-Z)</option>
+                  <option value="title:descending">Judul (Z-A)</option>
+                  <option value="category:ascending">
+                    Grup Berdasarkan Kategori
+                  </option>
+                </select>
+                <ChevronDown
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+                  size={20}
+                />
+              </div>
+            </div>
           </div>
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[...Array(6)].map((_, i) => (
               <div
                 key={i}
@@ -271,31 +419,38 @@ export default function EventPage() {
               ></div>
             ))}
           </div>
-        ) : error ? (
-          <div className="text-center py-12 text-red-500">
-            Gagal memuat data event. Silakan coba lagi.
+        ) : groupedItems ? (
+          <div className="space-y-12">
+            {Object.keys(groupedItems).map((category) => (
+              <div key={category}>
+                <h2 className="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-red-200">
+                  {category}
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {groupedItems[category].map((event, index) => (
+                    <EventCard key={event.id} event={event} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : currentItems.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {currentItems.map((event, index) => (
+              <EventCard key={event.id} event={event} />
+            ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
-            {filteredEvents.map((event, index) => (
-              <EventCard key={event.id} event={event} index={index} />
-            ))}
+          <div className="text-center py-16 bg-white rounded-xl">
+            <p>Tidak ada event yang cocok dengan kriteria pencarian Anda.</p>
           </div>
         )}
 
-        {!loading && filteredEvents.length === 0 && (
-          <div className="text-center py-12 bg-white rounded-xl border border-gray-100">
-            <div className="w-20 h-20 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-              <Calendar size={40} className="text-gray-400" />
-            </div>
-            <h3 className="text-xl font-semibold text-gray-700 mb-2">
-              Belum Ada Kegiatan
-            </h3>
-            <p className="text-gray-500">
-              Tidak ada kegiatan dalam kategori yang dipilih.
-            </p>
-          </div>
-        )}
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={paginate}
+        />
       </div>
     </div>
   );
