@@ -1,6 +1,9 @@
-import React from 'react';
-import Link from "next/link";
+"use client";
+
+import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
+import { db } from "@/config/firebase";
+import { collection, getDocs, query, orderBy, limit } from "firebase/firestore";
 
 const EventCard = ({ event }) => {
   return (
@@ -53,39 +56,45 @@ const EventCard = ({ event }) => {
   );
 };
 
-const UpcomingEvents = ({
+const SkeletonLoader = () => (
+  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 sm:gap-3 md:gap-4">
+    {[...Array(8)].map((_, i) => (
+      <div
+        key={i}
+        className="relative aspect-square bg-gray-200 rounded-lg animate-pulse"
+      ></div>
+    ))}
+  </div>
+);
+
+export default function UpcomingEvents({
   title = "Acara Mendatang",
   description = "Jangan lewatkan kegiatan-kegiatan menarik dari KMK St. Thomas Aquinas ITERA.",
-  events = [
-    {
-      id: 1,
-      title: "Perayaan Paskah 2025",
-      date: "30 Mar 2025",
-      description: "Perayaan Paskah bersama seluruh anggota KMK St. Thomas Aquinas ITERA.",
-      location: "Aula Gereja Santo Yoseph Bandar Lampung",
-      detailLink: "/event",
-      image: "/image2.webp"
-    },
-    {
-      id: 2,
-      title: "Retret Mahasiswa Katolik",
-      date: "15 Apr 2025",
-      description: "Retret untuk memperdalam iman dan spiritualitas mahasiswa katolik ITERA.",
-      location: "Wisma Katolik Tanjung Karang",
-      detailLink: "/event",
-      image: "/galery-2.webp"
-    },
-    {
-      id: 3,
-      title: "Bakti Sosial Panti Asuhan",
-      date: "22 Apr 2025",
-      description: "Kunjungan dan bakti sosial ke Panti Asuhan Santo Vincentius.",
-      location: "Panti Asuhan Santo Vincentius",
-      detailLink: "/event",
-      image: "/galery-3.webp"
+}) {
+  const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const fetchUpcomingEvents = useCallback(async () => {
+    setLoading(true);
+    try {
+      const q = query(
+        collection(db, "upcomingEvents"),
+        orderBy("createdAt", "desc"),
+        limit(3)
+      );
+      const snapshot = await getDocs(q);
+      setEvents(snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() })));
+    } catch (error) {
+      console.error("Error fetching upcoming events:", error);
+    } finally {
+      setLoading(false);
     }
-  ]
-}) => {
+  }, []);
+
+  useEffect(() => {
+    fetchUpcomingEvents();
+  }, [fetchUpcomingEvents]);
+
   return (
     <section className="py-10 sm:py-16 bg-yellow-50">
       <div className="container mx-auto px-4 sm:px-6 md:px-10">
@@ -101,14 +110,27 @@ const UpcomingEvents = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
-          {events.map((event) => (
-            <EventCard key={event.id} event={event} />
-          ))}
-        </div>
+        {loading ? (
+          <SkeletonLoader />
+        ) : events.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+            {events.map((event) => (
+              <EventCard
+                key={event.id}
+                event={{
+                  ...event,
+                  detailLink: event.detailLink || `/event/${event.id}`,
+                  image: event.imageUrl,
+                }}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-10 bg-white rounded-xl shadow-sm">
+            <p className="text-gray-600">Belum ada acara mendatang.</p>
+          </div>
+        )}
       </div>
     </section>
   );
-};
-
-export default UpcomingEvents;
+}

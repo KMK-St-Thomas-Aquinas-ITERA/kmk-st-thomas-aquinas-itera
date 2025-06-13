@@ -12,6 +12,7 @@ import LaguMisaManagement from "@/components/admin/LaguMisaManagement";
 import EventManagement from "@/components/admin/EventManagement";
 import TestimonialManagement from "@/components/admin/TestimonialManagement";
 import UpdateCalendarSection from "@/components/admin/UpdateCalendarSection";
+import UpcomingEventsManagement from "@/components/admin/UpcomingEventsManagement";
 import {
   BookText,
   CalendarHeart,
@@ -245,6 +246,17 @@ export default function AdminDashboardPage() {
               <Calendar size={16} />
               <span>Kalender Liturgi</span>
             </button>
+            <button
+              onClick={() => setActiveTab("upcoming")}
+              className={`flex items-center ... ${
+                activeTab === "upcoming"
+                  ? "border-[#FC696D]"
+                  : "border-transparent"
+              }`}
+            >
+              <CalendarHeart size={16} />
+              <span>Acara Mendatang</span>
+            </button>
           </nav>
         </div>
 
@@ -253,6 +265,7 @@ export default function AdminDashboardPage() {
           {activeTab === "event" && <EventManagement />}
           {activeTab === "testimonial" && <TestimonialManagement />}
           {activeTab === "kalender" && <UpdateCalendarSection />}
+          {activeTab === "upcoming" && <UpcomingEventsManagement />}
         </div>
       </main>
     </div>
