@@ -13,6 +13,7 @@ import EventManagement from "@/components/admin/EventManagement";
 import TestimonialManagement from "@/components/admin/TestimonialManagement";
 import UpdateCalendarSection from "@/components/admin/UpdateCalendarSection";
 import UpcomingEventsManagement from "@/components/admin/UpcomingEventsManagement";
+import ArticleManagement from "@/components/admin/ArticleManagement";
 import {
   BookText,
   CalendarHeart,
@@ -23,11 +24,17 @@ import {
   LogOut,
   ChevronDown,
   Calendar,
+  Newspaper,
 } from "lucide-react";
 
 export default function AdminDashboardPage() {
   const [activeTab, setActiveTab] = useState("lagu");
-  const [stats, setStats] = useState({ laguCount: 0, eventCount: 0 });
+  const [stats, setStats] = useState({
+    laguCount: 0,
+    eventCount: 0,
+    testimonialCount: 0,
+    articleCount: 0,
+  });
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const profileMenuRef = useRef(null);
   const { user } = useAuth();
@@ -63,10 +70,12 @@ export default function AdminDashboardPage() {
       const laguSnapshot = await getDocs(collection(db, "lagu-misa"));
       const eventSnapshot = await getDocs(collection(db, "events"));
       const testimonialSnapshot = await getDocs(collection(db, "testimonials"));
+      const articleSnapshot = await getDocs(collection(db, "articles"));
       setStats({
         laguCount: laguSnapshot.size,
         eventCount: eventSnapshot.size,
         testimonialCount: testimonialSnapshot.size,
+        articleCount: articleSnapshot.size,
       });
     };
     fetchStats();
@@ -198,6 +207,15 @@ export default function AdminDashboardPage() {
             </div>
             <MessageSquareQuote size={32} className="text-green-500/50" />
           </div>
+          <div className="bg-white p-6 rounded-xl shadow-lg border-l-4 border-purple-500 flex items-center justify-between hover:-translate-y-1 transition-transform">
+            <div>
+              <p className="text-sm font-medium text-gray-500">Total Berita</p>
+              <p className="text-3xl font-bold text-gray-900">
+                {stats.articleCount}
+              </p>
+            </div>
+            <Newspaper size={32} className="text-purple-500/50" />
+          </div>
         </div>
 
         <div className="mb-6 border-b border-gray-200">
@@ -247,6 +265,17 @@ export default function AdminDashboardPage() {
               <span>Kalender Liturgi</span>
             </button>
             <button
+              onClick={() => setActiveTab("berita")}
+              className={`flex items-center ... ${
+                activeTab === "berita"
+                  ? "border-[#FC696D]"
+                  : "border-transparent"
+              }`}
+            >
+              <Newspaper size={16} />
+              <span>Berita & Artikel</span>
+            </button>
+            <button
               onClick={() => setActiveTab("upcoming")}
               className={`flex items-center ... ${
                 activeTab === "upcoming"
@@ -265,6 +294,7 @@ export default function AdminDashboardPage() {
           {activeTab === "event" && <EventManagement />}
           {activeTab === "testimonial" && <TestimonialManagement />}
           {activeTab === "kalender" && <UpdateCalendarSection />}
+          {activeTab === "berita" && <ArticleManagement />}
           {activeTab === "upcoming" && <UpcomingEventsManagement />}
         </div>
       </main>
