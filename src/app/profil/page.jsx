@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState, lazy, Suspense } from "react";
 import Head from "next/head";
-import HeroBanner from "../../components/profil/HeroBanner";
 import TabNavigation from "../../components/profil/TabNavigation";
 import HistorySection from "../../components/profil/HistorySection";
 import VisionSection from "../../components/profil/VisionSection";
