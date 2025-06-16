@@ -26,22 +26,22 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_BASE_URL ||
-      "https://kmk-st-thomas-aquinas.vercel.app"
-  ),
+  metadataBase: new URL("https://kmk-st-thomas-aquinas-itera.vercel.app"),
   title: "KMK St. Thomas Aquinas ITERA",
   description:
     "Website resmi KMK St. Thomas Aquinas Institut Teknologi Sumatera - Bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan.",
   keywords:
     "KMK, ITERA, St. Thomas Aquinas, Mahasiswa Katolik, UKM, Institut Teknologi Sumatera",
+  verification: {
+    google: "KfBywNqdBS_q4GGqGPDkoJ5TXOm1D1_Z3eijltNKdJU",
+  },
   openGraph: {
     title: "KMK St. Thomas Aquinas ITERA",
     description:
       "Website resmi KMK St. Thomas Aquinas Institut Teknologi Sumatera",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "logokmk.png",
         width: 1200,
         height: 630,
         alt: "KMK St. Thomas Aquinas ITERA",
