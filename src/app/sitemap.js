@@ -5,32 +5,15 @@ const URL = "https://kmk-st-thomas-aquinas-itera.vercel.app";
 
 // Fungsi helper untuk memproses tanggal dengan aman
 const getSafeLastModified = (data) => {
-  // Prioritaskan updatedAt, lalu createdAt
   const dateValue = data.updatedAt || data.createdAt;
-
-  if (!dateValue) {
-    // Jika tidak ada tanggal sama sekali, kembalikan tanggal hari ini
-    return new Date().toISOString();
-  }
-
-  // Jika 'dateValue' adalah objek Timestamp Firebase (memiliki method toDate)
-  if (dateValue && typeof dateValue.toDate === "function") {
+  if (!dateValue) return new Date().toISOString();
+  if (typeof dateValue.toDate === "function") {
     return dateValue.toDate().toISOString();
   }
-
-  // Jika 'dateValue' adalah string atau angka (timestamp milidetik)
-  // Coba buat objek Date darinya.
   try {
     const d = new Date(dateValue);
-    // Cek apakah tanggal valid. `d.getTime()` akan menghasilkan NaN jika tidak valid.
-    if (!isNaN(d.getTime())) {
-      return d.toISOString();
-    }
-  } catch (e) {
-    // Abaikan error jika format tidak bisa di-parse
-  }
-
-  // Fallback terakhir jika semua gagal
+    if (!isNaN(d.getTime())) return d.toISOString();
+  } catch (e) {}
   return new Date().toISOString();
 };
 
@@ -84,31 +67,34 @@ export default async function sitemap() {
   // 2. Halaman Dinamis: Lagu Misa
   try {
     const laguMisaSnapshot = await getDocs(collection(db, "lagu-misa"));
-    const laguMisaUrls = laguMisaSnapshot.docs.map((doc) => ({
-      url: `${URL}/lagu-misa/${doc.id}`,
-      lastModified: getSafeLastModified(doc.data()),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    }));
-
+    const laguMisaUrls = laguMisaSnapshot.docs
+      .filter((doc) => doc.id) // Hanya sertakan jika dokumen punya ID
+      .map((doc) => ({
+        url: `${URL}/lagu-misa/${doc.id}`,
+        lastModified: getSafeLastModified(doc.data()),
+        changeFrequency: "monthly",
+        priority: 0.7,
+      }));
     // 3. Halaman Dinamis: Berita/Artikel
     const articlesSnapshot = await getDocs(collection(db, "articles"));
-    const articleUrls = articlesSnapshot.docs.map((doc) => ({
-      url: `${URL}/berita/${doc.data().slug}`,
-      lastModified: getSafeLastModified(doc.data()),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    }));
-
+    const articleUrls = articlesSnapshot.docs
+      .filter((doc) => doc.data().slug) // Hanya sertakan jika artikel punya 'slug'
+      .map((doc) => ({
+        url: `${URL}/berita/${doc.data().slug}`,
+        lastModified: getSafeLastModified(doc.data()),
+        changeFrequency: "weekly",
+        priority: 0.9,
+      }));
     // 4. Halaman Dinamis: Detail Event/Galeri
     const eventsSnapshot = await getDocs(collection(db, "events"));
-    const eventUrls = eventsSnapshot.docs.map((doc) => ({
-      url: `${URL}/event/${doc.id}`,
-      lastModified: getSafeLastModified(doc.data()),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    }));
-
+    const eventUrls = eventsSnapshot.docs
+      .filter((doc) => doc.id) // Hanya sertakan jika event punya ID
+      .map((doc) => ({
+        url: `${URL}/event/${doc.id}`,
+        lastModified: getSafeLastModified(doc.data()),
+        changeFrequency: "monthly",
+        priority: 0.6,
+      }));
     // Gabungkan semua URL
     return [...staticRoutes, ...laguMisaUrls, ...articleUrls, ...eventUrls];
   } catch (error) {
