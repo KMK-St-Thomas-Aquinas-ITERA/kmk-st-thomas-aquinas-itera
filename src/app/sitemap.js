@@ -1,15 +1,41 @@
-// src/app/sitemap.js
-
 import { getDocs, collection } from "firebase/firestore";
 import { db } from "@/config/firebase";
 
-// URL dasar website Anda. Pastikan ini sesuai dengan domain utama Anda.
-const URL = "https://kmk-st-thomas-aquinas-itera.vercel.app";
+const URL = "https://kmk-st-thomas-aquinas.vercel.app";
+
+// Fungsi helper untuk memproses tanggal dengan aman
+const getSafeLastModified = (data) => {
+  // Prioritaskan updatedAt, lalu createdAt
+  const dateValue = data.updatedAt || data.createdAt;
+
+  if (!dateValue) {
+    // Jika tidak ada tanggal sama sekali, kembalikan tanggal hari ini
+    return new Date().toISOString();
+  }
+
+  // Jika 'dateValue' adalah objek Timestamp Firebase (memiliki method toDate)
+  if (dateValue && typeof dateValue.toDate === "function") {
+    return dateValue.toDate().toISOString();
+  }
+
+  // Jika 'dateValue' adalah string atau angka (timestamp milidetik)
+  // Coba buat objek Date darinya.
+  try {
+    const d = new Date(dateValue);
+    // Cek apakah tanggal valid. `d.getTime()` akan menghasilkan NaN jika tidak valid.
+    if (!isNaN(d.getTime())) {
+      return d.toISOString();
+    }
+  } catch (e) {
+    // Abaikan error jika format tidak bisa di-parse
+  }
+
+  // Fallback terakhir jika semua gagal
+  return new Date().toISOString();
+};
 
 export default async function sitemap() {
   // 1. Halaman Statis
-  // Daftarkan semua halaman utama yang tidak dinamis.
-  // Beri prioritas tertinggi pada halaman utama.
   const staticRoutes = [
     {
       url: URL,
@@ -56,51 +82,42 @@ export default async function sitemap() {
   ];
 
   // 2. Halaman Dinamis: Lagu Misa
-  // Ambil semua dokumen dari koleksi 'lagu-misa'
-  const laguMisaSnapshot = await getDocs(collection(db, "lagu-misa"));
-  const laguMisaUrls = laguMisaSnapshot.docs.map((doc) => {
-    const data = doc.data();
-    // Gunakan tanggal update jika ada, jika tidak gunakan tanggal dibuat, jika tidak ada juga gunakan tanggal hari ini
-    const lastModified =
-      data.updatedAt || data.createdAt?.toDate() || new Date();
-    return {
+  try {
+    const laguMisaSnapshot = await getDocs(collection(db, "lagu-misa"));
+    const laguMisaUrls = laguMisaSnapshot.docs.map((doc) => ({
       url: `${URL}/lagu-misa/${doc.id}`,
-      lastModified: new Date(lastModified).toISOString(),
+      lastModified: getSafeLastModified(doc.data()),
       changeFrequency: "monthly",
       priority: 0.7,
-    };
-  });
+    }));
 
-  // 3. Halaman Dinamis: Berita/Artikel
-  // Ambil semua dokumen dari koleksi 'articles'
-  const articlesSnapshot = await getDocs(collection(db, "articles"));
-  const articleUrls = articlesSnapshot.docs.map((doc) => {
-    const data = doc.data();
-    const lastModified =
-      data.updatedAt || data.createdAt?.toDate() || new Date();
-    return {
-      url: `${URL}/berita/${data.slug}`, // Pastikan link menggunakan 'slug'
-      lastModified: new Date(lastModified).toISOString(),
+    // 3. Halaman Dinamis: Berita/Artikel
+    const articlesSnapshot = await getDocs(collection(db, "articles"));
+    const articleUrls = articlesSnapshot.docs.map((doc) => ({
+      url: `${URL}/berita/${doc.data().slug}`,
+      lastModified: getSafeLastModified(doc.data()),
       changeFrequency: "weekly",
-      priority: 0.9, // Beri prioritas tinggi karena kontennya sering baru
-    };
-  });
+      priority: 0.9,
+    }));
 
-  // 4. Halaman Dinamis: Detail Event/Galeri
-  // Ambil semua dokumen dari koleksi 'events'
-  const eventsSnapshot = await getDocs(collection(db, "events"));
-  const eventUrls = eventsSnapshot.docs.map((doc) => {
-    const data = doc.data();
-    const lastModified =
-      data.updatedAt || data.createdAt?.toDate() || new Date();
-    return {
+    // 4. Halaman Dinamis: Detail Event/Galeri
+    const eventsSnapshot = await getDocs(collection(db, "events"));
+    const eventUrls = eventsSnapshot.docs.map((doc) => ({
       url: `${URL}/event/${doc.id}`,
-      lastModified: new Date(lastModified).toISOString(),
+      lastModified: getSafeLastModified(doc.data()),
       changeFrequency: "monthly",
       priority: 0.6,
-    };
-  });
+    }));
 
-  // Gabungkan semua URL menjadi satu array
-  return [...staticRoutes, ...laguMisaUrls, ...articleUrls, ...eventUrls];
+    // Gabungkan semua URL
+    return [...staticRoutes, ...laguMisaUrls, ...articleUrls, ...eventUrls];
+  } catch (error) {
+    console.error(
+      "Gagal membuat sitemap, mengembalikan hanya halaman statis:",
+      error
+    );
+    // Jika terjadi error saat mengambil data dari Firestore,
+    // kembalikan hanya halaman statis agar proses build tidak gagal total.
+    return staticRoutes;
+  }
 }
