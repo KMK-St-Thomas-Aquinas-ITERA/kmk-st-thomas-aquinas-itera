@@ -1,11 +1,9 @@
 import { Inter, Rubik, Poppins } from "next/font/google";
 import "./globals.css";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import AppProvider from "@/components/appProvider/AppProvider";
 import AppShell from "@/components/AppShell";
 import { AuthProvider } from "@/context/AuthContext";
-import Head from 'next/head';
 
 const inter = Inter({
   subsets: ["latin"],
@@ -54,12 +52,6 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="id">
-      <Head>
-        <meta
-          name="google-site-verification"
-          content="KfBywNqdBS_q4GGqGPDkoJ5TXOm1D1_Z3eijltNKdJU"
-        />
-      </Head>
       <body
         className={`${inter.variable} ${rubik.variable} ${poppins.variable} font-sans`}
       >
@@ -68,7 +60,6 @@ export default function RootLayout({ children }) {
             <AppShell>{children}</AppShell>
           </AppProvider>
         </AuthProvider>
-        <SpeedInsights />
         <Analytics />
       </body>
     </html>

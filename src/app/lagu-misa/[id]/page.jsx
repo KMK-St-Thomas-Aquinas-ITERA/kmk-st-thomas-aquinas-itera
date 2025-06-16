@@ -44,9 +44,7 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  const baseUrl =
-    process.env.NEXT_PUBLIC_BASE_URL ||
-    "https://kmk-st-thomas-aquinas.vercel.app";
+  const baseUrl = "https://kmk-st-thomas-aquinas-itera.vercel.app";
   const url = `${baseUrl}/lagu-misa/${lagu.id}`;
   const title = `${lagu.tipe}-${lagu.nomorLagu} ${lagu.judul} | Lirik & Partitur KMK ITERA`;
   const description = `Lirik lengkap dan informasi lagu ${lagu.tipe} ${lagu.nomorLagu}, "${lagu.judul}". Kategori: ${lagu.kategori}. Disediakan oleh Keluarga Mahasiswa Katolik St. Thomas Aquinas ITERA.`;
