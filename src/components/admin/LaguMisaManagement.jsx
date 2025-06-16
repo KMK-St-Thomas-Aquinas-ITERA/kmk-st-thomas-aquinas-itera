@@ -111,11 +111,12 @@ const LaguMisaForm = ({ currentLagu, onSave, onCancel, isLoading }) => {
           >
             <option value="PS">PS</option>
             <option value="MB">MB</option>
+            <option value="Lainnya">Lainnya</option>
           </select>
         </div>
         <div className="md:col-span-2">
           <label className="block text-sm font-medium text-gray-700">
-            Nomor Lagu
+            Nomor Lagu (Jika tipe "Lainnya", isilah nomor lagu berikut dengan judul lagu)
           </label>
           <input
             type="text"
@@ -152,13 +153,38 @@ const LaguMisaForm = ({ currentLagu, onSave, onCancel, isLoading }) => {
           <option value="Pembuka">Pembuka</option>
           <option value="Kyrie">Kyrie</option>
           <option value="Gloria">Gloria</option>
+          <option value="Pujian Sabda">Pujian Sabda</option>
           <option value="Mazmur">Mazmur</option>
           <option value="Alleluia">Alleluia</option>
-          <option value="Persembahan">Persembahan</option>
+          <option value="Persiapan Persembahan"> Persiapan Persembahan</option>
           <option value="Kudus">Kudus</option>
           <option value="Bapa Kami">Bapa Kami</option>
-          <option value="Anak Domba Allah">Anak Domba Allah</option>
+          <option value="Anak Domba Allah">Pemecahan Roti</option>
           <option value="Komuni">Komuni</option>
+          <option value="Masa Adven">Masa Adven</option>
+          <option value="Masa Natal">Masa Natal</option>
+          <option value="Masa Prapaskah">Masa Prapaskah</option>
+          <option value="Minggu Palma">Minggu Palma</option>
+          <option value="Kamis Putih">Kamis Putih</option>
+          <option value="Jumat Agung">Jumat Agung</option>
+          <option value="Masa Paskah">Masa Paskah</option>
+          <option value="Allah Bapa">Allah Bapa</option>
+          <option value="Yesus Kristus">Yesus Kristus</option>
+          <option value="Roh Kudus">Roh Kudus</option>
+          <option value="Tritunggal">Tritunggal</option>
+          <option value="Baptis">Baptis</option>
+          <option value="Rekonsiliasi">Rekonsiliasi</option>
+          <option value="Perkawinan">Perkawinan</option>
+          <option value="Persekutuan Jemaat">Persekutuan Jemaat</option>
+          <option value="Maria">Maria</option>
+          <option value="Orang Kudus">Orang Kudus</option>
+          <option value="Iman">Iman</option>
+          <option value="Kasih">Kasih</option>
+          <option value="Pujian dan Syukur">Pujian dan Syukur</option>
+          <option value="Panggilan, Perutusan, Pelayanan">Panggilan, Perutusan, Pelayanan</option>
+          <option value="Nusa Bangsa">Nusa Bangsa</option>
+          <option value="Kematian">Kematian</option>
+          <option value="Akhir Zaman">Akhir Zaman</option>
           <option value="Penutup">Penutup</option>
           <option value="Lainnya">Lainnya</option>
         </select>

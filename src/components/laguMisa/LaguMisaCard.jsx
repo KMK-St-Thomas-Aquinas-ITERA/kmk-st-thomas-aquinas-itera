@@ -1,18 +1,25 @@
-// src\app\lagu-misa\components\LaguMisaCard.jsx
+// src/components/laguMisaCard/LaguMisaCard.jsx
 import React from 'react';
 import Link from 'next/link';
 import { Music, Bookmark } from 'lucide-react';
-import { formatNomorLagu, getCategoryColor } from '@/utils/laguMisaHelpers';
+import { formatNomorLagu, getCategoryColor } from '@/utils/laguMisaHelpers.js';
 
 const LaguMisaCard = ({ lagu }) => {
   const categoryColorClass = getCategoryColor(lagu.kategori);
-  const formattedNumber = formatNomorLagu(lagu.nomorLagu, lagu.tipe);
+
+  // --- LOGIKA BARU DI SINI ---
+  // Tentukan teks yang akan ditampilkan di label pojok berdasarkan tipe lagu.
+  const badgeText = lagu.tipe === 'Lainnya' 
+    ? 'Lainnya' 
+    : formatNomorLagu(lagu.nomorLagu, lagu.tipe);
+  // ---------------------------
   
   return (
     <Link href={`/lagu-misa/${lagu.id}`} className="block h-full">
       <div className="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden border border-gray-100 h-full flex flex-col hover:border-red-200 relative group">
         <div className="absolute -right-6 sm:-right-8 top-4 rotate-45 bg-yellow-500 text-white py-0.5 sm:py-1 px-6 sm:px-10 text-xs font-semibold shadow-sm z-10">
-          {formattedNumber}
+          {/* Gunakan variabel badgeText yang sudah kita buat */}
+          {badgeText}
         </div>
         
         <div className={`p-2 sm:p-3 ${categoryColorClass} text-white flex items-center justify-between`}>

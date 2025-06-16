@@ -44,7 +44,7 @@ const LaguDetailPage = () => {
   const handleFontSizeChange = (increment) => {
     setFontSize((prevSize) => {
       const newSize = prevSize + increment;
-      return Math.min(Math.max(newSize, 14), 24); // Min 14, max 24
+      return Math.min(Math.max(newSize, 10), 24); // Min 14, max 24
     });
   };
 
@@ -84,7 +84,11 @@ const LaguDetailPage = () => {
     );
   }
 
-  const formattedNomorLagu = formatNomorLagu(lagu.nomorLagu, lagu.tipe);
+  const badgeText =
+    lagu.tipe === "Lainnya"
+      ? "Lainnya"
+      : formatNomorLagu(lagu.nomorLagu, lagu.tipe);
+
   return (
     <div className="min-h-screen mt-4 bg-yellow-50 pb-20">
       {/* Header dengan warna gradient */}
@@ -103,7 +107,7 @@ const LaguDetailPage = () => {
               {/* Info lagu di header */}
               <div className="flex items-center gap-3">
                 <div className="bg-white text-red-800 text-sm px-2.5 py-1 rounded-full font-medium shadow-sm">
-                  {formattedNomorLagu}
+                  {badgeText}
                 </div>
                 <h2 className="text-white text-lg font-medium truncate max-w-xs hidden md:block">
                   {lagu.judul}
@@ -114,15 +118,12 @@ const LaguDetailPage = () => {
         </div>
       </div>
 
-      {/* Content */}
       <div className="container mx-auto max-w-4xl px-4 py-8">
-        {/* Detail Lagu dengan nomor lagu */}
         <div className="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-100">
-          {/* Header lagu */}
           <div className="p-6 md:p-8 pb-2">
             <div className="flex items-center gap-3 mb-4">
               <div className="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-medium">
-                {formattedNomorLagu}
+                {badgeText}
               </div>
               <div
                 className={`px-3 py-1 rounded-full text-sm font-medium text-white ${getCategoryColor(
