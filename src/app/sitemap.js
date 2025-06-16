@@ -1,7 +1,7 @@
 import { getDocs, collection } from "firebase/firestore";
 import { db } from "@/config/firebase";
 
-const URL = "https://kmk-st-thomas-aquinas.vercel.app";
+const URL = "https://kmk-st-thomas-aquinas-itera.vercel.app";
 
 // Fungsi helper untuk memproses tanggal dengan aman
 const getSafeLastModified = (data) => {
