@@ -58,7 +58,7 @@ export const boardMembers20242025 = {
       head: {
         name: "Agustina Turnip",
         position: "Kepala Departemen Kominfo",
-        photo: "/bph20242025/default-avatar.jpg",
+        photo: "/bph20242025/Agustina Turnip.png",
         nim: "121380136",
         prodi: "Desain Komunikasi Visual",
         instagram: "agustina.turnip",
@@ -66,7 +66,7 @@ export const boardMembers20242025 = {
       secretary: {
         name: "Elizabeth Agustin Basana Manihuruk",
         position: "Sekretaris Departemen Kominfo",
-        photo: "/bph20242025/default-avatar.jpg",
+        photo: "/bph20242025/ElizabethAgustinBasanaManihuruk.png",
         nim: "122390046",
         prodi: "Arsitektur Lanskap",
         instagram: "elizabeth.manihuruk",
@@ -78,7 +78,7 @@ export const boardMembers20242025 = {
           head: {
             name: "Angela Sari Manurung",
             position: "Kepala Divisi Publikasi & Dokumentasi",
-            photo: "/bph20242025/default-avatar.jpg",
+            photo: "/bph20242025/AngelaSariManurung.png",
             nim: "121380087",
             prodi: "Desain Komunikasi Visual",
             instagram: "angela.manurung",
@@ -87,7 +87,7 @@ export const boardMembers20242025 = {
             {
               name: "Patricia Leondrea Diajeng Putri",
               position: "Staf Publikasi & Dokumentasi",
-              photo: "/bph20242025/default-avatar.jpg",
+              photo: "/bph20242025/PatriciaLeondreaDiajengPutri.png",
               nim: "122450050",
               prodi: "Sains Data",
               instagram: "patricia.leondrea",
@@ -95,7 +95,7 @@ export const boardMembers20242025 = {
             {
               name: "Kristina Clara Tamba",
               position: "Staf Publikasi & Dokumentasi",
-              photo: "/bph20242025/default-avatar.jpg",
+              photo: "/bph20242025/KristinaClaraTamba.png",
               nim: "121160101",
               prodi: "Matematika",
               instagram: "kristina.clara",
@@ -103,7 +103,7 @@ export const boardMembers20242025 = {
             {
               name: "Eva Gustinova Gultom",
               position: "Staf Publikasi & Dokumentasi",
-              photo: "/bph20242025/default-avatar.jpg",
+              photo: "/bph20242025/EvaGustinovaGultom.png",
               nim: "122320031",
               prodi: "Teknik Fisika",
               instagram: "eva.gustinova",
