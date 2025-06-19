@@ -6,6 +6,7 @@ import {
   boardMembers20252026,
 } from "../../../lib/boardMembers20252026";
 import { boardMembers20242025 } from "../../../lib/boardMembers20242025";
+import { boardMembers20202021 } from "../../../lib/boardMembers20202021";
 
 const OrganizationStructure = lazy(() => import("./OrganizationStructure"));
 
@@ -35,6 +36,8 @@ const OrganizationsSection = memo(() => {
         return boardMembers20242025;
       case "2022-2023":
         return boardMembers20242025;
+      case "2020-2021":
+        return boardMembers20202021;
       default:
         return boardMembers20252026;
     }
