@@ -14,7 +14,6 @@ import {
   ListFilter,
 } from "lucide-react";
 import anime from "animejs/lib/anime.es.js";
-import { galleryData } from "@/lib/galleryData";
 import { useEvents } from "@/hooks/useEvents";
 
 const EventCard = ({ event, index }) => {

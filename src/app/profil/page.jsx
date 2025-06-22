@@ -12,16 +12,11 @@ const OrganizationsSection = lazy(() =>
 );
 import { initialAnimations } from "../../utils/animations";
 import ProfileStyles from "../../utils/profileStyles";
-import anime from "animejs/lib/anime.es.js";
 
-const ProfilePage = () => {
+export default function ProfilePage() {
   const historyRef = useRef(null);
   const visionRef = useRef(null);
   const missionRef = useRef(null);
-  const heroRef = useRef(null);
-  const titleRef = useRef(null);
-  const subtitleRef = useRef(null);
-
   const [activeTab, setActiveTab] = useState("history");
   const [isOrganizationVisible, setIsOrganizationVisible] = useState(false);
 
@@ -60,36 +55,6 @@ const ProfilePage = () => {
     }
   }, [activeTab]);
 
-  useEffect(() => {
-    // Hero section animation
-    anime({
-      targets: heroRef.current,
-      opacity: [0, 1],
-      easing: "easeOutExpo",
-      duration: 1000,
-    });
-
-    // Title animation
-    anime({
-      targets: titleRef.current,
-      translateY: [30, 0],
-      opacity: [0, 1],
-      easing: "easeOutExpo",
-      duration: 800,
-      delay: 200,
-    });
-
-    // Subtitle animation
-    anime({
-      targets: subtitleRef.current,
-      translateY: [20, 0],
-      opacity: [0, 1],
-      easing: "easeOutExpo",
-      duration: 800,
-      delay: 400,
-    });
-  }, []);
-
   const handleTabChange = (tab) => {
     setActiveTab(tab);
   };
@@ -106,7 +71,6 @@ const ProfilePage = () => {
       </Head>
 
       <div className="min-h-screen bg-yellow-50">
-        {/* Hero Section */}
         <div className="hero-with-tabs">
           <div className="container mx-auto px-4 py-8 md:py-12">
             <TabNavigation
@@ -131,7 +95,6 @@ const ProfilePage = () => {
               />
             </div>
 
-            {/* Struktur Organisasi ditampilkan tanpa kondisi loading */}
             <h2
               className="section-title text-3xl md:text-4xl font-bold text-primary mb-6 md:mb-10 text-center"
               style={{ opacity: 1, transform: "translateY(0)" }}
@@ -181,5 +144,3 @@ const ProfilePage = () => {
     </>
   );
 };
-
-export default ProfilePage;
