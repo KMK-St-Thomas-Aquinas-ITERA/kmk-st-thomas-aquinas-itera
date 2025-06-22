@@ -1,0 +1,73 @@
+User-agent: *
+Allow: /
+
+# Prioritas halaman untuk crawling
+Allow: /profil
+Allow: /event
+Allow: /lagu-misa
+Allow: /jadwal-misa
+Allow: /kumpulan-doa
+Allow: /berita
+
+# Block admin dan API routes dari indexing
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /api/
+Disallow: /api/*
+Disallow: /login
+
+# Block development dan temporary files
+Disallow: /_next/
+Disallow: /node_modules/
+Disallow: /.git/
+Disallow: /.env*
+
+# Allow media files untuk SEO gambar
+Allow: /images/
+Allow: /galery-*.webp
+Allow: /bph*/*.png
+Allow: /logokmk.png
+Allow: /og-image.jpg
+Allow: /favicon.ico
+
+# Crawl-delay untuk menghormati server resources
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://kmk-st-thomas-aquinas-itera.vercel.app/sitemap.xml
+
+# Specific rules untuk Google Bot
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+# Specific rules untuk Bing Bot
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# Block problematic bots
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+# Allow social media crawlers
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: TelegramBot
+Allow: /

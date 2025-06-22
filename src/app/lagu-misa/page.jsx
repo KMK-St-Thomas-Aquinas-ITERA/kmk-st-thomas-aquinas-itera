@@ -1,214 +1,361 @@
-// src\app\lagu-misa\page.jsx
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { Filter, Music, X, BookOpen, Heart, Grid, List } from "lucide-react";
+import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
+import LaguMisaCard from "@/components/laguMisa/LaguMisaCard";
+import { useLaguMisa } from "@/hooks/useLaguMisa";
+import { filterLagu, getCategoryColor } from "@/utils/laguMisaHelpers";
 import SearchFilter from "@/components/search/SearchFilter";
-import { useSearchLagu, useCategories } from "@/hooks/useLaguMisa";
-import { formatNomorLagu, getCategoryColor } from "@/utils/laguMisaHelpers";
-
-const LaguMisaCard = dynamic(
-  () => import("@/components/laguMisa/LaguMisaCard"),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="rounded-lg bg-gray-100 animate-pulse h-64"></div>
-    ),
-  }
-);
+import { BookOpen, Heart, Grid, List } from "lucide-react";
+import { db } from "@/config/firebase";
+import { collection, getDocs, query, orderBy } from "firebase/firestore";
+import { generateKeywords, createBreadcrumbs } from "@/utils/seoHelpers";
 
 const LaguMisaPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [showFilters, setShowFilters] = useState(false);
-  const [favoriteLagu, setFavoriteLagu] = useState([]);
   const [showFavorites, setShowFavorites] = useState(false);
+  const [favoriteIds, setFavoriteIds] = useState([]);
   const [viewMode, setViewMode] = useState("grid");
-  const [isClient, setIsClient] = useState(false);
+  const [categories, setCategories] = useState([]);
+  const { laguMisa, loading, error } = useLaguMisa();
 
-  const { categories } = useCategories();
-  const { filteredLagu, loading: loadingLagu } = useSearchLagu(
-    searchTerm,
-    selectedCategory,
-    favoriteLagu,
-    showFavorites
-  );
+  const seoData = useMemo(() => {
+    const baseTitle = "Lagu Misa";
+    const categoryTitle = selectedCategory ? ` ${selectedCategory}` : "";
+    const favoriteTitle = showFavorites ? " Favorit" : "";
+    const searchTitle = searchTerm ? ` - Pencarian: ${searchTerm}` : "";
+
+    const title = `${baseTitle}${categoryTitle}${favoriteTitle}${searchTitle} | KMK St. Thomas Aquinas ITERA`;
+
+    const baseDescription =
+      "Koleksi lengkap lagu-lagu misa untuk perayaan liturgi Katolik. ";
+    const categoryDescription = selectedCategory
+      ? `Temukan lagu-lagu kategori ${selectedCategory} `
+      : "";
+    const searchDescription = searchTerm
+      ? `Hasil pencarian untuk "${searchTerm}" `
+      : "";
+    const description = `${baseDescription}${categoryDescription}${searchDescription}dengan lirik lengkap dan partitur untuk mengiringi perayaan Ekaristi di KMK St. Thomas Aquinas ITERA.`;
+
+    const keywords = generateKeywords(
+      [
+        "lagu misa",
+        "lagu liturgi",
+        "lagu katolik",
+        "partitur misa",
+        "lirik lagu misa",
+        "musik liturgi",
+        "nyanyian misa",
+        "caecilia choir",
+        selectedCategory?.toLowerCase(),
+        searchTerm?.toLowerCase(),
+      ].filter(Boolean)
+    );
+
+    return { title, description, keywords };
+  }, [selectedCategory, showFavorites, searchTerm]);
 
   useEffect(() => {
-    setIsClient(true);
-    try {
-      const storedFavorites = JSON.parse(
-        localStorage.getItem("favoriteLagu") || "[]"
-      );
-      setFavoriteLagu(storedFavorites);
-    } catch (error) {
-      console.error("Error mendapatkan favorit dari localStorage:", error);
-      setFavoriteLagu([]);
+    const fetchCategories = async () => {
+      try {
+        const laguQuery = query(
+          collection(db, "lagu-misa"),
+          orderBy("kategori", "asc")
+        );
+        const snapshot = await getDocs(laguQuery);
+        const categorySet = new Set();
+
+        snapshot.docs.forEach((doc) => {
+          const data = doc.data();
+          if (data.kategori) {
+            categorySet.add(data.kategori);
+          }
+        });
+
+        setCategories(Array.from(categorySet));
+      } catch (error) {
+        console.error("Error fetching categories:", error);
+      }
+    };
+
+    fetchCategories();
+  }, []);
+
+  useEffect(() => {
+    const savedFavorites = localStorage.getItem("favoriteLagu");
+    if (savedFavorites) {
+      setFavoriteIds(JSON.parse(savedFavorites));
     }
   }, []);
 
+  const filteredLagu = useMemo(
+    () =>
+      filterLagu(
+        laguMisa,
+        searchTerm,
+        selectedCategory,
+        favoriteIds,
+        showFavorites
+      ),
+    [laguMisa, searchTerm, selectedCategory, favoriteIds, showFavorites]
+  );
+
   const resetFilters = () => {
-    setSearchTerm("");
     setSelectedCategory("");
     setShowFavorites(false);
-    setShowFilters(false);
+    setSearchTerm("");
   };
 
-  return (
-    <div className="min-h-screen bg-yellow-50 pb-20">
-      <div
-        className="relative text-white py-16 md:py-20 bg-cover bg-center"
-        style={{
-          backgroundImage: `url('/bg-gereja.jpg')`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70"></div>
-        <div className="container mx-auto max-w-7xl relative z-10 px-4">
-          <div className="flex flex-col items-center justify-center">
-            <div className="flex items-center justify-center mb-6">
-              <div className="bg-white/10 p-4 rounded-full backdrop-blur-sm">
-                <Music size={44} className="text-yellow-300" />
-              </div>
-            </div>
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-center mb-4">
-              Lagu Misa
-            </h1>
-            <p className="text-center text-base md:text-xl max-w-3xl mx-auto text-yellow-100 mb-6 md:mb-8">
-              Kumpulan lagu-lagu misa untuk mengiringi perayaan liturgi. Temukan
-              lirik lagu sesuai dengan kebutuhan Anda.
-            </p>
+  if (error) {
+    return (
+      <div className="min-h-screen bg-yellow-50 flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-red-600 mb-4">Error</h1>
+          <p className="text-gray-600">Gagal memuat data lagu misa: {error}</p>
+        </div>
+      </div>
+    );
+  }
 
-            <div className="w-full max-w-xl md:max-w-2xl mx-auto mt-2 md:mt-4">
-              <SearchFilter
-                searchTerm={searchTerm}
-                setSearchTerm={setSearchTerm}
-                showFilters={showFilters}
-                setShowFilters={setShowFilters}
-              />
+  return (
+    <>
+      <title>{seoData.title}</title>
+      <meta name="description" content={seoData.description} />
+      <meta name="keywords" content={seoData.keywords} />
+
+      <div className="min-h-screen bg-yellow-50 pb-20">
+        <div
+          className="relative text-white py-16 md:py-20 bg-cover bg-center"
+          style={{
+            backgroundImage: `url('/bg-gereja.jpg')`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        >
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70"></div>
+          <div className="relative py-12 md:py-20">
+            <div className="container mx-auto max-w-7xl px-4 text-center">
+              <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6">
+                {selectedCategory
+                  ? `Lagu ${selectedCategory}`
+                  : showFavorites
+                  ? "Lagu Favorit"
+                  : "Lagu Misa"}
+              </h1>
+              <p className="text-center text-base md:text-xl max-w-3xl mx-auto text-yellow-100 mb-6 md:mb-8">
+                Kumpulan lagu-lagu misa untuk mengiringi perayaan liturgi.
+                Temukan lirik lagu sesuai dengan kebutuhan Anda.
+              </p>
+
+              <div className="w-full max-w-xl md:max-w-2xl mx-auto mt-2 md:mt-4">
+                <SearchFilter
+                  searchTerm={searchTerm}
+                  setSearchTerm={setSearchTerm}
+                  showFilters={showFilters}
+                  setShowFilters={setShowFilters}
+                />
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {showFilters && (
-        <div className="bg-white shadow-md border-b border-gray-200 py-3 md:py-4 sticky top-0 z-10 transition-all duration-300">
-          <div className="container mx-auto max-w-7xl px-4">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 md:gap-4 mb-3">
-              <h3 className="font-medium text-gray-700 flex items-center">
-                <Filter size={16} className="mr-2 text-red-800" />
-                Filter Lagu Misa
-              </h3>
-
-              <div className="flex items-center gap-3">
-                <button
-                  className={`flex items-center gap-1 px-3 py-1.5 text-sm rounded-full cursor-pointer ${
-                    showFavorites
-                      ? "bg-red-800 text-white"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                  } transition-colors`}
-                  onClick={() => setShowFavorites(!showFavorites)}
-                >
-                  <Heart size={14} fill={showFavorites ? "#fff" : "none"} />
-                  Favorit
-                </button>
-
-                <button
-                  className="flex items-center gap-1 px-3 py-1.5 text-sm text-gray-700 hover:text-red-800 cursor-pointer"
-                  onClick={resetFilters}
-                >
-                  <X size={14} />
-                  Reset
-                </button>
-
-                <div className="border-l border-gray-300 h-6 mx-1"></div>
-                <div className="flex items-center border border-gray-200 rounded-lg overflow-hidden">
+        {/* Filter Section */}
+        {showFilters && (
+          <div className="bg-white shadow-md border-b border-gray-200 py-3 md:py-4 sticky top-0 z-10 transition-all duration-300">
+            <div className="container mx-auto max-w-7xl px-4">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div className="flex items-center gap-2 md:gap-4">
                   <button
-                    className={`p-2 cursor-pointer ${
-                      viewMode === "grid"
+                    className={`px-3 py-1.5 rounded-full text-sm whitespace-nowrap cursor-pointer ${
+                      showFavorites
                         ? "bg-red-800 text-white"
-                        : "bg-white text-gray-700"
-                    }`}
-                    onClick={() => setViewMode("grid")}
-                    aria-label="Grid view"
+                        : "bg-gray-100 text-gray-800 hover:bg-gray-200"
+                    } transition-colors flex items-center gap-1`}
+                    onClick={() => setShowFavorites(!showFavorites)}
                   >
-                    <Grid size={18} />
+                    <Heart size={14} />
+                    Favorit ({favoriteIds.length})
                   </button>
-                  <button
-                    className={`p-2 cursor-pointer ${
-                      viewMode === "list"
-                        ? "bg-red-800 text-white"
-                        : "bg-white text-gray-700"
-                    }`}
-                    onClick={() => setViewMode("list")}
-                    aria-label="List view"
-                  >
-                    <List size={18} />
-                  </button>
+                  <div className="flex items-center gap-1">
+                    <button
+                      className={`p-1.5 rounded cursor-pointer ${
+                        viewMode === "grid"
+                          ? "bg-red-800 text-white"
+                          : "bg-gray-100 text-gray-800 hover:bg-gray-200"
+                      } transition-colors`}
+                      onClick={() => setViewMode("grid")}
+                    >
+                      <Grid size={16} />
+                    </button>
+                    <button
+                      className={`p-1.5 rounded cursor-pointer ${
+                        viewMode === "table"
+                          ? "bg-red-800 text-white"
+                          : "bg-gray-100 text-gray-800 hover:bg-gray-200"
+                      } transition-colors`}
+                      onClick={() => setViewMode("table")}
+                    >
+                      <List size={16} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Category filters */}
+                <div className="scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent pb-1 overflow-x-auto">
+                  <div className="flex flex-nowrap md:flex-wrap gap-2 min-w-max md:min-w-0">
+                    <button
+                      className={`px-3 py-1.5 rounded-full text-sm whitespace-nowrap cursor-pointer ${
+                        selectedCategory === ""
+                          ? "bg-red-800 text-white"
+                          : "bg-gray-100 text-gray-800 hover:bg-gray-200"
+                      } transition-colors`}
+                      onClick={() => setSelectedCategory("")}
+                    >
+                      Semua Kategori
+                    </button>
+                    {categories.map((category) => (
+                      <button
+                        key={category}
+                        className={`px-3 py-1.5 rounded-full text-sm whitespace-nowrap cursor-pointer ${
+                          selectedCategory === category
+                            ? `text-white ${getCategoryColor(category)}`
+                            : "bg-gray-100 text-gray-800 hover:bg-gray-200"
+                        } transition-colors`}
+                        onClick={() => setSelectedCategory(category)}
+                      >
+                        {category}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
-
-            <div className="scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent pb-1 overflow-x-auto">
-              <div className="flex flex-nowrap md:flex-wrap gap-2 min-w-max md:min-w-0">
-                <button
-                  className={`px-3 py-1.5 rounded-full text-sm whitespace-nowrap cursor-pointer ${
-                    selectedCategory === ""
-                      ? "bg-red-800 text-white"
-                      : "bg-gray-100 text-gray-800 hover:bg-gray-200"
-                  } transition-colors`}
-                  onClick={() => setSelectedCategory("")}
-                >
-                  Semua Kategori
-                </button>
-                {categories.map((category) => (
-                  <button
-                    key={category}
-                    className={`px-3 py-1.5 rounded-full text-sm whitespace-nowrap cursor-pointer ${
-                      selectedCategory === category
-                        ? `text-white ${getCategoryColor(category)}`
-                        : "bg-gray-100 text-gray-800 hover:bg-gray-200"
-                    } transition-colors`}
-                    onClick={() => setSelectedCategory(category)}
-                  >
-                    {category}
-                  </button>
-                ))}
-              </div>
-            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      <div className="container mx-auto max-w-7xl px-4 py-6 md:py-8">
-        <div className="mb-6 md:mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-          <h2 className="text-xl md:text-2xl font-bold text-gray-800 flex items-center">
-            <BookOpen size={24} className="mr-2 text-red-800" />
-            {selectedCategory
-              ? `Lagu ${selectedCategory}`
-              : showFavorites
-              ? "Lagu Favorit"
-              : "Semua Lagu Misa"}
-            <span className="text-gray-500 ml-2 text-lg">
-              ({filteredLagu.length})
-            </span>
-          </h2>
+        {/* Main Content */}
+        <div className="container mx-auto max-w-7xl px-4 py-6 md:py-8">
+          <div className="mb-6 md:mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+            <h2 className="text-xl md:text-2xl font-bold text-gray-800 flex items-center">
+              <BookOpen size={24} className="mr-2 text-red-800" />
+              {selectedCategory
+                ? `Lagu ${selectedCategory}`
+                : showFavorites
+                ? "Lagu Favorit"
+                : "Semua Lagu Misa"}
+              <span className="text-gray-500 ml-2 text-lg">
+                ({filteredLagu.length})
+              </span>
+            </h2>
 
-          {(selectedCategory || showFavorites) && (
-            <button
-              className="text-red-800 hover:text-red-900 text-sm font-medium flex items-center cursor-pointer"
-              onClick={resetFilters}
-            >
-              Lihat semua lagu
-            </button>
-          )}
-        </div>
+            {(selectedCategory || showFavorites) && (
+              <button
+                className="text-red-800 hover:text-red-900 text-sm font-medium flex items-center cursor-pointer"
+                onClick={resetFilters}
+              >
+                Lihat semua lagu
+              </button>
+            )}
+          </div>
 
-        {isClient ? (
-          loadingLagu ? (
+          {/* Content Grid/Table */}
+          {!loading ? (
+            filteredLagu.length > 0 ? (
+              <>
+                {viewMode === "grid" ? (
+                  <div className="grid-cols-dynamic">
+                    {filteredLagu.map((lagu) => (
+                      <LaguMisaCard
+                        key={lagu.id}
+                        lagu={lagu}
+                        favoriteIds={favoriteIds}
+                        setFavoriteIds={setFavoriteIds}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-200">
+                    <div className="overflow-x-auto">
+                      <table className="w-full">
+                        <thead className="bg-yellow-50 border-b-2 border-yellow-200">
+                          <tr>
+                            <th className="text-left px-4 py-3 font-semibold text-gray-700">
+                              No.
+                            </th>
+                            <th className="text-left px-4 py-3 font-semibold text-gray-700">
+                              Judul
+                            </th>
+                            <th className="text-left px-4 py-3 font-semibold text-gray-700">
+                              Kategori
+                            </th>
+                            <th className="text-right px-4 py-3 font-semibold text-gray-700">
+                              Aksi
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {filteredLagu.map((lagu, index) => (
+                            <tr
+                              key={lagu.id}
+                              className={`border-b border-gray-100 hover:bg-gray-50 ${
+                                index % 2 === 0 ? "bg-white" : "bg-gray-50/50"
+                              }`}
+                            >
+                              <td className="px-4 py-3 text-sm text-gray-600">
+                                {lagu.tipe === "Lainnya"
+                                  ? "Lainnya"
+                                  : `${lagu.tipe} ${lagu.nomorLagu}`}
+                              </td>
+                              <td className="px-4 py-3 font-medium text-gray-800">
+                                {lagu.judul}
+                              </td>
+                              <td className="px-4 py-3">
+                                <span
+                                  className={`px-2 py-1 rounded-full text-xs font-medium text-white ${getCategoryColor(
+                                    lagu.kategori
+                                  )}`}
+                                >
+                                  {lagu.kategori}
+                                </span>
+                              </td>
+                              <td className="px-4 py-3 text-right">
+                                <Link
+                                  href={`/lagu-misa/${lagu.id}`}
+                                  className="inline-flex items-center gap-1 px-3 py-1 bg-red-800 hover:bg-red-900 text-white text-sm rounded-full cursor-pointer"
+                                >
+                                  Lihat
+                                </Link>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="text-center py-16">
+                <div className="text-gray-400 mb-4">
+                  <BookOpen size={64} className="mx-auto" />
+                </div>
+                <h3 className="text-xl font-semibold text-gray-600 mb-2">
+                  Tidak ada lagu ditemukan
+                </h3>
+                <p className="text-gray-500 mb-4">
+                  Coba ubah kata kunci pencarian atau filter kategori
+                </p>
+                <button
+                  onClick={resetFilters}
+                  className="px-4 py-2 bg-red-800 text-white rounded-lg hover:bg-red-900 transition-colors"
+                >
+                  Reset Filter
+                </button>
+              </div>
+            )
+          ) : (
             <div className="grid-cols-dynamic">
               {[...Array(8)].map((_, index) => (
                 <div
@@ -217,100 +364,10 @@ const LaguMisaPage = () => {
                 ></div>
               ))}
             </div>
-          ) : filteredLagu.length === 0 ? (
-            <div className="text-center py-12 bg-white rounded-lg shadow-sm border border-gray-100">
-              <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-                <Music size={32} className="text-gray-400" />
-              </div>
-              <h3 className="text-xl font-medium text-gray-700 mb-2">
-                Tidak ada lagu yang ditemukan
-              </h3>
-              <p className="text-gray-500 mb-6">
-                Coba kata kunci atau filter yang berbeda.
-              </p>
-              <button
-                onClick={resetFilters}
-                className="px-4 py-2 bg-red-800 text-white rounded-lg hover:bg-red-900 transition-colors cursor-pointer"
-              >
-                Reset Filter
-              </button>
-            </div>
-          ) : (
-            <>
-              {viewMode === "grid" ? (
-                <div className="grid-cols-dynamic">
-                  {filteredLagu.map((lagu) => (
-                    <div
-                      key={lagu.id}
-                      className="transform transition duration-300 hover:-translate-y-1 fade-in cursor-pointer"
-                      style={{
-                        animationDelay: `${(parseInt(lagu.id) % 10) * 50}ms`,
-                      }}
-                    >
-                      <LaguMisaCard lagu={lagu} />
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="bg-white rounded-lg shadow-md border border-gray-100 overflow-hidden overflow-x-auto">
-                  <table className="w-full min-w-[600px]">
-                    <thead className="bg-gray-50 text-gray-700">
-                      <tr>
-                        <th className="px-4 py-3 text-left">No.</th>
-                        <th className="px-4 py-3 text-left">Judul</th>
-                        <th className="px-4 py-3 text-left">Kategori</th>
-                        <th className="px-4 py-3 text-right"></th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-gray-100">
-                      {filteredLagu.map((lagu) => (
-                        <tr
-                          key={lagu.id}
-                          className="hover:bg-yellow-50 transition-colors cursor-pointer"
-                        >
-                          <td className="px-4 py-3 font-medium text-gray-700">
-                            {formatNomorLagu(lagu.nomorLagu)}
-                          </td>
-                          <td className="px-4 py-3 font-medium text-gray-900">
-                            {lagu.judul}
-                          </td>
-                          <td className="px-4 py-3">
-                            <span
-                              className={`px-2 py-1 rounded-full text-xs font-medium text-white ${getCategoryColor(
-                                lagu.kategori
-                              )}`}
-                            >
-                              {lagu.kategori}
-                            </span>
-                          </td>
-                          <td className="px-4 py-3 text-right">
-                            <Link
-                              href={`/lagu-misa/${lagu.id}`}
-                              className="inline-flex items-center gap-1 px-3 py-1 bg-red-800 hover:bg-red-900 text-white text-sm rounded-full cursor-pointer"
-                            >
-                              Lihat
-                            </Link>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </>
-          )
-        ) : (
-          <div className="grid-cols-dynamic">
-            {[...Array(8)].map((_, index) => (
-              <div
-                key={index}
-                className="bg-gray-100 animate-pulse skeleton-pulse h-48 sm:h-56 md:h-64 rounded-lg"
-              ></div>
-            ))}
-          </div>
-        )}
+          )}
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 
