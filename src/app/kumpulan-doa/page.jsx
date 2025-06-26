@@ -1,172 +1,216 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import anime from "animejs/lib/anime.es.js";
+import { db } from "@/config/firebase";
+import {
+  collection,
+  query,
+  orderBy,
+  onSnapshot,
+} from "firebase/firestore";
+import { Search, ChevronDown, BookText, ListFilter } from "lucide-react";
 
-export default function ComingSoonPage() {
-  const logoContainerRef = useRef(null);
-  const comingSoonRef = useRef(null);
-  const buttonRef = useRef(null);
+export default function KumpulanDoaPage() {
+  const listRef = useRef(null);
+  const [prayers, setPrayers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [sortConfig, setSortConfig] = useState({
+    key: "createdAt",
+    direction: "descending",
+  });
 
   useEffect(() => {
-    anime({
-      targets: logoContainerRef.current,
-      translateY: [-20, 0],
-      opacity: [0, 1],
-      easing: "easeOutExpo",
-      duration: 800,
+    setLoading(true);
+    const q = query(collection(db, "prayers"), orderBy("createdAt", "desc"));
+    const unsub = onSnapshot(q, (snapshot) => {
+      // Pastikan data ada dan valid
+      const data = snapshot.docs
+        .map((doc) => ({ id: doc.id, ...doc.data() }))
+        .filter((d) => d.title && d.content);
+      setPrayers(data);
+      setLoading(false);
     });
-
-    anime({
-      targets: comingSoonRef.current,
-      scale: [0.9, 1],
-      opacity: [0, 1],
-      easing: "easeOutExpo",
-      duration: 800,
-      delay: 200,
-    });
-
-    anime({
-      targets: buttonRef.current,
-      translateY: [20, 0],
-      opacity: [0, 1],
-      easing: "easeOutExpo",
-      duration: 800,
-      delay: 400,
-    });
-
-    const button = buttonRef.current;
-    if (button) {
-      button.addEventListener("mouseenter", () => {
-        anime({
-          targets: button,
-          scale: 1.05,
-          boxShadow:
-            "0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1)",
-          backgroundColor: "#F0CA45",
-          duration: 300,
-          easing: "easeOutCubic",
-        });
-      });
-
-      button.addEventListener("mouseleave", () => {
-        anime({
-          targets: button,
-          scale: 1,
-          boxShadow: "0 0 0 rgba(0, 0, 0, 0)",
-          backgroundColor: "#E2B732",
-          duration: 300,
-          easing: "easeOutCubic",
-        });
-      });
-    }
+    return () => unsub();
   }, []);
 
+  useEffect(() => {
+    if (listRef.current && prayers.length > 0) {
+      anime({
+        targets: listRef.current.querySelectorAll(".doa-card"),
+        translateY: [50, 0],
+        opacity: [0, 1],
+        easing: "easeOutExpo",
+        duration: 800,
+        delay: anime.stagger(100),
+      });
+    }
+  }, [prayers]);
+
+  const filteredPrayers = useMemo(() => {
+    let items = [...prayers];
+    if (searchTerm) {
+      const lower = searchTerm.toLowerCase();
+      items = items.filter(
+        (d) =>
+          (d.title && d.title.toLowerCase().includes(lower)) ||
+          (d.content && d.content.toLowerCase().includes(lower))
+      );
+    }
+    if (sortConfig.key === "createdAt") {
+      items.sort((a, b) => {
+        const aVal = a.createdAt?.seconds || 0;
+        const bVal = b.createdAt?.seconds || 0;
+        if (sortConfig.direction === "ascending") return aVal - bVal;
+        return bVal - aVal;
+      });
+    } else if (sortConfig.key === "title") {
+      items.sort((a, b) => {
+        if (!a.title) return 1;
+        if (!b.title) return -1;
+        if (sortConfig.direction === "ascending")
+          return a.title.localeCompare(b.title);
+        return b.title.localeCompare(a.title);
+      });
+    }
+    return items;
+  }, [prayers, searchTerm, sortConfig]);
+
+  const handleSortChange = (e) => {
+    const [key, direction] = e.target.value.split(":");
+    setSortConfig({ key, direction });
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white flex flex-col items-center justify-center font-poppins relative overflow-hidden">
-      <div className="absolute inset-0 z-0 opacity-10">
-        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern
-              id="smallGrid"
-              width="10"
-              height="10"
-              patternUnits="userSpaceOnUse"
-            >
-              <path
-                d="M 10 0 L 0 0 0 10"
-                fill="none"
-                stroke="white"
-                strokeWidth="0.5"
-              />
-            </pattern>
-            <pattern
-              id="grid"
-              width="100"
-              height="100"
-              patternUnits="userSpaceOnUse"
-            >
-              <rect width="100" height="100" fill="url(#smallGrid)" />
-              <path
-                d="M 100 0 L 0 0 0 100"
-                fill="none"
-                stroke="white"
-                strokeWidth="1"
-              />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#grid)" />
-        </svg>
+    <div className="min-h-screen bg-yellow-50">
+      {/* Hero Section */}
+      <div
+        className="relative bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white py-16 sm:py-20 md:py-24 overflow-hidden"
+      >
+        <div className="absolute inset-0 opacity-10">
+          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern
+                id="doaGrid"
+                width="40"
+                height="40"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle cx="20" cy="20" r="2" fill="white" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#doaGrid)" />
+          </svg>
+        </div>
+        <div className="absolute top-10 left-10 w-32 h-32 rounded-full bg-white/10 blur-3xl"></div>
+        <div className="absolute bottom-10 right-10 w-40 h-40 rounded-full bg-yellow-300/20 blur-3xl"></div>
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center max-w-3xl mx-auto">
+            <div className="mb-4 sm:mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4 flex items-center justify-center gap-3">
+                <BookText className="w-10 h-10 text-[#FCEDC6]" />
+                Kumpulan Doa Katolik
+              </h1>
+              <div className="h-1 w-16 sm:w-24 md:w-32 bg-yellow-300 mx-auto mb-4 sm:mb-6"></div>
+            </div>
+            <p className="text-lg sm:text-xl md:text-2xl text-yellow-100 mb-6 sm:mb-8 leading-relaxed px-4">
+              Temukan berbagai doa harian, devosi, dan doa-doa penting dalam tradisi Katolik.<br />
+              Gunakan fitur pencarian dan urutkan sesuai kebutuhanmu.
+            </p>
+          </div>
+        </div>
       </div>
 
-      <div className="absolute top-0 left-0 w-64 sm:w-96 h-64 sm:h-96 rounded-full bg-[#A33E3E]/15 blur-3xl"></div>
-      <div className="absolute bottom-0 right-0 w-64 sm:w-96 h-64 sm:h-96 rounded-full bg-[#E6C656]/15 blur-3xl"></div>
-
-      <div className="container mx-auto px-4 z-10 text-center">
-        <div
-          ref={logoContainerRef}
-          className="mb-8"
-          style={{ opacity: 0, transform: "translateY(-20px)" }}
-        >
-          <div className="w-32 h-32 sm:w-40 sm:h-40 mx-auto bg-white/10 rounded-full p-2 backdrop-blur-sm mb-4 flex items-center justify-center">
-            <Image
-              src="/logokmk.png"
-              alt="Logo KMK St. Thomas Aquinas"
-              width={150}
-              height={150}
-              className="rounded-full"
-              priority
-            />
+      {/* Filter & Sort */}
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div className="mb-10 p-6 bg-white rounded-2xl shadow-lg border border-gray-200/50">
+          <div className="flex items-center gap-3 mb-4">
+            <ListFilter className="text-red-700" size={24} />
+            <h2 className="text-xl font-bold text-gray-800">
+              Filter & Urutkan Doa
+            </h2>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold">
-            KMK St. Thomas Aquinas
-          </h1>
-          <p className="text-sm sm:text-base text-white/80 mt-1">
-            Institut Teknologi Sumatera
-          </p>
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+            <div className="md:col-span-3">
+              <label
+                htmlFor="search-doa"
+                className="block text-sm font-semibold text-gray-700 mb-1"
+              >
+                Cari Doa
+              </label>
+              <div className="relative">
+                <Search
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+                  size={20}
+                />
+                <input
+                  id="search-doa"
+                  type="text"
+                  placeholder="Ketik judul atau isi doa..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="w-full pl-11 pr-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FC696D] focus:border-transparent transition-shadow"
+                />
+              </div>
+            </div>
+            <div className="md:col-span-2">
+              <label
+                htmlFor="sort-doa"
+                className="block text-sm font-semibold text-gray-700 mb-1"
+              >
+                Urutkan Berdasarkan
+              </label>
+              <div className="relative">
+                <select
+                  id="sort-doa"
+                  onChange={handleSortChange}
+                  className="w-full appearance-none bg-gray-50 border border-gray-300 rounded-lg py-2.5 px-4 pr-10 focus:outline-none focus:ring-2 focus:ring-[#FC696D] focus:border-transparent transition"
+                  value={`${sortConfig.key}:${sortConfig.direction}`}
+                >
+                  <option value="createdAt:descending">Terbaru (Default)</option>
+                  <option value="createdAt:ascending">Terlama</option>
+                  <option value="title:ascending">Judul (A-Z)</option>
+                  <option value="title:descending">Judul (Z-A)</option>
+                </select>
+                <ChevronDown
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+                  size={20}
+                />
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div
-          ref={comingSoonRef}
-          className="my-10"
-          style={{ opacity: 0, transform: "scale(0.9)" }}
-        >
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
-            Coming Soon
-          </h2>
-          <div className="h-1 w-24 md:w-32 bg-[#E6C656] mx-auto mb-6"></div>
-          <p className="text-lg sm:text-xl text-white/80 max-w-lg mx-auto">
-            Halaman ini sedang dalam pengembangan dan akan segera hadir.
-          </p>
-        </div>
-
-        <div className="mt-8">
-          <Link
-            href="/"
-            ref={buttonRef}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#E2B732] text-[#7A1818] rounded-lg font-medium transition-all duration-300"
-            style={{ opacity: 0, transform: "translateY(20px)" }}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M10 19l-7-7m0 0l7-7m-7 7h18"
-              />
-            </svg>
-            <span>Kembali ke Beranda</span>
-          </Link>
+        {/* List */}
+        <div ref={listRef} className="space-y-8">
+          {loading ? (
+            <div className="text-gray-500 text-center py-16">Memuat doa...</div>
+          ) : filteredPrayers.length === 0 ? (
+            <div className="text-gray-500 text-center py-16">Belum ada doa.</div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              {filteredPrayers.map((doa, idx) => (
+                <div
+                  key={doa.id}
+                  className="doa-card opacity-0 translate-y-10 bg-white border border-yellow-200 rounded-2xl shadow-lg px-6 py-6 text-left transition-all hover:shadow-xl flex flex-col h-full"
+                >
+                  <div className="flex items-center gap-3 mb-2">
+                    <BookText className="w-6 h-6 text-[#FCEDC6]" />
+                    <h2 className="text-xl font-bold text-[#AD7E2D]">{doa.title}</h2>
+                  </div>
+                  <div className="text-gray-800 leading-relaxed whitespace-pre-line text-base flex-1">
+                    {doa.content}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>
   );
 }
+
+
+

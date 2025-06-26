@@ -14,6 +14,7 @@ import TestimonialManagement from "@/components/admin/TestimonialManagement";
 import UpdateCalendarSection from "@/components/admin/UpdateCalendarSection";
 import UpcomingEventsManagement from "@/components/admin/UpcomingEventsManagement";
 import ArticleManagement from "@/components/admin/ArticleManagement";
+import KumpulanDoaManagement from "@/components/admin/KumpulanDoaManagement";
 import {
   BookText,
   CalendarHeart,
@@ -286,6 +287,17 @@ export default function AdminDashboardPage() {
               <CalendarHeart size={16} />
               <span>Acara Mendatang</span>
             </button>
+            <button
+              onClick={() => setActiveTab("doa")}
+              className={`flex items-center gap-2 whitespace-nowrap py-4 px-1 border-b-2 font-semibold text-sm ${
+                activeTab === "doa"
+                  ? "border-[#FC696D] text-[#261A00]"
+                  : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+              }`}
+            >
+              <BookText size={16} />
+              <span>Kumpulan Doa</span>
+            </button>
           </nav>
         </div>
 
@@ -296,6 +308,7 @@ export default function AdminDashboardPage() {
           {activeTab === "kalender" && <UpdateCalendarSection />}
           {activeTab === "berita" && <ArticleManagement />}
           {activeTab === "upcoming" && <UpcomingEventsManagement />}
+          {activeTab === "doa" && <KumpulanDoaManagement />}
         </div>
       </main>
     </div>
