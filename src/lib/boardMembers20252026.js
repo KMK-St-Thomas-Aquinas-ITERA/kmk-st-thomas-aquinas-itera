@@ -1,4 +1,5 @@
 export const availablePeriods = [
+  { id: "2019-2020", label: "Periode 2019/2020" },
   { id: "2020-2021", label: "Periode 2020/2021" },
   { id: "2021-2022", label: "Periode 2021/2022" },
   { id: "2022-2023", label: "Periode 2022/2023" },
