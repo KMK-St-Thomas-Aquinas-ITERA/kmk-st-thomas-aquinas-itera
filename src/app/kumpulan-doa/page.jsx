@@ -12,7 +12,6 @@ import {
 import { Search, ChevronDown, BookText, ListFilter } from "lucide-react";
 
 export default function KumpulanDoaPage() {
-  const listRef = useRef(null);
   const [prayers, setPrayers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
@@ -20,33 +19,33 @@ export default function KumpulanDoaPage() {
     key: "createdAt",
     direction: "descending",
   });
+  const listRef = useRef(null);
 
+  // Defensive: avoid double rendering and memory leaks
   useEffect(() => {
     setLoading(true);
-    const q = query(collection(db, "prayers"), orderBy("createdAt", "desc"));
-    const unsub = onSnapshot(q, (snapshot) => {
-      // Pastikan data ada dan valid
-      const data = snapshot.docs
-        .map((doc) => ({ id: doc.id, ...doc.data() }))
-        .filter((d) => d.title && d.content);
-      setPrayers(data);
-      setLoading(false);
-    });
-    return () => unsub();
-  }, []);
-
-  useEffect(() => {
-    if (listRef.current && prayers.length > 0) {
-      anime({
-        targets: listRef.current.querySelectorAll(".doa-card"),
-        translateY: [50, 0],
-        opacity: [0, 1],
-        easing: "easeOutExpo",
-        duration: 800,
-        delay: anime.stagger(100),
+    let unsub;
+    try {
+      const q = query(collection(db, "prayers"), orderBy("createdAt", "desc"));
+      unsub = onSnapshot(q, (snapshot) => {
+        const data = snapshot.docs
+          .map((doc) => ({ id: doc.id, ...doc.data() }))
+          .filter((d) => typeof d.title === "string" && typeof d.content === "string");
+        setPrayers(data);
+        setLoading(false);
+      }, (err) => {
+        setPrayers([]);
+        setLoading(false);
+        // Optionally log error
       });
+    } catch (err) {
+      setPrayers([]);
+      setLoading(false);
     }
-  }, [prayers]);
+    return () => {
+      if (unsub) unsub();
+    };
+  }, []);
 
   const filteredPrayers = useMemo(() => {
     let items = [...prayers];
@@ -76,6 +75,30 @@ export default function KumpulanDoaPage() {
     }
     return items;
   }, [prayers, searchTerm, sortConfig]);
+
+  // Separate useEffect for animations that triggers on filteredPrayers change
+  useEffect(() => {
+    if (listRef.current && !loading) {
+      const cards = listRef.current.querySelectorAll(".doa-card");
+      if (cards.length > 0) {
+        // Reset cards to initial state
+        anime.set(cards, {
+          translateY: 0,
+          opacity: 1,
+        });
+        
+        // Animate cards
+        anime({
+          targets: cards,
+          translateY: [20, 0],
+          opacity: [0, 1],
+          easing: "easeOutExpo",
+          duration: 600,
+          delay: anime.stagger(80),
+        });
+      }
+    }
+  }, [filteredPrayers, loading]); // Depend on filteredPrayers instead of prayers
 
   const handleSortChange = (e) => {
     const [key, direction] = e.target.value.split(":");
@@ -182,25 +205,66 @@ export default function KumpulanDoaPage() {
           </div>
         </div>
 
+        {/* Search Results Info */}
+        {searchTerm && (
+          <div className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+            <p className="text-blue-800 text-sm">
+              {filteredPrayers.length > 0 
+                ? `Menampilkan ${filteredPrayers.length} hasil untuk "${searchTerm}"`
+                : `Tidak ada hasil untuk "${searchTerm}"`
+              }
+            </p>
+          </div>
+        )}
+
         {/* List */}
-        <div ref={listRef} className="space-y-8">
+        <div ref={listRef}>
           {loading ? (
-            <div className="text-gray-500 text-center py-16">Memuat doa...</div>
+            <div className="text-gray-500 text-center py-16">
+              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#AD7E2D] mb-4"></div>
+              <div>Memuat doa...</div>
+            </div>
           ) : filteredPrayers.length === 0 ? (
-            <div className="text-gray-500 text-center py-16">Belum ada doa.</div>
+            <div className="text-gray-500 text-center py-16">
+              <BookText className="w-16 h-16 mx-auto mb-4 text-gray-300" />
+              <div className="text-lg mb-2">
+                {searchTerm ? "Tidak ada doa yang cocok" : "Belum ada doa"}
+              </div>
+              {searchTerm && (
+                <div className="text-sm">
+                  Coba gunakan kata kunci yang berbeda
+                </div>
+              )}
+            </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {filteredPrayers.map((doa, idx) => (
                 <div
-                  key={doa.id}
-                  className="doa-card opacity-0 translate-y-10 bg-white border border-yellow-200 rounded-2xl shadow-lg px-6 py-6 text-left transition-all hover:shadow-xl flex flex-col h-full"
+                  key={`${doa.id}-${searchTerm}-${sortConfig.key}-${sortConfig.direction}`}
+                  className="doa-card bg-white border border-yellow-200 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col h-full overflow-hidden"
                 >
-                  <div className="flex items-center gap-3 mb-2">
-                    <BookText className="w-6 h-6 text-[#FCEDC6]" />
-                    <h2 className="text-xl font-bold text-[#AD7E2D]">{doa.title}</h2>
+                  <div className="p-6 flex-1 flex flex-col">
+                    <div className="flex items-start gap-3 mb-4">
+                      <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-[#AD7E2D] to-[#8B2E2F] rounded-lg flex items-center justify-center">
+                        <BookText className="w-4 h-4 text-white" />
+                      </div>
+                      <h2 className="text-xl font-bold text-[#AD7E2D] leading-tight flex-1">
+                        {doa.title}
+                      </h2>
+                    </div>
+                    {/* Tampilkan seluruh isi doa tanpa line-clamp */}
+                    <div className="text-gray-700 leading-relaxed whitespace-pre-line text-sm flex-1 overflow-auto">
+                      {doa.content}
+                    </div>
                   </div>
-                  <div className="text-gray-800 leading-relaxed whitespace-pre-line text-base flex-1">
-                    {doa.content}
+                  <div className="px-6 py-4 bg-yellow-50 border-t border-yellow-100">
+                    <div className="text-xs text-gray-500">
+                      {doa.createdAt && new Date(doa.createdAt.seconds * 1000).toLocaleDateString('id-ID', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                      })}
+                    </div>
                   </div>
                 </div>
               ))}
@@ -211,6 +275,3 @@ export default function KumpulanDoaPage() {
     </div>
   );
 }
-
-
-
