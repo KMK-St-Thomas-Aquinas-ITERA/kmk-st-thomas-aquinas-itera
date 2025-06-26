@@ -53,6 +53,20 @@ const ChurchCard = ({ church, index }) => {
           <div>
             <h3 className="text-xl font-bold">{church.name}</h3>
             <p className="text-yellow-200 text-sm">{church.denomination}</p>
+            {/* Church image below name */}
+            <div className="mt-3">
+              {church.imageUrl ? (
+                <img
+                  src={church.imageUrl}
+                  alt={church.name}
+                  className="w-full h-[180px] object-cover rounded-lg border border-white shadow"
+                />
+              ) : (
+                <div className="w-full h-[180px] flex items-center justify-center bg-white/20 rounded-lg border border-white">
+                  <ImageIcon className="w-12 h-12 text-yellow-100" />
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -209,6 +223,7 @@ export default function JadwalMisaPage() {
       address: "Jl. Kota Raja No.14, Gn. Sari, Kec. Tj. Karang Pusat, Kota Bandar Lampung, Lampung 35128",
       distance: "11,4 km",
       phone: "(0721) 253456",
+      imageUrl: "/jadwalMisa/kristusRaja.jpg", // Ganti dengan URL gambar yang sesuai
 
       mapsUrl: "https://maps.app.goo.gl/HfLNhsyF2NWET5vw6",
       massSchedule: [
@@ -226,6 +241,7 @@ export default function JadwalMisaPage() {
       address: "Jl. Tupai No.49, Sidodadi, Kec. Kedaton, Kota Bandar Lampung, Lampung 35123",
       distance: "9,8 km",
       phone: "(0721) 267890",
+      imageUrl: "/jadwalMisa/kedaton.jpg", // Ganti dengan URL gambar yang sesuai
 
       mapsUrl: "https://maps.app.goo.gl/k6Yk5r1nHSJPgBr18",
       massSchedule: [
@@ -242,6 +258,7 @@ export default function JadwalMisaPage() {
       address: "Jl. Cempaka 4 No.3, Way Kandis, Kec. Tj. Senang, Kota Bandar Lampung, Lampung 35141",
       distance: "5,3 km",
       phone: "(0721) 781234",
+      imageUrl: "/jadwalMisa/wayKandis.jpg", // Ganti dengan URL gambar yang sesuai
 
       mapsUrl: "https://maps.app.goo.gl/ve97bLmLg9TepLg89",
       massSchedule: [
@@ -256,6 +273,7 @@ export default function JadwalMisaPage() {
       address: "Jl. Margo Agung, Marga Kaya, Jati Agung, South Lampung Regency, Lampung 35365",
       distance: "10,4 km",
       phone: "(0721) 345678",
+      imageUrl: "/jadwalMisa/margoAgung.jpg", // Ganti dengan URL gambar yang sesuai
       mapsUrl: "https://maps.app.goo.gl/qJze2XbdxxWSvGpT8",
       massSchedule: [
         { day: "Minggu", time: "07:30 WIB" }
@@ -268,6 +286,7 @@ export default function JadwalMisaPage() {
       address: "Margo Lestari, Kec. Jati Agung, Kabupaten Lampung Selatan, Lampung 35365",
       distance: "7,5 km",
       phone: "(0721) 567890",
+      imageUrl: "/jadwalMisa/lestari.jpg", // Ganti dengan URL gambar yang sesuai
       mapsUrl: "https://maps.app.goo.gl/VfYxn27QkHSpxkcY8",
       massSchedule: [
         { day: "Minggu", time: "07:30 WIB" },
