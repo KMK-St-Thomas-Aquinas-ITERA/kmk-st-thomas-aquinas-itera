@@ -20,8 +20,6 @@ import {
 import anime from "animejs/lib/anime.es.js";
 import { useEvents } from "@/hooks/useEvents";
 
-
-
 const ChurchCard = ({ church, index }) => {
   const cardRef = useRef(null);
 
@@ -41,54 +39,52 @@ const ChurchCard = ({ church, index }) => {
   return (
     <div
       ref={cardRef}
-      className="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 border border-gray-100"
+      className="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 border border-gray-100 flex flex-col"
       style={{ opacity: 0, transform: "translateY(50px)" }}
     >
-      {/* Header with church name and icon */}
-      <div className="relative bg-gradient-to-r from-[#8B2E2F] to-[#AD7E2D] p-6 text-white">
-        <div className="flex items-center gap-3">
+      {/* Bagian Header Kartu */}
+      <div className="relative bg-gradient-to-r from-[#8B2E2F] to-[#AD7E2D] p-6 text-white text-center">
+        <div className="flex justify-center mb-4">
           <div className="p-3 bg-white/20 rounded-full">
-            <Church className="w-6 h-6" />
-          </div>
-          <div>
-            <h3 className="text-xl font-bold">{church.name}</h3>
-            <p className="text-yellow-200 text-sm">{church.denomination}</p>
-            {/* Church image below name */}
-            <div className="mt-3">
-              {church.imageUrl ? (
-                <img
-                  src={church.imageUrl}
-                  alt={church.name}
-                  className="w-full h-[180px] object-cover rounded-lg border border-white shadow"
-                />
-              ) : (
-                <div className="w-full h-[180px] flex items-center justify-center bg-white/20 rounded-lg border border-white">
-                  <ImageIcon className="w-12 h-12 text-yellow-100" />
-                </div>
-              )}
-            </div>
+            <Church className="w-8 h-8" />
           </div>
         </div>
+        <h3 className="text-xl font-bold">{church.name}</h3>
+        <p className="text-yellow-200 text-sm">{church.denomination}</p>
       </div>
 
-      {/* Content */}
-      <div className="p-6">
-        {/* Location */}
+      {/* Gambar Gereja */}
+      <div className="relative w-full h-64 bg-gray-200">
+        {church.imageUrl ? (
+          <Image
+            src={church.imageUrl}
+            alt={church.name}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center">
+            <ImageIcon className="w-12 h-12 text-gray-400" />
+          </div>
+        )}
+      </div>
+
+      {/* Bagian Konten Kartu */}
+      <div className="p-6 flex flex-col flex-grow">
         <div className="flex items-start gap-3 mb-4">
           <MapPin className="w-5 h-5 text-gray-500 mt-0.5 flex-shrink-0" />
           <div>
-            <p className="text-gray-700 text-sm leading-relaxed">{church.address}</p>
+            <p className="text-gray-700 text-sm leading-relaxed">
+              {church.address}
+            </p>
             <p className="text-gray-500 text-xs mt-1">
               Jarak: {church.distance} dari ITERA
             </p>
           </div>
         </div>
 
-        {/* Contact */}
-        
-
-        {/* Mass Schedule */}
-        <div className="mb-6">
+        <div className="mb-6 mt-auto">
           <div className="flex items-center gap-2 mb-3">
             <Clock className="w-5 h-5 text-gray-500" />
             <h4 className="font-semibold text-gray-900">Jadwal Misa</h4>
@@ -97,7 +93,7 @@ const ChurchCard = ({ church, index }) => {
             {church.massSchedule.map((schedule, idx) => (
               <div
                 key={idx}
-                className="flex justify-between items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                className="flex justify-between items-center p-3 bg-gray-50 rounded-lg"
               >
                 <span className="text-sm font-medium text-gray-900">
                   {schedule.day}
@@ -108,26 +104,23 @@ const ChurchCard = ({ church, index }) => {
           </div>
         </div>
 
-        {/* Action buttons */}
-        <div className="flex gap-3 mb-0">
+        <div className="flex flex-col sm:flex-row gap-3">
           <a
             href={church.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 bg-[#FCEDC6] hover:bg-[#FC696D] hover:text-white text-[#795900] px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2"
+            className="flex-1 bg-[#FCEDC6] hover:bg-[#FC696D] hover:text-white text-[#795900] px-4 py-3 rounded-lg text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2"
           >
-            <Navigation className="w-4 h-4" />
-            Petunjuk Arah
+            <Navigation className="w-4 h-4" /> Petunjuk Arah
           </a>
           {church.website && (
             <a
               href={church.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2"
+              className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2"
             >
-              <Eye className="w-4 h-4" />
-              Website
+              <Eye className="w-4 h-4" /> Website
             </a>
           )}
         </div>
@@ -220,25 +213,26 @@ export default function JadwalMisaPage() {
       id: 1,
       name: "Gereja Katedral TanjungKarang, Kristus Raja",
       denomination: "Katolik",
-      address: "Jl. Kota Raja No.14, Gn. Sari, Kec. Tj. Karang Pusat, Kota Bandar Lampung, Lampung 35128",
+      address:
+        "Jl. Kota Raja No.14, Gn. Sari, Kec. Tj. Karang Pusat, Kota Bandar Lampung, Lampung 35128",
       distance: "11,4 km",
       phone: "(0721) 253456",
-      imageUrl: "/jadwalMisa/kristusRaja.jpg", // Ganti dengan URL gambar yang sesuai
+      imageUrl: "/jadwalMisa/kristusRaja.jpg",
 
       mapsUrl: "https://maps.app.goo.gl/HfLNhsyF2NWET5vw6",
       massSchedule: [
         { day: "Sabtu", time: "16:30 WIB" },
         { day: "Minggu Pagi 1", time: "06:30 WIB" },
         { day: "Minggu Pagi 2", time: "08:30 WIB" },
-        { day: "Minggu Sore", time: "16:30 WIB" }
-        
-      ]
+        { day: "Minggu Sore", time: "16:30 WIB" },
+      ],
     },
     {
       id: 2,
       name: "Gereja Katolik Paroki Santo Yohanes Rasul, Kedaton",
       denomination: "Katolik",
-      address: "Jl. Tupai No.49, Sidodadi, Kec. Kedaton, Kota Bandar Lampung, Lampung 35123",
+      address:
+        "Jl. Tupai No.49, Sidodadi, Kec. Kedaton, Kota Bandar Lampung, Lampung 35123",
       distance: "9,8 km",
       phone: "(0721) 267890",
       imageUrl: "/jadwalMisa/kedaton.jpg", // Ganti dengan URL gambar yang sesuai
@@ -248,14 +242,15 @@ export default function JadwalMisaPage() {
         { day: "Sabtu", time: "16:30 WIB" },
         { day: "Minggu Pagi 1", time: "06:30 WIB" },
         { day: "Minggu Pagi 2", time: "09:00 WIB" },
-        { day: "Minggu Sore", time: "16:30 WIB" }
-      ]
+        { day: "Minggu Sore", time: "16:30 WIB" },
+      ],
     },
     {
       id: 3,
       name: "Gereja Katolik Santa Maria Immaculata, Stasi Way Kandis",
       denomination: "Katolikx",
-      address: "Jl. Cempaka 4 No.3, Way Kandis, Kec. Tj. Senang, Kota Bandar Lampung, Lampung 35141",
+      address:
+        "Jl. Cempaka 4 No.3, Way Kandis, Kec. Tj. Senang, Kota Bandar Lampung, Lampung 35141",
       distance: "5,3 km",
       phone: "(0721) 781234",
       imageUrl: "/jadwalMisa/wayKandis.jpg", // Ganti dengan URL gambar yang sesuai
@@ -263,36 +258,33 @@ export default function JadwalMisaPage() {
       mapsUrl: "https://maps.app.goo.gl/ve97bLmLg9TepLg89",
       massSchedule: [
         { day: "Sabtu", time: "17:00 WIB" },
-        { day: "Minggu", time: "07:00 WIB" }
-      ]
+        { day: "Minggu", time: "07:00 WIB" },
+      ],
     },
     {
       id: 4,
       name: "Gereja Katolik Santo Andreas Rasul, Margo Agung",
       denomination: "Katolik",
-      address: "Jl. Margo Agung, Marga Kaya, Jati Agung, South Lampung Regency, Lampung 35365",
+      address:
+        "Jl. Margo Agung, Marga Kaya, Jati Agung, South Lampung Regency, Lampung 35365",
       distance: "10,4 km",
       phone: "(0721) 345678",
       imageUrl: "/jadwalMisa/margoAgung.jpg", // Ganti dengan URL gambar yang sesuai
       mapsUrl: "https://maps.app.goo.gl/qJze2XbdxxWSvGpT8",
-      massSchedule: [
-        { day: "Minggu", time: "07:30 WIB" }
-      ]
+      massSchedule: [{ day: "Minggu", time: "07:30 WIB" }],
     },
     {
       id: 5,
       name: "Gereja Katolik Stasi Santa Maria, Margo Lestari",
       denomination: "Katolik",
-      address: "Margo Lestari, Kec. Jati Agung, Kabupaten Lampung Selatan, Lampung 35365",
+      address:
+        "Margo Lestari, Kec. Jati Agung, Kabupaten Lampung Selatan, Lampung 35365",
       distance: "7,5 km",
       phone: "(0721) 567890",
       imageUrl: "/jadwalMisa/lestari.jpg", // Ganti dengan URL gambar yang sesuai
       mapsUrl: "https://maps.app.goo.gl/VfYxn27QkHSpxkcY8",
-      massSchedule: [
-        { day: "Minggu", time: "07:30 WIB" },
-        
-      ]
-    }
+      massSchedule: [{ day: "Minggu", time: "07:30 WIB" }],
+    },
   ];
 
   const categories = [
@@ -326,7 +318,6 @@ export default function JadwalMisaPage() {
       delay: 400,
     });
 
-    // Animate church section when it comes into view
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -440,21 +431,19 @@ export default function JadwalMisaPage() {
           <div className="text-center max-w-4xl mx-auto">
             <div
               ref={titleRef}
-              className="mb-4 sm:mb-6"
               style={{ opacity: 0, transform: "translateY(30px)" }}
             >
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
                 Jadwal Misa
               </h1>
-              <div className="h-1 w-16 sm:w-24 md:w-32 bg-yellow-300 mx-auto mb-4 sm:mb-6"></div>
+              <div className="h-1 w-24 bg-yellow-300 mx-auto"></div>
             </div>
-
             <div
               ref={subtitleRef}
               style={{ opacity: 0, transform: "translateY(20px)" }}
             >
-              <p className="text-lg sm:text-xl md:text-2xl text-yellow-100 mb-6 sm:mb-8 leading-relaxed px-4">
-                Berikut adalah jadwal misa gereja-gereja yang berlokasi di sekitar <br />
+              <p className="text-lg sm:text-xl mt-6 leading-relaxed">
+                 Berikut adalah jadwal misa gereja-gereja yang berlokasi di sekitar <br />
                 <span className="font-bold">KMK St. Thomas Aquinas ITERA</span>
               </p>
             </div>
@@ -462,10 +451,9 @@ export default function JadwalMisaPage() {
         </div>
       </div>
 
-      {/* Churches Section */}
       <div
         ref={churchSectionRef}
-        className="py-16 sm:py-20 md:py-24"
+        className="py-12 sm:py-16 md:py-20"
         style={{ opacity: 0, transform: "translateY(30px)" }}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -474,7 +462,8 @@ export default function JadwalMisaPage() {
               Gereja-Gereja Terdekat
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Temukan gereja-gereja di sekitar kampus ITERA dengan jadwal misa yang lengkap
+              Temukan gereja-gereja di sekitar kampus ITERA dengan jadwal misa
+              yang lengkap
             </p>
           </div>
 
@@ -495,20 +484,21 @@ export default function JadwalMisaPage() {
                 </h3>
               </div>
               <p className="text-gray-600 leading-relaxed mb-6">
-                Untuk informasi lebih lanjut mengenai jadwal misa khusus, perayaan liturgi,
-                atau kegiatan gereja lainnya, silakan hubungi langsung gereja yang bersangkutan.
-                Pastikan untuk memverifikasi jadwal sebelum datang, karena jadwal dapat berubah
+                Untuk informasi lebih lanjut mengenai jadwal misa khusus,
+                perayaan liturgi, atau kegiatan gereja lainnya, silakan hubungi
+                langsung gereja yang bersangkutan. Pastikan untuk memverifikasi
+                jadwal sebelum datang, karena jadwal dapat berubah
                 sewaktu-waktu.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
-                  href="https://wa.me/6282377197398" target="_blank"
+                  href="https://wa.me/6282377197398"
+                  target="_blank"
                   className="bg-[#8B2E2F] hover:bg-[#7A2528] text-white px-6 py-3 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center gap-2"
                 >
                   <Phone className="w-5 h-5" />
                   Hubungi Kami
                 </a>
-                
               </div>
             </div>
           </div>
