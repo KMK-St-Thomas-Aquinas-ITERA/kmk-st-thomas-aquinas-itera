@@ -2,6 +2,7 @@ import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
 import { AuthProvider } from "@/context/AuthContext";
+import RenunganButton from "@/components/renunganbutton/RenunganButton";
 import FloatingButton from "@/components/FloatingButton/FloatingButton";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/react";
@@ -235,7 +236,8 @@ export default function RootLayout({ children }) {
           <SpeedInsights />
           <Analytics />
         </AuthProvider>
-        <FloatingButton />
+        <RenunganButton />
+        <Analytics />
       </body>
     </html>
   );

@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from 'react';
-import { Flower,X } from 'lucide-react';
+import { Flower, X } from 'lucide-react';
 
-export default function FloatingButton() {
+export default function RenunganButton() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   const openPopup = () => setIsPopupOpen(true);
   const closePopup = () => setIsPopupOpen(false);
 
   const buttonStyle = {
-    backgroundColor: '#1E2939'
+    backgroundColor: '#7B3F00'
   };
 
   return (
@@ -20,10 +20,10 @@ export default function FloatingButton() {
         className="fixed bottom-6 left-6 px-4 py-3 text-white font-medium rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105 z-50"
         style={buttonStyle}
         onMouseEnter={(e) => {
-          e.target.style.backgroundColor = '#2a3441';
+          e.target.style.backgroundColor = '#FC696D';
         }}
         onMouseLeave={(e) => {
-          e.target.style.backgroundColor = '#1E2939';
+          e.target.style.backgroundColor = '#7B3F00';
         }}
       >
         Butuh Semangat? Klik Yuk!
@@ -45,11 +45,12 @@ export default function FloatingButton() {
                 <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-3xl" role="img" aria-label="sparkles">✨</span>
                 </div>
-                <h2 className="text-2xl font-bold text-gray-800 mb-2">Semangat Rohani</h2>
+                <h2 className="text-2xl font-bold text-[#261A00] mb-2">SUKACITA HARUS DIWARTAKAN
+                </h2>
               </div>
               
-              <div className="text-lg text-gray-700 leading-relaxed italic">
-                "Hendaknya pedang Roh, yaitu firman Allah, diam berlimpah-limpah dalam mulut dan hatimu, dan segala sesuatu yang harus kamu lakukan, lakukanlah itu dalam Sabda Tuhan."
+              <div className="text-lg text-[#261A00] leading-relaxed italic">
+                "Bersukacitalah bersama-sama dengan aku, sebab dombaku yang hilang itu telah kutemukan(Luk 15:6b)"
               </div>
 
               <div className="mt-8">
