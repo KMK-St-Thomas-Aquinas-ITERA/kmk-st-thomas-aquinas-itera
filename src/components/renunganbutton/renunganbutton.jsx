@@ -22,7 +22,6 @@ export default function RenunganButton() {
         <div className="fixed inset-0 flex items-center justify-center z-[999] p-4 backdrop-blur-sm bg-opacity-20">
           <div className="bg-gradient-to-br from-[#FDEBD0] to-[#FAD7A0] rounded-2xl shadow-2xl max-w-md w-full mx-4 p-8 relative transform transition-all duration-300 scale-100 border-4 border-white/50">
             
-            {/* Close Button */}
             <button
               onClick={closePopup}
               className="absolute top-3 right-3 p-2 text-[#8B4513] hover:text-[#A0522D] hover:bg-white/50 rounded-full transition-colors duration-200"
@@ -31,7 +30,6 @@ export default function RenunganButton() {
               <X size={24} />
             </button>
 
-            {/* Popup Content */}
             <div className="text-center">
               <div className="mb-6">
                 <div className="w-20 h-20 bg-white/70 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
