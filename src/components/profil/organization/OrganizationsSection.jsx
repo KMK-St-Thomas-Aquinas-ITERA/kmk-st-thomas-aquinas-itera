@@ -6,6 +6,7 @@ import {
   boardMembers20252026,
 } from "../../../lib/boardMembers20252026";
 import { boardMembers20242025 } from "../../../lib/boardMembers20242025";
+import { boardMembers20222023 } from "../../../lib/boardMembers20222023"; // Tambahkan import ini
 import { boardMembers20202021 } from "../../../lib/boardMembers20202021";
 import { boardMembers20192020 } from "../../../lib/boardMembers20192020";
 
@@ -36,7 +37,7 @@ const OrganizationsSection = memo(() => {
       case "2023-2024":
         return boardMembers20242025;
       case "2022-2023":
-        return boardMembers20242025;
+        return boardMembers20222023;
       case "2020-2021":
         return boardMembers20202021;
       case "2019-2020":
