@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { Flower, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 export default function RenunganButton() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -9,61 +9,45 @@ export default function RenunganButton() {
   const openPopup = () => setIsPopupOpen(true);
   const closePopup = () => setIsPopupOpen(false);
 
-  const buttonStyle = {
-    backgroundColor: '#7B3F00'
-  };
-
   return (
     <>
       <button
         onClick={openPopup}
-        className="fixed bottom-6 left-6 px-4 py-3 text-white font-medium rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105 z-50"
-        style={buttonStyle}
-        onMouseEnter={(e) => {
-          e.target.style.backgroundColor = '#FC696D';
-        }}
-        onMouseLeave={(e) => {
-          e.target.style.backgroundColor = '#7B3F00';
-        }}
+        className="fixed bottom-6 left-6 px-4 py-3 bg-[#A55730] text-white font-medium rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105 hover:bg-[#C57649] z-50"
       >
         Butuh Semangat? Klik Yuk!
       </button>
 
       {isPopupOpen && (
-        <div className="fixed inset-0 flex items-center justify-center z-[9999] p-4 bg-opacity-80 backdrop-blur-[2px]">
-          <div className="bg-white rounded-lg shadow-2xl max-w-2xl w-full mx-4 p-8 relative transform transition-all duration-300 scale-100">
+        <div className="fixed inset-0 flex items-center justify-center z-[999] p-4 backdrop-blur-sm bg-opacity-20">
+          <div className="bg-gradient-to-br from-[#FDEBD0] to-[#FAD7A0] rounded-2xl shadow-2xl max-w-md w-full mx-4 p-8 relative transform transition-all duration-300 scale-100 border-4 border-white/50">
+            
+            {/* Close Button */}
             <button
               onClick={closePopup}
-              className="absolute top-4 right-4 p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-full transition-colors duration-200"
+              className="absolute top-3 right-3 p-2 text-[#8B4513] hover:text-[#A0522D] hover:bg-white/50 rounded-full transition-colors duration-200"
               aria-label="Close popup"
             >
               <X size={24} />
             </button>
 
+            {/* Popup Content */}
             <div className="text-center">
               <div className="mb-6">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-3xl" role="img" aria-label="sparkles">✨</span>
+                <div className="w-20 h-20 bg-white/70 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
+                  <span className="text-4xl" role="img" aria-label="sparkles">🕊️</span>
                 </div>
-                <h2 className="text-2xl font-bold text-[#261A00] mb-2">SUKACITA HARUS DIWARTAKAN
-                </h2>
+                <h2 className="text-3xl font-bold text-[#6F4E37] mb-2 font-serif">Sukacita Harus Diwartakan</h2>
               </div>
               
-              <div className="text-lg text-[#261A00] leading-relaxed italic">
-                "Bersukacitalah bersama-sama dengan aku, sebab dombaku yang hilang itu telah kutemukan(Luk 15:6b)"
+              <div className="text-lg text-[#8B4513] leading-relaxed italic font-serif">
+                "Bersukacitalah bersama-sama dengan aku, sebab dombaku yang hilang itu telah kutemukan." (Lukas 15:6b)
               </div>
 
               <div className="mt-8">
                 <button
                   onClick={closePopup}
-                  className="px-6 py-2 text-white rounded-lg font-medium transition-colors duration-200"
-                  style={buttonStyle}
-                  onMouseEnter={(e) => {
-                    e.target.style.backgroundColor = '#2a3441';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.target.style.backgroundColor = '#1E2939';
-                  }}
+                  className="px-8 py-3 bg-[#A55730] text-white rounded-lg font-semibold transition-all duration-300 hover:bg-[#C57649] hover:shadow-lg transform hover:scale-105"
                 >
                   Tutup
                 </button>
