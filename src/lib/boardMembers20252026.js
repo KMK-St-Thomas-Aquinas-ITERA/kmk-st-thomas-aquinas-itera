@@ -496,7 +496,7 @@ export const boardMembers20252026 = {
               photo: "/bph20252026/GeorgeHaansraj.png",
               nim: "123140001",
               prodi: "Teknik Informatika",
-              instagram: "george.haansraj",
+              instagram: "george_haansraj",
             },
             {
               name: "Mario Fransiskus Sitepu",
