@@ -10,7 +10,6 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
-  // Deteksi scroll untuk efek navbar dengan throttling
   useEffect(() => {
     let ticking = false;
     
@@ -31,15 +30,14 @@ const Navbar = () => {
     };
   }, []);
 
-  // Function to handle when an item is clicked
   const handleItemClick = () => {
-    setNavbar(false); // Close navbar if open
+    setNavbar(false);
   };
 
   if (pathname.includes("/admin") || pathname.includes("/login")) return null;
 
   return (
-    <nav className={`fixed top-0 z-30 w-full transition-all duration-500 ease-in-out ${
+    <nav className={`fixed top-0 z-40 w-full transition-all duration-500 ease-in-out ${
       scrolled 
       ? 'bg-white/95 backdrop-blur-md shadow-md py-1 border-b border-gray-100' 
       : 'bg-gradient-to-r from-[#FCEDC6] to-[#FCEDC6]/90 py-2 sm:py-3'
@@ -73,7 +71,6 @@ const Navbar = () => {
             </div>
           </Link>
 
-          {/* DESKTOP MENU */}
           <div className="hidden md:flex items-center space-x-1 lg:space-x-2">
             {[
               { title: "Beranda", path: "/" },
