@@ -1,54 +1,67 @@
-"use client";  
+"use client";
 
-import anime from "animejs/lib/anime.es.js";  
-import Image from "next/image";  
-import { useEffect, useState, useRef } from "react";  
-import { useApp } from "../appProvider/AppProvider";  
+import anime from "animejs/lib/anime.es.js";
+import Image from "next/image";
+import { useEffect, useState, useRef } from "react";
+import { useApp } from "../appProvider/AppProvider";
 
-export default function LoadingScreen() {  
-  const [loadingProgress, setLoadingProgress] = useState(0);  
-  const { isLoading } = useApp();  
-  const circleRef = useRef(null);  
-  const containerRef = useRef(null);  
+export default function LoadingScreen() {
+  const [loadingProgress, setLoadingProgress] = useState(0);
+  const { isLoading } = useApp();
+  const circleRef = useRef(null);
+  const containerRef = useRef(null);
 
-  // Simulasi progress loading  
-  useEffect(() => {  
-    const interval = setInterval(() => {  
-      setLoadingProgress(prev => {  
-        if (prev >= 100) {  
-          clearInterval(interval);  
-          return 100;  
-        }  
-        return prev + 1.5;  
-      });  
-    }, 30);  
+  useEffect(() => {
+    if (!isLoading) return;
 
-    return () => clearInterval(interval);  
-  }, []);  
+    const interval = setInterval(() => {
+      setLoadingProgress((prev) => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          return 100;
+        }
+        return prev + 1.5;
+      });
+    }, 30);
 
-  // Animasi lingkaran progress  
-  useEffect(() => {  
-    if (circleRef.current) {  
-      const circumference = 2 * Math.PI * 46;  
-      const offset = circumference - ((loadingProgress / 100) * circumference);  
-      
-      anime({  
-        targets: circleRef.current,  
-        strokeDashoffset: offset,  
-        easing: 'linear',  
-        duration: 100  
-      });  
-    }  
-  }, [loadingProgress]);  
-  
+    return () => clearInterval(interval);
+  }, [isLoading]);
+
+  useEffect(() => {
+    if (circleRef.current && isLoading) {
+      const circumference = 2 * Math.PI * 46;
+      const offset = circumference - (loadingProgress / 100) * circumference;
+
+      anime({
+        targets: circleRef.current,
+        strokeDashoffset: offset,
+        easing: "linear",
+        duration: 100,
+      });
+    }
+  }, [loadingProgress, isLoading]);
+
+  useEffect(() => {
+    if (!isLoading && containerRef.current) {
+      anime({
+        targets: containerRef.current,
+        opacity: [1, 0],
+        easing: "easeOutExpo",
+        duration: 800,
+        complete: () => {
+          setLoadingProgress(0);
+        },
+      });
+    }
+  }, [isLoading]);
+
+  if (!isLoading) return null;
+
   return (
-<div  
-      ref={containerRef}  
-      className={`fixed inset-0 bg-[#FCEDC6] z-50 flex flex-col items-center justify-center   
-        transition-opacity duration-500   
-        ${isLoading ? 'opacity-100' : 'opacity-0'}`}  
-    >  
-      {/* Grid Pattern */}
+    <div
+      ref={containerRef}
+      className="fixed inset-0 bg-[#FCEDC6] z-50 flex flex-col items-center justify-center"
+    >
       <div className="absolute inset-0 z-0 opacity-5">
         <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -83,49 +96,45 @@ export default function LoadingScreen() {
           <rect width="100%" height="100%" fill="url(#grid)" />
         </svg>
       </div>
-      
+
       <div className="relative z-10 flex flex-col items-center">
-        {/* Logo with Circular Loading Animation */}
         <div className="relative">
-          {/* Circular progress track (background) */}
-          <svg 
-            className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 sm:w-48 sm:h-48" 
+          <svg
+            className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 sm:w-48 sm:h-48"
             viewBox="0 0 100 100"
           >
-            <circle 
-              cx="50" 
-              cy="50" 
-              r="46" 
-              fill="transparent" 
-              stroke="#795900" 
-              strokeWidth="2" 
+            <circle
+              cx="50"
+              cy="50"
+              r="46"
+              fill="transparent"
+              stroke="#795900"
+              strokeWidth="2"
               strokeOpacity="0.2"
             />
           </svg>
 
-          {/* Animated circular progress */}
-          <svg 
-            className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 sm:w-48 sm:h-48 -rotate-90" 
+          <svg
+            className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 sm:w-48 sm:h-48 -rotate-90"
             viewBox="0 0 100 100"
           >
-            <circle 
+            <circle
               ref={circleRef}
-              cx="50" 
-              cy="50" 
-              r="46" 
-              fill="transparent" 
-              stroke="#795900" 
-              strokeWidth="3" 
+              cx="50"
+              cy="50"
+              r="46"
+              fill="transparent"
+              stroke="#795900"
+              strokeWidth="3"
               strokeLinecap="round"
               strokeDasharray="289.02652413"
               strokeDashoffset="289.02652413"
             />
           </svg>
 
-          {/* Logo Container */}
           <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full flex items-center justify-center">
             <Image
-              src="/logokmk.png" // Update this path to your actual logo file
+              src="/logokmk.png"
               alt="Logo KMK St. Thomas Aquinas"
               width={110}
               height={110}
@@ -134,9 +143,13 @@ export default function LoadingScreen() {
             />
           </div>
         </div>
-        
-        <h1 className="text-xl sm:text-2xl font-bold text-[#795900] mt-6 mb-1">KMK St. Thomas Aquinas</h1>
-        <p className="text-sm sm:text-base text-[#795900]/80">Institut Teknologi Sumatera</p>
+
+        <h1 className="text-xl sm:text-2xl font-bold text-[#795900] mt-6 mb-1">
+          KMK St. Thomas Aquinas
+        </h1>
+        <p className="text-sm sm:text-base text-[#795900]/80">
+          Institut Teknologi Sumatera
+        </p>
       </div>
     </div>
   );

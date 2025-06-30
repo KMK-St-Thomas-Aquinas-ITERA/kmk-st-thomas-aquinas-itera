@@ -1,20 +1,19 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useState, useEffect } from "react";
 import LoadingScreen from "../loadingScreen/LoadingScreen";
 
-const AppContext = createContext(null);
+const AppContext = createContext();
 
 export const useApp = () => {
   const context = useContext(AppContext);
-
   if (!context) {
-    throw new Error("useApp must be used within AppProvider");
+    throw new Error("useApp must be used within an AppProvider");
   }
   return context;
 };
 
-export default function AppProvider({ children }) {
+export const AppProvider = ({ children }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [isAnimationComplete, setIsAnimationComplete] = useState(false);
 
@@ -39,10 +38,13 @@ export default function AppProvider({ children }) {
     return () => clearTimeout(timer);
   }, []);
 
+  const value = {
+    isLoading,
+    setIsLoading,
+  };
+
   return (
-    <AppContext.Provider
-      value={{ isLoading, setIsLoading, isAnimationComplete }}
-    >
+    <AppContext.Provider value={value}>
       {!isAnimationComplete && (
         <div
           className={`fixed inset-0 z-[9999] transition-opacity duration-500 ${
@@ -55,4 +57,4 @@ export default function AppProvider({ children }) {
       {children}
     </AppContext.Provider>
   );
-}
+};
