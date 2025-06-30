@@ -2,16 +2,24 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import LaguMisaCard from "@/components/laguMisa/LaguMisaCard";
 import { useLaguMisa } from "@/hooks/useLaguMisa";
 import { filterLagu, getCategoryColor } from "@/utils/laguMisaHelpers";
-import SearchFilter from "@/components/search/SearchFilter";
-import { BookOpen, Heart, Grid, List } from "lucide-react";
+import dynamic from "next/dynamic";
+import { BookOpen, Heart, Grid, List, Search } from "lucide-react";
 import { db } from "@/config/firebase";
 import { collection, getDocs, query, orderBy } from "firebase/firestore";
-import { generateKeywords, createBreadcrumbs } from "@/utils/seoHelpers";
+import { generateKeywords } from "@/utils/seoHelpers";
+const LaguMisaCard = dynamic(
+  () => import("@/components/laguMisa/LaguMisaCard"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="rounded-lg bg-gray-100 animate-pulse h-64"></div>
+    ),
+  }
+);
 
-const LaguMisaPage = () => {
+export default function LaguMisaPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [showFilters, setShowFilters] = useState(false);
@@ -134,7 +142,7 @@ const LaguMisaPage = () => {
             backgroundPosition: "center",
           }}
         >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70"></div>
           <div className="relative py-12 md:py-20">
             <div className="container mx-auto max-w-7xl px-4 text-center">
               <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6">
@@ -149,68 +157,80 @@ const LaguMisaPage = () => {
                 Temukan lirik lagu sesuai dengan kebutuhan Anda.
               </p>
 
-              <div className="w-full max-w-xl md:max-w-2xl mx-auto mt-2 md:mt-4">
-                <SearchFilter
-                  searchTerm={searchTerm}
-                  setSearchTerm={setSearchTerm}
-                  showFilters={showFilters}
-                  setShowFilters={setShowFilters}
-                />
+              <div className="w-full max-w-xl md:max-w-2xl mx-auto mt-4">
+                <div className="relative">
+                  <input
+                    type="text"
+                    placeholder="Cari nomor, judul, atau lirik lagu..."
+                    className="bg-white w-full pl-12 pr-4 py-3 sm:py-4 text-gray-800 rounded-full shadow-lg focus:outline-none focus:ring-2 focus:ring-red-300"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                  />
+                  <Search
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                    size={20}
+                  />
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Filter Section */}
-        {showFilters && (
-          <div className="bg-white shadow-md border-b border-gray-200 py-3 md:py-4 sticky top-0 z-10 transition-all duration-300">
-            <div className="container mx-auto max-w-7xl px-4">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div className="flex items-center gap-2 md:gap-4">
+        <div className="bg-yellow-50 shadow-md border-b border-gray-200 py-4 sticky top-14 sm:top-16 md:top-20 z-10">
+          <div className="container mx-auto max-w-7xl px-4">
+            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+              {/* Bagian Kiri: Opsi Tampilan & Favorit */}
+              <div className="flex items-center gap-3 flex-shrink-0">
+                <button
+                  className={`flex items-center gap-2 px-4 py-2 text-sm rounded-full cursor-pointer transition-colors ${
+                    showFavorites
+                      ? "bg-red-800 text-white shadow-md"
+                      : "bg-gray-100 hover:bg-gray-200 text-gray-700"
+                  }`}
+                  onClick={() => setShowFavorites(!showFavorites)}
+                >
+                  <Heart
+                    size={16}
+                    fill={showFavorites ? "currentColor" : "none"}
+                  />
+                  <span>Favorit</span>
+                </button>
+                <div className="flex items-center border border-gray-200 rounded-full overflow-hidden bg-white">
                   <button
-                    className={`px-3 py-1.5 rounded-full text-sm whitespace-nowrap cursor-pointer ${
-                      showFavorites
-                        ? "bg-red-800 text-white"
-                        : "bg-gray-100 text-gray-800 hover:bg-gray-200"
-                    } transition-colors flex items-center gap-1`}
-                    onClick={() => setShowFavorites(!showFavorites)}
+                    className={`p-2 transition-colors ${
+                      viewMode === "grid"
+                        ? "bg-red-100 text-red-800"
+                        : "text-gray-500 hover:bg-gray-100"
+                    }`}
+                    onClick={() => setViewMode("grid")}
+                    aria-label="Tampilan Grid"
                   >
-                    <Heart size={14} />
-                    Favorit ({favoriteIds.length})
+                    <Grid size={18} />
                   </button>
-                  <div className="flex items-center gap-1">
-                    <button
-                      className={`p-1.5 rounded cursor-pointer ${
-                        viewMode === "grid"
-                          ? "bg-red-800 text-white"
-                          : "bg-gray-100 text-gray-800 hover:bg-gray-200"
-                      } transition-colors`}
-                      onClick={() => setViewMode("grid")}
-                    >
-                      <Grid size={16} />
-                    </button>
-                    <button
-                      className={`p-1.5 rounded cursor-pointer ${
-                        viewMode === "table"
-                          ? "bg-red-800 text-white"
-                          : "bg-gray-100 text-gray-800 hover:bg-gray-200"
-                      } transition-colors`}
-                      onClick={() => setViewMode("table")}
-                    >
-                      <List size={16} />
-                    </button>
-                  </div>
+                  <button
+                    className={`p-2 transition-colors ${
+                      viewMode === "list"
+                        ? "bg-red-100 text-red-800"
+                        : "text-gray-500 hover:bg-gray-100"
+                    }`}
+                    onClick={() => setViewMode("list")}
+                    aria-label="Tampilan Daftar"
+                  >
+                    <List size={18} />
+                  </button>
                 </div>
+              </div>
 
-                {/* Category filters */}
-                <div className="scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent pb-1 overflow-x-auto">
-                  <div className="flex flex-nowrap md:flex-wrap gap-2 min-w-max md:min-w-0">
+              {/* Bagian Kanan: Filter Kategori (Bisa di-scroll) */}
+              <div className="w-full overflow-hidden">
+                <div className="scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent pb-1 -mb-1 overflow-x-auto">
+                  <div className="flex flex-nowrap gap-2 min-w-max">
                     <button
-                      className={`px-3 py-1.5 rounded-full text-sm whitespace-nowrap cursor-pointer ${
+                      className={`px-4 py-1.5 rounded-full text-sm whitespace-nowrap cursor-pointer transition-colors ${
                         selectedCategory === ""
                           ? "bg-red-800 text-white"
                           : "bg-gray-100 text-gray-800 hover:bg-gray-200"
-                      } transition-colors`}
+                      }`}
                       onClick={() => setSelectedCategory("")}
                     >
                       Semua Kategori
@@ -218,11 +238,11 @@ const LaguMisaPage = () => {
                     {categories.map((category) => (
                       <button
                         key={category}
-                        className={`px-3 py-1.5 rounded-full text-sm whitespace-nowrap cursor-pointer ${
+                        className={`px-4 py-1.5 rounded-full text-sm whitespace-nowrap cursor-pointer transition-colors ${
                           selectedCategory === category
-                            ? `text-white ${getCategoryColor(category)}`
+                            ? "text-white " + getCategoryColor(category)
                             : "bg-gray-100 text-gray-800 hover:bg-gray-200"
-                        } transition-colors`}
+                        }`}
                         onClick={() => setSelectedCategory(category)}
                       >
                         {category}
@@ -233,7 +253,7 @@ const LaguMisaPage = () => {
               </div>
             </div>
           </div>
-        )}
+        </div>
 
         {/* Main Content */}
         <div className="container mx-auto max-w-7xl px-4 py-6 md:py-8">
@@ -369,6 +389,4 @@ const LaguMisaPage = () => {
       </div>
     </>
   );
-};
-
-export default LaguMisaPage;
+}
