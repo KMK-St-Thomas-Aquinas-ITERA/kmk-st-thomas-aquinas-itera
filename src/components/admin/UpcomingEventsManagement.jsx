@@ -244,7 +244,7 @@ export default function UpcomingEventsManagement() {
             setShowForm(!showForm);
             setEditingEvent(null);
           }}
-          className="px-4 py-2 bg-[#FC696D] ..."
+          className="px-4 py-2 bg-[#FC696D] text-white rounded-lg hover:bg-red-500 flex items-center gap-2"
         >
           <PlusCircle size={18} />{" "}
           {showForm && !editingEvent ? "Tutup Form" : "Tambah Acara"}

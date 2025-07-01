@@ -267,10 +267,10 @@ export default function AdminDashboardPage() {
             </button>
             <button
               onClick={() => setActiveTab("berita")}
-              className={`flex items-center ... ${
+              className={`flex items-center gap-2 whitespace-nowrap py-4 px-1 border-b-2 font-semibold text-sm ${
                 activeTab === "berita"
-                  ? "border-[#FC696D]"
-                  : "border-transparent"
+                  ? "border-[#FC696D] text-[#261A00]"
+                  : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
               }`}
             >
               <Newspaper size={16} />
@@ -278,10 +278,10 @@ export default function AdminDashboardPage() {
             </button>
             <button
               onClick={() => setActiveTab("upcoming")}
-              className={`flex items-center ... ${
+              className={`flex items-center gap-2 whitespace-nowrap py-4 px-1 border-b-2 font-semibold text-sm ${
                 activeTab === "upcoming"
-                  ? "border-[#FC696D]"
-                  : "border-transparent"
+                  ? "border-[#FC696D] text-[#261A00]"
+                  : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
               }`}
             >
               <CalendarHeart size={16} />

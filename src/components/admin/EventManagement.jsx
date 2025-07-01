@@ -493,7 +493,9 @@ export default function EventManagement() {
             setShowForm(!showForm);
             setEditingEvent(null);
           }}
-          className="px-4 py-2 bg-red-700 text-white rounded-lg hover:bg-red-800 flex items-center gap-2 w-full md:w-auto justify-center"
+          className="px-4 py-2 bg-[#FC696D] text-white rounded-lg hover:bg-red-500 flex items-center gap-2"
+          //px-4 py-2 bg-[#FC696D] text-white rounded-lg hover:bg-red-500 flex items-center gap-2 ---> className terbaru dengan maksud menyeragamkannya dengan tombol lain
+          //px-4 py-2 bg-red-700 text-white rounded-lg hover:bg-red-800 flex items-center gap-2 w-full md:w-auto justify-center ---> className sebelumnya
         >
           <PlusCircle size={18} />{" "}
           {showForm && !editingEvent ? "Tutup Form" : "Tambah Event"}
