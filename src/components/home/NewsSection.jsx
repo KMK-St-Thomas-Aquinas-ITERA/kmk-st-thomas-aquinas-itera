@@ -22,7 +22,7 @@ const NewsCard = ({ news }) => (
         <div className="absolute inset-0 bg-gradient-to-t from-[#261A00]/60 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
         {news.imageUrl ? (
           <Image
-            className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110"
+            className="object-cover w-full h-full transition-transform duration-700"
             src={news.imageUrl}
             width={300}
             height={200}

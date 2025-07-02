@@ -22,7 +22,6 @@ const LaguMisaCard = dynamic(
 export default function LaguMisaPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
-  const [showFilters, setShowFilters] = useState(false);
   const [showFavorites, setShowFavorites] = useState(false);
   const [favoriteIds, setFavoriteIds] = useState([]);
   const [viewMode, setViewMode] = useState("grid");
@@ -176,7 +175,7 @@ export default function LaguMisaPage() {
           </div>
         </div>
 
-        <div className="bg-yellow-50 shadow-md border-b border-gray-200 py-4 sticky top-14 sm:top-16 md:top-20 z-10">
+        <div className="bg-yellow-50 shadow-md border-b border-gray-200 py-4 sticky top-14 sm:top-16 md:top-20 z-20">
           <div className="container mx-auto max-w-7xl px-4">
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
               {/* Bagian Kiri: Opsi Tampilan & Favorit */}

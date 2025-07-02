@@ -5,14 +5,14 @@ import { useMemo, useRef, useEffect, useState } from "react";
 import anime from "animejs/lib/anime.es.js";
 
 const ValueCard = ({ icon, title, description }) => (
-  <div className="flex flex-col items-center p-4 sm:p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-2 border border-yellow-100">
+  <div className="flex flex-col items-center p-4 sm:p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-2 border border-yellow-100 h-full">
     <div className="w-12 h-12 sm:w-16 sm:h-16 bg-[#FCEDC6] rounded-full flex items-center justify-center mb-3 sm:mb-4">
       {icon}
     </div>
     <h3 className="text-base sm:text-lg md:text-xl font-bold mb-2 sm:mb-3 text-[#261A00]">
       {title}
     </h3>
-    <p className="text-center text-xs sm:text-sm md:text-base text-gray-600">
+    <p className="text-center text-xs sm:text-sm md:text-base text-gray-600 flex-1 flex items-center">
       {description}
     </p>
   </div>
@@ -81,7 +81,7 @@ const StatueImage = ({ src, alt, position, isDesktop }) => {
           src={src}
           alt={alt}
           fill
-          className="object-contain z-10 drop-shadow-[0_10px_10px_rgba(0,0,0,0.3)]"
+          className="object-contain z-10 drop-shadow-[0_15px_10px_rgba(0,0,0,0.5)]"
           sizes="(max-width: 640px) 160px, 192px"
         />
         <div className="absolute bottom-0 w-24 h-3 bg-black/20 rounded-full blur-md mx-auto left-0 right-0 z-0"></div>
@@ -91,7 +91,7 @@ const StatueImage = ({ src, alt, position, isDesktop }) => {
   );
 };
 
-const WelcomeSection = () => {
+export default function WelcomeSection() {
   const [isDesktop, setIsDesktop] = useState(false);
 
   const [sectionRef, isSectionVisible] = useIntersectionObserver({
@@ -273,6 +273,33 @@ const WelcomeSection = () => {
 
   const valueCards = useMemo(
     () => [
+            {
+        icon: (
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-6 w-6 sm:h-8 sm:w-8 text-[#795900]"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+            />
+          </svg>
+        ),
+        title: "Pelayanan",
+        description: (
+          <>
+            "Sebab Anak Manusia juga datang bukan untuk dilayani, melainkan
+            untuk melayani"
+            <br />
+            (Markus 10:45)
+          </>
+        ),
+      },
       {
         icon: (
           <svg
@@ -291,8 +318,14 @@ const WelcomeSection = () => {
           </svg>
         ),
         title: "Iman",
-        description:
-          '"Segala perkara dapat kutanggung di dalam Dia yang memberi kekuatan kepadaku" (Filipi 4:13). Bertumbuh dalam iman melalui doa dan pendalaman Kitab Suci.',
+        description: (
+          <>
+            "Segala perkara dapat kutanggung di dalam Dia yang memberi kekuatan
+            kepadaku"
+            <br />
+            (Filipi 4:13)
+          </>
+        ),
       },
       {
         icon: (
@@ -312,29 +345,14 @@ const WelcomeSection = () => {
           </svg>
         ),
         title: "Persaudaraan",
-        description:
-          '"Beginilah kamu ketahui, bahwa kamu adalah murid-murid-Ku, yaitu jikalau kamu saling mengasihi" (Yohanes 13:35). Membangun relasi dan persaudaraan sejati dalam Kristus.',
-      },
-      {
-        icon: (
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-6 w-6 sm:h-8 sm:w-8 text-[#795900]"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-            />
-          </svg>
+        description: (
+          <>
+            "Beginilah kamu ketahui, bahwa kamu adalah murid-murid-Ku, yaitu
+            jikalau kamu saling mengasihi"
+            <br />
+            (Yohanes 13:35)
+          </>
         ),
-        title: "Pelayanan",
-        description:
-          '"Sebab Anak Manusia juga datang bukan untuk dilayani, melainkan untuk melayani" (Markus 10:45). Mengembangkan semangat pelayanan dan berbagi kasih.',
       },
     ],
     []
@@ -472,6 +490,4 @@ const WelcomeSection = () => {
       <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-yellow-100/70 to-transparent"></div>
     </section>
   );
-};
-
-export default WelcomeSection;
+}

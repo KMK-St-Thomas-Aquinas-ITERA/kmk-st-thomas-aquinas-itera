@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { Calendar, User, Share2 } from "lucide-react";
+import { Calendar, User } from "lucide-react";
 import { useParams, notFound } from "next/navigation";
 import { useArticleBySlug } from "@/hooks/useArticles";
 
