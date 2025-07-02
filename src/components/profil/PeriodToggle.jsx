@@ -108,7 +108,7 @@ const PeriodToggle = ({ activePeriod, handlePeriodChange, periods }) => {
               {[...periods].reverse().map((period) => (
                 <button
                   key={period.id}
-                  className={`period-btn px-4 py-2 rounded-lg text-sm md:text-base font-medium transition-all whitespace-nowrap ${
+                  className={`period-btn px-4 py-2 rounded-lg text-sm md:text-base font-medium transition-all cursor-pointer  whitespace-nowrap ${
                     activePeriod === period.id
                       ? "bg-white shadow-md text-primary"
                       : "text-gray-600 hover:bg-gray-200"

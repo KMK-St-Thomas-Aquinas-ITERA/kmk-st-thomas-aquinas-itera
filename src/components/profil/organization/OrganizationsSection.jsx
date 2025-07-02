@@ -6,7 +6,7 @@ import {
   boardMembers20252026,
 } from "../../../lib/boardMembers20252026";
 import { boardMembers20242025 } from "../../../lib/boardMembers20242025";
-import { boardMembers20222023 } from "../../../lib/boardMembers20222023"; // Tambahkan import ini
+import { boardMembers20222023 } from "../../../lib/boardMembers20222023";
 import { boardMembers20202021 } from "../../../lib/boardMembers20202021";
 import { boardMembers20192020 } from "../../../lib/boardMembers20192020";
 
