@@ -44,7 +44,7 @@ const EventCard = ({ event, index }) => {
             src={event.imageUrl}
             alt={event.title}
             fill
-            className="object-cover group-hover:scale-110 transition-transform duration-700"
+            className="object-cover transition-transform duration-700"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
         ) : (
@@ -388,7 +388,7 @@ export default function EventPage() {
                 <select
                   id="sort-event"
                   onChange={handleSortChange}
-                  className="w-full appearance-none bg-gray-50 border border-gray-300 rounded-lg py-2.5 px-4 pr-10 focus:outline-none focus:ring-2 focus:ring-[#FC696D] focus:border-transparent transition"
+                  className="w-full appearance-none border border-gray-300 rounded-lg py-2.5 px-4 pr-10 focus:outline-none focus:ring-2 focus:ring-[#FC696D] focus:border-transparent transition cursor-pointer"
                 >
                   <option value="createdAt:descending">
                     Terbaru (Default)
@@ -440,7 +440,7 @@ export default function EventPage() {
             ))}
           </div>
         ) : (
-          <div className="text-center py-16 bg-white rounded-xl">
+          <div className="text-center py-16 bg-yellow-20 rounded-xl">
             <p>Tidak ada event yang cocok dengan kriteria pencarian Anda.</p>
           </div>
         )}
