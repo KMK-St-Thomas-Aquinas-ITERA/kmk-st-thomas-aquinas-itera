@@ -82,7 +82,6 @@ const HeroSection = () => {
     []
   );
 
-  // Komponen AnimatedText yang menggunakan anime.js
   const AnimatedText = ({
     text,
     delay = 0,
@@ -146,7 +145,6 @@ const HeroSection = () => {
     []
   );
 
-  // Memoize pagination bullets untuk performa
   const paginationBullets = useMemo(
     () => (
       <div className="flex items-center space-x-2">
@@ -165,7 +163,6 @@ const HeroSection = () => {
     [heroSlides, activeIndex, navigationHandlers]
   );
 
-  // Efek animasi untuk navigasi
   useEffect(() => {
     if (navPrevRef.current && navNextRef.current) {
       anime({
@@ -179,10 +176,8 @@ const HeroSection = () => {
     }
   }, []);
 
-  // Animasi untuk slide aktif
   useEffect(() => {
     if (slideRefs.current[activeIndex]) {
-      // Animasi gambar background
       anime({
         targets: slideRefs.current[activeIndex].querySelector(".bg-image"),
         scale: [1.1, 1],
@@ -191,7 +186,6 @@ const HeroSection = () => {
         duration: 5000,
       });
 
-      // Animasi divider
       anime({
         targets: dividerRefs.current[activeIndex],
         width: [0, "4rem"],
@@ -201,7 +195,6 @@ const HeroSection = () => {
         delay: 800,
       });
 
-      // Animasi divider shine effect
       const dividerShine =
         dividerRefs.current[activeIndex]?.querySelector(".divider-shine");
       if (dividerShine) {
@@ -214,7 +207,6 @@ const HeroSection = () => {
         });
       }
 
-      // Animasi subtitle
       anime({
         targets: subtitleRefs.current[activeIndex],
         translateY: [30, 0],
@@ -224,7 +216,6 @@ const HeroSection = () => {
         delay: 1000,
       });
 
-      // Animasi deskripsi
       anime({
         targets: descriptionRefs.current[activeIndex],
         translateX: [-50, 0],
@@ -234,7 +225,6 @@ const HeroSection = () => {
         delay: 1200,
       });
 
-      // Animasi tombol
       anime({
         targets: buttonRefs.current[activeIndex]?.querySelectorAll(".button"),
         opacity: [0, 1],
@@ -271,9 +261,7 @@ const HeroSection = () => {
               />
             </svg>
           </button>
-
           {paginationBullets}
-
           <button
             onClick={navigationHandlers.goToNextSlide}
             className="w-8 h-8 flex items-center justify-center bg-white/20 rounded-full text-white hover:bg-white/30 transition-colors"
@@ -304,7 +292,7 @@ const HeroSection = () => {
         effect="fade"
         speed={1200}
         autoplay={{
-          delay: 5000, // Durasi slide ditingkatkan
+          delay: 5000,
           disableOnInteraction: false,
         }}
         pagination={{
@@ -323,7 +311,7 @@ const HeroSection = () => {
         loop={true}
         lazy={{
           loadPrevNext: true,
-          loadPrevNextAmount: 2,
+          loadPrevNextAmount: 1,
         }}
       >
         {heroSlides.map((slide, index) => (
