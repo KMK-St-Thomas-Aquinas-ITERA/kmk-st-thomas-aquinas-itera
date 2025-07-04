@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -12,7 +12,6 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  FolderArchive,
 } from "lucide-react";
 import anime from "animejs/lib/anime.es.js";
 import { useEventById, useEvents } from "@/hooks/useEvents";
@@ -319,7 +318,7 @@ export default function EventDetailPage() {
           ))}
         </div>
 
-         {event.gdriveUrl && (
+        {event.gdriveUrl && (
           <div className="text-center mt-8 pt-8 border-t border-gray-200">
             <a
               href={event.gdriveUrl}
@@ -327,7 +326,12 @@ export default function EventDetailPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 px-6 py-3 bg-white text-[#4285F4] rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-1 border border-gray-200"
             >
-              <Image src="/gdrive-logo.png" width={24} height={24} alt="Google Drive Logo"/>
+              <Image
+                src="/gdrive-logo.png"
+                width={24}
+                height={24}
+                alt="Google Drive Logo"
+              />
               <span>Lihat Dokumentasi Lengkap di Google Drive</span>
             </a>
           </div>

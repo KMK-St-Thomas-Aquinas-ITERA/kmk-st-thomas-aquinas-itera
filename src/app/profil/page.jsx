@@ -6,7 +6,6 @@ import TabNavigation from "../../components/profil/TabNavigation";
 import HistorySection from "../../components/profil/HistorySection";
 import VisionSection from "../../components/profil/VisionSection";
 import MissionSection from "../../components/profil/MissionSection";
-import QuoteSection from "../../components/profil/QuoteSection";
 const OrganizationsSection = lazy(() =>
   import("../../components/profil/organization/OrganizationsSection")
 );
@@ -129,11 +128,6 @@ export default function ProfilePage() {
             >
               {isOrganizationVisible && <OrganizationsSection />}
             </Suspense>
-
-            <QuoteSection
-              quote="Iman dan ilmu pengetahuan seperti dua sayap yang memungkinkan kita terbang menuju kebenaran."
-              author="St. Thomas Aquinas"
-            />
           </div>
         </div>
       </div>
