@@ -7,11 +7,9 @@ import {
   Calendar,
   MapPin,
   Users,
-  Eye,
   ImageIcon,
   Search,
   ChevronDown,
-  ListFilter,
 } from "lucide-react";
 import anime from "animejs/lib/anime.es.js";
 import { useEvents } from "@/hooks/useEvents";
@@ -35,24 +33,24 @@ const EventCard = ({ event, index }) => {
   return (
     <div
       ref={cardRef}
-      className="group bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition-all duration-500 border border-gray-100"
+      className="group bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 border border-gray-100 h-full flex flex-col"
       style={{ opacity: 0, transform: "translateY(50px)" }}
     >
-      <div className="relative h-48 sm:h-56 md:h-64 lg:h-72 overflow-hidden">
+      <div className="relative h-48 overflow-hidden bg-gray-100">
         {event.imageUrl ? (
           <Image
             src={event.imageUrl}
             alt={event.title}
             fill
             className="object-cover transition-transform duration-700"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center">
+          <div className="w-full h-full flex items-center justify-center text-gray-300">
             <ImageIcon className="w-12 h-12 text-gray-300" />
           </div>
         )}
-        <div className="absolute top-4 left-4 bg-[#FC696D] text-white px-3 py-1 rounded-full text-sm font-medium">
+        <div className="absolute top-4 left-4 bg-[#FC696D] text-white px-3 py-1 rounded-full text-xs font-semibold mb-1">
           {event.category}
         </div>
 
@@ -69,41 +67,30 @@ const EventCard = ({ event, index }) => {
               </span>
               <span className="sm:hidden">{event.participants || "50+"}+</span>
             </div>
-            <Link
-              href={`/event/${event.id}`}
-              className="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm transition-colors duration-200 flex items-center gap-1"
-            >
-              <Eye size={12} className="sm:w-3.5 sm:h-3.5" />
-              <span className="hidden sm:inline">Lihat Detail</span>
-              <span className="sm:hidden">Detail</span>
-            </Link>
           </div>
         </div>
       </div>
 
-      <div className="p-4 sm:p-6">
+      <div className="p-4 flex flex-col flex-grow">
         <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3 group-hover:text-[#FC696D] transition-colors duration-300 line-clamp-2">
           {event.title}
         </h3>
         <p className="text-gray-600 text-sm leading-relaxed mb-3 sm:mb-4 line-clamp-2 sm:line-clamp-3">
-          {event.description ||
-            "Dokumentasi kegiatan KMK St. Thomas Aquinas ITERA yang penuh makna dan kebersamaan."}
+          {event.description}
         </p>
-
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-2 text-gray-500 text-sm">
             <MapPin size={14} className="flex-shrink-0" />
             <span className="truncate">{event.location || "ITERA"}</span>
           </div>
           <Link
             href={`/event/${event.id}`}
-            className="inline-flex items-center justify-center gap-2 bg-[#FCEDC6] hover:bg-[#FC696D] hover:text-white text-[#795900] px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-1 bg-[#FCEDC6] hover:bg-[#FC696D] hover:text-white text-[#795900] px-2 sm:px-3 py-1.5 sm:py-2 rounded-md text-xs sm:text-sm font-medium transition-all duration-300 flex-shrink-0"
           >
-            <span className="sm:hidden">Galeri</span>
-            <span className="hidden sm:inline">Lihat Galeri</span>
+            <span className="inline"> Lihat Galeri</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="h-4 w-4"
+              className="h-3 w-3 sm:h-4 sm:w-4"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -135,7 +122,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="px-3 py-1 text-sm bg-white border rounded-md disabled:opacity-50"
+        className="px-3 py-1 text-sm bg-white border rounded-md disabled:opacity-50 cursor-pointer"
       >
         &laquo; Prev
       </button>
@@ -143,7 +130,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
         <button
           key={number}
           onClick={() => onPageChange(number)}
-          className={`px-3 py-1 text-sm border rounded-md ${
+          className={`px-3 py-1 text-sm border rounded-md cursor-pointer ${
             currentPage === number
               ? "bg-red-700 text-white border-red-700"
               : "bg-white"
@@ -155,7 +142,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="px-3 py-1 text-sm bg-white border rounded-md disabled:opacity-50"
+        className="px-3 py-1 text-sm bg-white border rounded-md disabled:opacity-50 cursor-pointer"
       >
         Next &raquo;
       </button>
@@ -191,7 +178,7 @@ export default function EventPage() {
   const heroRef = useRef(null);
   const titleRef = useRef(null);
   const subtitleRef = useRef(null);
-  const itemsPerPage = 9;
+  const itemsPerPage = 6;
   const [searchTerm, setSearchTerm] = useState("");
   const [sortConfig, setSortConfig] = useState({
     key: "createdAt",
@@ -317,7 +304,7 @@ export default function EventPage() {
         <div className="absolute top-10 left-10 w-32 h-32 rounded-full bg-white/10 blur-3xl"></div>
         <div className="absolute bottom-10 right-10 w-40 h-40 rounded-full bg-yellow-300/20 blur-3xl"></div>
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <div className="text-center max-w-4xl mx-auto">
             <div
               ref={titleRef}
@@ -327,94 +314,93 @@ export default function EventPage() {
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4">
                 Galeri Kegiatan
               </h1>
-              <div className="h-1 w-16 sm:w-24 md:w-32 bg-yellow-300 mx-auto mb-4 sm:mb-6"></div>
+              <div className="h-1 w-24 bg-yellow-300 mx-auto mb-4"></div>
             </div>
 
             <div
               ref={subtitleRef}
               style={{ opacity: 0, transform: "translateY(20px)" }}
             >
-              <p className="text-lg sm:text-xl md:text-2xl text-yellow-100 mb-6 sm:mb-8 leading-relaxed px-4">
+              <p className="text-lg sm:text-xl text-yellow-100/90 leading-relaxed max-w-3xl mx-auto">
                 Dokumentasi perjalanan iman dan kebersamaan <br /> KMK St.
                 Thomas Aquinas ITERA
               </p>
+            </div>
+            <div className="mt-8 max-w-3xl mx-auto p-4 bg-black/20 backdrop-blur-sm rounded-xl border border-white/20">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                {/* Search Input */}
+                <div className="relative">
+                  <Search
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300"
+                    size={20}
+                  />
+                  <input
+                    type="text"
+                    placeholder="Cari kegiatan..."
+                    onChange={(e) => {
+                      setSearchTerm(e.target.value);
+                      setCurrentPage(1);
+                    }}
+                    className="w-full pl-12 pr-4 py-3 bg-white/10 text-white placeholder-gray-300 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 transition-colors"
+                  />
+                </div>
+
+                {/* Sort Dropdown */}
+                <div className="relative">
+                  <select
+                    onChange={handleSortChange}
+                    className="w-full appearance-none bg-white/10 text-white border border-white/20 rounded-lg py-3 px-4 pr-10 focus:outline-none focus:ring-2 focus:ring-yellow-300 cursor-pointer"
+                  >
+                    {/* Opsi dropdown dengan styling baru */}
+                    <option
+                      className="text-black bg-white"
+                      value="createdAt:descending"
+                    >
+                      Urutkan: Terbaru
+                    </option>
+                    <option
+                      className="text-black bg-white"
+                      value="createdAt:ascending"
+                    >
+                      Urutkan: Terlama
+                    </option>
+                    <option
+                      className="text-black bg-white"
+                      value="title:ascending"
+                    >
+                      Urutkan: Judul (A-Z)
+                    </option>
+                    <option
+                      className="text-black bg-white"
+                      value="title:descending"
+                    >
+                      Urutkan: Judul (Z-A)
+                    </option>
+                    <option
+                      className="text-black bg-white"
+                      value="category:ascending"
+                    >
+                      Grup: Kategori
+                    </option>
+                  </select>
+                  <ChevronDown
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-300 pointer-events-none"
+                    size={20}
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <div className="mb-10 p-6 bg-white rounded-2xl shadow-lg border border-gray-200/50">
-          <div className="flex items-center gap-3 mb-4">
-            <ListFilter className="text-red-700" size={24} />
-            <h2 className="text-xl font-bold text-gray-800">
-              Filter & Urutkan Event
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
-            <div className="md:col-span-3">
-              <label
-                htmlFor="search-event"
-                className="block text-sm font-semibold text-gray-700 mb-1"
-              >
-                Cari Event
-              </label>
-              <div className="relative">
-                <Search
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
-                  size={20}
-                />
-                <input
-                  id="search-event"
-                  type="text"
-                  placeholder="Ketik judul atau kategori..."
-                  onChange={(e) => {
-                    setSearchTerm(e.target.value);
-                    setCurrentPage(1);
-                  }}
-                  className="w-full pl-11 pr-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FC696D] focus:border-transparent transition-shadow"
-                />
-              </div>
-            </div>
-
-            <div className="md:col-span-2">
-              <label
-                htmlFor="sort-event"
-                className="block text-sm font-semibold text-gray-700 mb-1"
-              >
-                Urutkan Berdasarkan
-              </label>
-              <div className="relative">
-                <select
-                  id="sort-event"
-                  onChange={handleSortChange}
-                  className="w-full appearance-none border border-gray-300 rounded-lg py-2.5 px-4 pr-10 focus:outline-none focus:ring-2 focus:ring-[#FC696D] focus:border-transparent transition cursor-pointer"
-                >
-                  <option value="createdAt:descending">
-                    Terbaru (Default)
-                  </option>
-                  <option value="createdAt:ascending">Terlama</option>
-                  <option value="title:ascending">Judul (A-Z)</option>
-                  <option value="title:descending">Judul (Z-A)</option>
-                  <option value="category:ascending">
-                    Grup Berdasarkan Kategori
-                  </option>
-                </select>
-                <ChevronDown
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
-                  size={20}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[...Array(6)].map((_, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-3 gap-4 sm:gap-6">
+            {[...Array(8)].map((_, i) => (
               <div
                 key={i}
-                className="bg-gray-200 h-96 rounded-xl animate-pulse"
+                className="bg-gray-200 h-80 rounded-xl animate-pulse"
               ></div>
             ))}
           </div>
@@ -425,7 +411,7 @@ export default function EventPage() {
                 <h2 className="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-red-200">
                   {category}
                 </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-3 gap-4 sm:gap-6">
                   {groupedItems[category].map((event, index) => (
                     <EventCard key={event.id} event={event} />
                   ))}
@@ -434,7 +420,7 @@ export default function EventPage() {
             ))}
           </div>
         ) : currentItems.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-3 gap-4 sm:gap-6">
             {currentItems.map((event, index) => (
               <EventCard key={event.id} event={event} />
             ))}
