@@ -18,7 +18,7 @@ const MemberDetailModal = memo(({ member, onClose }) => {
       >
         <div className="bg-gradient-to-r from-primary to-secondary h-28 md:h-32 relative">
           <button
-            className="absolute top-3 right-3 bg-white/20 hover:bg-white/40 rounded-full p-1 transition-colors"
+            className="absolute top-3 right-3 bg-white/20 hover:bg-white/40 rounded-full p-1 transition-colors cursor-pointer"
             onClick={onClose}
             aria-label="Close"
           >
