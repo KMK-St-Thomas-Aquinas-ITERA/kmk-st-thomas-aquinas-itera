@@ -1,4 +1,5 @@
 export const boardMembers20232024 = {
+    namaKepengurusan: "Amor et Simultas",
     chairman: {
         name: "Samuel M. Simbolon",
         position: "Ketua Umum",

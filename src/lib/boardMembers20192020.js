@@ -1,4 +1,5 @@
 export const boardMembers20192020 = {
+    namaKepengurusan: "Pioner",
     chairman: {
         name: "Agus Michael P. Sianipar",
         position: "Ketua Umum",

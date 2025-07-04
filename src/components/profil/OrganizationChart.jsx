@@ -15,6 +15,7 @@ const OrganizationChart = ({ boardMembers, activePeriod, handleCardClick, isCurr
         </div>
       </div>
 
+      
       <div className="org-chart">
         {/* Ketua (Paling Atas) */}
         <div className="flex justify-center mb-10 md:mb-16">

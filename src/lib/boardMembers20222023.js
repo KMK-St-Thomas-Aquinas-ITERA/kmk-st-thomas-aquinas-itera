@@ -1,4 +1,5 @@
 export const boardMembers20222023 = {
+    namaKepengurusan: "Aloysius Beatie",
     chairman: {
         name: "Kristomi Yahya Sinaga",
         position: "Ketua Umum",

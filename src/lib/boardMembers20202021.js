@@ -1,4 +1,5 @@
 export const boardMembers20202021 = {
+    namaKepengurusan: "Bona Fide",
     chairman: {
         name: "Rio Jordi Tarigan",
         position: "Ketua Umum",

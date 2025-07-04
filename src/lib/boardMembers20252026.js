@@ -8,6 +8,7 @@ export const availablePeriods = [
 ];
 
 export const boardMembers20252026 = {
+  namaKepengurusan: "Amor Crescens",
   chairman: {
     name: "Ripai Septian Turnip",
     position: "Ketua Umum",

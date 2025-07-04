@@ -1,4 +1,5 @@
 export const boardMembers20242025 = {
+  namaKepengurusan: "Amor et Beneficia",
   chairman: {
     name: "Pahala Tua Saragih",
     position: "Ketua Umum",
