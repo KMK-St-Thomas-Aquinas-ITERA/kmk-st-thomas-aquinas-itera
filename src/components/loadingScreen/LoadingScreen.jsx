@@ -2,13 +2,11 @@
 
 import anime from "animejs/lib/anime.es.js";
 import Image from "next/image";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useApp } from "../appProvider/AppProvider";
 
 export default function LoadingScreen() {
-  const [loadingProgress, setLoadingProgress] = useState(0);
   const { isLoading } = useApp();
-  const circleRef = useRef(null);
   const containerRef = useRef(null);
 
   useEffect(() => {
@@ -26,20 +24,6 @@ export default function LoadingScreen() {
 
     return () => clearInterval(interval);
   }, [isLoading]);
-
-  useEffect(() => {
-    if (circleRef.current && isLoading) {
-      const circumference = 2 * Math.PI * 46;
-      const offset = circumference - (loadingProgress / 100) * circumference;
-
-      anime({
-        targets: circleRef.current,
-        strokeDashoffset: offset,
-        easing: "linear",
-        duration: 100,
-      });
-    }
-  }, [loadingProgress, isLoading]);
 
   useEffect(() => {
     if (!isLoading && containerRef.current) {
