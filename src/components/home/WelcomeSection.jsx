@@ -1,8 +1,5 @@
-"use client";
-
 import Image from "next/image";
-import { useMemo, useRef, useEffect, useState } from "react";
-import anime from "animejs/lib/anime.es.js";
+import { useMemo } from "react";
 
 const ValueCard = ({ icon, title, description }) => (
   <div className="flex flex-col items-center p-4 sm:p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-2 border border-yellow-100 h-full">
@@ -18,63 +15,9 @@ const ValueCard = ({ icon, title, description }) => (
   </div>
 );
 
-const useIntersectionObserver = (options = {}) => {
-  const [isIntersecting, setIsIntersecting] = useState(false);
-  const elementRef = useRef(null);
-  const hasAnimated = useRef(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !hasAnimated.current) {
-        setIsIntersecting(true);
-        hasAnimated.current = true;
-      }
-    }, options);
-
-    if (elementRef.current) {
-      observer.observe(elementRef.current);
-    }
-
-    return () => {
-      if (elementRef.current) {
-        observer.unobserve(elementRef.current);
-      }
-    };
-  }, [options]);
-
-  return [elementRef, isIntersecting];
-};
-
-const StatueImage = ({ src, alt, position, isDesktop }) => {
-  const [statueRef, isVisible] = useIntersectionObserver({
-    threshold: 0.2,
-    rootMargin: "0px 0px -100px 0px",
-  });
-
-  useEffect(() => {
-    if (isDesktop && isVisible && statueRef.current) {
-      anime({
-        targets: statueRef.current,
-        opacity: [0, 1],
-        translateX:
-          position === "left"
-            ? [-50, 0]
-            : position === "right"
-            ? [50, 0]
-            : [0, 0],
-        easing: "easeOutQuad",
-        duration: 800,
-        delay: position === "right" ? 100 : 0,
-      });
-    }
-  }, [isDesktop, isVisible, position]);
-
+const StatueImage = ({ src, alt, position }) => {
   return (
-    <div
-      ref={statueRef}
-      className="relative h-60 sm:h-72 md:h-80 flex items-end justify-center"
-      style={isDesktop ? { opacity: 0 } : {}}
-    >
+    <div className="relative h-60 sm:h-72 md:h-80 flex items-end justify-center">
       <div className="relative w-40 md:w-48 h-56 md:h-64">
         <div className="absolute inset-0 rounded-lg bg-gradient-to-b from-transparent to-yellow-50/30 z-20 mix-blend-overlay"></div>
         <Image
@@ -92,188 +35,9 @@ const StatueImage = ({ src, alt, position, isDesktop }) => {
 };
 
 export default function WelcomeSection() {
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  const [sectionRef, isSectionVisible] = useIntersectionObserver({
-    threshold: 0.1,
-    rootMargin: "0px 0px -100px 0px",
-  });
-
-  const [centerAltarRef, isAltarVisible] = useIntersectionObserver({
-    threshold: 0.3,
-  });
-
-  const [titleRef, isTitleVisible] = useIntersectionObserver({
-    threshold: 0.5,
-  });
-
-  const [descriptionRef, isDescriptionVisible] = useIntersectionObserver({
-    threshold: 0.5,
-  });
-
-  const [cardsContainerRef, isCardsVisible] = useIntersectionObserver({
-    threshold: 0.2,
-  });
-
-  const [mobileCrossRef, isMobileCrossVisible] = useIntersectionObserver({
-    threshold: 0.5,
-  });
-
-  const glowRef1 = useRef(null);
-  const glowRef2 = useRef(null);
-
-  const animationsApplied = useRef({
-    altar: false,
-    title: false,
-    description: false,
-    cards: false,
-    mobileCross: false,
-    glow: false,
-  });
-
-  useEffect(() => {
-    const checkIfDesktop = () => {
-      setIsDesktop(window.innerWidth >= 640);
-    };
-
-    checkIfDesktop();
-    window.addEventListener("resize", checkIfDesktop);
-
-    return () => window.removeEventListener("resize", checkIfDesktop);
-  }, []);
-
-  useEffect(() => {
-    if (
-      !isDesktop ||
-      !isAltarVisible ||
-      !centerAltarRef.current ||
-      animationsApplied.current.altar
-    )
-      return;
-
-    anime({
-      targets: centerAltarRef.current,
-      opacity: [0, 1],
-      translateY: [30, 0],
-      easing: "easeOutQuad",
-      duration: 800,
-      delay: 200,
-    });
-
-    animationsApplied.current.altar = true;
-  }, [isDesktop, isAltarVisible]);
-
-  useEffect(() => {
-    if (
-      !isDesktop ||
-      !isTitleVisible ||
-      !titleRef.current ||
-      animationsApplied.current.title
-    )
-      return;
-
-    anime({
-      targets: titleRef.current,
-      opacity: [0, 1],
-      translateY: [20, 0],
-      easing: "easeOutQuad",
-      duration: 600,
-    });
-
-    animationsApplied.current.title = true;
-  }, [isDesktop, isTitleVisible]);
-
-  useEffect(() => {
-    if (
-      !isDesktop ||
-      !isDescriptionVisible ||
-      !descriptionRef.current ||
-      animationsApplied.current.description
-    )
-      return;
-
-    anime({
-      targets: descriptionRef.current,
-      opacity: [0, 1],
-      translateY: [20, 0],
-      easing: "easeOutQuad",
-      duration: 600,
-      delay: 200,
-    });
-
-    animationsApplied.current.description = true;
-  }, [isDesktop, isDescriptionVisible]);
-
-  useEffect(() => {
-    if (
-      !isDesktop ||
-      !isCardsVisible ||
-      !cardsContainerRef.current ||
-      animationsApplied.current.cards
-    )
-      return;
-
-    anime({
-      targets: cardsContainerRef.current.children,
-      opacity: [0, 1],
-      translateY: [20, 0],
-      easing: "easeOutQuad",
-      duration: 600,
-      delay: anime.stagger(100, { start: 300 }),
-    });
-
-    animationsApplied.current.cards = true;
-  }, [isDesktop, isCardsVisible]);
-
-  useEffect(() => {
-    if (
-      !isDesktop ||
-      !isAltarVisible ||
-      !glowRef1.current ||
-      !glowRef2.current ||
-      animationsApplied.current.glow
-    )
-      return;
-
-    const glowAnimation = anime({
-      targets: [glowRef1.current, glowRef2.current],
-      opacity: [0.2, 0.5, 0.2],
-      easing: "easeInOutSine",
-      duration: 8000,
-      loop: true,
-      autoplay: true,
-    });
-
-    animationsApplied.current.glow = true;
-
-    return () => {
-      glowAnimation.pause();
-    };
-  }, [isDesktop, isAltarVisible]);
-
-  useEffect(() => {
-    if (
-      isDesktop ||
-      !isMobileCrossVisible ||
-      !mobileCrossRef.current ||
-      animationsApplied.current.mobileCross
-    )
-      return;
-
-    anime({
-      targets: mobileCrossRef.current,
-      opacity: [0, 1],
-      scale: [0.8, 1],
-      easing: "easeOutQuad",
-      duration: 1200,
-    });
-
-    animationsApplied.current.mobileCross = true;
-  }, [isDesktop, isMobileCrossVisible]);
-
   const valueCards = useMemo(
     () => [
-            {
+      {
         icon: (
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -361,7 +125,6 @@ export default function WelcomeSection() {
   return (
     <section
       id="welcome-section"
-      ref={sectionRef}
       className="py-12 sm:py-16 md:py-20 bg-gradient-to-b from-yellow-50 to-yellow-100/70 relative overflow-hidden"
     >
       <div className="absolute top-12 left-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-r from-yellow-200/30 to-transparent rounded-full blur-3xl"></div>
@@ -374,26 +137,15 @@ export default function WelcomeSection() {
               src="/st-joseph.png"
               alt="Patung Santo Yosef"
               position="left"
-              isDesktop={isDesktop}
             />
 
-            <div
-              ref={centerAltarRef}
-              className="relative h-64 sm:h-80 md:h-96 z-20"
-              style={isDesktop ? { opacity: 0 } : {}}
-            >
+            <div className="relative h-64 sm:h-80 md:h-96 z-20">
               <div className="absolute inset-0 z-10">
                 <div className="absolute top-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-yellow-100/30 rounded-full blur-xl z-0"></div>
                 <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-full h-12 bg-yellow-50/30 blur-lg z-0"></div>
 
-                <div
-                  ref={glowRef1}
-                  className="absolute top-0 left-1/2 transform -translate-x-1/2 w-3/4 h-40 bg-gradient-to-b from-yellow-100/20 to-transparent skew-x-12 z-0"
-                ></div>
-                <div
-                  ref={glowRef2}
-                  className="absolute top-0 left-1/2 transform -translate-x-1/2 w-3/4 h-40 bg-gradient-to-b from-yellow-100/20 to-transparent -skew-x-12 z-0"
-                ></div>
+                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-3/4 h-40 bg-gradient-to-b from-yellow-100/20 to-transparent skew-x-12 z-0"></div>
+                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-3/4 h-40 bg-gradient-to-b from-yellow-100/20 to-transparent -skew-x-12 z-0"></div>
               </div>
 
               <div className="relative w-full h-full">
@@ -416,7 +168,6 @@ export default function WelcomeSection() {
               src="/mary.png"
               alt="Patung Bunda Maria"
               position="right"
-              isDesktop={isDesktop}
             />
           </div>
 
@@ -426,10 +177,7 @@ export default function WelcomeSection() {
         </div>
 
         <div className="sm:hidden flex justify-center mb-8">
-          <div
-            ref={mobileCrossRef}
-            className="flex items-center justify-center"
-          >
+          <div className="flex items-center justify-center">
             <div className="relative w-24 h-28">
               <Image
                 src="/salib.webp"
@@ -444,7 +192,7 @@ export default function WelcomeSection() {
         </div>
 
         <div className="max-w-3xl mx-auto text-center">
-          <div ref={titleRef} style={isDesktop ? { opacity: 0 } : {}}>
+          <div>
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6 text-[#261A00]">
               Selamat Datang di <br /> KMK St. Thomas Aquinas <br /> Institut
               Teknologi Sumatera
@@ -452,7 +200,7 @@ export default function WelcomeSection() {
             <div className="h-1 w-16 sm:w-24 bg-[#FC696D] mx-auto mb-5 sm:mb-8"></div>
           </div>
 
-          <div ref={descriptionRef} style={isDesktop ? { opacity: 0 } : {}}>
+          <div>
             <p className="text-sm sm:text-base lg:text-lg text-gray-700 mb-8 sm:mb-12 leading-relaxed px-4 sm:px-0">
               Unit Kegiatan Mahasiswa Katolik St. Thomas Aquinas Institut
               Teknologi Sumatera adalah komunitas iman yang mengajak semua
@@ -462,10 +210,7 @@ export default function WelcomeSection() {
             </p>
           </div>
 
-          <div
-            ref={cardsContainerRef}
-            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 mt-8 sm:mt-12 px-4 sm:px-0"
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 mt-8 sm:mt-12 px-4 sm:px-0">
             {valueCards.map((card, index) => (
               <div
                 key={index}
@@ -474,7 +219,6 @@ export default function WelcomeSection() {
                     ? "sm:col-span-2 md:col-span-1 mx-auto sm:max-w-xs md:max-w-none"
                     : ""
                 }
-                style={isDesktop ? { opacity: 0 } : {}}
               >
                 <ValueCard
                   icon={card.icon}

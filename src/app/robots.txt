@@ -30,21 +30,16 @@ Allow: /logokmk.png
 Allow: /og-image.jpg
 Allow: /favicon.ico
 
-# Crawl-delay untuk menghormati server resources
-Crawl-delay: 1
-
 # Sitemap location
 Sitemap: https://kmk-st-thomas-aquinas-itera.vercel.app/sitemap.xml
 
 # Specific rules untuk Google Bot
 User-agent: Googlebot
 Allow: /
-Crawl-delay: 0
 
 # Specific rules untuk Bing Bot
 User-agent: Bingbot
 Allow: /
-Crawl-delay: 1
 
 # Block problematic bots
 User-agent: SemrushBot
