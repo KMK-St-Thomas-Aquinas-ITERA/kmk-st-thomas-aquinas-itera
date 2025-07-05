@@ -106,7 +106,7 @@ export default function UpcomingEvents({
             </h2>
             <div className="h-1 w-16 sm:w-24 bg-[#FC696D] mb-3 sm:mb-4 mx-auto"></div>
             <p className="text-sm sm:text-base md:text-lg text-gray-700 max-w-xl">
-              {description}
+              Jangan lewatkan kegiatan-kegiatan menarik dari KMK St. Thomas Aquinas ITERA.
             </p>
           </div>
         </div>

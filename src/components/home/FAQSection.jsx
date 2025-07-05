@@ -18,7 +18,7 @@ const FAQItem = ({ question, answer }) => {
 
 const FAQSection = ({
   title = "Pertanyaan yang Sering Diajukan",
-  description = "Temukan jawaban atas pertanyaan umum seputar KMK St. Thomas Aquinas ITERA.",
+  description = "Temukan jawaban atas pertanyaan umum seputar KMK St. Thomas Aquinas ITERA",
   faqs = [
     {
       question: "Bagaimana cara bergabung dengan KMK St. Thomas Aquinas ITERA?",

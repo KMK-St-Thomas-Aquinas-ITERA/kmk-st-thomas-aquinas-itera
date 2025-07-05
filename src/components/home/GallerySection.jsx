@@ -76,7 +76,7 @@ export default function GallerySection() {
           </h2>
           <div className="h-1 w-16 sm:w-24 bg-[#795900] mx-auto mb-4 sm:mb-8"></div>
           <p className="text-sm sm:text-base md:text-lg text-gray-700 max-w-2xl mx-auto px-2">
-            Kenangan indah dari berbagai kegiatan KMK St. Thomas Aquinas ITERA.
+            Kenangan indah dari berbagai kegiatan KMK St. Thomas Aquinas ITERA
           </p>
         </div>
 

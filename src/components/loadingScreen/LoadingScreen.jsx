@@ -2,16 +2,16 @@
 
 import anime from "animejs/lib/anime.es.js";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useApp } from "../appProvider/AppProvider";
 
 export default function LoadingScreen() {
   const { isLoading } = useApp();
   const containerRef = useRef(null);
+  const [loadingProgress, setLoadingProgress] = useState(0);
 
   useEffect(() => {
     if (!isLoading) return;
-
     const interval = setInterval(() => {
       setLoadingProgress((prev) => {
         if (prev >= 100) {
@@ -82,17 +82,17 @@ export default function LoadingScreen() {
       </div>
 
       <div className="relative z-10 flex flex-col items-center">
-          <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full flex items-center justify-center">
-            <Image
-              src="/loading-logo-kmk.gif"
-              alt="Logo KMK St. Thomas Aquinas"
-              width={500}
-              height={500}
-              className="rounded-full"
-              priority
-              unoptimized={true}
-            />
-          </div>
+        <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full flex items-center justify-center">
+          <Image
+            src="/loading-logo-kmk.gif"
+            alt="Logo KMK St. Thomas Aquinas"
+            width={500}
+            height={500}
+            className="rounded-full"
+            priority
+            unoptimized={true}
+          />
+        </div>
 
         <h1 className="text-xl sm:text-2xl font-bold text-[#0E0D0F] mt-6 mb-1">
           KMK St. Thomas Aquinas

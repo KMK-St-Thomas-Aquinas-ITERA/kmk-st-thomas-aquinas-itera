@@ -13,7 +13,7 @@ export default function TestimonialSection() {
       <section className="py-12 sm:py-16 md:py-20 bg-yellow-50">
         <div className="container mx-auto px-4">
           <div className="h-96 flex items-center justify-center text-gray-500">
-            Memuat testimoni...
+            Memuat...
           </div>
         </div>
       </section>
@@ -29,8 +29,7 @@ export default function TestimonialSection() {
           </h2>
           <div className="h-1 w-16 sm:w-24 bg-[#795900] mx-auto mb-4 sm:mb-8"></div>
           <p className="text-sm sm:text-base md:text-lg text-gray-700 max-w-2xl mx-auto px-2">
-            Dengarkan pengalaman mereka yang telah bergabung dengan komunitas
-            KMK St. Thomas Aquinas ITERA.
+            Dengarkan pengalaman mereka yang telah bergabung dengan KMK St. Thomas Aquinas ITERA
           </p>
         </div>
 
