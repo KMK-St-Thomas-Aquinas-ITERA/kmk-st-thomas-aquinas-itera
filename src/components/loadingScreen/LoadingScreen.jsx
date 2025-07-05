@@ -98,56 +98,22 @@ export default function LoadingScreen() {
       </div>
 
       <div className="relative z-10 flex flex-col items-center">
-        <div className="relative">
-          <svg
-            className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 sm:w-48 sm:h-48"
-            viewBox="0 0 100 100"
-          >
-            <circle
-              cx="50"
-              cy="50"
-              r="46"
-              fill="transparent"
-              stroke="#795900"
-              strokeWidth="2"
-              strokeOpacity="0.2"
-            />
-          </svg>
-
-          <svg
-            className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 sm:w-48 sm:h-48 -rotate-90"
-            viewBox="0 0 100 100"
-          >
-            <circle
-              ref={circleRef}
-              cx="50"
-              cy="50"
-              r="46"
-              fill="transparent"
-              stroke="#795900"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeDasharray="289.02652413"
-              strokeDashoffset="289.02652413"
-            />
-          </svg>
-
           <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full flex items-center justify-center">
             <Image
-              src="/logokmk.png"
+              src="/loading-logo-kmk.gif"
               alt="Logo KMK St. Thomas Aquinas"
-              width={110}
-              height={110}
+              width={500}
+              height={500}
               className="rounded-full"
               priority
+              unoptimized={true}
             />
           </div>
-        </div>
 
-        <h1 className="text-xl sm:text-2xl font-bold text-[#795900] mt-6 mb-1">
+        <h1 className="text-xl sm:text-2xl font-bold text-[#0E0D0F] mt-6 mb-1">
           KMK St. Thomas Aquinas
         </h1>
-        <p className="text-sm sm:text-base text-[#795900]/80">
+        <p className="text-sm sm:text-base text-[#0E0D0F]/80">
           Institut Teknologi Sumatera
         </p>
       </div>
