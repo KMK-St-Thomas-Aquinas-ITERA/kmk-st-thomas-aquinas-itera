@@ -15,25 +15,6 @@ const ValueCard = ({ icon, title, description }) => (
   </div>
 );
 
-const StatueImage = ({ src, alt, position }) => {
-  return (
-    <div className="relative h-60 sm:h-72 md:h-80 flex items-end justify-center">
-      <div className="relative w-40 md:w-48 h-56 md:h-64">
-        <div className="absolute inset-0 rounded-lg bg-gradient-to-b from-transparent to-yellow-50/30 z-20 mix-blend-overlay"></div>
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          className="object-contain z-10 drop-shadow-[0_15px_10px_rgba(0,0,0,0.5)]"
-          sizes="(max-width: 640px) 160px, 192px"
-        />
-        <div className="absolute bottom-0 w-24 h-3 bg-black/20 rounded-full blur-md mx-auto left-0 right-0 z-0"></div>
-      </div>
-      <div className="absolute -inset-4 bg-gradient-radial from-yellow-100/20 via-transparent to-transparent rounded-full z-0"></div>
-    </div>
-  );
-};
-
 export default function WelcomeSection() {
   const valueCards = useMemo(
     () => [
@@ -50,7 +31,7 @@ export default function WelcomeSection() {
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeWidth={2}
-              d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
             />
           </svg>
         ),
@@ -131,63 +112,18 @@ export default function WelcomeSection() {
       <div className="absolute bottom-12 right-0 w-32 sm:w-40 h-32 sm:h-40 bg-gradient-to-l from-yellow-200/30 to-transparent rounded-full blur-3xl"></div>
 
       <div className="container mx-auto px-4 sm:px-6 md:px-10">
-        <div className="relative w-full max-w-5xl mx-auto mb-8 sm:mb-16 hidden sm:block">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 items-center">
-            <StatueImage
-              src="/st-joseph.png"
-              alt="Patung Santo Yosef"
-              position="left"
+        {/* KMK Logo Section */}
+        <div className="flex justify-center mb-8 sm:mb-16">
+          <div className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48">
+            <div className="absolute inset-0 bg-gradient-radial from-yellow-100/30 via-transparent to-transparent rounded-full z-0"></div>
+            <Image
+              src="/hd-logo-kmk-500.png"
+              alt="Logo KMK St. Thomas Aquinas"
+              fill
+              className="object-contain drop-shadow-[0_10px_15px_rgba(0,0,0,0.3)]"
+              sizes="(max-width: 640px) 128px, (max-width: 768px) 160px, 192px"
+              priority={true}
             />
-
-            <div className="relative h-64 sm:h-80 md:h-96 z-20">
-              <div className="absolute inset-0 z-10">
-                <div className="absolute top-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-yellow-100/30 rounded-full blur-xl z-0"></div>
-                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-full h-12 bg-yellow-50/30 blur-lg z-0"></div>
-
-                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-3/4 h-40 bg-gradient-to-b from-yellow-100/20 to-transparent skew-x-12 z-0"></div>
-                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-3/4 h-40 bg-gradient-to-b from-yellow-100/20 to-transparent -skew-x-12 z-0"></div>
-              </div>
-
-              <div className="relative w-full h-full">
-                <Image
-                  src="/bg-altar.png"
-                  alt="Altar Gereja Katolik"
-                  fill
-                  className="object-contain z-20 drop-shadow-[0_15px_15px_rgba(0,0,0,0.4)]"
-                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, (max-width: 1200px) 75vw, 50vw"
-                  priority={false}
-                  loading="lazy"
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-yellow-50/10 mix-blend-overlay z-30"></div>
-                <div className="absolute bottom-0 w-3/4 h-4 bg-black/20 rounded-full blur-lg mx-auto left-0 right-0 z-10"></div>
-              </div>
-            </div>
-
-            <StatueImage
-              src="/mary.png"
-              alt="Patung Bunda Maria"
-              position="right"
-            />
-          </div>
-
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute inset-0 bg-gradient-to-t from-yellow-50/10 to-transparent mix-blend-overlay"></div>
-          </div>
-        </div>
-
-        <div className="sm:hidden flex justify-center mb-8">
-          <div className="flex items-center justify-center">
-            <div className="relative w-24 h-28">
-              <Image
-                src="/salib.webp"
-                alt="Salib Kristus"
-                fill
-                className="object-contain drop-shadow-md"
-                sizes="64px"
-                priority={false}
-              />
-            </div>
           </div>
         </div>
 
