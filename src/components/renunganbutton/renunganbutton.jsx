@@ -1,12 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 
 export default function RenunganButton() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const pathname = usePathname();
   const openPopup = () => setIsPopupOpen(true);
   const closePopup = () => setIsPopupOpen(false);
+
+   if (pathname === "/admin" || pathname === "/login") {
+    return null;
+  }
 
   return (
     <>
