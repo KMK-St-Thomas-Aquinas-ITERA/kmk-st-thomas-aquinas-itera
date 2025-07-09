@@ -22,14 +22,14 @@ export const metadata = {
   metadataBase: new URL("https://kmk-st-thomas-aquinas-itera.vercel.app"),
   title: {
     default:
-      "KMK St. Thomas Aquinas ITERA | Komunitas Mahasiswa Katolik Institut Teknologi Sumatera",
+      "KMK St. Thomas Aquinas ITERA | Keluarga Mahasiswa Katolik Institut Teknologi Sumatera",
     template: "%s | KMK St. Thomas Aquinas ITERA",
   },
   description:
-    "Komunitas mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera. Bergabunglah dengan kegiatan rohani, sosial, dan pengembangan diri.",
+    "Keluarga Mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera. Bergabunglah dengan kegiatan rohani, sosial, dan pengembangan diri.",
   keywords: [
     "KMK ITERA",
-    "Komunitas Mahasiswa Katolik",
+    "Keluarga Mahasiswa Katolik",
     "St. Thomas Aquinas",
     "Institut Teknologi Sumatera",
     "UKM Katolik ITERA",
@@ -56,9 +56,9 @@ export const metadata = {
     locale: "id_ID",
     url: "https://kmk-st-thomas-aquinas-itera.vercel.app",
     siteName: "KMK St. Thomas Aquinas ITERA",
-    title: "KMK St. Thomas Aquinas ITERA | Komunitas Mahasiswa Katolik",
+    title: "KMK St. Thomas Aquinas ITERA | Keluarga Mahasiswa Katolik",
     description:
-      "Komunitas mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera.",
+      "Keluarga Mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera.",
     images: [
       {
         url: "/og-home.jpg",
@@ -72,7 +72,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "KMK St. Thomas Aquinas ITERA",
     description:
-      "Komunitas mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan.",
+      "Keluarga Mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan.",
     creator: "@kmkitera",
     site: "@kmkitera",
     images: ["/twitter-home.jpg"],
@@ -168,7 +168,7 @@ export default function RootLayout({ children }) {
                 "https://kmk-st-thomas-aquinas-itera.vercel.app#organization",
               name: "KMK St. Thomas Aquinas ITERA",
               alternateName:
-                "Komunitas Mahasiswa Katolik St. Thomas Aquinas Institut Teknologi Sumatera",
+                "Keluarga Mahasiswa Katolik St. Thomas Aquinas Institut Teknologi Sumatera",
               url: "https://kmk-st-thomas-aquinas-itera.vercel.app",
               logo: "https://kmk-st-thomas-aquinas-itera.vercel.app/logokmk.png",
               sameAs: [
@@ -201,7 +201,7 @@ export default function RootLayout({ children }) {
               url: "https://kmk-st-thomas-aquinas-itera.vercel.app",
               name: "KMK St. Thomas Aquinas ITERA",
               description:
-                "Website resmi Komunitas Mahasiswa Katolik St. Thomas Aquinas Institut Teknologi Sumatera",
+                "Website resmi Keluarga Mahasiswa Katolik St. Thomas Aquinas Institut Teknologi Sumatera",
               publisher: {
                 "@id":
                   "https://kmk-st-thomas-aquinas-itera.vercel.app#organization",
