@@ -237,7 +237,7 @@ const HeroSection = () => {
   }, [activeIndex]);
 
   return (
-    <section className="relative h-[50vh] sm:h-[80vh] md:h-[90vh] overflow-hidden">
+    <section className="relative h-[45vh] sm:h-[80vh] md:h-[90vh] overflow-hidden">
       {/* Mobile Navigation Indicators - Shown at the bottom */}
       <div className="absolute bottom-2 left-0 right-0 z-30 flex justify-center sm:hidden px-4">
         <div className="flex space-x-3 bg-black/10 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg">

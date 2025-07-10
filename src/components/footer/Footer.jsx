@@ -32,7 +32,7 @@ function Footer() {
                 className="w-12 h-12"
               />
               <div>
-                <p className="font-rubik font-bold text-[#261A00] text-lg leading-tight">
+                <p className="font-rubik font-bold text-[#261A00] text-lg leading-tight whitespace-nowrap">
                   KMK St. Thomas Aquinas
                 </p>
                 <div className="h-0.5 bg-[#FC696D] w-full rounded-full my-1" />
@@ -42,7 +42,7 @@ function Footer() {
               </div>
             </div>
             <p className="text-xs sm:text-sm text-gray-700 max-w-xs">
-              Komunitas mahasiswa Katolik yang bersemangat dalam iman,
+              Keluarga Mahasiswa Katolik yang bersemangat dalam iman,
               persaudaraan, dan pelayanan.
             </p>
           </div>
