@@ -16,12 +16,15 @@ import {
   Church,
   Phone,
   Navigation,
+  Loader2,
+  AlertCircle,
 } from "lucide-react";
 import anime from "animejs/lib/anime.es.js";
-import { useEvents } from "@/hooks/useEvents";
 
 const ChurchCard = ({ church, index }) => {
   const cardRef = useRef(null);
+  const [imageLoading, setImageLoading] = useState(true);
+  const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
     if (cardRef.current) {
@@ -39,88 +42,119 @@ const ChurchCard = ({ church, index }) => {
   return (
     <div
       ref={cardRef}
-      className="group bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 border border-gray-100 flex flex-col"
+      className="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-500 border border-gray-100 flex flex-col overflow-hidden transform hover:-translate-y-1"
       style={{ opacity: 0, transform: "translateY(50px)" }}
     >
-      {/* Bagian Header Kartu */}
-      <div className="relative bg-gradient-to-r from-[#8B2E2F] to-[#AD7E2D] p-6 text-white text-center">
-        <div className="flex justify-center mb-4">
-          <div className="p-3 bg-white/20 rounded-full">
-            <Church className="w-8 h-8" />
+      {/* Header Card - Responsive padding */}
+      <div className="relative bg-gradient-to-r from-[#8B2E2F] to-[#AD7E2D] p-4 sm:p-6 text-white text-center">
+        <div className="flex justify-center mb-3 sm:mb-4">
+          <div className="p-2 sm:p-3 bg-white/20 rounded-full">
+            <Church className="w-6 h-6 sm:w-8 sm:h-8" />
           </div>
         </div>
-        <h3 className="text-xl font-bold">{church.name}</h3>
-        <p className="text-yellow-200 text-sm">{church.denomination}</p>
+        <h3 className="text-lg sm:text-xl font-bold leading-tight mb-1">
+          {church.name}
+        </h3>
+        <p className="text-yellow-200 text-xs sm:text-sm">
+          {church.denomination}
+        </p>
       </div>
 
-      {/* Gambar Gereja */}
-      <div className="relative w-full h-64 bg-gray-200">
-        {church.imageUrl ? (
-          <Image
-            src={church.imageUrl}
-            alt={church.name}
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, 50vw"
-          />
+      {/* Church Image - Optimized for mobile */}
+      <div className="relative w-full h-48 sm:h-56 md:h-64 bg-gray-100">
+        {church.imageUrl && !imageError ? (
+          <>
+            {imageLoading && (
+              <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
+                <Loader2 className="w-8 h-8 text-gray-400 animate-spin" />
+              </div>
+            )}
+            <Image
+              src={church.imageUrl}
+              alt={`Gereja ${church.name}`}
+              fill
+              className={`object-cover transition-opacity duration-300 ${
+                imageLoading ? "opacity-0" : "opacity-100"
+              }`}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              priority={index < 2}
+              onLoad={() => setImageLoading(false)}
+              onError={() => {
+                setImageError(true);
+                setImageLoading(false);
+              }}
+            />
+          </>
         ) : (
-          <div className="w-full h-full flex items-center justify-center">
-            <ImageIcon className="w-12 h-12 text-gray-400" />
+          <div className="w-full h-full flex flex-col items-center justify-center bg-gray-50">
+            <ImageIcon className="w-10 h-10 sm:w-12 sm:h-12 text-gray-400 mb-2" />
+            <span className="text-xs text-gray-500">Foto tidak tersedia</span>
           </div>
         )}
       </div>
 
-      {/* Bagian Konten Kartu */}
-      <div className="p-6 flex flex-col flex-grow">
-        <div className="flex items-start gap-3 mb-4">
-          <MapPin className="w-5 h-5 text-gray-500 mt-0.5 flex-shrink-0" />
-          <div>
-            <p className="text-gray-700 text-sm leading-relaxed">
+      {/* Card Content - Better spacing for mobile */}
+      <div className="p-4 sm:p-6 flex flex-col flex-grow">
+        {/* Address Section */}
+        <div className="flex items-start gap-3 mb-4 sm:mb-6">
+          <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-gray-500 mt-1 flex-shrink-0" />
+          <div className="min-w-0 flex-1">
+            <p className="text-gray-700 text-xs sm:text-sm leading-relaxed break-words">
               {church.address}
             </p>
-            <p className="text-gray-500 text-xs mt-1">
-              Jarak: {church.distance} dari ITERA
+            <p className="text-gray-500 text-xs mt-1 font-medium">
+              📍 {church.distance} dari ITERA
             </p>
           </div>
         </div>
 
-        <div className="mb-6 mt-auto">
+        {/* Mass Schedule - Improved mobile layout */}
+        <div className="mb-6 flex-grow">
           <div className="flex items-center gap-2 mb-3">
-            <Clock className="w-5 h-5 text-gray-500" />
-            <h4 className="font-semibold text-gray-900">Jadwal Misa</h4>
+            <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-gray-500" />
+            <h4 className="font-semibold text-gray-900 text-sm sm:text-base">
+              Jadwal Misa
+            </h4>
           </div>
           <div className="space-y-2">
             {church.massSchedule.map((schedule, idx) => (
               <div
                 key={idx}
-                className="flex justify-between items-center p-3 bg-gray-50 rounded-lg"
+                className="flex flex-col sm:flex-row sm:justify-between sm:items-center p-3 bg-gray-50 rounded-lg gap-1 sm:gap-0"
               >
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-xs sm:text-sm font-medium text-gray-900">
                   {schedule.day}
                 </span>
-                <span className="text-sm text-gray-600">{schedule.time}</span>
+                <span className="text-xs sm:text-sm text-gray-600 font-mono">
+                  {schedule.time}
+                </span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3">
+        {/* Action Buttons - Improved touch targets */}
+        <div className="flex flex-col gap-3">
           <a
             href={church.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 bg-[#FCEDC6] hover:bg-[#FC696D] hover:text-white text-[#795900] px-4 py-3 rounded-lg text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2"
+            className="w-full bg-[#FCEDC6] hover:bg-[#FC696D] hover:text-white text-[#795900] px-4 py-3 sm:py-4 rounded-lg text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2 touch-manipulation active:scale-95"
+            aria-label={`Petunjuk arah ke ${church.name}`}
           >
-            <Navigation className="w-4 h-4" /> Petunjuk Arah
+            <Navigation className="w-4 h-4" />
+            <span>Petunjuk Arah</span>
           </a>
           {church.website && (
             <a
               href={church.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2"
+              className="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-3 sm:py-4 rounded-lg text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2 touch-manipulation active:scale-95"
+              aria-label={`Kunjungi website ${church.name}`}
             >
-              <Eye className="w-4 h-4" /> Website
+              <Eye className="w-4 h-4" />
+              <span>Website</span>
             </a>
           )}
         </div>
@@ -129,83 +163,11 @@ const ChurchCard = ({ church, index }) => {
   );
 };
 
-const Pagination = ({ currentPage, totalPages, onPageChange }) => {
-  if (totalPages <= 1) return null;
-
-  const pageNumbers = [];
-  for (let i = 1; i <= totalPages; i++) {
-    pageNumbers.push(i);
-  }
-
-  return (
-    <nav className="flex justify-center items-center gap-2 mt-12">
-      <button
-        onClick={() => onPageChange(currentPage - 1)}
-        disabled={currentPage === 1}
-        className="px-3 py-1 text-sm bg-white border rounded-md disabled:opacity-50"
-      >
-        &laquo; Prev
-      </button>
-      {pageNumbers.map((number) => (
-        <button
-          key={number}
-          onClick={() => onPageChange(number)}
-          className={`px-3 py-1 text-sm border rounded-md ${
-            currentPage === number
-              ? "bg-red-700 text-white border-red-700"
-              : "bg-white"
-          }`}
-        >
-          {number}
-        </button>
-      ))}
-      <button
-        onClick={() => onPageChange(currentPage + 1)}
-        disabled={currentPage === totalPages}
-        className="px-3 py-1 text-sm bg-white border rounded-md disabled:opacity-50"
-      >
-        Next &raquo;
-      </button>
-    </nav>
-  );
-};
-
-const parseDate = (dateString) => {
-  const monthMap = {
-    Jan: 0,
-    Feb: 1,
-    Mar: 2,
-    Apr: 3,
-    Mei: 4,
-    Jun: 5,
-    Jul: 6,
-    Agu: 7,
-    Sep: 8,
-    Okt: 9,
-    Nov: 10,
-    Des: 11,
-  };
-  const parts = dateString.split(" ");
-  if (parts.length !== 3) return new Date(0);
-  const day = parseInt(parts[0], 10);
-  const month = monthMap[parts[1]];
-  const year = parseInt(parts[2], 10);
-  return new Date(year, month, day);
-};
-
 export default function JadwalMisaPage() {
-  const { events: allEvents, loading, error } = useEvents();
   const heroRef = useRef(null);
   const titleRef = useRef(null);
   const subtitleRef = useRef(null);
   const churchSectionRef = useRef(null);
-  const itemsPerPage = 9;
-  const [searchTerm, setSearchTerm] = useState("");
-  const [sortConfig, setSortConfig] = useState({
-    key: "createdAt",
-    direction: "descending",
-  });
-  const [currentPage, setCurrentPage] = useState(1);
 
   // Data gereja-gereja di sekitar ITERA
   const churches = [
@@ -218,7 +180,6 @@ export default function JadwalMisaPage() {
       distance: "11,4 km",
       phone: "(0721) 253456",
       imageUrl: "/jadwalMisa/kristusRaja.jpg",
-
       mapsUrl: "https://maps.app.goo.gl/HfLNhsyF2NWET5vw6",
       massSchedule: [
         { day: "Sabtu", time: "16:30 WIB" },
@@ -235,8 +196,7 @@ export default function JadwalMisaPage() {
         "Jl. Tupai No.49, Sidodadi, Kec. Kedaton, Kota Bandar Lampung, Lampung 35123",
       distance: "9,8 km",
       phone: "(0721) 267890",
-      imageUrl: "/jadwalMisa/kedaton.jpg", // Ganti dengan URL gambar yang sesuai
-
+      imageUrl: "/jadwalMisa/kedaton.jpg",
       mapsUrl: "https://maps.app.goo.gl/k6Yk5r1nHSJPgBr18",
       massSchedule: [
         { day: "Sabtu", time: "16:30 WIB" },
@@ -248,13 +208,12 @@ export default function JadwalMisaPage() {
     {
       id: 3,
       name: "Gereja Katolik Santa Maria Immaculata, Stasi Way Kandis",
-      denomination: "Katolikx",
+      denomination: "Katolik",
       address:
         "Jl. Cempaka 4 No.3, Way Kandis, Kec. Tj. Senang, Kota Bandar Lampung, Lampung 35141",
       distance: "5,3 km",
       phone: "(0721) 781234",
-      imageUrl: "/jadwalMisa/wayKandis.jpg", // Ganti dengan URL gambar yang sesuai
-
+      imageUrl: "/jadwalMisa/wayKandis.jpg",
       mapsUrl: "https://maps.app.goo.gl/ve97bLmLg9TepLg89",
       massSchedule: [
         { day: "Sabtu", time: "17:00 WIB" },
@@ -269,7 +228,7 @@ export default function JadwalMisaPage() {
         "Jl. Margo Agung, Marga Kaya, Jati Agung, South Lampung Regency, Lampung 35365",
       distance: "10,4 km",
       phone: "(0721) 345678",
-      imageUrl: "/jadwalMisa/margoAgung.jpg", // Ganti dengan URL gambar yang sesuai
+      imageUrl: "/jadwalMisa/margoAgung.jpg",
       mapsUrl: "https://maps.app.goo.gl/qJze2XbdxxWSvGpT8",
       massSchedule: [{ day: "Minggu", time: "07:30 WIB" }],
     },
@@ -281,15 +240,10 @@ export default function JadwalMisaPage() {
         "Margo Lestari, Kec. Jati Agung, Kabupaten Lampung Selatan, Lampung 35365",
       distance: "7,5 km",
       phone: "(0721) 567890",
-      imageUrl: "/jadwalMisa/lestari.jpg", // Ganti dengan URL gambar yang sesuai
+      imageUrl: "/jadwalMisa/lestari.jpg",
       mapsUrl: "https://maps.app.goo.gl/VfYxn27QkHSpxkcY8",
       massSchedule: [{ day: "Minggu", time: "07:30 WIB" }],
     },
-  ];
-
-  const categories = [
-    "all",
-    ...new Set(allEvents.map((item) => item.category)),
   ];
 
   useEffect(() => {
@@ -340,74 +294,15 @@ export default function JadwalMisaPage() {
     return () => observer.disconnect();
   }, []);
 
-  const processedEvents = useMemo(() => {
-    let processableItems = [...allEvents];
-
-    if (searchTerm) {
-      const lowercasedFilter = searchTerm.toLowerCase();
-      processableItems = processableItems.filter(
-        (item) =>
-          (item.title && item.title.toLowerCase().includes(lowercasedFilter)) ||
-          (item.category &&
-            item.category.toLowerCase().includes(lowercasedFilter))
-      );
-    }
-
-    if (sortConfig.key) {
-      processableItems.sort((a, b) => {
-        let aValue = a[sortConfig.key];
-        let bValue = b[sortConfig.key];
-
-        if (sortConfig.key === "date") {
-          aValue = parseDate(a.date);
-          bValue = parseDate(b.date);
-        }
-
-        if (aValue < bValue)
-          return sortConfig.direction === "ascending" ? -1 : 1;
-        if (aValue > bValue)
-          return sortConfig.direction === "ascending" ? 1 : -1;
-        return 0;
-      });
-    }
-    return processableItems;
-  }, [allEvents, searchTerm, sortConfig]);
-
-  const indexOfLastItem = currentPage * itemsPerPage;
-  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentItems = processedEvents.slice(indexOfFirstItem, indexOfLastItem);
-  const totalPages = Math.ceil(processedEvents.length / itemsPerPage);
-
-  const paginate = (pageNumber) => {
-    if (pageNumber > 0 && pageNumber <= totalPages) {
-      setCurrentPage(pageNumber);
-    }
-  };
-
-  const groupedItems = useMemo(() => {
-    if (sortConfig.key !== "category") return null;
-    return currentItems.reduce((acc, event) => {
-      const key = event.category;
-      if (!acc[key]) acc[key] = [];
-      acc[key].push(event);
-      return acc;
-    }, {});
-  }, [currentItems, sortConfig.key]);
-
-  const handleSortChange = (e) => {
-    const [key, direction] = e.target.value.split(":");
-    setSortConfig({ key, direction });
-    setCurrentPage(1);
-  };
-
   return (
-    <div className="min-h-screen bg-yellow-50">
-      {/* Hero Section */}
+    <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-50">
+      {/* Hero Section - Fully responsive */}
       <div
         ref={heroRef}
-        className="relative bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white py-16 sm:py-20 md:py-24 overflow-hidden"
+        className="relative bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden"
         style={{ opacity: 0 }}
       >
+        {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
           <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -424,8 +319,9 @@ export default function JadwalMisaPage() {
           </svg>
         </div>
 
-        <div className="absolute top-10 left-10 w-32 h-32 rounded-full bg-white/10 blur-3xl"></div>
-        <div className="absolute bottom-10 right-10 w-40 h-40 rounded-full bg-yellow-300/20 blur-3xl"></div>
+        {/* Floating Elements */}
+        <div className="absolute top-4 sm:top-10 left-4 sm:left-10 w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-white/10 blur-3xl"></div>
+        <div className="absolute bottom-4 sm:bottom-10 right-4 sm:right-10 w-24 h-24 sm:w-40 sm:h-40 rounded-full bg-yellow-300/20 blur-3xl"></div>
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
@@ -433,71 +329,67 @@ export default function JadwalMisaPage() {
               ref={titleRef}
               style={{ opacity: 0, transform: "translateY(30px)" }}
             >
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 leading-tight">
                 Jadwal Misa
               </h1>
-              <div className="h-1 w-24 bg-yellow-300 mx-auto"></div>
+              <div className="h-1 w-16 sm:w-24 bg-yellow-300 mx-auto"></div>
             </div>
             <div
               ref={subtitleRef}
               style={{ opacity: 0, transform: "translateY(20px)" }}
             >
-              <p className="text-lg sm:text-xl mt-6 leading-relaxed">
-                 Berikut adalah jadwal misa gereja-gereja yang berlokasi di sekitar <br />
-                <span className="font-bold">KMK St. Thomas Aquinas ITERA</span>
+              <p className="text-base sm:text-lg md:text-xl mt-6 leading-relaxed px-4">
+                Berikut adalah jadwal misa gereja-gereja yang berlokasi di
+                sekitar <br className="hidden sm:block" />
+                <span className="font-bold">Institut Teknologi Sumatera</span>
               </p>
             </div>
           </div>
         </div>
       </div>
 
+      {/* Church Section - Enhanced responsive layout */}
       <div
         ref={churchSectionRef}
-        className="py-12 sm:py-16 md:py-20"
+        className="py-8 sm:py-12 md:py-16 lg:py-20"
         style={{ opacity: 0, transform: "translateY(30px)" }}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-              Gereja-Gereja Terdekat
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Temukan gereja-gereja di sekitar kampus ITERA dengan jadwal misa
-              yang lengkap
-            </p>
-          </div>
-
-          {/* Churches Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          {/* Churches Grid - Improved responsive breakpoints */}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             {churches.map((church, index) => (
               <ChurchCard key={church.id} church={church} index={index} />
             ))}
           </div>
 
-          {/* Additional Info */}
-          <div className="mt-16 text-center">
-            <div className="bg-white rounded-xl shadow-lg p-8 max-w-3xl mx-auto">
-              <div className="flex items-center justify-center gap-3 mb-4">
-                <Church className="w-8 h-8 text-[#8B2E2F]" />
-                <h3 className="text-2xl font-bold text-gray-900">
+          {/* Additional Info - Better mobile layout */}
+          <div className="mt-12 sm:mt-16">
+            <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 max-w-4xl mx-auto">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+                <div className="p-3 bg-[#8B2E2F]/10 rounded-full">
+                  <Church className="w-6 h-6 sm:w-8 sm:h-8 text-[#8B2E2F]" />
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 text-center sm:text-left">
                   Informasi Tambahan
                 </h3>
               </div>
-              <p className="text-gray-600 leading-relaxed mb-6">
+              <p className="text-gray-600 leading-relaxed mb-6 text-center text-sm sm:text-base">
                 Untuk informasi lebih lanjut mengenai jadwal misa khusus,
                 perayaan liturgi, atau kegiatan gereja lainnya, silakan hubungi
                 langsung gereja yang bersangkutan. Pastikan untuk memverifikasi
                 jadwal sebelum datang, karena jadwal dapat berubah
                 sewaktu-waktu.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="flex justify-center">
                 <a
                   href="https://wa.me/6282377197398"
                   target="_blank"
-                  className="bg-[#8B2E2F] hover:bg-[#7A2528] text-white px-6 py-3 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center gap-2"
+                  rel="noopener noreferrer"
+                  className="bg-[#8B2E2F] hover:bg-[#7A2528] active:bg-[#6B1F22] text-white px-6 py-3 sm:px-8 sm:py-4 rounded-xl font-medium transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 touch-manipulation text-sm sm:text-base"
+                  aria-label="Hubungi KMK St. Thomas Aquinas ITERA via WhatsApp"
                 >
-                  <Phone className="w-5 h-5" />
-                  Hubungi Kami
+                  <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <span>Hubungi Kami</span>
                 </a>
               </div>
             </div>
