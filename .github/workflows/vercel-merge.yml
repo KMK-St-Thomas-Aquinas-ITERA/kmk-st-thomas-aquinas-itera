@@ -13,7 +13,7 @@ jobs:
               with:
                   token: ${{ secrets.VERCEL_TOKEN }}
                   teamId: ${{ secrets.ORG_ID }}
-                  projectName: website-pmk
+                  projectName: website-official-kmk-itera
                   envVariableKeys: CLIENT_EMAIL
                 #   envVariableKeys: CLIENT_EMAIL,PRIVATE_KEY,SPREADSHEET_ID
               env:
