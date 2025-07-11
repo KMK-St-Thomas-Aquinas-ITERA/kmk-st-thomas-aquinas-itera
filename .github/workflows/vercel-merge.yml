@@ -1,4 +1,3 @@
-# vercel-merge.yml
 name: Deploy to vercel on merge
 on:
     push:
