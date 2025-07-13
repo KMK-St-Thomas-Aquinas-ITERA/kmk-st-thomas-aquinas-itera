@@ -21,7 +21,6 @@ export default function KumpulanDoaPage() {
   });
   const listRef = useRef(null);
 
-  // Defensive: avoid double rendering and memory leaks
   useEffect(() => {
     setLoading(true);
     let unsub;
@@ -36,7 +35,6 @@ export default function KumpulanDoaPage() {
       }, (err) => {
         setPrayers([]);
         setLoading(false);
-        // Optionally log error
       });
     } catch (err) {
       setPrayers([]);
@@ -76,7 +74,6 @@ export default function KumpulanDoaPage() {
     return items;
   }, [prayers, searchTerm, sortConfig]);
 
-  // Separate useEffect for animations that triggers on filteredPrayers change
   useEffect(() => {
     if (listRef.current && !loading) {
       const cards = listRef.current.querySelectorAll(".doa-card");
@@ -87,7 +84,6 @@ export default function KumpulanDoaPage() {
           opacity: 1,
         });
         
-        // Animate cards
         anime({
           targets: cards,
           translateY: [20, 0],
@@ -98,7 +94,7 @@ export default function KumpulanDoaPage() {
         });
       }
     }
-  }, [filteredPrayers, loading]); // Depend on filteredPrayers instead of prayers
+  }, [filteredPrayers, loading]);
 
   const handleSortChange = (e) => {
     const [key, direction] = e.target.value.split(":");
@@ -107,7 +103,6 @@ export default function KumpulanDoaPage() {
 
   return (
     <div className="min-h-screen bg-yellow-50">
-      {/* Hero Section */}
       <div
         className="relative bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white py-16 sm:py-20 md:py-24 overflow-hidden"
       >

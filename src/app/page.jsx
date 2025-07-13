@@ -180,7 +180,6 @@ export default function HomePage() {
     ],
   };
 
-  // Website schema
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -241,7 +240,6 @@ export default function HomePage() {
     ],
   };
 
-  // Breadcrumb schema
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
