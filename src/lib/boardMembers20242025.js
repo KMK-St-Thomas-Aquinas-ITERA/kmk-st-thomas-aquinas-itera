@@ -96,7 +96,7 @@ export const boardMembers20242025 = {
             {
               name: "Kristina Clara Tamba",
               position: "Staf Publikasi & Dokumentasi",
-              photo: "/bph20242025/KristinaClaraTamba.png",
+              photo: "/bph20242025/default-avatar.jpg",
               nim: "121160101",
               prodi: "Matematika",
               instagram: "kristina.clara",
@@ -172,7 +172,7 @@ export const boardMembers20242025 = {
             {
               name: "Agustinus Davin Erlangga",
               position: "Staf Konten Kreatif",
-              photo: "/bph20242025/AgustinusDavinErlangga.png",
+              photo: "/bph20242025/default-avatar.jpg",
               nim: "122380029",
               prodi: "Desain Komunikasi Visual",
               instagram: "agustinus.davin",
@@ -672,7 +672,7 @@ export const boardMembers20242025 = {
             {
               name: "Octa Sunari Sidabutar",
               position: "Staf Divisi Liturgi",
-              photo: "/bph20242025/OctaSunariSidabutar.png",
+              photo: "/bph20242025/default-avatar.jpg",
               nim: "121280131",
               prodi: "Teknik Kimia",
               instagram: "octa.sunari",
