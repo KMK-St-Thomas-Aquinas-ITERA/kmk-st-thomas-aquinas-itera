@@ -1,124 +1,278 @@
-import css from 'styled-jsx/css';
+import css from "styled-jsx/css";
 
 export default css.global`
-  .hero-banner {
-    position: relative;
-    height: 40vh;
-    min-height: 200px;
-    overflow: hidden;
+  /* Page Layout */
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      sans-serif;
   }
 
-  @media (min-width: 768px) {
-    .hero-banner {
-      height: 45vh;
-      min-height: 220px;
+  /* Section Container */
+  .section-container {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s ease forwards;
+  }
+
+  .section-container:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+
+  .section-container:nth-child(2) {
+    animation-delay: 0.3s;
+  }
+
+  .section-container:nth-child(3) {
+    animation-delay: 0.5s;
+  }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
 
-  @media (min-width: 1024px) {
-    .hero-banner {
-      height: 50vh;
-      min-height: 250px;
-    }
+  /* Color Utilities */
+  .text-primary {
+    color: #7b3f00;
   }
-
-  .bg-pattern {
-    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23ffffff' fill-opacity='1' d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/svg%3E");
+  .border-primary {
+    border-color: #7b3f00;
   }
-
-  .particle {
-    position: absolute;
-    background-color: rgba(255, 255, 255, 0.7);
-    border-radius: 50%;
-    animation: float linear infinite;
-    z-index: 5;
-    will-change: transform;
+  .bg-primary {
+    background-color: #7b3f00;
   }
-
-  @keyframes float {
-    0% { transform: translateY(0) translateX(0); }
-    100% { transform: translateY(-40px) translateX(0); }
-  }
-
-  .text-primary { color: #7b3f00; }
-  .border-primary { border-color: #7b3f00; }
-  .bg-primary { background-color: #7b3f00; }
   .from-primary {
     --tw-gradient-from: #7b3f00;
-    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(123, 63, 0, 0));
+    --tw-gradient-stops: var(--tw-gradient-from),
+      var(--tw-gradient-to, rgba(123, 63, 0, 0));
   }
 
-  .text-secondary { color: #e98a15; }
-  .border-secondary { border-color: #e98a15; }
-  .bg-secondary { background-color: #e98a15; }
-  .to-secondary { --tw-gradient-to: #e98a15; }
-
-  .text-tertiary { color: #a44200; }
-  .border-tertiary { border-color: #a44200; }
-  .bg-tertiary { background-color: #a44200; }
-
-  .container.mx-auto.px-4.py-8.md\\:py-12 {
-    padding-top: 0 !important;
+  .text-secondary {
+    color: #e98a15;
   }
-
-  .tabs-container {
-    position: relative;
-    margin-top: -20px;
-    background-color: white;
-    border-radius: 8px 8px 0 0;
-    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
-    position: relative;
-    z-index: 20;
+  .border-secondary {
+    border-color: #e98a15;
   }
-
-  .tabs-wrapper {
-    display: flex;
-    border-bottom: 2px solid rgba(123, 63, 0, 0.1);
-  }
-
-  .tab-btn {
-    flex: 1;
-    padding: 0.75rem 0.5rem;
-    text-align: center;
-    font-weight: 600;
-    color: #7b3f00;
-    position: relative;
-    transition: all 0.3s;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-
-  @media (min-width: 768px) {
-    .tab-btn {
-      padding: 1rem;
-      font-size: 1rem;
-    }
-  }
-
-  .tab-btn.active { color: #e98a15; }
-
-  .tab-indicator {
-    position: absolute;
-    bottom: -2px;
-    width: 33.33%;
-    height: 2px;
+  .bg-secondary {
     background-color: #e98a15;
-    transition: left 0.3s ease;
+  }
+  .to-secondary {
+    --tw-gradient-to: #e98a15;
   }
 
-  .tab-content-section {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+  .text-tertiary {
+    color: #a44200;
+  }
+  .border-tertiary {
+    border-color: #a44200;
+  }
+  .bg-tertiary {
+    background-color: #a44200;
   }
 
-  .tab-content-active {
-    opacity: 1;
+  /* Enhanced Section Styles */
+  .section-content {
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .section-content:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  .section-decoration {
+    border-radius: 2px;
+    box-shadow: 0 0 15px rgba(123, 63, 0, 0.3);
+  }
+
+  /* Vision & Mission Layout */
+  .vision-row,
+  .mission-row {
+    position: relative;
+  }
+
+  .vision-row {
+    margin-bottom: 3rem;
+  }
+
+  .mission-row {
+    margin-top: 3rem;
+  }
+
+  .vision-pillar,
+  .mission-item {
+    transition: all 0.3s ease;
     transform: translateY(0);
   }
 
+  .vision-pillar:hover,
+  .mission-item:hover {
+    transform: translateY(-3px);
+  }
+
+  .mission-item .mission-number {
+    transition: all 0.3s ease;
+  }
+
+  .mission-item:hover .mission-number {
+    transform: scale(1.05);
+  }
+
+  /* History Section Enhancements */
+  .timeline-highlights {
+    border: 1px solid rgba(123, 63, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .timeline-highlights::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(123, 63, 0, 0.1),
+      transparent
+    );
+    transition: left 0.5s ease;
+  }
+
+  .timeline-highlights:hover::before {
+    left: 100%;
+  }
+
+  .timeline-highlights:hover {
+    border-color: rgba(233, 138, 21, 0.2);
+    transform: translateX(5px);
+  }
+
+  /* Content Image Enhancements */
+  .content-image {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .content-image::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      45deg,
+      rgba(123, 63, 0, 0.1),
+      rgba(233, 138, 21, 0.1)
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .content-image:hover::after {
+    opacity: 1;
+  }
+
+  /* Typography Enhancements */
+  .prose-section {
+    position: relative;
+    padding-left: 1rem;
+    border-left: 2px solid rgba(123, 63, 0, 0.1);
+    transition: border-color 0.3s ease;
+  }
+
+  .prose-section:hover {
+    border-left-color: rgba(233, 138, 21, 0.4);
+  }
+
+  /* Card Hover Effects */
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .section-content {
+      padding: 1.25rem;
+      margin-left: 0.75rem;
+    }
+
+    .section-decoration {
+      width: 0.5rem;
+    }
+
+    .timeline-highlights {
+      padding: 1rem;
+    }
+
+    .vision-row,
+    .mission-row {
+      margin-bottom: 2rem;
+    }
+
+    .mission-row {
+      margin-top: 2rem;
+    }
+
+    .prose-section {
+      padding-left: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Mission cards stack vertically on mobile */
+    .mission-item {
+      margin-bottom: 1rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .vision-row,
+    .mission-row {
+      margin-bottom: 1.5rem;
+    }
+
+    .mission-item {
+      padding: 0.75rem;
+    }
+
+    .mission-number {
+      width: 3rem !important;
+      height: 3rem !important;
+    }
+
+    /* Ensure single column on very small screens */
+    .mission-item .flex {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .mission-item .mission-number {
+      margin-right: 0 !important;
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  /* Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Organization section styles (keeping existing) */
   .org-card {
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     position: relative;
@@ -148,22 +302,6 @@ export default css.global`
     transition: all 0.3s ease;
   }
 
-  @media (max-width: 640px) {
-    .organigram { padding: 1rem; }
-    .connecting-lines-container { margin-bottom: 1rem; }
-    .org-card { padding: 0.75rem; }
-    .section-content {
-      padding: 1rem;
-      margin-left: 0.5rem;
-    }
-    .section-decoration { width: 0.5rem; }
-    .vision-pillars, .mission-cards { gap: 0.75rem; }
-    .vision-banner, .mission-banner {
-      padding: 0.75rem;
-      margin-bottom: 1rem;
-    }
-  }
-
   .line-clamp-2 {
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -171,9 +309,30 @@ export default css.global`
     overflow: hidden;
   }
 
-  .section-title, .section-content {
+  /* Loading animations */
+  .animate-child {
     opacity: 0;
     transform: translateY(20px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  /* Accessibility improvements */
+  .focus\\:ring-2:focus {
+    outline: 2px solid #7b3f00;
+    outline-offset: 2px;
+  }
+
+  /* Print styles */
+  @media print {
+    .section-decoration,
+    .hover-lift,
+    .timeline-highlights::before {
+      display: none;
+    }
+
+    .section-content {
+      box-shadow: none;
+      border: 1px solid #ccc;
+    }
   }
 `;

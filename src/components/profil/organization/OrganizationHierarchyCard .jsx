@@ -5,7 +5,7 @@ const OrganizationHierarchyCard = memo(({ member, type = 'default', onClick }) =
   if (!member) return null;
 
   const getCardClasses = () => {
-    const baseClasses = "bg-white rounded-xl shadow-lg overflow-hidden transform transition-all hover:shadow-xl cursor-pointer hover:scale-105 duration-200";
+    const baseClasses = "bg-white rounded-xl shadow-lg overflow-hidden transform transition-all hover:shadow-xl cursor-pointer hover:scale-101 duration-200";
     
     switch (type) {
       case 'chairman':
