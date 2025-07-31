@@ -161,110 +161,109 @@ export default function LaguMisaPage() {
   const Pagination = ({ currentPage, totalPages, onPageChange }) => {
     if (totalPages <= 1) return null;
 
-    const pageNumbers = [];
-    const maxVisiblePages = 5; // Maksimal halaman yang ditampilkan
-
-    // Logic untuk menentukan halaman yang ditampilkan
-    let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
-    let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
-
-    if (endPage - startPage + 1 < maxVisiblePages) {
-      startPage = Math.max(1, endPage - maxVisiblePages + 1);
-    }
-
-    for (let i = startPage; i <= endPage; i++) {
-      pageNumbers.push(i);
-    }
-
     return (
-      <nav className="flex flex-col sm:flex-row justify-center items-center gap-2 sm:gap-3 mt-8 sm:mt-12">
-        {/* Desktop Navigation */}
-        <div className="hidden sm:flex items-center gap-2">
-          <button
-            onClick={() => onPageChange(currentPage - 1)}
-            disabled={currentPage === 1}
-            className="px-3 py-1 text-sm bg-white border rounded-md disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors"
-          >
-            &laquo; Prev
-          </button>
-
-          {/* First page if not visible */}
-          {startPage > 1 && (
-            <>
-              <button
-                onClick={() => onPageChange(1)}
-                className="px-3 py-1 text-sm border rounded-md bg-white hover:bg-gray-50 transition-colors"
-              >
-                1
-              </button>
-              {startPage > 2 && <span className="px-2 text-gray-500">...</span>}
-            </>
-          )}
-
-          {/* Page numbers */}
-          {pageNumbers.map((number) => (
+      <div className="mt-12 mb-8">
+        <div className="flex flex-col items-center space-y-4">
+          {/* Mobile Pagination */}
+          <div className="flex sm:hidden items-center justify-between w-full max-w-sm space-x-3">
             <button
-              key={number}
-              onClick={() => onPageChange(number)}
-              className={`px-3 py-1 text-sm border rounded-md transition-colors ${
-                currentPage === number
-                  ? "bg-red-800 text-white border-red-800"
-                  : "bg-white hover:bg-gray-50"
+              onClick={() => onPageChange(currentPage - 1)}
+              disabled={currentPage === 1}
+              className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                currentPage === 1
+                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                  : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white"
               }`}
             >
-              {number}
+              ‹ Sebelumnya
             </button>
-          ))}
 
-          {/* Last page if not visible */}
-          {endPage < totalPages && (
-            <>
-              {endPage < totalPages - 1 && (
-                <span className="px-2 text-gray-500">...</span>
-              )}
-              <button
-                onClick={() => onPageChange(totalPages)}
-                className="px-3 py-1 text-sm border rounded-md bg-white hover:bg-gray-50 transition-colors"
-              >
-                {totalPages}
-              </button>
-            </>
-          )}
+            <div className="flex items-center gap-1 px-3 py-2 bg-[#FC696D] text-white rounded-lg text-sm font-medium min-w-[60px] justify-center">
+              <span>{currentPage}</span>
+              <span className="text-red-200">/</span>
+              <span>{totalPages}</span>
+            </div>
 
-          <button
-            onClick={() => onPageChange(currentPage + 1)}
-            disabled={currentPage === totalPages}
-            className="px-3 py-1 text-sm bg-white border rounded-md disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors"
-          >
-            Next &raquo;
-          </button>
-        </div>
-
-        {/* Mobile Navigation */}
-        <div className="flex sm:hidden items-center gap-2 w-full">
-          <button
-            onClick={() => onPageChange(currentPage - 1)}
-            disabled={currentPage === 1}
-            className="flex-1 px-3 py-2 text-sm bg-white border rounded-md disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors text-center"
-          >
-            &laquo; Sebelumnya
-          </button>
-
-          <div className="flex items-center gap-1 px-3 py-2 bg-red-800 text-white rounded-md text-sm font-medium">
-            <span>{currentPage}</span>
-            <span className="text-red-200">/</span>
-            <span>{totalPages}</span>
+            <button
+              onClick={() => onPageChange(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                currentPage === totalPages
+                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                  : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white"
+              }`}
+            >
+              Selanjutnya ›
+            </button>
           </div>
 
-          <button
-            onClick={() => onPageChange(currentPage + 1)}
-            disabled={currentPage === totalPages}
-            className="flex-1 px-3 py-2 text-sm bg-white border rounded-md disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors text-center"
-          >
-            Selanjutnya &raquo;
-          </button>
+          {/* Desktop Pagination */}
+          <div className="hidden sm:flex items-center space-x-2">
+            <button
+              onClick={() => onPageChange(currentPage - 1)}
+              disabled={currentPage === 1}
+              className={`px-3 py-2 rounded-lg text-sm cursor-pointer font-medium transition-colors ${
+                currentPage === 1
+                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                  : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white hover:border-[#FC696D]"
+              }`}
+            >
+              Sebelumnya
+            </button>
+
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
+              const showPage =
+                page === 1 ||
+                page === totalPages ||
+                Math.abs(page - currentPage) <= 1;
+
+              if (!showPage) {
+                if (page === 2 && currentPage > 4) {
+                  return (
+                    <span key={page} className="px-2 text-gray-400">
+                      ...
+                    </span>
+                  );
+                }
+                if (page === totalPages - 1 && currentPage < totalPages - 3) {
+                  return (
+                    <span key={page} className="px-2 text-gray-400">
+                      ...
+                    </span>
+                  );
+                }
+                return null;
+              }
+
+              return (
+                <button
+                  key={page}
+                  onClick={() => onPageChange(page)}
+                  className={`px-3 py-2 rounded-lg text-sm cursor-pointer font-medium transition-colors ${
+                    currentPage === page
+                      ? "bg-[#FC696D] text-white border-[#FC696D]"
+                      : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white hover:border-[#FC696D]"
+                  }`}
+                >
+                  {page}
+                </button>
+              );
+            })}
+
+            <button
+              onClick={() => onPageChange(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              className={`px-3 py-2 rounded-lg text-sm font-medium cursor-pointer transition-colors ${
+                currentPage === totalPages
+                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                  : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white hover:border-[#FC696D]"
+              }`}
+            >
+              Selanjutnya
+            </button>
+          </div>
         </div>
-      </nav>
+      </div>
     );
   };
 
@@ -312,14 +311,14 @@ export default function LaguMisaPage() {
                     ? "Lagu Favorit"
                     : "Lagu Misa"}
                 </h1>
+                <div className="h-0.5 sm:h-1 w-16 sm:w-20 md:w-24 bg-yellow-300 mx-auto mb-4 sm:mb-6"></div>
               </div>
               <div
                 ref={subtitleRef}
                 style={{ opacity: 0, transform: "translateY(20px)" }}
               >
                 <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/95 mb-4 sm:mb-6 md:mb-8 max-w-3xl mx-auto leading-relaxed drop-shadow-md px-3 sm:px-4">
-                  Kumpulan lagu-lagu misa untuk mengiringi perayaan liturgi.
-                  Temukan lirik lagu sesuai dengan kebutuhan Anda.
+                  Kumpulan lagu-lagu misa untuk mengiringi perayaan liturgi
                 </p>
               </div>
 
@@ -328,13 +327,13 @@ export default function LaguMisaPage() {
                   <input
                     type="text"
                     placeholder="Cari nomor, judul, atau lirik lagu..."
-                    className="bg-white w-full pl-12 pr-4 py-3 sm:py-4 text-gray-800 rounded-full shadow-lg focus:outline-none focus:ring-2 focus:ring-red-300"
+                    className="bg-white w-full pl-8 sm:pl-10 md:pl-12 pr-2 sm:pr-3 md:pr-4 py-2 sm:py-2.5 md:py-3 lg:py-4 text-gray-800 rounded-full shadow-lg focus:outline-none focus:ring-2 focus:ring-red-300 text-xs sm:text-sm md:text-base"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                   />
                   <Search
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-                    size={20}
+                    className="absolute left-2 sm:left-3 md:left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                    size={16}
                   />
                 </div>
               </div>

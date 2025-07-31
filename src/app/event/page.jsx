@@ -112,41 +112,109 @@ const EventCard = ({ event, index }) => {
 const Pagination = ({ currentPage, totalPages, onPageChange }) => {
   if (totalPages <= 1) return null;
 
-  const pageNumbers = [];
-  for (let i = 1; i <= totalPages; i++) {
-    pageNumbers.push(i);
-  }
-
   return (
-    <nav className="flex justify-center items-center gap-2 mt-12">
-      <button
-        onClick={() => onPageChange(currentPage - 1)}
-        disabled={currentPage === 1}
-        className="px-3 py-1 text-sm bg-white border rounded-md disabled:opacity-50 cursor-pointer"
-      >
-        &laquo; Prev
-      </button>
-      {pageNumbers.map((number) => (
-        <button
-          key={number}
-          onClick={() => onPageChange(number)}
-          className={`px-3 py-1 text-sm border rounded-md cursor-pointer ${
-            currentPage === number
-              ? "bg-red-700 text-white border-red-700"
-              : "bg-white"
-          }`}
-        >
-          {number}
-        </button>
-      ))}
-      <button
-        onClick={() => onPageChange(currentPage + 1)}
-        disabled={currentPage === totalPages}
-        className="px-3 py-1 text-sm bg-white border rounded-md disabled:opacity-50 cursor-pointer"
-      >
-        Next &raquo;
-      </button>
-    </nav>
+    <div className="mt-12 mb-8">
+      <div className="flex flex-col items-center space-y-4">
+        {/* Mobile Pagination */}
+        <div className="flex sm:hidden items-center justify-between w-full max-w-sm space-x-3">
+          <button
+            onClick={() => onPageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+            className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              currentPage === 1
+                ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white"
+            }`}
+          >
+            ‹ Prev
+          </button>
+
+          <div className="flex items-center gap-1 px-3 py-2 bg-[#FC696D] text-white rounded-lg text-sm font-medium min-w-[60px] justify-center">
+            <span>{currentPage}</span>
+            <span className="text-red-200">/</span>
+            <span>{totalPages}</span>
+          </div>
+
+          <button
+            onClick={() => onPageChange(currentPage + 1)}
+            disabled={currentPage === totalPages}
+            className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              currentPage === totalPages
+                ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white"
+            }`}
+          >
+            Next ›
+          </button>
+        </div>
+
+        {/* Desktop Pagination */}
+        <div className="hidden sm:flex items-center space-x-2">
+          <button
+            onClick={() => onPageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+            className={`px-3 py-2 rounded-lg text-sm cursor-pointer font-medium transition-colors ${
+              currentPage === 1
+                ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white hover:border-[#FC696D]"
+            }`}
+          >
+            Sebelumnya
+          </button>
+
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
+            const showPage =
+              page === 1 ||
+              page === totalPages ||
+              Math.abs(page - currentPage) <= 1;
+
+            if (!showPage) {
+              if (page === 2 && currentPage > 4) {
+                return (
+                  <span key={page} className="px-2 text-gray-400">
+                    ...
+                  </span>
+                );
+              }
+              if (page === totalPages - 1 && currentPage < totalPages - 3) {
+                return (
+                  <span key={page} className="px-2 text-gray-400">
+                    ...
+                  </span>
+                );
+              }
+              return null;
+            }
+
+            return (
+              <button
+                key={page}
+                onClick={() => onPageChange(page)}
+                className={`px-3 py-2 rounded-lg text-sm cursor-pointer font-medium transition-colors ${
+                  currentPage === page
+                    ? "bg-[#FC696D] text-white border-[#FC696D]"
+                    : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white hover:border-[#FC696D]"
+                }`}
+              >
+                {page}
+              </button>
+            );
+          })}
+
+          <button
+            onClick={() => onPageChange(currentPage + 1)}
+            disabled={currentPage === totalPages}
+            className={`px-3 py-2 rounded-lg text-sm font-medium cursor-pointer transition-colors ${
+              currentPage === totalPages
+                ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white hover:border-[#FC696D]"
+            }`}
+          >
+            Selanjutnya
+          </button>
+        </div>
+      </div>
+    </div>
   );
 };
 

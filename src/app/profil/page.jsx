@@ -115,6 +115,7 @@ export default function ProfilePage() {
                       KMK St. Thomas Aquinas
                     </span>
                   </h1>
+                  <div className="h-0.5 sm:h-1 w-16 sm:w-20 md:w-24 bg-yellow-300 mx-auto mb-4 sm:mb-6"></div>
                 </div>
 
                 <div
