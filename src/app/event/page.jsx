@@ -282,7 +282,7 @@ export default function EventPage() {
     <div className="min-h-screen bg-yellow-50">
       <div
         ref={heroRef}
-        className="relative bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white py-16 sm:py-20 md:py-24 overflow-hidden"
+        className="relative bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white py-10 sm:py-20 md:py-19 overflow-hidden"
         style={{ opacity: 0 }}
       >
         <div className="absolute inset-0 opacity-10">
@@ -311,7 +311,7 @@ export default function EventPage() {
               className="mb-4 sm:mb-6"
               style={{ opacity: 0, transform: "translateY(30px)" }}
             >
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4">
+              <h1 className="text-3xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4">
                 Galeri Kegiatan
               </h1>
               <div className="h-1 w-24 bg-yellow-300 mx-auto mb-4"></div>
@@ -321,18 +321,18 @@ export default function EventPage() {
               ref={subtitleRef}
               style={{ opacity: 0, transform: "translateY(20px)" }}
             >
-              <p className="text-lg sm:text-xl text-yellow-100/90 leading-relaxed max-w-3xl mx-auto">
-                Dokumentasi perjalanan iman dan kebersamaan <br /> KMK St.
+              <p className="text-lg md:text-md sm:text-md text-yellow-100/90 leading-relaxed max-w-3xl mx-auto">
+                Dokumentasi Kegiatan <br /> KMK St.
                 Thomas Aquinas ITERA
               </p>
             </div>
-            <div className="mt-8 max-w-3xl mx-auto p-4 bg-black/20 backdrop-blur-sm rounded-xl border border-white/20">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-                {/* Search Input */}
-                <div className="relative">
+            <div className="mt-8 w-full max-w-5xl mx-auto px-4">
+              <div className="flex flex-col md:flex-row gap-3 md:gap-4 items-stretch md:items-center">
+                {/* Search Input - Memanjang mengisi ruang kosong */}
+                <div className="relative flex-1 min-w-0">
                   <Search
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300"
-                    size={20}
+                    className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 text-gray-300"
+                    size={18}
                   />
                   <input
                     type="text"
@@ -341,15 +341,15 @@ export default function EventPage() {
                       setSearchTerm(e.target.value);
                       setCurrentPage(1);
                     }}
-                    className="w-full pl-12 pr-4 py-3 bg-white/10 text-white placeholder-gray-300 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-300 transition-colors"
+                    className="w-full pl-10 md:pl-12 pr-3 md:pr-4 py-2.5 md:py-3 bg-white/10 text-white placeholder-gray-300 border border-white/20 rounded-full focus:outline-none focus:ring-2 focus:ring-yellow-300 transition-colors text-sm md:text-base"
                   />
                 </div>
 
-                {/* Sort Dropdown */}
-                <div className="relative">
+                {/* Sort Dropdown - Ukuran sesuai konten */}
+                <div className="relative flex-shrink-0">
                   <select
                     onChange={handleSortChange}
-                    className="w-full appearance-none bg-white/10 text-white border border-white/20 rounded-lg py-3 px-4 pr-10 focus:outline-none focus:ring-2 focus:ring-yellow-300 cursor-pointer"
+                    className="appearance-none bg-white/10 text-white border border-white/20 rounded-full py-2.5 md:py-3 pl-3 md:pl-4 pr-8 md:pr-10 focus:outline-none focus:ring-2 focus:ring-yellow-300 cursor-pointer w-full md:w-auto min-w-[160px] md:min-w-[200px] text-sm md:text-base"
                   >
                     {/* Opsi dropdown dengan styling baru */}
                     <option
@@ -384,8 +384,8 @@ export default function EventPage() {
                     </option>
                   </select>
                   <ChevronDown
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-300 pointer-events-none"
-                    size={20}
+                    className="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 text-gray-300 pointer-events-none"
+                    size={18}
                   />
                 </div>
               </div>

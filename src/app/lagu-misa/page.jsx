@@ -134,7 +134,7 @@ export default function LaguMisaPage() {
 
       <div className="min-h-screen bg-yellow-50 pb-20">
         <div
-          className="relative text-white py-16 md:py-20 bg-cover bg-center"
+          className="relative text-white py-16 md:py-1 bg-cover bg-center"
           style={{
             backgroundImage: `url('/bg-gereja.jpg')`,
             backgroundSize: "cover",
