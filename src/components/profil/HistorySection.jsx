@@ -6,14 +6,12 @@ const HistorySection = memo(
     return (
       <section ref={ref} className="section-container">
         <div className="relative">
-          {/* Decorative elements */}
           <div className="absolute -top-6 -left-6 w-12 h-12 bg-primary/10 rounded-full hidden md:block"></div>
           <div className="absolute -bottom-6 -right-6 w-16 h-16 bg-secondary/10 rounded-full hidden md:block"></div>
 
           <div className="section-decoration absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-primary to-secondary rounded-full"></div>
 
           <div className="section-content bg-white rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-6 md:p-10 ml-4 sm:ml-6 relative overflow-hidden">
-            {/* Background pattern - hidden on mobile */}
             <div className="absolute top-0 right-0 w-32 h-32 opacity-5 hidden sm:block">
               <svg
                 viewBox="0 0 100 100"
@@ -50,7 +48,7 @@ const HistorySection = memo(
                     />
                   </svg>
                 </div>
-                <h2 className="section-title text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-primary">
+                <h2 className="section-title text-xl sm:text-xl md:text-2xl lg:text-3xl font-bold text-primary">
                   Sejarah
                 </h2>
               </div>
@@ -58,12 +56,9 @@ const HistorySection = memo(
               <div className="content-with-image flex flex-col-reverse lg:flex-row items-start gap-6 sm:gap-8 md:gap-12">
                 <div className="content-text flex-1 space-y-4 sm:space-y-6">
                   <div className="prose-section">
-                    <p className="text-gray-700 leading-relaxed text-sm sm:text-base md:text-lg font-medium text-primary/80 mb-3 sm:mb-4">
-                      Perjalanan yang Dimulai dari Hati
-                    </p>
-                    <p className="text-gray-700 leading-relaxed text-sm sm:text-base md:text-lg">
+                    <p className="text-gray-700 leading-relaxed text-sm sm:text-base md:text-md">
                       KMK St. Thomas Aquinas ITERA didirikan pada tahun{" "}
-                      <span className="font-semibold text-primary">2015</span>
+                      <span className="font-semibold text-primary">2020 </span>
                       sebagai wadah berkumpulnya mahasiswa Katolik di Institut
                       Teknologi Sumatera. Diawali dari sekelompok kecil
                       mahasiswa yang berkumpul untuk berdoa bersama, KMK
@@ -73,7 +68,7 @@ const HistorySection = memo(
                   </div>
 
                   <div className="prose-section">
-                    <p className="text-gray-700 leading-relaxed text-sm sm:text-base md:text-lg">
+                    <p className="text-gray-700 leading-relaxed text-sm sm:text-base md:text-md">
                       Seiring berjalannya waktu, KMK St. Thomas Aquinas ITERA
                       telah menjadi{" "}
                       <span className="font-semibold text-primary">
@@ -86,7 +81,7 @@ const HistorySection = memo(
                   </div>
 
                   <div className="prose-section">
-                    <p className="text-gray-700 leading-relaxed text-sm sm:text-base md:text-lg">
+                    <p className="text-gray-700 leading-relaxed text-sm sm:text-base md:text-md">
                       Nama{" "}
                       <span className="font-semibold text-primary">
                         St. Thomas Aquinas
@@ -98,7 +93,6 @@ const HistorySection = memo(
                     </p>
                   </div>
 
-                  {/* Timeline highlights */}
                   <div className=" bg-gradient-to-r from-primary/5 to-secondary/5 rounded-lg sm:rounded-xl p-4 sm:p-6 mt-6 sm:mt-8">
                     <h4 className="font-bold text-primary mb-3 sm:mb-4 text-sm sm:text-base">
                       Tonggak Sejarah

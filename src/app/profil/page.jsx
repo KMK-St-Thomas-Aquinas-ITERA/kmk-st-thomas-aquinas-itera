@@ -21,11 +21,7 @@ export default function ProfilePage() {
 
   useEffect(() => {
     initialAnimations();
-
-    // Setup scroll animations
     const scrollObserver = setupScrollAnimations();
-
-    // Enhance hover effects
     setTimeout(() => {
       enhanceHoverEffects();
     }, 1000);
@@ -63,9 +59,7 @@ export default function ProfilePage() {
       </Head>
 
       <div className="min-h-screen bg-yellow-50">
-        {/* Hero Section */}
         <div className="relative h-48 sm:h-64 md:h-80 lg:h-96 overflow-hidden">
-          {/* Background Image */}
           <div
             className="absolute inset-0 bg-cover bg-center bg-no-repeat filter opacity-60"
             style={{
@@ -73,10 +67,8 @@ export default function ProfilePage() {
             }}
           ></div>
 
-          {/* Color Overlay - using the requested color scheme with reduced opacity */}
           <div className="absolute inset-0 bg-gradient-to-br from-[#8B2E2F]/70 via-[#AD7E2D]/60 to-[#8B2E2F]/75"></div>
 
-          {/* Decorative Pattern Overlay - hidden on mobile for cleaner look */}
           <div className="absolute inset-0 opacity-20 hidden sm:block">
             <div className="absolute top-10 right-10 w-32 h-32 border-2 border-white/30 rounded-full"></div>
             <div className="absolute bottom-20 left-10 w-24 h-24 border-2 border-white/20 rounded-full"></div>
@@ -84,11 +76,9 @@ export default function ProfilePage() {
             <div className="absolute bottom-1/3 right-1/4 w-20 h-20 border border-white/15 rounded-lg rotate-12"></div>
           </div>
 
-          {/* Hero Content */}
           <div className="relative z-10 h-full flex items-center justify-center px-4">
             <div className="container mx-auto text-center">
               <div className="max-w-4xl mx-auto">
-                {/* Main Title */}
                 <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 leading-tight drop-shadow-lg">
                   Profil
                   <span className="block text-white mt-1">
@@ -101,7 +91,6 @@ export default function ProfilePage() {
                   <span className="block">Institut Teknologi Sumatera</span>
                 </p>
 
-                {/* Decorative Line */}
                 <div className="flex justify-center">
                   <div className="w-16 sm:w-24 h-1 bg-gradient-to-r from-transparent via-white to-transparent rounded-full"></div>
                 </div>
@@ -110,19 +99,15 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        {/* Main Content */}
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-12">
-          {/* History Section */}
           <div className="mb-12 sm:mb-16 md:mb-20">
             <HistorySection ref={historyRef} />
           </div>
 
-          {/* Vision & Mission Combined Section */}
           <div className="mb-12 sm:mb-16 md:mb-20">
             <VisionMissionSection ref={visionRef} />
           </div>
 
-          {/* Organization Section */}
           <div className="organization-section">
             <h2
               className="section-title text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-4 sm:mb-6 md:mb-10 text-center px-4"
