@@ -282,111 +282,122 @@ export default function EventPage() {
     <div className="min-h-screen bg-yellow-50">
       <div
         ref={heroRef}
-        className="relative mt-4 md:mt-2 bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white py-10 sm:py-20 md:py-19 overflow-hidden"
+        className="relative mt-2 sm:mt-4 md:mt-2 h-64 sm:h-72 md:h-80 lg:h-96 xl:h-[24rem] overflow-hidden"
         style={{ opacity: 0 }}
       >
-        <div className="absolute inset-0 opacity-10">
-          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern
-                id="eventGrid"
-                width="40"
-                height="40"
-                patternUnits="userSpaceOnUse"
-              >
-                <circle cx="20" cy="20" r="2" fill="white" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#eventGrid)" />
-          </svg>
+        <Image
+          src="/1-bg-event.JPG"
+          alt="Background Hero Event"
+          fill
+          className="object-cover filter opacity-80"
+          sizes="100vw"
+          priority
+        />
+
+        <div className="absolute inset-0 bg-gradient-to-r from-[#fcedc6]/35 via-[#261A00]/61 to-[#fcedc6]/35"></div>
+        <div className="absolute inset-0 bg-black/25"></div>
+
+        <div className="absolute inset-0 opacity-20 hidden sm:block">
+          <div className="absolute top-4 sm:top-6 md:top-10 right-4 sm:right-6 md:right-10 w-16 sm:w-24 md:w-32 h-16 sm:h-24 md:h-32 border-2 border-white/30 rounded-full"></div>
+          <div className="absolute bottom-12 sm:bottom-16 md:bottom-20 left-4 sm:left-6 md:left-10 w-12 sm:w-18 md:w-24 h-12 sm:h-18 md:h-24 border-2 border-white/20 rounded-full"></div>
+          <div className="absolute top-1/2 left-1/4 w-8 sm:w-12 md:w-16 h-8 sm:h-12 md:h-16 border border-white/25 rounded-lg rotate-45"></div>
+          <div className="absolute bottom-1/3 right-1/4 w-10 sm:w-16 md:w-20 h-10 sm:h-16 md:h-20 border border-white/15 rounded-lg rotate-12"></div>
         </div>
 
-        <div className="absolute top-10 left-10 w-32 h-32 rounded-full bg-white/10 blur-3xl"></div>
-        <div className="absolute bottom-10 right-10 w-40 h-40 rounded-full bg-yellow-300/20 blur-3xl"></div>
+        <div className="relative z-10 h-full flex items-center justify-center px-3 sm:px-4 md:px-6">
+          <div className="container mx-auto text-center">
+            <div className="text-center max-w-4xl mx-auto">
+              <div
+                ref={titleRef}
+                className="mb-3 sm:mb-4 md:mb-6"
+                style={{ opacity: 0, transform: "translateY(30px)" }}
+              >
+                <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-2 sm:mb-3 md:mb-4 leading-tight drop-shadow-lg px-2">
+                  Galeri Kegiatan
+                </h1>
+                <div className="h-0.5 sm:h-1 w-16 sm:w-20 md:w-24 bg-yellow-300 mx-auto mb-2 sm:mb-3 md:mb-4"></div>
+              </div>
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="text-center max-w-4xl mx-auto">
-            <div
-              ref={titleRef}
-              className="mb-4 sm:mb-6"
-              style={{ opacity: 0, transform: "translateY(30px)" }}
-            >
-              <h1 className="text-3xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4">
-                Galeri Kegiatan
-              </h1>
-              <div className="h-1 w-24 bg-yellow-300 mx-auto mb-4"></div>
-            </div>
+              <div
+                ref={subtitleRef}
+                style={{ opacity: 0, transform: "translateY(20px)" }}
+              >
+                <p className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-white/95 mb-3 sm:mb-4 md:mb-6 max-w-3xl mx-auto leading-relaxed drop-shadow-md px-3 sm:px-4">
+                  Dokumentasi Kegiatan <br className="sm:hidden" />
+                  <span className="hidden sm:inline">
+                    <br />
+                  </span>
+                  KMK St. Thomas Aquinas ITERA
+                </p>
+              </div>
 
-            <div
-              ref={subtitleRef}
-              style={{ opacity: 0, transform: "translateY(20px)" }}
-            >
-              <p className="text-lg md:text-md sm:text-md text-yellow-100/90 leading-relaxed max-w-3xl mx-auto">
-                Dokumentasi Kegiatan <br /> KMK St.
-                Thomas Aquinas ITERA
-              </p>
-            </div>
-            <div className="mt-8 w-full max-w-5xl mx-auto px-4">
-              <div className="flex flex-col md:flex-row gap-3 md:gap-4 items-stretch md:items-center">
-                {/* Search Input - Memanjang mengisi ruang kosong */}
-                <div className="relative flex-1 min-w-0">
-                  <Search
-                    className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 text-gray-300"
-                    size={18}
-                  />
-                  <input
-                    type="text"
-                    placeholder="Cari kegiatan..."
-                    onChange={(e) => {
-                      setSearchTerm(e.target.value);
-                      setCurrentPage(1);
-                    }}
-                    className="w-full pl-10 md:pl-12 pr-3 md:pr-4 py-2.5 md:py-3 bg-white/10 text-white placeholder-gray-300 border border-white/20 rounded-full focus:outline-none focus:ring-2 focus:ring-yellow-300 transition-colors text-sm md:text-base"
-                  />
-                </div>
+              <div className="flex justify-center mb-4 sm:mb-6 md:mb-8">
+                <div className="w-12 sm:w-16 md:w-20 lg:w-24 h-0.5 sm:h-1 bg-gradient-to-r from-transparent via-white to-transparent rounded-full"></div>
+              </div>
 
-                {/* Sort Dropdown - Ukuran sesuai konten */}
-                <div className="relative flex-shrink-0">
-                  <select
-                    onChange={handleSortChange}
-                    className="appearance-none bg-white/10 text-white border border-white/20 rounded-full py-2.5 md:py-3 pl-3 md:pl-4 pr-8 md:pr-10 focus:outline-none focus:ring-2 focus:ring-yellow-300 cursor-pointer w-full md:w-auto min-w-[160px] md:min-w-[200px] text-sm md:text-base"
-                  >
-                    {/* Opsi dropdown dengan styling baru */}
-                    <option
-                      className="text-black bg-white"
-                      value="createdAt:descending"
+              {/* Search and Filter Controls */}
+              <div className="mt-4 sm:mt-6 md:mt-8 w-full max-w-5xl mx-auto px-3 sm:px-4">
+                <div className="flex flex-row gap-2 sm:gap-3 md:gap-4 items-center">
+                  {/* Search Input - Flex grow untuk mengambil sisa ruang */}
+                  <div className="relative flex-1 min-w-0">
+                    <Search
+                      className="absolute left-2 sm:left-3 md:left-4 top-1/2 -translate-y-1/2 text-gray-700 z-10"
+                      size={16}
+                    />
+                    <input
+                      type="text"
+                      placeholder="Cari kegiatan..."
+                      onChange={(e) => {
+                        setSearchTerm(e.target.value);
+                        setCurrentPage(1);
+                      }}
+                      className="w-full pl-8 sm:pl-10 md:pl-12 lg:pl-14 pr-2 sm:pr-3 md:pr-4 py-2 sm:py-2.5 md:py-3 bg-white/90 text-gray-900 placeholder-gray-500 border border-white/30 rounded-full focus:outline-none focus:ring-2 focus:ring-yellow-300 transition-colors text-xs sm:text-sm md:text-base backdrop-blur-sm shadow-lg"
+                    />
+                  </div>
+
+                  {/* Sort Dropdown - Flex shrink untuk ukuran tetap */}
+                  <div className="relative flex-shrink-0">
+                    <select
+                      onChange={handleSortChange}
+                      className="appearance-none bg-white/90 text-gray-900 border border-white/30 rounded-full py-2 sm:py-2.5 md:py-3 pl-2 sm:pl-3 md:pl-4 pr-6 sm:pr-8 md:pr-10 focus:outline-none focus:ring-2 focus:ring-yellow-300 cursor-pointer w-auto min-w-[120px] sm:min-w-[160px] md:min-w-[200px] text-xs sm:text-sm md:text-base backdrop-blur-sm shadow-lg"
                     >
-                      Urutkan: Terbaru
-                    </option>
-                    <option
-                      className="text-black bg-white"
-                      value="createdAt:ascending"
-                    >
-                      Urutkan: Terlama
-                    </option>
-                    <option
-                      className="text-black bg-white"
-                      value="title:ascending"
-                    >
-                      Urutkan: Judul (A-Z)
-                    </option>
-                    <option
-                      className="text-black bg-white"
-                      value="title:descending"
-                    >
-                      Urutkan: Judul (Z-A)
-                    </option>
-                    <option
-                      className="text-black bg-white"
-                      value="category:ascending"
-                    >
-                      Grup: Kategori
-                    </option>
-                  </select>
-                  <ChevronDown
-                    className="absolute right-3 md:right-4 top-1/2 -translate-y-1/2 text-gray-300 pointer-events-none"
-                    size={18}
-                  />
+                      {/* Opsi dropdown dengan styling baru */}
+                      <option
+                        className="text-black bg-white"
+                        value="createdAt:descending"
+                      >
+                        Terbaru
+                      </option>
+                      <option
+                        className="text-black bg-white"
+                        value="createdAt:ascending"
+                      >
+                        Terlama
+                      </option>
+                      <option
+                        className="text-black bg-white"
+                        value="title:ascending"
+                      >
+                        Judul (A-Z)
+                      </option>
+                      <option
+                        className="text-black bg-white"
+                        value="title:descending"
+                      >
+                        Judul (Z-A)
+                      </option>
+                      <option
+                        className="text-black bg-white"
+                        value="category:ascending"
+                      >
+                        Kategori
+                      </option>
+                    </select>
+                    <ChevronDown
+                      className="absolute right-2 sm:right-3 md:right-4 top-1/2 -translate-y-1/2 text-gray-600 pointer-events-none"
+                      size={16}
+                    />
+                  </div>
                 </div>
               </div>
             </div>

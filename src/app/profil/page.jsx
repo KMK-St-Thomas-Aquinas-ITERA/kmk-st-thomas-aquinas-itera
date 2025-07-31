@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState, lazy, Suspense } from "react";
 import Head from "next/head";
+import Image from "next/image";
 import HistorySection from "../../components/profil/HistorySection";
 import VisionMissionSection from "../../components/profil/VisionMissionSection";
 const OrganizationsSection = lazy(() =>
@@ -13,10 +14,13 @@ import {
   enhanceHoverEffects,
 } from "../../utils/animations";
 import ProfileStyles from "../../utils/profileStyles";
+import anime from "animejs/lib/anime.es.js";
 
 export default function ProfilePage() {
   const historyRef = useRef(null);
   const visionRef = useRef(null);
+  const titleRef = useRef(null);
+  const subtitleRef = useRef(null);
   const [isOrganizationVisible, setIsOrganizationVisible] = useState(false);
 
   useEffect(() => {
@@ -25,6 +29,25 @@ export default function ProfilePage() {
     setTimeout(() => {
       enhanceHoverEffects();
     }, 1000);
+
+    // Animasi untuk judul dan subtitle
+    anime({
+      targets: titleRef.current,
+      translateY: [30, 0],
+      opacity: [0, 1],
+      easing: "easeOutExpo",
+      duration: 800,
+      delay: 200,
+    });
+
+    anime({
+      targets: subtitleRef.current,
+      translateY: [20, 0],
+      opacity: [0, 1],
+      easing: "easeOutExpo",
+      duration: 800,
+      delay: 400,
+    });
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -60,14 +83,17 @@ export default function ProfilePage() {
 
       <div className="min-h-screen bg-yellow-50">
         <div className="relative mt-4 md:mt-2 h-48 sm:h-64 md:h-80 lg:h-96 overflow-hidden">
-          <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat filter opacity-60"
-            style={{
-              backgroundImage: "url('/bg-profil.png')",
-            }}
-          ></div>
+          <Image
+            src="/bg-profil.png"
+            alt="Background Profil KMK St. Thomas Aquinas"
+            fill
+            className="object-cover filter opacity-75"
+            sizes="100vw"
+            priority
+          />
 
-          <div className="absolute inset-0 bg-gradient-to-br from-[#8B2E2F]/70 via-[#AD7E2D]/60 to-[#8B2E2F]/75"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#fcedc6]/35 via-[#261A00]/61 to-[#fcedc6]/35"></div>
+          <div className="absolute inset-0 bg-black/25"></div>
 
           <div className="absolute inset-0 opacity-20 hidden sm:block">
             <div className="absolute top-10 right-10 w-32 h-32 border-2 border-white/30 rounded-full"></div>
@@ -79,17 +105,27 @@ export default function ProfilePage() {
           <div className="relative z-10 h-full flex items-center justify-center px-4">
             <div className="container mx-auto text-center">
               <div className="max-w-4xl mx-auto">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 leading-tight drop-shadow-lg">
-                  Profil
-                  <span className="block text-white mt-1">
-                    KMK St. Thomas Aquinas
-                  </span>
-                </h1>
+                <div
+                  ref={titleRef}
+                  style={{ opacity: 0, transform: "translateY(30px)" }}
+                >
+                  <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 leading-tight drop-shadow-lg">
+                    Profil
+                    <span className="block text-white mt-1">
+                      KMK St. Thomas Aquinas
+                    </span>
+                  </h1>
+                </div>
 
-                <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/95 mb-4 sm:mb-6 max-w-3xl mx-auto leading-relaxed drop-shadow-md px-4">
-                  Unit Kegiatan Mahasiswa Katolik
-                  <span className="block">Institut Teknologi Sumatera</span>
-                </p>
+                <div
+                  ref={subtitleRef}
+                  style={{ opacity: 0, transform: "translateY(20px)" }}
+                >
+                  <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/95 mb-4 sm:mb-6 max-w-3xl mx-auto leading-relaxed drop-shadow-md px-4">
+                    Unit Kegiatan Mahasiswa Katolik
+                    <span className="block">Institut Teknologi Sumatera</span>
+                  </p>
+                </div>
 
                 <div className="flex justify-center">
                   <div className="w-16 sm:w-24 h-1 bg-gradient-to-r from-transparent via-white to-transparent rounded-full"></div>
@@ -99,7 +135,7 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-12">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10">
           <div className="mb-12 sm:mb-16 md:mb-20">
             <HistorySection ref={historyRef} />
           </div>

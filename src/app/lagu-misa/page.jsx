@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useLaguMisa } from "@/hooks/useLaguMisa";
 import { filterLagu, getCategoryColor } from "@/utils/laguMisaHelpers";
 import dynamic from "next/dynamic";
@@ -9,6 +10,7 @@ import { BookOpen, Heart, Grid, List, Search } from "lucide-react";
 import { db } from "@/config/firebase";
 import { collection, getDocs, query, orderBy } from "firebase/firestore";
 import { generateKeywords } from "@/utils/seoHelpers";
+import anime from "animejs/lib/anime.es.js";
 const LaguMisaCard = dynamic(
   () => import("@/components/laguMisa/LaguMisaCard"),
   {
@@ -26,6 +28,10 @@ export default function LaguMisaPage() {
   const [favoriteIds, setFavoriteIds] = useState([]);
   const [viewMode, setViewMode] = useState("grid");
   const [categories, setCategories] = useState([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 8;
+  const titleRef = useRef(null);
+  const subtitleRef = useRef(null);
   const { laguMisa, loading, error } = useLaguMisa();
 
   const seoData = useMemo(() => {
@@ -88,6 +94,24 @@ export default function LaguMisaPage() {
     };
 
     fetchCategories();
+
+    anime({
+      targets: titleRef.current,
+      translateY: [30, 0],
+      opacity: [0, 1],
+      easing: "easeOutExpo",
+      duration: 800,
+      delay: 200,
+    });
+
+    anime({
+      targets: subtitleRef.current,
+      translateY: [20, 0],
+      opacity: [0, 1],
+      easing: "easeOutExpo",
+      duration: 800,
+      delay: 400,
+    });
   }, []);
 
   useEffect(() => {
@@ -96,6 +120,11 @@ export default function LaguMisaPage() {
       setFavoriteIds(JSON.parse(savedFavorites));
     }
   }, []);
+
+  // Reset page when filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchTerm, selectedCategory, showFavorites]);
 
   const filteredLagu = useMemo(
     () =>
@@ -109,10 +138,134 @@ export default function LaguMisaPage() {
     [laguMisa, searchTerm, selectedCategory, favoriteIds, showFavorites]
   );
 
+  // Pagination logic
+  const indexOfLastItem = currentPage * itemsPerPage;
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const currentItems = filteredLagu.slice(indexOfFirstItem, indexOfLastItem);
+  const totalPages = Math.ceil(filteredLagu.length / itemsPerPage);
+
+  const paginate = (pageNumber) => {
+    if (pageNumber > 0 && pageNumber <= totalPages) {
+      setCurrentPage(pageNumber);
+    }
+  };
+
   const resetFilters = () => {
     setSelectedCategory("");
     setShowFavorites(false);
     setSearchTerm("");
+    setCurrentPage(1);
+  };
+
+  // Pagination Component
+  const Pagination = ({ currentPage, totalPages, onPageChange }) => {
+    if (totalPages <= 1) return null;
+
+    const pageNumbers = [];
+    const maxVisiblePages = 5; // Maksimal halaman yang ditampilkan
+
+    // Logic untuk menentukan halaman yang ditampilkan
+    let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+    let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+
+    if (endPage - startPage + 1 < maxVisiblePages) {
+      startPage = Math.max(1, endPage - maxVisiblePages + 1);
+    }
+
+    for (let i = startPage; i <= endPage; i++) {
+      pageNumbers.push(i);
+    }
+
+    return (
+      <nav className="flex flex-col sm:flex-row justify-center items-center gap-2 sm:gap-3 mt-8 sm:mt-12">
+        {/* Desktop Navigation */}
+        <div className="hidden sm:flex items-center gap-2">
+          <button
+            onClick={() => onPageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+            className="px-3 py-1 text-sm bg-white border rounded-md disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors"
+          >
+            &laquo; Prev
+          </button>
+
+          {/* First page if not visible */}
+          {startPage > 1 && (
+            <>
+              <button
+                onClick={() => onPageChange(1)}
+                className="px-3 py-1 text-sm border rounded-md bg-white hover:bg-gray-50 transition-colors"
+              >
+                1
+              </button>
+              {startPage > 2 && <span className="px-2 text-gray-500">...</span>}
+            </>
+          )}
+
+          {/* Page numbers */}
+          {pageNumbers.map((number) => (
+            <button
+              key={number}
+              onClick={() => onPageChange(number)}
+              className={`px-3 py-1 text-sm border rounded-md transition-colors ${
+                currentPage === number
+                  ? "bg-red-800 text-white border-red-800"
+                  : "bg-white hover:bg-gray-50"
+              }`}
+            >
+              {number}
+            </button>
+          ))}
+
+          {/* Last page if not visible */}
+          {endPage < totalPages && (
+            <>
+              {endPage < totalPages - 1 && (
+                <span className="px-2 text-gray-500">...</span>
+              )}
+              <button
+                onClick={() => onPageChange(totalPages)}
+                className="px-3 py-1 text-sm border rounded-md bg-white hover:bg-gray-50 transition-colors"
+              >
+                {totalPages}
+              </button>
+            </>
+          )}
+
+          <button
+            onClick={() => onPageChange(currentPage + 1)}
+            disabled={currentPage === totalPages}
+            className="px-3 py-1 text-sm bg-white border rounded-md disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors"
+          >
+            Next &raquo;
+          </button>
+        </div>
+
+        {/* Mobile Navigation */}
+        <div className="flex sm:hidden items-center gap-2 w-full">
+          <button
+            onClick={() => onPageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+            className="flex-1 px-3 py-2 text-sm bg-white border rounded-md disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors text-center"
+          >
+            &laquo; Sebelumnya
+          </button>
+
+          <div className="flex items-center gap-1 px-3 py-2 bg-red-800 text-white rounded-md text-sm font-medium">
+            <span>{currentPage}</span>
+            <span className="text-red-200">/</span>
+            <span>{totalPages}</span>
+          </div>
+
+          <button
+            onClick={() => onPageChange(currentPage + 1)}
+            disabled={currentPage === totalPages}
+            className="flex-1 px-3 py-2 text-sm bg-white border rounded-md disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors text-center"
+          >
+            Selanjutnya &raquo;
+          </button>
+        </div>
+      </nav>
+    );
   };
 
   if (error) {
@@ -132,29 +285,43 @@ export default function LaguMisaPage() {
       <meta name="description" content={seoData.description} />
       <meta name="keywords" content={seoData.keywords} />
 
-      <div className="min-h-screen bg-yellow-50 pb-20">
-        <div
-          className="relative mt-4 md:mt-2 text-white py-16 md:py-1 bg-cover bg-center"
-          style={{
-            backgroundImage: `url('/bg-gereja.jpg')`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70"></div>
-          <div className="relative py-12 md:py-20">
-            <div className="container mx-auto max-w-7xl px-4 text-center">
-              <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6">
-                {selectedCategory
-                  ? `Lagu ${selectedCategory}`
-                  : showFavorites
-                  ? "Lagu Favorit"
-                  : "Lagu Misa"}
-              </h1>
-              <p className="text-center text-base md:text-xl max-w-3xl mx-auto text-yellow-100 mb-6 md:mb-8">
-                Kumpulan lagu-lagu misa untuk mengiringi perayaan liturgi.
-                Temukan lirik lagu sesuai dengan kebutuhan Anda.
-              </p>
+      <div className="min-h-screen bg-yellow-50 pb-2">
+        <div className="relative mt-4 md:mt-2 h-64 sm:h-72 md:h-80 lg:h-96 xl:h-[24rem] overflow-hidden">
+          <Image
+            src="/bg-lagumisa.jpg"
+            alt="Background Hero Lagu Misa"
+            fill
+            className="object-cover filter opacity-80"
+            sizes="100vw"
+            priority
+          />
+
+          <div className="absolute inset-0 bg-gradient-to-r from-[#fcedc6]/35 via-[#261A00]/61 to-[#fcedc6]/35"></div>
+          <div className="absolute inset-0 bg-black/25"></div>
+
+          <div className="relative z-10 h-full flex items-center justify-center px-3 sm:px-4 md:px-6">
+            <div className="container mx-auto max-w-7xl text-center">
+              <div
+                ref={titleRef}
+                style={{ opacity: 0, transform: "translateY(30px)" }}
+              >
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 md:mb-6 leading-tight drop-shadow-lg">
+                  {selectedCategory
+                    ? `Lagu ${selectedCategory}`
+                    : showFavorites
+                    ? "Lagu Favorit"
+                    : "Lagu Misa"}
+                </h1>
+              </div>
+              <div
+                ref={subtitleRef}
+                style={{ opacity: 0, transform: "translateY(20px)" }}
+              >
+                <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/95 mb-4 sm:mb-6 md:mb-8 max-w-3xl mx-auto leading-relaxed drop-shadow-md px-3 sm:px-4">
+                  Kumpulan lagu-lagu misa untuk mengiringi perayaan liturgi.
+                  Temukan lirik lagu sesuai dengan kebutuhan Anda.
+                </p>
+              </div>
 
               <div className="w-full max-w-xl md:max-w-2xl mx-auto mt-4">
                 <div className="relative">
@@ -264,9 +431,6 @@ export default function LaguMisaPage() {
                 : showFavorites
                 ? "Lagu Favorit"
                 : "Semua Lagu Misa"}
-              <span className="text-gray-500 ml-2 text-lg">
-                ({filteredLagu.length})
-              </span>
             </h2>
 
             {(selectedCategory || showFavorites) && (
@@ -285,7 +449,7 @@ export default function LaguMisaPage() {
               <>
                 {viewMode === "grid" ? (
                   <div className="grid-cols-dynamic">
-                    {filteredLagu.map((lagu) => (
+                    {currentItems.map((lagu) => (
                       <LaguMisaCard
                         key={lagu.id}
                         lagu={lagu}
@@ -315,7 +479,7 @@ export default function LaguMisaPage() {
                           </tr>
                         </thead>
                         <tbody>
-                          {filteredLagu.map((lagu, index) => (
+                          {currentItems.map((lagu, index) => (
                             <tr
                               key={lagu.id}
                               className={`border-b border-gray-100 hover:bg-gray-50 ${
@@ -354,6 +518,13 @@ export default function LaguMisaPage() {
                     </div>
                   </div>
                 )}
+
+                {/* Pagination */}
+                <Pagination
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  onPageChange={paginate}
+                />
               </>
             ) : (
               <div className="text-center py-16">

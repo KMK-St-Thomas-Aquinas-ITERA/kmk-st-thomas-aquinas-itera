@@ -137,21 +137,21 @@ const SheetMusicModal = ({ isOpen, onClose, imageUrl, title }) => {
         <header className="flex items-center justify-between p-3 border-b bg-gray-50 rounded-t-lg flex-shrink-0">
           <h3 className="font-semibold text-gray-800 truncate pl-2">{title || "Partitur Lagu"}</h3>
           <div className="flex items-center gap-1">
-            <button onClick={() => handleZoom('out')} title="Zoom Out" className="p-2 text-gray-600 hover:bg-gray-200 rounded-full disabled:opacity-50" disabled={zoom <= 0.5}>
+            <button onClick={() => handleZoom('out')} title="Zoom Out" className="p-2 text-gray-600 hover:bg-gray-200 rounded-full disabled:opacity-50 cursor-pointer" disabled={zoom <= 0.5}>
               <ZoomOut size={20} />
             </button>
             <span className="text-sm font-medium text-gray-700 w-12 text-center">{(zoom * 100).toFixed(0)}%</span>
-            <button onClick={() => handleZoom('in')} title="Zoom In" className="p-2 text-gray-600 hover:bg-gray-200 rounded-full disabled:opacity-50" disabled={zoom >= 3}>
+            <button onClick={() => handleZoom('in')} title="Zoom In" className="p-2 text-gray-600 hover:bg-gray-200 rounded-full disabled:opacity-50 cursor-pointer" disabled={zoom >= 3}>
               <ZoomIn size={20} />
             </button>
-             <button onClick={handleReset} title="Reset Zoom" className="p-2 text-gray-600 hover:bg-gray-200 rounded-full">
+             <button onClick={handleReset} title="Reset Zoom" className="p-2 text-gray-600 hover:bg-gray-200 rounded-full cursor-pointer">
               <RotateCcw size={18} />
             </button>
             <div className="border-l h-6 mx-2"></div>
-            <button onClick={handleDownload} title="Download" className="p-2 text-gray-600 hover:bg-gray-200 rounded-full">
+            <button onClick={handleDownload} title="Download" className="p-2 text-gray-600 hover:bg-gray-200 rounded-full cursor-pointer">
               <Download size={20} />
             </button>
-            <button onClick={onClose} title="Tutup" className="p-2 text-gray-600 hover:bg-gray-200 rounded-full">
+            <button onClick={onClose} title="Tutup" className="p-2 text-gray-600 hover:bg-gray-200 rounded-full cursor-pointer">
               <X size={20} />
             </button>
           </div>

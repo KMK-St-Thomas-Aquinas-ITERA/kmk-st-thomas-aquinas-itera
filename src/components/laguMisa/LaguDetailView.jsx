@@ -9,17 +9,13 @@ import SheetMusicModal from "@/components/laguMisa/SheetMusicModal";
 import { useRelatedLagu } from "@/hooks/useLaguMisa";
 import { formatNomorLagu, getCategoryColor } from "@/utils/laguMisaHelpers";
 
-// Komponen ini sekarang menerima 'lagu' sebagai prop
 export default function LaguDetailView({ lagu }) {
   const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [showAllRelated, setShowAllRelated] = useState(false);
-
-  // Hook untuk lagu terkait sekarang menggunakan prop 'lagu'
   const { relatedLagu, loading: loadingRelated } = useRelatedLagu(lagu);
 
   if (!lagu) {
-    // Tampilan jika karena suatu alasan prop 'lagu' tidak ada
     return <div className="text-center py-20">Lagu tidak valid.</div>;
   }
 
@@ -29,14 +25,14 @@ export default function LaguDetailView({ lagu }) {
       : formatNomorLagu(lagu.nomorLagu, lagu.tipe);
 
   return (
-    <div className="min-h-screen bg-yellow-50 pb-20">
-      <div className="bg-gradient-to-r from-yellow-600 via-amber-600 to-red-800 text-white sticky top-[5.5rem] md:top-[6.5rem] z-20 shadow-md">
+    <div className="min-h-screen bg-yellow-50 pb-5">
+      <div className="bg-gradient-to-r from-yellow-600 via-amber-600 to-red-800 text-white mt-4 md:mt-2 top-[5rem] md:top-[6rem] z-20 shadow-md">
         <div className="py-4">
           <div className="container mx-auto max-w-7xl px-4">
             <div className="flex items-center justify-between">
               <button
                 onClick={() => router.back()}
-                className="flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg transition-colors duration-200 border border-white/20"
+                className="flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg cursor-pointer transition-colors duration-200 border border-white/20"
               >
                 <ArrowLeft size={18} />
                 <span className="font-medium">Kembali</span>
@@ -81,7 +77,7 @@ export default function LaguDetailView({ lagu }) {
                 {lagu.sheetMusicUrl && (
                   <button
                     onClick={() => setIsModalOpen(true)}
-                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-red-700 text-white ..."
+                    className="w-full sm:w-auto flex items-center cursor-pointer justify-center gap-2 px-4 py-2 bg-red-700 text-white ..."
                   >
                     <FileText size={16} />
                     <span className="font-medium">Lihat Partitur</span>
