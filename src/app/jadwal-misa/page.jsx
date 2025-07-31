@@ -299,7 +299,7 @@ export default function JadwalMisaPage() {
       {/* Hero Section - Fully responsive */}
       <div
         ref={heroRef}
-        className="relative bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden"
+        className="relative mt-4 md:mt-2 bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden"
         style={{ opacity: 0 }}
       >
         {/* Background Pattern */}

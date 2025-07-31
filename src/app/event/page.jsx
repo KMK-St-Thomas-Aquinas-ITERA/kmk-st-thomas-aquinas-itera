@@ -282,7 +282,7 @@ export default function EventPage() {
     <div className="min-h-screen bg-yellow-50">
       <div
         ref={heroRef}
-        className="relative bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white py-10 sm:py-20 md:py-19 overflow-hidden"
+        className="relative mt-4 md:mt-2 bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white py-10 sm:py-20 md:py-19 overflow-hidden"
         style={{ opacity: 0 }}
       >
         <div className="absolute inset-0 opacity-10">
