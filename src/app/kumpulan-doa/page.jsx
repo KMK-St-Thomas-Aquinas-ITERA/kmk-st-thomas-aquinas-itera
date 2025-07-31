@@ -1,15 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, useMemo } from "react";
-import anime from "animejs/lib/anime.es.js";
 import { db } from "@/config/firebase";
-import {
-  collection,
-  query,
-  orderBy,
-  onSnapshot,
-} from "firebase/firestore";
-import { Search, ChevronDown, BookText, ListFilter } from "lucide-react";
+import { collection, query, orderBy, onSnapshot } from "firebase/firestore";
+import { Search, BookText, ChevronDown, ChevronUp } from "lucide-react";
 
 export default function KumpulanDoaPage() {
   const [prayers, setPrayers] = useState([]);
@@ -20,7 +14,12 @@ export default function KumpulanDoaPage() {
     direction: "descending",
   });
   const [showAll, setShowAll] = useState(false);
-  const [maxCards, setMaxCards] = useState(6);
+  const [expandedCards, setExpandedCards] = useState(new Set());
+  const [originalScrollPositions, setOriginalScrollPositions] = useState(
+    new Map()
+  );
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 6;
   const listRef = useRef(null);
 
   useEffect(() => {
@@ -28,16 +27,23 @@ export default function KumpulanDoaPage() {
     let unsub;
     try {
       const q = query(collection(db, "prayers"), orderBy("createdAt", "desc"));
-      unsub = onSnapshot(q, (snapshot) => {
-        const data = snapshot.docs
-          .map((doc) => ({ id: doc.id, ...doc.data() }))
-          .filter((d) => typeof d.title === "string" && typeof d.content === "string");
-        setPrayers(data);
-        setLoading(false);
-      }, (err) => {
-        setPrayers([]);
-        setLoading(false);
-      });
+      unsub = onSnapshot(
+        q,
+        (snapshot) => {
+          const data = snapshot.docs
+            .map((doc) => ({ id: doc.id, ...doc.data() }))
+            .filter(
+              (d) =>
+                typeof d.title === "string" && typeof d.content === "string"
+            );
+          setPrayers(data);
+          setLoading(false);
+        },
+        (err) => {
+          setPrayers([]);
+          setLoading(false);
+        }
+      );
     } catch (err) {
       setPrayers([]);
       setLoading(false);
@@ -76,42 +82,84 @@ export default function KumpulanDoaPage() {
     return items;
   }, [prayers, searchTerm, sortConfig]);
 
-  useEffect(() => {
-    if (listRef.current && !loading) {
-      const cards = listRef.current.querySelectorAll(".doa-card");
-      if (cards.length > 0) {
-        // Reset cards to initial state
-        anime.set(cards, {
-          translateY: 0,
-          opacity: 1,
-        });
-        
-        anime({
-          targets: cards,
-          translateY: [20, 0],
-          opacity: [0, 1],
-          easing: "easeOutExpo",
-          duration: 600,
-          delay: anime.stagger(80),
-        });
-      }
-    }
-  }, [filteredPrayers, loading]);
+  const totalPages = Math.ceil(filteredPrayers.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const currentPrayers = filteredPrayers.slice(startIndex, endIndex);
 
-  const handleSortChange = (e) => {
-    const [key, direction] = e.target.value.split(":");
-    setSortConfig({ key, direction });
+  useEffect(() => {
+    setCurrentPage(1);
+    setExpandedCards(new Set());
+  }, [searchTerm]);
+
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+    setExpandedCards(new Set());
+
+    if (listRef.current) {
+      listRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
   };
 
-  // Responsive maxCards
-  useEffect(() => {
-    function handleResize() {
-      setMaxCards(window.innerWidth < 640 ? 3 : 6);
-    }
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  const toggleCardExpansion = (doaId) => {
+    setExpandedCards((prev) => {
+      const newSet = new Set(prev);
+      const isCurrentlyExpanded = newSet.has(doaId);
+
+      if (isCurrentlyExpanded) {
+        newSet.delete(doaId);
+
+        if (window.innerWidth >= 1024) {
+          const originalPosition = originalScrollPositions.get(doaId);
+          if (originalPosition !== undefined) {
+            setTimeout(() => {
+              window.scrollTo({
+                top: originalPosition,
+                behavior: "smooth",
+              });
+            }, 100);
+
+            setOriginalScrollPositions((prev) => {
+              const newMap = new Map(prev);
+              newMap.delete(doaId);
+              return newMap;
+            });
+          }
+        }
+      } else {
+        newSet.add(doaId);
+
+        if (window.innerWidth >= 1024) {
+          setOriginalScrollPositions((prev) => {
+            const newMap = new Map(prev);
+            newMap.set(doaId, window.scrollY);
+            return newMap;
+          });
+
+          setTimeout(() => {
+            const cardElement = document.querySelector(
+              `[data-doa-id="${doaId}"]`
+            );
+            if (cardElement) {
+              const rect = cardElement.getBoundingClientRect();
+              const viewportHeight = window.innerHeight;
+              const cardHeight = rect.height;
+              const offset = (viewportHeight - cardHeight) / 2;
+
+              window.scrollTo({
+                top: window.scrollY + rect.top - offset,
+                behavior: "smooth",
+              });
+            }
+          }, 250);
+        }
+      }
+      return newSet;
+    });
+  };
 
   return (
     <div className="min-h-screen bg-yellow-50">
@@ -141,91 +189,42 @@ export default function KumpulanDoaPage() {
                 Kumpulan Doa Katolik
               </h4>
               <div className="h-1 w-16 sm:w-24 md:w-32 bg-yellow-300 mx-auto mb-4 sm:mb-6"></div>
-            </div>
-            <p className="text-md sm:text-lg md:text-xl text-yellow-100 mb-6 sm:mb-8 leading-relaxed px-4">
-              Temukan berbagai doa harian, devosi, dan doa-doa penting dalam tradisi Katolik.<br />
-              Gunakan fitur pencarian dan urutkan sesuai kebutuhanmu.
-            </p>
-          </div>
-          {/* Filter & Sort Section - now inside header */}
-          <div className="w-full max-w-3xl mx-auto mt-8">
-            <div className="p-4 sm:p-6 bg-white/90 rounded-2xl shadow-lg border border-gray-200/50 backdrop-blur-md">
-              <div className="flex items-center gap-3 mb-4">
-                <ListFilter className="text-red-700" size={24} />
-                <h2 className="text-md sm:text-lg font-bold text-gray-800">
-                  Filter & Urutkan Doa
-                </h2>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
-                <div className="sm:col-span-2">
-                  <label
-                    htmlFor="search-doa"
-                    className="block text-sm font-semibold text-gray-700 mb-1"
-                  >
-                    Cari Doa
-                  </label>
-                  <div className="relative">
-                    <Search
-                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
-                      size={20}
-                    />
-                    <input
-                      id="search-doa"
-                      type="text"
-                      placeholder="Ketik judul atau isi doa..."
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}
-                      className="w-full pl-11 pr-4 py-2.5 border text-bla border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FC696D] focus:border-transparent transition-shadow bg-white"
-                    />
-                  </div>
-                </div>
-                <div className="sm:col-span-1">
-                  <label
-                    htmlFor="sort-doa"
-                    className="block text-sm font-semibold text-gray-700 mb-1"
-                  >
-                    Urutkan Berdasarkan
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="sort-doa"
-                      onChange={handleSortChange}
-                      className="w-full text-black appearance-none bg-gray-50 border border-gray-300 rounded-lg py-2.5 px-4 pr-10 focus:outline-none focus:ring-2 focus:ring-[#FC696D] focus:border-transparent transition"
-                      value={`${sortConfig.key}:${sortConfig.direction}`}
-                    >
-                      <option value="createdAt:descending">Terbaru (Default)</option>
-                      <option value="createdAt:ascending">Terlama</option>
-                      <option value="title:ascending">Judul (A-Z)</option>
-                      <option value="title:descending">Judul (Z-A)</option>
-                    </select>
-                    <ChevronDown
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
-                      size={20}
-                    />
-                  </div>
-                </div>
-              </div>
+              <p className="text-md sm:text-lg md:text-lg text-yellow-100 mb-6 sm:mb-8 leading-relaxed px-4">
+                Temukan berbagai doa harian, devosi, dan doa-doa penting dalam
+                tradisi Katolik untuk memperkaya kehidupan spiritual Anda.
+              </p>
             </div>
           </div>
-          {/* End Filter & Sort Section */}
+          <div className="w-full max-w-xl md:max-w-2xl mx-auto mt-4">
+            <div className="relative">
+              <input
+                type="text"
+                placeholder="Cari judul atau isi doa..."
+                className="bg-white w-full pl-12 pr-4 py-3 sm:py-4 text-gray-800 rounded-full shadow-lg focus:outline-none focus:ring-2 focus:ring-red-300"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+              <Search
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                size={20}
+              />
+              {searchTerm && (
+                <div className="absolute -bottom-8 left-0 right-0 text-center">
+                  <div className="inline-flex items-center space-x-2 text-sm text-yellow-100 bg-black/20 px-3 py-1 rounded-full backdrop-blur-sm">
+                    <div className="w-2 h-2 bg-yellow-300 rounded-full animate-pulse"></div>
+                    <span className="font-medium">
+                      {filteredPrayers.length > 0
+                        ? `${filteredPrayers.length} doa ditemukan`
+                        : "Tidak ada doa yang cocok"}
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Search Results Info */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {searchTerm && (
-          <div className="mb-6 mt-8 p-4 bg-blue-50 border border-blue-200 rounded-lg max-w-3xl mx-auto">
-            <p className="text-blue-800 text-sm">
-              {filteredPrayers.length > 0 
-                ? `Menampilkan ${filteredPrayers.length} hasil untuk "${searchTerm}"`
-                : `Tidak ada hasil untuk "${searchTerm}"`
-              }
-            </p>
-          </div>
-        )}
-      </div>
-
-      {/* List */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div ref={listRef}>
           {loading ? (
@@ -247,40 +246,139 @@ export default function KumpulanDoaPage() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                {(showAll
-                  ? filteredPrayers
-                  : filteredPrayers.slice(0, maxCards)
-                ).map((doa, idx) => (
-                  <div
-                    key={`${doa.id}-${searchTerm}-${sortConfig.key}-${sortConfig.direction}`}
-                    className="doa-card bg-white border border-yellow-200 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col h-full overflow-hidden"
-                  >
-                    <div className="p-6 flex-1 flex flex-col">
-                      <div className="flex items-start gap-3 mb-4">
-                        <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-[#AD7E2D] to-[#8B2E2F] rounded-lg flex items-center justify-center">
-                          <BookText className="w-4 h-4 text-white" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 auto-rows-max">
+                {currentPrayers.map((doa, idx) => {
+                  const isExpanded = expandedCards.has(doa.id);
+                  return (
+                    <div
+                      key={`${doa.id}-${searchTerm}-${sortConfig.key}-${sortConfig.direction}`}
+                      data-doa-id={doa.id}
+                      className={`doa-card bg-white border rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden self-start ${
+                        isExpanded
+                          ? "border-[#AD7E2D] shadow-2xl lg:scale-[1.02] lg:z-10 relative"
+                          : "border-yellow-200"
+                      }`}
+                    >
+                      <div
+                        className="p-6 cursor-pointer select-none hover:bg-gray-50/50 transition-colors duration-200"
+                        onClick={() => toggleCardExpansion(doa.id)}
+                      >
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-start gap-3 flex-1">
+                            <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-[#AD7E2D] to-[#8B2E2F] rounded-lg flex items-center justify-center">
+                              <BookText className="w-4 h-4 text-white" />
+                            </div>
+                            <h2 className="text-xl font-bold text-[#AD7E2D] leading-tight flex-1">
+                              {doa.title}
+                            </h2>
+                          </div>
+                          <div className="flex-shrink-0 ml-3">
+                            {isExpanded ? (
+                              <ChevronUp className="w-5 h-5 text-gray-400 hover:text-[#AD7E2D] transition-colors" />
+                            ) : (
+                              <ChevronDown className="w-5 h-5 text-gray-400 hover:text-[#AD7E2D] transition-colors" />
+                            )}
+                          </div>
                         </div>
-                        <h2 className="text-xl font-bold text-[#AD7E2D] leading-tight flex-1">
-                          {doa.title}
-                        </h2>
                       </div>
-                      {/* Tampilkan seluruh isi doa tanpa line-clamp */}
-                      <div className="text-gray-700 leading-relaxed whitespace-pre-line text-sm flex-1 overflow-auto">
-                        {doa.content}
+
+                      <div
+                        className={`overflow-hidden transition-all duration-500 ease-in-out ${
+                          isExpanded
+                            ? "max-h-[2000px] opacity-100"
+                            : "max-h-0 opacity-0"
+                        }`}
+                      >
+                        <div className="px-6 pb-6 border-t border-gray-100/80">
+                          <div className="pt-4 text-gray-700 leading-relaxed whitespace-pre-line text-sm">
+                            {doa.content}
+                          </div>
+                          <div className="mt-4 pt-3 border-t border-gray-100">
+                            <div className="text-xs text-gray-400 text-center">
+                              Klik judul untuk menutup
+                            </div>
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
-              {!showAll && filteredPrayers.length > maxCards && (
-                <div className="flex justify-center mt-8">
-                  <button
-                    onClick={() => setShowAll(true)}
-                    className="px-6 py-2 rounded-lg bg-yellow-300 text-[#8B2E2F] font-semibold shadow hover:bg-yellow-400 transition"
-                  >
-                    Lihat Semua
-                  </button>
+
+              {totalPages > 1 && (
+                <div className="mt-12 mb-8">
+                  <div className="flex flex-col items-center space-y-4">
+                    <div className="flex items-center space-x-2">
+                      <button
+                        onClick={() => handlePageChange(currentPage - 1)}
+                        disabled={currentPage === 1}
+                        className={`px-3 py-2 rounded-lg text-sm cursor-pointer font-medium transition-colors ${
+                          currentPage === 1
+                            ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                            : "bg-white text-[#8B2E2F] border border-gray-300 hover:bg-[#8B2E2F] hover:text-white hover:border-[#8B2E2F]"
+                        }`}
+                      >
+                        Sebelumnya
+                      </button>
+
+                      {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                        (page) => {
+                          const showPage =
+                            page === 1 ||
+                            page === totalPages ||
+                            Math.abs(page - currentPage) <= 1;
+
+                          if (!showPage) {
+                            if (page === 2 && currentPage > 4) {
+                              return (
+                                <span key={page} className="px-2 text-gray-400">
+                                  ...
+                                </span>
+                              );
+                            }
+                            if (
+                              page === totalPages - 1 &&
+                              currentPage < totalPages - 3
+                            ) {
+                              return (
+                                <span key={page} className="px-2 text-gray-400">
+                                  ...
+                                </span>
+                              );
+                            }
+                            return null;
+                          }
+
+                          return (
+                            <button
+                              key={page}
+                              onClick={() => handlePageChange(page)}
+                              className={`px-3 py-2 rounded-lg text-sm cursor-pointer font-medium transition-colors ${
+                                currentPage === page
+                                  ? "bg-[#8B2E2F] text-white"
+                                  : "bg-white text-[#8B2E2F] border border-gray-300 hover:bg-[#8B2E2F] hover:text-white hover:border-[#8B2E2F]"
+                              }`}
+                            >
+                              {page}
+                            </button>
+                          );
+                        }
+                      )}
+
+                      {/* Next Button */}
+                      <button
+                        onClick={() => handlePageChange(currentPage + 1)}
+                        disabled={currentPage === totalPages}
+                        className={`px-3 py-2 rounded-lg text-sm font-medium cursor-pointer transition-colors ${
+                          currentPage === totalPages
+                            ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                            : "bg-white text-[#8B2E2F] border border-gray-300 hover:bg-[#8B2E2F] hover:text-white hover:border-[#8B2E2F]"
+                        }`}
+                      >
+                        Selanjutnya
+                      </button>
+                    </div>
+                  </div>
                 </div>
               )}
             </>
