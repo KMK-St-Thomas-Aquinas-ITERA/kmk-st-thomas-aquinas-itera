@@ -126,7 +126,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
                 : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white"
             }`}
           >
-            ‹ Prev
+            ‹ Sebelumnya
           </button>
 
           <div className="flex items-center gap-1 px-3 py-2 bg-[#FC696D] text-white rounded-lg text-sm font-medium min-w-[60px] justify-center">
@@ -144,7 +144,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
                 : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white"
             }`}
           >
-            Next ›
+            Selanjutnya ›
           </button>
         </div>
 
@@ -354,7 +354,7 @@ export default function EventPage() {
         style={{ opacity: 0 }}
       >
         <Image
-          src="/1-bg-event.JPG"
+          src="/comp-bg-event.webp"
           alt="Background Hero Event"
           fill
           className="object-cover filter opacity-80"

@@ -84,7 +84,7 @@ export default function ProfilePage() {
       <div className="min-h-screen bg-yellow-50">
         <div className="relative mt-4 md:mt-2 h-48 sm:h-64 md:h-80 lg:h-96 overflow-hidden">
           <Image
-            src="/bg-profil.png"
+            src="/comp-bg-profil.webp"
             alt="Background Profil KMK St. Thomas Aquinas"
             fill
             className="object-cover filter opacity-75"

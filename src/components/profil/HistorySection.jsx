@@ -126,7 +126,7 @@ const HistorySection = memo(
                 <div className="content-image relative w-full lg:w-2/5 xl:w-1/3">
                   <div className="relative aspect-[3/2] rounded-xl sm:rounded-2xl overflow-hidden shadow-xl sm:shadow-2xl">
                     <Image
-                      src="/bg-sejarah.JPG"
+                      src="/bg-sejarah.webp"
                       alt="Sejarah KMK St. Thomas Aquinas"
                       fill
                       priority
