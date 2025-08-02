@@ -116,7 +116,7 @@ export default function RenunganButton() {
             <div className="flex-1 min-w-0">
               {loading ? (
                 <span className="italic opacity-90 text-xs sm:text-xs lg:text-sm">
-                  Memuat inspirasi...
+                  Memuat Renungan...
                 </span>
               ) : renunganData ? (
                 <span className="leading-relaxed text-xs sm:text-sm lg:text-base block font-medium">
@@ -334,7 +334,7 @@ export default function RenunganButton() {
                       }}
                     >
                       {loading
-                        ? "Memuat Inspirasi..."
+                        ? "Memuat Renungan..."
                         : renunganData?.judul || "Firman Hari Ini"}
                     </h2>
 
@@ -404,7 +404,7 @@ export default function RenunganButton() {
                   <div className="flex-1 min-w-0">
                     {loading ? (
                       <span className="italic opacity-90 text-xs sm:text-xs lg:text-sm">
-                        Memuat inspirasi...
+                        Memuat Renungan...
                       </span>
                     ) : renunganData ? (
                       <span className="leading-relaxed text-xs sm:text-sm lg:text-base block font-medium">
