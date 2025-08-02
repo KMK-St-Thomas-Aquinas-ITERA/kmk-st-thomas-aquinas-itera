@@ -6,13 +6,11 @@ export async function GET() {
   const tahun = 2025;
   const hasilScraping = [];
   
-  // Scrape data untuk setiap bulan
   for (let bulan = 1; bulan <= 12; bulan++) {
     const dataPerBulan = await scrapeDataBulan(bulan, tahun);
     hasilScraping.push(...dataPerBulan);
   }
 
-  // Simpan ke Firestore
   await simpanKeFirestore(hasilScraping);
 
   return NextResponse.json({ 
@@ -51,10 +49,7 @@ async function scrapeDataBulan(bulan, tahun) {
     const warna = $(el).find(".k_pakaian").text().trim();
 
     if (tanggal && perayaan) {
-      // Extract day from tanggal (format: "1 Senin" -> "1")
       const hari = tanggal.split(" ")[0];
-      
-      // Create padded values for better sorting
       const bulanPadded = bulan.toString().padStart(2, '0');
       const hariPadded = hari.toString().padStart(2, '0');
       
@@ -88,8 +83,6 @@ function getNamaBulan(bulan) {
 
 async function simpanKeFirestore(dataKalender) {
   const batch = dbAdmin.batch();
-  
-  // Grup data berdasarkan bulan
   const dataPerBulan = {};
   
   dataKalender.forEach(item => {
@@ -100,7 +93,6 @@ async function simpanKeFirestore(dataKalender) {
     dataPerBulan[bulan].push(item);
   });
   
-  // Simpan data ke struktur: kalender/bulan/tanggal
   Object.entries(dataPerBulan).forEach(([bulan, items]) => {
     const namaBulan = getNamaBulan(parseInt(bulan));
     

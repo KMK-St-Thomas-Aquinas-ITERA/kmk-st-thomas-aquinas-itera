@@ -12,6 +12,7 @@ import LaguMisaManagement from "@/components/admin/LaguMisaManagement";
 import EventManagement from "@/components/admin/EventManagement";
 import TestimonialManagement from "@/components/admin/TestimonialManagement";
 import UpdateCalendarSection from "@/components/admin/UpdateCalendarSection";
+import UpdateRenunganSection from "@/components/admin/UpdateRenunganSection";
 import UpcomingEventsManagement from "@/components/admin/UpcomingEventsManagement";
 import ArticleManagement from "@/components/admin/ArticleManagement";
 import KumpulanDoaManagement from "@/components/admin/KumpulanDoaManagement";
@@ -266,6 +267,17 @@ export default function AdminDashboardPage() {
               <span>Kalender Liturgi</span>
             </button>
             <button
+              onClick={() => setActiveTab("renungan")}
+              className={`flex items-center gap-2 whitespace-nowrap py-4 px-1 border-b-2 font-semibold text-sm cursor-pointer ${
+                activeTab === "renungan"
+                  ? "border-[#FC696D] text-[#261A00]"
+                  : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+              }`}
+            >
+              <BookText size={16} />
+              <span>Renungan Harian</span>
+            </button>
+            <button
               onClick={() => setActiveTab("berita")}
               className={`flex items-center gap-2 whitespace-nowrap py-4 px-1 border-b-2 font-semibold text-sm cursor-pointer ${
                 activeTab === "berita"
@@ -306,6 +318,7 @@ export default function AdminDashboardPage() {
           {activeTab === "event" && <EventManagement />}
           {activeTab === "testimonial" && <TestimonialManagement />}
           {activeTab === "kalender" && <UpdateCalendarSection />}
+          {activeTab === "renungan" && <UpdateRenunganSection />}
           {activeTab === "berita" && <ArticleManagement />}
           {activeTab === "upcoming" && <UpcomingEventsManagement />}
           {activeTab === "doa" && <KumpulanDoaManagement />}
