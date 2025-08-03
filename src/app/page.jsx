@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import HeroSection from "@/components/home/HeroSection";
 import WelcomeSection from "@/components/home/WelcomeSection";
 import NewsSection from "@/components/home/NewsSection";
-import latestNews from "@/lib/newsData";
 import { generateKeywords } from "@/utils/seoHelpers";
 import "swiper/css";
 import "swiper/css/pagination";
@@ -280,7 +279,7 @@ export default function HomePage() {
       />
       <HeroSection />
       <WelcomeSection />
-      <NewsSection news={latestNews} showSidebarOnMobile={true}>
+      <NewsSection showSidebarOnMobile={true}>
         <div className="space-y-5 sm:space-y-6">
           <Suspense
             fallback={

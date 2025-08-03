@@ -4,6 +4,7 @@ import AppShell from "@/components/AppShell";
 import { AuthProvider } from "@/context/AuthContext";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/react";
+import PWAManager from "@/components/PWAManager";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -61,21 +62,12 @@ export const metadata = {
       "Keluarga Mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera.",
     images: [
       {
-        url: "/og-home.jpg",
+        url: "/logokmk.png",
         width: 1200,
         height: 630,
         alt: "KMK St. Thomas Aquinas ITERA",
       },
     ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "KMK St. Thomas Aquinas ITERA",
-    description:
-      "Keluarga Mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan.",
-    creator: "@kmkitera",
-    site: "@kmkitera",
-    images: ["/twitter-home.jpg"],
   },
   robots: {
     index: true,
@@ -93,9 +85,9 @@ export const metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico" },
-      { url: "/logokmk.png", sizes: "32x32", type: "image/png" },
+      { url: "/logo-kmk-72.png", sizes: "32x32", type: "image/png" },
     ],
-    apple: [{ url: "/logokmk.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/logo-kmk-180.png", sizes: "180x180", type: "image/png" }],
     other: [
       {
         rel: "mask-icon",
@@ -104,7 +96,7 @@ export const metadata = {
       },
     ],
   },
-  manifest: "/manifest.json",
+  manifest: "/manifest.js",
   alternates: {
     canonical: "https://kmk-st-thomas-aquinas-itera.vercel.app",
     languages: {
@@ -122,7 +114,6 @@ export const metadata = {
 export const viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#FC696D" },
-    { media: "(prefers-color-scheme: dark)", color: "#DC2626" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -222,6 +213,7 @@ export default function RootLayout({ children }) {
           <AppShell>{children}</AppShell>
           <SpeedInsights />
           <Analytics />
+          <PWAManager />
         </AuthProvider>
       </body>
     </html>
