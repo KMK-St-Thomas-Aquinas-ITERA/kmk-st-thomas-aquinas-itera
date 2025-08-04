@@ -13,7 +13,7 @@ export async function GET(request) {
       const today = new Date();
       const tahun = today.getFullYear();
       const bulan = today.getMonth() + 1;
-      const hari = today.getDate();
+      const hari = today.getDate() - 1;
       tanggalString = `${tahun}-${bulan.toString().padStart(2, "0")}-${hari
         .toString()
         .padStart(2, "0")}`;

@@ -7,7 +7,7 @@ export async function GET() {
     const today = new Date();
     const tahun = today.getFullYear();
     const bulan = today.getMonth() + 1;
-    const hari = today.getDate();
+    const hari = today.getDate() - 1;
 
     console.log(`Mengambil renungan untuk tanggal: ${hari}/${bulan}/${tahun}`);
     const dataRenungan = await scrapeRenunganHariIni(tahun, bulan, hari);

@@ -335,7 +335,7 @@ export default function RenunganButton() {
                     >
                       {loading
                         ? "Memuat Renungan..."
-                        : renunganData?.judul || "Firman Hari Ini"}
+                        : renunganData?.judul || "Renungan Hari Ini"}
                     </h2>
 
                     {/* Ornamen dekoratif bawah */}
