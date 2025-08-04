@@ -8,6 +8,7 @@ export default function PWAManager() {
   const [isInstalled, setIsInstalled] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [isIOS, setIsIOS] = useState(false);
+  const [isDismissed, setIsDismissed] = useState(false);
 
   useEffect(() => {
     if ("serviceWorker" in navigator) {
@@ -16,7 +17,16 @@ export default function PWAManager() {
     }
 
     setIsIOS(/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream);
-    setIsInstalled(window.matchMedia("(display-mode: standalone)").matches);
+
+    // Check if PWA is installed
+    const isPWAInstalled =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+    setIsInstalled(isPWAInstalled);
+
+    // Check if user has dismissed the prompt
+    const dismissed = localStorage.getItem("pwa-install-dismissed") === "true";
+    setIsDismissed(dismissed);
 
     const handleBeforeInstallPrompt = (e) => {
       e.preventDefault();
@@ -75,11 +85,17 @@ export default function PWAManager() {
         console.log("User accepted the install prompt");
         setDeferredPrompt(null);
         setIsInstalled(true);
+        localStorage.setItem("pwa-install-dismissed", "true");
       }
     }
   }
 
-  if (!isSupported || isInstalled) {
+  function handleDismiss() {
+    setIsDismissed(true);
+    localStorage.setItem("pwa-install-dismissed", "true");
+  }
+
+  if (!isSupported || isInstalled || isDismissed) {
     return null;
   }
 
@@ -87,7 +103,7 @@ export default function PWAManager() {
     <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-80 bg-gradient-to-br from-[#FCEDC6] to-[#FCEDC6]/90 border border-[#FC696D]/20 rounded-lg shadow-lg p-4 z-50 backdrop-blur-sm">
       {/* Tombol close di sudut kanan atas */}
       <button
-        onClick={() => setIsInstalled(true)}
+        onClick={handleDismiss}
         className="absolute -top-1 -right-1 w-6 h-6 bg-[#FCEDC6] hover:bg-[#FFDF9E] text-[#261A00] rounded-full flex items-center justify-center text-sm transition-all duration-200 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[#FC696D]/30 focus:ring-offset-1 z-10 cursor-pointer border border-[#FC696D]/30 shadow-sm"
         title="Tutup prompt instalasi"
         aria-label="Tutup prompt instalasi"
