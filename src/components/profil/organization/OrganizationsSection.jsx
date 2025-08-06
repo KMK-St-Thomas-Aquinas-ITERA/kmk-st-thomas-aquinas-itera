@@ -56,10 +56,6 @@ const OrganizationsSection = memo(() => {
         periods={availablePeriods}
       />
 
-      {selectedMember && (
-        <MemberDetailModal member={selectedMember} onClose={handleCloseModal} />
-      )}
-
       <div className="bg-white rounded-xl shadow-lg p-4 md:p-8 max-w-6xl mx-auto">
         <Suspense
           fallback={
