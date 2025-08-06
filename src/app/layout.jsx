@@ -2,8 +2,6 @@ import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
 import { AuthProvider } from "@/context/AuthContext";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Analytics } from "@vercel/analytics/react";
 import PWAManager from "@/components/PWAManager";
 
 const inter = Inter({
@@ -211,8 +209,6 @@ export default function RootLayout({ children }) {
       <body className="font-inter antialiased">
         <AuthProvider>
           <AppShell>{children}</AppShell>
-          <SpeedInsights />
-          <Analytics />
           <PWAManager />
         </AuthProvider>
       </body>
