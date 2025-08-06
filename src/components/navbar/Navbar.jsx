@@ -57,15 +57,13 @@ const Navbar = () => {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14 sm:h-16">
-          <button
-            onClick={handleLogoClick}
-            className="flex items-center space-x-2 sm:space-x-3 hover:opacity-80 transition-opacity duration-200"
-            title="Pasang Aplikasi PWA"
-          >
-            <div
-              className={`relative transition-all duration-300 ${
+          <div className="flex items-center space-x-2 sm:space-x-3">
+            <button
+              onClick={handleLogoClick}
+              className={`relative transition-all duration-300 cursor-pointer ${
                 scrolled ? "scale-95" : ""
-              } overflow-hidden rounded-full`}
+              } overflow-hidden rounded-full hover:opacity-80 transition-opacity duration-200`}
+              title="Pasang Aplikasi PWA"
             >
               <Image
                 className="w-10 sm:w-12 md:w-14 object-contain"
@@ -75,11 +73,11 @@ const Navbar = () => {
                 alt="Logo KMK"
                 priority
               />
-            </div>
+            </button>
 
             <div className="h-10 sm:h-12 w-0.5 bg-gradient-to-b from-[#FC696D]/80 via-[#FC696D] to-[#FC696D]/60 rounded-full"></div>
 
-            <div className="block">
+            <div className="block text-left">
               <p className="font-rubik text-xs sm:text-sm md:text-base lg:text-lg font-bold text-[#261A00] line-height-tight">
                 KMK St. Thomas Aquinas
               </p>
@@ -88,7 +86,7 @@ const Navbar = () => {
                 Institut Teknologi Sumatera
               </p>
             </div>
-          </button>
+          </div>
 
           <div className="hidden md:flex items-center space-x-1 lg:space-x-2">
             {[
