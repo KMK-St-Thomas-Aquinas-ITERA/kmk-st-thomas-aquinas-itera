@@ -48,7 +48,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
-    url: "https://kmk-st-thomas-aquinas-itera.vercel.app",
+    url: "https://www.kmkitera.com",
     siteName: "KMK St. Thomas Aquinas ITERA",
     title: "KMK St. Thomas Aquinas ITERA",
     description:

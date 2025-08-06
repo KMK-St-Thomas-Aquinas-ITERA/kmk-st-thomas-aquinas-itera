@@ -20,7 +20,7 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://kmk-st-thomas-aquinas-itera.vercel.app"),
+  metadataBase: new URL("https://www.kmkitera.com"),
   title: {
     default:
       "KMK St. Thomas Aquinas ITERA | Keluarga Mahasiswa Katolik Institut Teknologi Sumatera",
@@ -55,7 +55,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
-    url: "https://kmk-st-thomas-aquinas-itera.vercel.app",
+    url: "https://www.kmkitera.com",
     siteName: "KMK St. Thomas Aquinas ITERA",
     title: "KMK St. Thomas Aquinas ITERA | Keluarga Mahasiswa Katolik",
     description:
@@ -98,9 +98,9 @@ export const metadata = {
   },
   manifest: "/manifest.js",
   alternates: {
-    canonical: "https://kmk-st-thomas-aquinas-itera.vercel.app",
+    canonical: "https://www.kmkitera.com",
     languages: {
-      "id-ID": "https://kmk-st-thomas-aquinas-itera.vercel.app",
+      "id-ID": "https://www.kmkitera.com",
     },
   },
   verification: {
@@ -156,12 +156,12 @@ export default function RootLayout({ children }) {
               "@context": "https://schema.org",
               "@type": "Organization",
               "@id":
-                "https://kmk-st-thomas-aquinas-itera.vercel.app#organization",
+                "https://www.kmkitera.com#organization",
               name: "KMK St. Thomas Aquinas ITERA",
               alternateName:
                 "Keluarga Mahasiswa Katolik St. Thomas Aquinas Institut Teknologi Sumatera",
-              url: "https://kmk-st-thomas-aquinas-itera.vercel.app",
-              logo: "https://kmk-st-thomas-aquinas-itera.vercel.app/logokmk.png",
+              url: "https://www.kmkitera.com",
+              logo: "https://www.kmkitera.com/logokmk.png",
               sameAs: [
                 "https://www.instagram.com/kmkitera",
                 "https://www.youtube.com/@kmkitera",
@@ -188,19 +188,19 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              "@id": "https://kmk-st-thomas-aquinas-itera.vercel.app#website",
-              url: "https://kmk-st-thomas-aquinas-itera.vercel.app",
+              "@id": "https://www.kmkitera.com#website",
+              url: "https://www.kmkitera.com",
               name: "KMK St. Thomas Aquinas ITERA",
               description:
                 "Website resmi Keluarga Mahasiswa Katolik St. Thomas Aquinas Institut Teknologi Sumatera",
               publisher: {
                 "@id":
-                  "https://kmk-st-thomas-aquinas-itera.vercel.app#organization",
+                  "https://www.kmkitera.com#organization",
               },
               potentialAction: {
                 "@type": "SearchAction",
                 target:
-                  "https://kmk-st-thomas-aquinas-itera.vercel.app/lagu-misa?search={search_term_string}",
+                  "https://www.kmkitera.com/lagu-misa?search={search_term_string}",
                 "query-input": "required name=search_term_string",
               },
               inLanguage: "id-ID",

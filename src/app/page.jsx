@@ -66,7 +66,7 @@ export async function generateMetadata() {
     openGraph: {
       title,
       description,
-      url: "https://kmk-st-thomas-aquinas-itera.vercel.app",
+      url: "https://www.kmkitera.com",
       type: "website",
       siteName: "KMK St. Thomas Aquinas ITERA",
       images: [
@@ -87,7 +87,7 @@ export async function generateMetadata() {
       site: "@kmkitera",
     },
     alternates: {
-      canonical: "https://kmk-st-thomas-aquinas-itera.vercel.app",
+      canonical: "https://www.kmkitera.com",
     },
     robots: {
       index: true,
@@ -107,7 +107,7 @@ export default function HomePage() {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": "https://kmk-st-thomas-aquinas-itera.vercel.app#organization",
+    "@id": "https://www.kmkitera.com#organization",
     name: "KMK St. Thomas Aquinas ITERA",
     alternateName: [
       "Komunitas Mahasiswa Katolik St. Thomas Aquinas ITERA",
@@ -115,9 +115,9 @@ export default function HomePage() {
     ],
     description:
       "Komunitas mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera.",
-    url: "https://kmk-st-thomas-aquinas-itera.vercel.app",
-    logo: "https://kmk-st-thomas-aquinas-itera.vercel.app/logokmk.png",
-    image: "https://kmk-st-thomas-aquinas-itera.vercel.app/og-home.jpg",
+    url: "https://www.kmkitera.com",
+    logo: "https://www.kmkitera.com/logokmk.png",
+    image: "https://www.kmkitera.com/og-home.jpg",
     sameAs: [
       "https://www.instagram.com/kmkitera",
       "https://www.youtube.com/@kmkitera",
@@ -182,18 +182,18 @@ export default function HomePage() {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://kmk-st-thomas-aquinas-itera.vercel.app#website",
+    "@id": "https://www.kmkitera.com#website",
     name: "KMK St. Thomas Aquinas ITERA",
     description:
       "Website resmi Komunitas Mahasiswa Katolik St. Thomas Aquinas Institut Teknologi Sumatera",
-    url: "https://kmk-st-thomas-aquinas-itera.vercel.app",
+    url: "https://www.kmkitera.com",
     publisher: {
-      "@id": "https://kmk-st-thomas-aquinas-itera.vercel.app#organization",
+      "@id": "https://www.kmkitera.com#organization",
     },
     potentialAction: {
       "@type": "SearchAction",
       target:
-        "https://kmk-st-thomas-aquinas-itera.vercel.app/search?q={search_term_string}",
+        "https://www.kmkitera.com/search?q={search_term_string}",
       "query-input": "required name=search_term_string",
     },
     inLanguage: "id-ID",
@@ -247,7 +247,7 @@ export default function HomePage() {
         "@type": "ListItem",
         position: 1,
         name: "Beranda",
-        item: "https://kmk-st-thomas-aquinas-itera.vercel.app",
+        item: "https://www.kmkitera.com",
       },
     ],
   };

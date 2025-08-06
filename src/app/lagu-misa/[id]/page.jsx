@@ -93,7 +93,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title,
       description,
-      url: `https://kmk-st-thomas-aquinas-itera.vercel.app/lagu-misa/${params.id}`,
+      url: `https://www.kmkitera.com/lagu-misa/${params.id}`,
       type: "article",
       images: [
         {
@@ -111,7 +111,7 @@ export async function generateMetadata({ params }) {
       images: [lagu.sheetMusicUrl || "/twitter-lagu-misa.jpg"],
     },
     alternates: {
-      canonical: `https://kmk-st-thomas-aquinas-itera.vercel.app/lagu-misa/${params.id}`,
+      canonical: `https://www.kmkitera.com/lagu-misa/${params.id}`,
     },
   };
 }
@@ -128,7 +128,7 @@ export default async function LaguDetailPage({ params }) {
   const songSchema = {
     "@context": "https://schema.org",
     "@type": "MusicComposition",
-    "@id": `https://kmk-st-thomas-aquinas-itera.vercel.app/lagu-misa/${params.id}#song`,
+    "@id": `https://www.kmkitera.com/lagu-misa/${params.id}#song`,
     "name": lagu.judul,
     "description": `Lagu misa ${lagu.judul} (${nomorLagu}) dalam kategori ${lagu.kategori} untuk perayaan liturgi Katolik.`,
     "composer": {
@@ -150,7 +150,7 @@ export default async function LaguDetailPage({ params }) {
     "publisher": {
       "@type": "Organization",
       "name": "KMK St. Thomas Aquinas ITERA",
-      "url": "https://kmk-st-thomas-aquinas-itera.vercel.app"
+      "url": "https://www.kmkitera.com"
     },
     "about": {
       "@type": "Thing",
@@ -159,8 +159,8 @@ export default async function LaguDetailPage({ params }) {
     },
     "datePublished": "2015-01-01T00:00:00.000Z",
     "dateModified": new Date().toISOString(),
-    "image": lagu.sheetMusicUrl || "https://kmk-st-thomas-aquinas-itera.vercel.app/og-lagu-misa.jpg",
-    "url": `https://kmk-st-thomas-aquinas-itera.vercel.app/lagu-misa/${params.id}`
+    "image": lagu.sheetMusicUrl || "https://www.kmkitera.com/og-lagu-misa.jpg",
+    "url": `https://www.kmkitera.com/lagu-misa/${params.id}`
   };
 
   const faqData = [
@@ -226,7 +226,7 @@ export default async function LaguDetailPage({ params }) {
               "@type": "ListItem",
               "position": index + 1,
               "name": crumb.name,
-              "item": `https://kmk-st-thomas-aquinas-itera.vercel.app${crumb.url}`
+              "item": `https://www.kmkitera.com${crumb.url}`
             }))
           })
         }}
