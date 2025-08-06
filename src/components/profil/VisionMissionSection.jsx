@@ -222,7 +222,7 @@ const VisionMissionSection = forwardRef((props, ref) => {
             <div className="mt-6 sm:mt-8 bg-gradient-to-r from-primary/5 to-secondary/5 rounded-lg sm:rounded-xl p-4 sm:p-6 text-center border border-primary/10">
               <p className="text-gray-700 text-xs sm:text-sm md:text-base leading-relaxed">
                 Melalui visi dan misi ini, KMK St. Thomas Aquinas ITERA
-                berkomitmen untuk menjadi komunitas yang membawa{" "}
+                berkomitmen untuk menjadi Unit Kegiatan Mahasiswa yang membawa{" "}
                 <span className="font-semibold text-primary">
                   kebaikan dan inspirasi
                 </span>{" "}

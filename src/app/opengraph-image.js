@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og'
 
 // Route segment config
 export const runtime = 'edge'
-export const alt = 'KMK St. Thomas Aquinas ITERA - Komunitas Mahasiswa Katolik'
+export const alt = 'KMK St. Thomas Aquinas ITERA - Unit Kegiatan Mahasiswa Katolik'
 export const size = {
   width: 1200,
   height: 630,
@@ -134,7 +134,7 @@ export default async function Image() {
               lineHeight: 1.2,
             }}
           >
-            Komunitas Mahasiswa Katolik
+            Unit Kegiatan Mahasiswa Katolik
           </h1>
           
           <p
@@ -189,5 +189,5 @@ export default async function Image() {
 // Export metadata untuk SEO
 export const metadata = {
   title: 'KMK St. Thomas Aquinas ITERA',
-  description: 'Komunitas mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera.',
+  description: 'Unit Kegiatan Mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera.',
 }

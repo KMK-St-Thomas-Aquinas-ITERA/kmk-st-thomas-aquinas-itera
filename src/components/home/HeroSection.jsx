@@ -43,11 +43,11 @@ const HeroSection = () => {
         title: "Pelayanan Rohani",
         subtitle: "Berbagi Kasih & Kebaikan",
         description:
-          "Menghidupkan nilai Katolik melalui pelayanan kepada sesama dan komunitas kampus.",
+          "Menghidupkan nilai Katolik melalui pelayanan kepada sesama dan Unit Kegiatan Mahasiswa.",
       },
       {
         image: "/bg-04.webp",
-        title: "Komunitas Mahasiswa",
+        title: "Unit Kegiatan Mahasiswa",
         subtitle: "Persaudaraan dalam Keberagaman",
         description:
           "Membangun relasi dan persahabatan yang menghormati perbedaan di lingkungan kampus.",

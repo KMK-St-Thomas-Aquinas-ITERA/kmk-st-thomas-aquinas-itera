@@ -3,11 +3,10 @@
 import { useEffect } from 'react';
 import Head from 'next/head';
 
-// Base configuration
 const BASE_URL = 'https://www.kmkitera.com';
 const SITE_NAME = 'KMK St. Thomas Aquinas ITERA';
-const DEFAULT_TITLE = 'KMK St. Thomas Aquinas ITERA | Komunitas Mahasiswa Katolik Institut Teknologi Sumatera';
-const DEFAULT_DESCRIPTION = 'Komunitas mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera.';
+const DEFAULT_TITLE = 'KMK St. Thomas Aquinas ITERA | Unit Kegiatan Mahasiswa Katolik Institut Teknologi Sumatera';
+const DEFAULT_DESCRIPTION = 'Unit Kegiatan Mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera.';
 const DEFAULT_IMAGE = '/og-image.jpg';
 
 export default function AdvancedSEO({

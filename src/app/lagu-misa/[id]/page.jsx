@@ -180,7 +180,7 @@ export default async function LaguDetailPage({ params }) {
     },
     {
       question: "Siapa yang boleh menggunakan lagu-lagu dari koleksi ini?",
-      answer: "Koleksi lagu misa ini terbuka untuk semua umat Katolik, paduan suara gereja, dan komunitas yang membutuhkan untuk keperluan liturgi dan perayaan iman."
+      answer: "Koleksi lagu misa ini terbuka untuk semua umat Katolik, paduan suara gereja, dan Unit Kegiatan Mahasiswa yang membutuhkan untuk keperluan liturgi dan perayaan iman."
     }
   ];
 

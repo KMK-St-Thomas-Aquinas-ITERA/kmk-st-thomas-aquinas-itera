@@ -1,8 +1,7 @@
-// Generate keywords untuk SEO
 export const generateKeywords = (baseKeywords, customKeywords = []) => {
   const base = [
     'KMK ITERA',
-    'Komunitas Mahasiswa Katolik',
+    'Unit Kegiatan Mahasiswa Katolik',
     'St. Thomas Aquinas',
     'Institut Teknologi Sumatera',
     'UKM Katolik ITERA'
@@ -11,7 +10,6 @@ export const generateKeywords = (baseKeywords, customKeywords = []) => {
   return [...base, ...baseKeywords, ...customKeywords].join(', ');
 };
 
-// Create breadcrumbs untuk navigasi
 export const createBreadcrumbs = (path, customLabels = {}) => {
   const pathSegments = path.split('/').filter(Boolean);
   const breadcrumbs = [{ name: 'Beranda', url: '/' }];

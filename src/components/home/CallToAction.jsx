@@ -2,7 +2,7 @@ import React from "react";
 
 const CallToAction = ({
   title = "Mari Bergabung dengan KMK St. Thomas Aquinas",
-  description = "Kami mengundang semua mahasiswa Katolik ITERA untuk bergabung dan bertumbuh bersama dalam komunitas yang penuh kasih dan kebersamaan.",
+  description = "Kami mengundang semua mahasiswa Katolik ITERA untuk bergabung dan bertumbuh bersama dalam Unit Kegiatan Mahasiswa yang penuh kasih dan kebersamaan.",
   buttonText = "Hubungi Kami",
   buttonLink = "https://www.instagram.com/kmkitera",
   bgStartColor = "#8B2E2F",

@@ -38,7 +38,7 @@ const FAQSection = ({
     {
       question: "Apakah ada biaya keanggotaan untuk bergabung?",
       answer:
-        "Tidak ada biaya keanggotaan wajib. Namun, kami memiliki iuran sukarela untuk mendukung berbagai kegiatan komunitas.",
+        "Tidak ada biaya keanggotaan wajib. Namun, kami memiliki iuran sukarela untuk mendukung berbagai kegiatan.",
     },
   ],
 }) => {

@@ -43,12 +43,12 @@ const GallerySection = dynamic(
 
 export async function generateMetadata() {
   const title =
-    "KMK St. Thomas Aquinas ITERA | Komunitas Mahasiswa Katolik Institut Teknologi Sumatera";
+    "KMK St. Thomas Aquinas ITERA | Unit Kegiatan Mahasiswa Katolik Institut Teknologi Sumatera";
   const description =
-    "Komunitas mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera. Bergabunglah dengan kegiatan rohani, sosial, dan pengembangan diri.";
+    "Unit Kegiatan Mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera. Bergabunglah dengan kegiatan rohani, sosial, dan pengembangan diri.";
 
   const keywords = generateKeywords([
-    "komunitas mahasiswa katolik",
+    "unit kegiatan mahasiswa katolik",
     "mahasiswa katolik ITERA",
     "UKM katolik",
     "kegiatan rohani kampus",
@@ -74,7 +74,7 @@ export async function generateMetadata() {
           url: "/og-home.jpg",
           width: 1200,
           height: 630,
-          alt: "KMK St. Thomas Aquinas ITERA - Komunitas Mahasiswa Katolik",
+          alt: "KMK St. Thomas Aquinas ITERA - Unit Kegiatan Mahasiswa Katolik",
         },
       ],
     },
@@ -110,11 +110,11 @@ export default function HomePage() {
     "@id": "https://www.kmkitera.com#organization",
     name: "KMK St. Thomas Aquinas ITERA",
     alternateName: [
-      "Komunitas Mahasiswa Katolik St. Thomas Aquinas ITERA",
+      "Unit Kegiatan Mahasiswa Katolik St. Thomas Aquinas ITERA",
       "KMK ITERA",
     ],
     description:
-      "Komunitas mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera.",
+      "Unit Kegiatan Mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera.",
     url: "https://www.kmkitera.com",
     logo: "https://www.kmkitera.com/logokmk.png",
     image: "https://www.kmkitera.com/og-home.jpg",
@@ -185,7 +185,7 @@ export default function HomePage() {
     "@id": "https://www.kmkitera.com#website",
     name: "KMK St. Thomas Aquinas ITERA",
     description:
-      "Website resmi Komunitas Mahasiswa Katolik St. Thomas Aquinas Institut Teknologi Sumatera",
+      "Website resmi Unit Kegiatan Mahasiswa Katolik St. Thomas Aquinas Institut Teknologi Sumatera",
     url: "https://www.kmkitera.com",
     publisher: {
       "@id": "https://www.kmkitera.com#organization",
@@ -209,7 +209,7 @@ export default function HomePage() {
         name: "Apa itu KMK St. Thomas Aquinas ITERA?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "KMK St. Thomas Aquinas ITERA adalah Komunitas Mahasiswa Katolik di Institut Teknologi Sumatera yang didirikan pada tahun 2015. Kami adalah wadah berkumpulnya mahasiswa Katolik untuk bertumbuh dalam iman, pengetahuan, dan pelayanan.",
+          text: "KMK St. Thomas Aquinas ITERA adalah Unit Kegiatan Mahasiswa Katolik di Institut Teknologi Sumatera yang didirikan pada tahun 2015. Kami adalah wadah berkumpulnya mahasiswa Katolik untuk bertumbuh dalam iman, pengetahuan, dan pelayanan.",
         },
       },
       {
