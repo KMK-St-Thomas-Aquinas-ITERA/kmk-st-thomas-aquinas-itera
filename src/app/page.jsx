@@ -192,8 +192,7 @@ export default function HomePage() {
     },
     potentialAction: {
       "@type": "SearchAction",
-      target:
-        "https://www.kmkitera.com/search?q={search_term_string}",
+      target: "https://www.kmkitera.com/search?q={search_term_string}",
       "query-input": "required name=search_term_string",
     },
     inLanguage: "id-ID",
@@ -301,14 +300,9 @@ export default function HomePage() {
       <div className="wave-divider">
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 1440 100"
+          viewBox="0 0 1440 50"
           className="text-white fill-current"
-        >
-          <path
-            fillOpacity="10"
-            d="M0,64L60,64C120,64,240,64,360,58.7C480,53,600,43,720,42.7C840,43,960,53,1080,53.3C1200,53,1320,43,1380,37.3L1440,32L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z"
-          ></path>
-        </svg>
+        ></svg>
       </div>
 
       <CallToAction />

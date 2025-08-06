@@ -189,7 +189,6 @@ export default function NewsSection({
   defaultItemsPerPage = { mobile: 2, desktop: 5 },
 }) {
   const { articles, loading } = useArticles();
-  const displayedArticles = articles.slice(0, 5);
   const newsSectionRef = useRef(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(
@@ -198,7 +197,12 @@ export default function NewsSection({
       : defaultItemsPerPage.desktop
   );
 
-  const [filteredNews] = useState(articles);
+  const [filteredNews, setFilteredNews] = useState([]);
+
+  // Update filteredNews when articles change
+  useEffect(() => {
+    setFilteredNews(articles);
+  }, [articles]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -256,7 +260,11 @@ export default function NewsSection({
   );
 
   return (
-    <section id="news-section" className="py-12 sm:py-16 bg-white">
+    <section
+      id="news-section"
+      ref={newsSectionRef}
+      className="py-8 sm:py-12 bg-white"
+    >
       <div className="container mx-auto px-4 sm:px-6 md:px-10">
         <div className="flex flex-col md:flex-row gap-8 md:gap-10">
           <div className="w-full md:w-2/3">
@@ -270,8 +278,8 @@ export default function NewsSection({
             <div className="space-y-6 sm:space-y-8">
               {loading ? (
                 [...Array(3)].map((_, i) => <SkeletonCard key={i} />)
-              ) : displayedArticles.length > 0 ? (
-                displayedArticles.map((news) => (
+              ) : currentNews.length > 0 ? (
+                currentNews.map((news) => (
                   <NewsCard key={news.id} news={news} />
                 ))
               ) : (
@@ -280,7 +288,7 @@ export default function NewsSection({
                 </p>
               )}
             </div>
-            {filteredNews.length > itemsPerPage && (
+            {!loading && filteredNews.length > itemsPerPage && (
               <Pagination
                 currentPage={currentPage}
                 totalPages={totalPages}
