@@ -175,7 +175,7 @@ export default async function Image() {
             }}
           >
             <span style={{ marginRight: '12px' }}>🌐</span>
-            www.kmkitera.com/
+            kmkitera.com
           </div>
         </div>
       </div>

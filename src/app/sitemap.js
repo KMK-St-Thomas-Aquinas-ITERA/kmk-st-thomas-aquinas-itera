@@ -1,7 +1,7 @@
 import { collection, getDocs, query, orderBy, limit } from "firebase/firestore";
 import { db } from "@/config/firebase";
 
-const BASE_URL = "https://www.kmkitera.com";
+const BASE_URL = "https://kmkitera.com";
 
 // Helper function untuk safely parse dan validate tanggal
 function parseTimestamp(timestamp) {
