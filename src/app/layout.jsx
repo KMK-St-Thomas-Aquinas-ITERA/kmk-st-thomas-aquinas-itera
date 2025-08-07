@@ -3,6 +3,7 @@ import "./globals.css";
 import AppShell from "@/components/AppShell";
 import { AuthProvider } from "@/context/AuthContext";
 import PWAManager from "@/components/PWAManager";
+import WelcomeModal from "@/components/welcomemodal/WelcomeModal";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -139,6 +140,10 @@ export default function RootLayout({ children }) {
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
+        <link 
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" 
+          rel="stylesheet" 
+        />
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="//fonts.googleapis.com" />
@@ -210,6 +215,7 @@ export default function RootLayout({ children }) {
         <AuthProvider>
           <AppShell>{children}</AppShell>
           <PWAManager />
+          <WelcomeModal />
         </AuthProvider>
       </body>
     </html>
