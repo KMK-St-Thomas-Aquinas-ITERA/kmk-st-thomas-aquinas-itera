@@ -1,12 +1,8 @@
-console.log("Service Worker loaded");
-
 self.addEventListener("install", function (event) {
-  console.log("Service Worker installing...");
   self.skipWaiting();
 });
 
 self.addEventListener("activate", function (event) {
-  console.log("Service Worker activating...");
   event.waitUntil(self.clients.claim());
 });
 
@@ -26,9 +22,9 @@ function doBackgroundSync() {
       return response.json();
     })
     .then(function (data) {
-      console.log("Background sync completed:", data);
+      // Background sync completed
     })
     .catch(function (error) {
-      console.log("Background sync failed:", error);
+      // Background sync failed
     });
 }
