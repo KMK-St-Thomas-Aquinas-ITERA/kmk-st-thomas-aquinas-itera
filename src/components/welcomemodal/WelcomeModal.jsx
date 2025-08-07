@@ -246,16 +246,16 @@ export default function WelcomeModal() {
               <span className="text-sm sm:text-base text-[#D4AF37] mr-1 drop-shadow-sm">
                 "
               </span>
-              Puji syukur kepada Tuhan Yang Maha Esa, website resmi KMK St.
-              Thomas Aquinas ITERA telah diluncurkan untuk melayani kebutuhan
-              informasi dan komunikasi Mahasiswa Katolik di ITERA
+              Website resmi KMK St.Thomas Aquinas ITERA telah diluncurkan untuk
+              melayani kebutuhan informasi dan komunikasi Mahasiswa Katolik di
+              Institut Teknologi Sumatera
               <span className="text-sm sm:text-base text-[#D4AF37] ml-1 drop-shadow-sm">
                 "
               </span>
             </div>
 
             <div className="text-center">
-              <p className="font-medium text-[#5D4037]">
+              <p className="font-medium text-sm text-[#5D4037]">
                 Semoga website ini dapat menjadi sarana untuk memperkuat
                 persaudaraan dan memperdalam iman kita bersama.
               </p>
