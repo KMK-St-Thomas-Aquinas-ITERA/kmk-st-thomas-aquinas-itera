@@ -23,7 +23,7 @@ const FAQSection = ({
     {
       question: "Bagaimana cara bergabung dengan KMK St. Thomas Aquinas ITERA?",
       answer:
-        "Anda dapat bergabung dengan menghubungi pengurus KMK melalui kontak yang tersedia atau datang langsung pada kegiatan rutin kami.",
+        "Kamu dapat bergabung dengan menghubungi pengurus KMK melalui kontak yang tersedia atau datang langsung pada kegiatan rutin kami.",
     },
     {
       question: "Apa saja kegiatan rutin KMK St. Thomas Aquinas?",
@@ -33,7 +33,7 @@ const FAQSection = ({
     {
       question: "Dimana lokasi sekretariat KMK St. Thomas Aquinas?",
       answer:
-        "Sekretariat KMK St. Thomas Aquinas berlokasi di area kampus ITERA, tepatnya di Gedung Student Center lantai 2.",
+        "Saat ini KMK St. Thomas Aquinas belum memiliki lokasi sekretariat yang tetap. Untuk informasi lebih lanjut tentang lokasi pertemuan, silakan hubungi pengurus KMK.",
     },
     {
       question: "Apakah ada biaya keanggotaan untuk bergabung?",
