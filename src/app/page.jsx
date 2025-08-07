@@ -66,7 +66,7 @@ export async function generateMetadata() {
     openGraph: {
       title,
       description,
-      url: "https://kmkitera.com",
+      url: "https://www.kmkitera.com",
       type: "website",
       siteName: "KMK St. Thomas Aquinas ITERA",
       images: [
@@ -87,7 +87,7 @@ export async function generateMetadata() {
       site: "@kmkitera",
     },
     alternates: {
-      canonical: "https://kmkitera.com",
+      canonical: "https://www.kmkitera.com",
     },
     robots: {
       index: true,
@@ -107,7 +107,7 @@ export default function HomePage() {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": "https://kmkitera.com#organization",
+    "@id": "https://www.kmkitera.com#organization",
     name: "KMK St. Thomas Aquinas ITERA",
     alternateName: [
       "Unit Kegiatan Mahasiswa Katolik St. Thomas Aquinas ITERA",
@@ -115,9 +115,9 @@ export default function HomePage() {
     ],
     description:
       "Unit Kegiatan Mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera.",
-    url: "https://kmkitera.com",
-    logo: "https://kmkitera.com/logokmk.png",
-    image: "https://kmkitera.com/og-home.jpg",
+    url: "https://www.kmkitera.com",
+    logo: "https://www.kmkitera.com/logokmk.png",
+    image: "https://www.kmkitera.com/og-image.jpg",
     sameAs: [
       "https://www.instagram.com/kmkitera",
       "https://www.youtube.com/@kmkitera",
@@ -186,19 +186,18 @@ export default function HomePage() {
     name: "KMK St. Thomas Aquinas ITERA",
     description:
       "Website resmi Unit Kegiatan Mahasiswa Katolik St. Thomas Aquinas Institut Teknologi Sumatera",
-    url: "https://kmkitera.com",
+    url: "https://www.kmkitera.com",
     publisher: {
-      "@id": "https://kmkitera.com#organization",
+      "@id": "https://www.kmkitera.com#organization",
     },
     potentialAction: {
       "@type": "SearchAction",
-      target: "https://kmkitera.com/search?q={search_term_string}",
+      target: "https://www.kmkitera.com/search?q={search_term_string}",
       "query-input": "required name=search_term_string",
     },
     inLanguage: "id-ID",
   };
 
-  // FAQ Schema untuk halaman beranda
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -246,7 +245,7 @@ export default function HomePage() {
         "@type": "ListItem",
         position: 1,
         name: "Beranda",
-        item: "https://kmkitera.com",
+        item: "https://www.kmkitera.com",
       },
     ],
   };

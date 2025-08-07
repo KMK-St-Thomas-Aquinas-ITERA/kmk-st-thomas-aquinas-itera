@@ -19,7 +19,7 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://kmkitera.com"),
+  metadataBase: new URL("https://www.kmkitera.com"),
   title: {
     default:
       "KMK St. Thomas Aquinas ITERA | Keluarga Mahasiswa Katolik Institut Teknologi Sumatera",
@@ -97,9 +97,9 @@ export const metadata = {
   },
   manifest: "/manifest.js",
   alternates: {
-    canonical: "https://kmkitera.com",
+    canonical: "https://www.kmkitera.com",
     languages: {
-      "id-ID": "https://kmkitera.com",
+      "id-ID": "https://www.kmkitera.com",
     },
   },
   verification: {
@@ -159,12 +159,12 @@ export default function RootLayout({ children }) {
               "@context": "https://schema.org",
               "@type": "Organization",
               "@id":
-                "https://kmkitera.com/profil",
+                "https://www.kmkitera.com/profil",
               name: "KMK St. Thomas Aquinas ITERA",
               alternateName:
                 "Keluarga Mahasiswa Katolik St. Thomas Aquinas Institut Teknologi Sumatera",
-              url: "https://kmkitera.com",
-              logo: "https://kmkitera.com/logokmk.png",
+              url: "https://www.kmkitera.com",
+              logo: "https://www.kmkitera.com/logokmk.png",
               sameAs: [
                 "https://www.instagram.com/kmkitera",
                 "https://www.youtube.com/@kmkitera",
@@ -191,19 +191,19 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              "@id": "https://kmkitera.com",
-              url: "https://kmkitera.com",
+              "@id": "https://www.kmkitera.com",
+              url: "https://www.kmkitera.com",
               name: "KMK St. Thomas Aquinas ITERA",
               description:
                 "Website resmi Keluarga Mahasiswa Katolik St. Thomas Aquinas Institut Teknologi Sumatera",
               publisher: {
                 "@id":
-                  "https://kmkitera.com/profil",
+                  "https://www.kmkitera.com/profil",
               },
               potentialAction: {
                 "@type": "SearchAction",
                 target:
-                  "https://kmkitera.com/lagu-misa?search={search_term_string}",
+                  "https://www.kmkitera.com/lagu-misa?search={search_term_string}",
                 "query-input": "required name=search_term_string",
               },
               inLanguage: "id-ID",

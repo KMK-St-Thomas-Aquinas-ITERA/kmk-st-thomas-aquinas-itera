@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import Head from 'next/head';
 
-const BASE_URL = 'https://kmkitera.com';
+const BASE_URL = 'https://www.kmkitera.com';
 const SITE_NAME = 'KMK St. Thomas Aquinas ITERA';
 const DEFAULT_TITLE = 'KMK St. Thomas Aquinas ITERA | Unit Kegiatan Mahasiswa Katolik Institut Teknologi Sumatera';
 const DEFAULT_DESCRIPTION = 'Unit Kegiatan Mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera.';

@@ -31,7 +31,7 @@ Allow: /og-image.jpg
 Allow: /favicon.ico
 
 # Sitemap location
-Sitemap: https://kmkitera.com/sitemap.xml
+Sitemap: https://www.kmkitera.com/sitemap.xml
 
 # Specific rules untuk Google Bot
 User-agent: Googlebot
