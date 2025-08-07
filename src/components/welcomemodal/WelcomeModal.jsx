@@ -255,7 +255,7 @@ export default function WelcomeModal() {
             </div>
 
             <div className="text-center">
-              <p className="font-medium text-sm text-[#5D4037]">
+              <p className="font-small text-sm text-[#5D4037]">
                 Semoga website ini dapat menjadi sarana untuk memperkuat
                 persaudaraan dan memperdalam iman kita bersama.
               </p>
