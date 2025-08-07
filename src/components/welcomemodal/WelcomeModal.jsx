@@ -48,7 +48,7 @@ export default function WelcomeModal() {
 
   return (
     <div
-      className={`fixed inset-0 z-[9999] backdrop-blur-sm flex items-center justify-center p-4  ${
+      className={`fixed inset-0 z-[9999] backdrop-blur-sm flex items-center justify-center p-4 transition-all duration-500 ${
         isAnimating ? "bg-black/50 opacity-100" : "bg-black/0 opacity-0"
       }`}
       onClick={(e) => e.target === e.currentTarget && closeModal()}
