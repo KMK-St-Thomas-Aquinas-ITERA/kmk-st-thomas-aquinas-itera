@@ -77,8 +77,6 @@ export default function PWAManager({ triggerInstall, onInstallComplete }) {
         updateViaCache: "none",
       });
 
-      console.log("Service Worker registered successfully:", registration);
-
       registration.addEventListener("updatefound", () => {
         const newWorker = registration.installing;
         if (newWorker) {
@@ -103,6 +101,5 @@ export default function PWAManager({ triggerInstall, onInstallComplete }) {
     }
   }
 
-  // This component doesn't render any UI
   return null;
 }
