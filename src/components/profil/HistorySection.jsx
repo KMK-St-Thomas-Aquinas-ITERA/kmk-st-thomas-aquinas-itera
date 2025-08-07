@@ -57,20 +57,18 @@ const HistorySection = memo(
                 <div className="content-text flex-1 space-y-4 sm:space-y-6">
                   <div className="prose-section">
                     <p className="text-gray-700 leading-relaxed text-sm sm:text-base md:text-md">
-                      KMK St. Thomas Aquinas ITERA didirikan pada tahun{" "}
-                      <span className="font-semibold text-primary">2020 </span>
-                      sebagai wadah berkumpulnya mahasiswa Katolik di Institut
-                      Teknologi Sumatera. Diawali dari sekelompok kecil
-                      mahasiswa yang berkumpul untuk berdoa bersama, KMK
-                      kemudian berkembang menjadi organisasi yang lebih
-                      terstruktur dengan dukungan dari keuskupan setempat.
+                      Awalnya, kegiatan mahasiswa Kristen difasilitasi oleh UKM
+                      Komunitas Mahasiswa Kristen Katolik (KMKK) untuk mahasiswa
+                      Kristen Protestan dan Katolik. Namun, meningkatnya jumlah
+                      mahasiswa Kristen Protestan dan Katolik mendorong pembentukan unit
+                      khusus.
                     </p>
                   </div>
 
                   <div className="prose-section">
                     <p className="text-gray-700 leading-relaxed text-sm sm:text-base md:text-md">
-                      Seiring berjalannya waktu, KMK St. Thomas Aquinas ITERA
-                      telah menjadi{" "}
+                      Maka pada tahun 2020, KMK St. Thomas Aquinas ITERA
+                      didirikan sebagai{" "}
                       <span className="font-semibold text-primary">
                         rumah bagi ratusan mahasiswa Katolik
                       </span>{" "}
@@ -101,21 +99,14 @@ const HistorySection = memo(
                       <div className="flex items-center">
                         <div className="w-2 h-2 sm:w-3 sm:h-3 bg-primary rounded-full mr-2 sm:mr-3 flex-shrink-0"></div>
                         <span>
-                          <strong>2015:</strong> Pendirian KMK St. Thomas
+                          <strong>2020:</strong> Pendirian KMK St. Thomas
                           Aquinas ITERA
                         </span>
                       </div>
                       <div className="flex items-center">
                         <div className="w-2 h-2 sm:w-3 sm:h-3 bg-secondary rounded-full mr-2 sm:mr-3 flex-shrink-0"></div>
                         <span>
-                          <strong>2016-2018:</strong> Pembentukan struktur
-                          organisasi
-                        </span>
-                      </div>
-                      <div className="flex items-center">
-                        <div className="w-2 h-2 sm:w-3 sm:h-3 bg-primary rounded-full mr-2 sm:mr-3 flex-shrink-0"></div>
-                        <span>
-                          <strong>2019-sekarang:</strong> Pengembangan program
+                          <strong>2020-Sekarang:</strong> Pengembangan program
                           dan kegiatan
                         </span>
                       </div>
@@ -142,7 +133,7 @@ const HistorySection = memo(
                         Pelantikan Badan Pengurus Harian
                       </p>
                       <p className="text-white/80 text-xs sm:text-sm md:text-base">
-                        Periode 2023/2024  
+                        Periode 2023/2024
                       </p>
                     </div>
                   </div>
