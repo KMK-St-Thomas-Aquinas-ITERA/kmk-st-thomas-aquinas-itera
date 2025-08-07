@@ -606,7 +606,7 @@ export const boardMembers20252026 = {
       id: "eksternal",
       name: "Departemen Eksternal",
       head: {
-        name: "Herlita Putri F. Sidabalo",
+        name: "Herlita Putri F. Sidabalok",
         position: "Kepala Departemen Eksternal",
         photo: "/bph20252026/HerlitaPutriF.Sidabalo.png",
         nim: "Angkatan 22",

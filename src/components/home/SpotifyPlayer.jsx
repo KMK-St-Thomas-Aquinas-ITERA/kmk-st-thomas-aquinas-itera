@@ -67,9 +67,9 @@ const SpotifyPlayer = memo(
             ) : (
               <div className="overflow-hidden rounded-xl shadow-lg border border-gray-700">
                 <iframe
-                  src={`https://open.spotify.com/embed/artist/${artistId}?utm_source=generator&theme=${theme}`}
+                  src={`https://open.spotify.com/embed/artist/${artistId}?utm_source=generator&theme=${theme}&view=list`}
                   width="100%"
-                  height="152"
+                  height="180"
                   frameBorder="0"
                   allowFullScreen={false}
                   allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"

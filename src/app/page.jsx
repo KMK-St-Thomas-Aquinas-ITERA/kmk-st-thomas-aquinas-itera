@@ -232,7 +232,7 @@ export default function HomePage() {
         name: "Dimana lokasi sekretariat KMK St. Thomas Aquinas ITERA?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Sekretariat KMK St. Thomas Aquinas ITERA berlokasi di Student Center lantai 2, Kampus Institut Teknologi Sumatera, Lampung Selatan.",
+          text: "Saat ini KMK St. Thomas Aquinas belum memiliki lokasi sekretariat yang tetap. Untuk informasi lebih lanjut tentang lokasi pertemuan, silakan hubungi pengurus KMK.",
         },
       },
     ],
