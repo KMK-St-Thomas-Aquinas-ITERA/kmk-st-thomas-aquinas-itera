@@ -4,6 +4,7 @@ import AppShell from "@/components/AppShell";
 import { AuthProvider } from "@/context/AuthContext";
 import PWAManager from "@/components/PWAManager";
 import WelcomeModal from "@/components/welcomemodal/WelcomeModal";
+import { Analytics } from '@vercel/analytics/next';
 
 const inter = Inter({
   subsets: ["latin"],
@@ -217,6 +218,7 @@ export default function RootLayout({ children }) {
           <PWAManager />
           <WelcomeModal />
         </AuthProvider>
+        <Analytics />
       </body>
     </html>
   );
