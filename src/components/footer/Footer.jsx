@@ -120,10 +120,10 @@ function Footer() {
                   Email
                 </h4>
                 <a
-                  href="mailto:imtekkmkitera@gmail.com"
+                  href="mailto:katolikitera@gmail.com"
                   className="text-sm text-gray-700 hover:text-[#FC696D]"
                 >
-                  imtekkmkitera@gmail.com
+                  katolikitera@gmail.com
                 </a>
               </div>
               <div>
