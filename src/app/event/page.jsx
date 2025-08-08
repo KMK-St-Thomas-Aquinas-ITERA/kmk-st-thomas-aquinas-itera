@@ -72,9 +72,11 @@ const EventCard = ({ event, index }) => {
       </div>
 
       <div className="p-4 flex flex-col flex-grow">
-        <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3 group-hover:text-[#FC696D] transition-colors duration-300 line-clamp-2">
-          {event.title}
-        </h3>
+        <Link href={`/event/${event.id}`}>
+          <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3 group-hover:text-[#FC696D] transition-colors duration-300 line-clamp-2 cursor-pointer hover:text-[#FC696D]">
+            {event.title}
+          </h3>
+        </Link>
         <p className="text-gray-600 text-sm leading-relaxed mb-3 sm:mb-4 line-clamp-2 sm:line-clamp-3">
           {event.description}
         </p>
@@ -403,10 +405,8 @@ export default function EventPage() {
                 <div className="w-12 sm:w-16 md:w-20 lg:w-24 h-0.5 sm:h-1 bg-gradient-to-r from-transparent via-white to-transparent rounded-full"></div>
               </div>
 
-              {/* Search and Filter Controls */}
               <div className="mt-4 sm:mt-6 md:mt-8 w-full max-w-5xl mx-auto px-3 sm:px-4">
                 <div className="flex flex-row gap-2 sm:gap-3 md:gap-4 items-center">
-                  {/* Search Input - Flex grow untuk mengambil sisa ruang */}
                   <div className="relative flex-1 min-w-0">
                     <Search
                       className="absolute left-2 sm:left-3 md:left-4 top-1/2 -translate-y-1/2 text-gray-700 z-10"
@@ -423,7 +423,6 @@ export default function EventPage() {
                     />
                   </div>
 
-                  {/* Sort Dropdown - Flex shrink untuk ukuran tetap */}
                   <div className="relative flex-shrink-0">
                     <select
                       onChange={handleSortChange}
