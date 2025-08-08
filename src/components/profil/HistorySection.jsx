@@ -67,7 +67,7 @@ const HistorySection = memo(
 
                   <div className="prose-section">
                     <p className="text-gray-700 leading-relaxed text-sm sm:text-base md:text-md">
-                      Maka pada tahun 2020, KMK St. Thomas Aquinas ITERA
+                      Maka pada tahun 2019, KMK St. Thomas Aquinas ITERA
                       didirikan sebagai{" "}
                       <span className="font-semibold text-primary">
                         rumah bagi ratusan mahasiswa Katolik
@@ -99,14 +99,14 @@ const HistorySection = memo(
                       <div className="flex items-center">
                         <div className="w-2 h-2 sm:w-3 sm:h-3 bg-primary rounded-full mr-2 sm:mr-3 flex-shrink-0"></div>
                         <span>
-                          <strong>2020:</strong> Pendirian KMK St. Thomas
+                          <strong>2019:</strong> Pendirian KMK St. Thomas
                           Aquinas ITERA
                         </span>
                       </div>
                       <div className="flex items-center">
                         <div className="w-2 h-2 sm:w-3 sm:h-3 bg-secondary rounded-full mr-2 sm:mr-3 flex-shrink-0"></div>
                         <span>
-                          <strong>2020-Sekarang:</strong> Pengembangan program
+                          <strong>2019-Sekarang:</strong> Pengembangan program
                           dan kegiatan
                         </span>
                       </div>
