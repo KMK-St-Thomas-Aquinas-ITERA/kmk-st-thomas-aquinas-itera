@@ -151,6 +151,7 @@ export default function RootLayout({ children }) {
         <link rel="dns-prefetch" href="//res.cloudinary.com" />
         <link rel="dns-prefetch" href="//firestore.googleapis.com" />
         <link rel="preload" href="/logokmk.png" as="image" type="image/png" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
 
         <script
           type="application/ld+json"
