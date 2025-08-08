@@ -4,7 +4,8 @@ import AppShell from "@/components/AppShell";
 import { AuthProvider } from "@/context/AuthContext";
 import PWAManager from "@/components/PWAManager";
 import WelcomeModal from "@/components/welcomemodal/WelcomeModal";
-import { Analytics } from '@vercel/analytics/next';
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -112,9 +113,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FC696D" },
-  ],
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#FC696D" }],
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -141,9 +140,9 @@ export default function RootLayout({ children }) {
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
-        <link 
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" 
-          rel="stylesheet" 
+        <link
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap"
+          rel="stylesheet"
         />
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" />
@@ -159,8 +158,7 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              "@id":
-                "https://www.kmkitera.com/profil",
+              "@id": "https://www.kmkitera.com/profil",
               name: "KMK St. Thomas Aquinas ITERA",
               alternateName:
                 "Keluarga Mahasiswa Katolik St. Thomas Aquinas Institut Teknologi Sumatera",
@@ -198,8 +196,7 @@ export default function RootLayout({ children }) {
               description:
                 "Website resmi Keluarga Mahasiswa Katolik St. Thomas Aquinas Institut Teknologi Sumatera",
               publisher: {
-                "@id":
-                  "https://www.kmkitera.com/profil",
+                "@id": "https://www.kmkitera.com/profil",
               },
               potentialAction: {
                 "@type": "SearchAction",
@@ -219,6 +216,7 @@ export default function RootLayout({ children }) {
           <WelcomeModal />
         </AuthProvider>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
