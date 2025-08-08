@@ -308,7 +308,7 @@ export const boardMembers20232024 = {
             name: "Departemen Internal",
             head: {
                 name: "Claudio Gustav Dhasa",
-                position: "Kepala Departemen SDA",
+                position: "Kepala Departemen Internal",
                 photo: "/bph20232024/ClaudioGustavDhasa.png",
                 nim: "Angakatan 20",
                 prodi: "Teknik Elektro",

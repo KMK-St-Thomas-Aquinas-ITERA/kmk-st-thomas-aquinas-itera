@@ -222,7 +222,7 @@ export const boardMembers20202021 = {
             name: "Departemen Internal",
             head: {
                 name: "Bernardus Sitio",
-                position: "Kepala Departemen SDA",
+                position: "Kepala Departemen Internal",
                 photo: "/bph20202021/BernardusSitio.png",
                 nim: "",
                 prodi: "",

@@ -29,7 +29,7 @@ export const boardMembers20222023 = {
             name: "Yoseva Charmelina Sinaga",
             position: "Wakil Sekretaris Umum",
             photo: "/bph20222023/YosevaCharmelinaSinaga.png",
-            nim: "Angkatan 19",
+            nim: "Angkatan 20",
             prodi: "Teknik Lingkungan",
             instagram: "yosevacs_",
         },
@@ -270,7 +270,7 @@ export const boardMembers20222023 = {
             name: "Departemen Internal",
             head: {
                 name: "Jhon Laenderta Kacaribu",
-                position: "Kepala Departemen SDA",
+                position: "Kepala Departemen Internal",
                 photo: "/bph20222023/JhonLaendertaKacaribu.png",
                 nim: "Angakatan 19",
                 prodi: "Teknik Kimia",

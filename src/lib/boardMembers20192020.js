@@ -8,34 +8,18 @@ export const boardMembers20192020 = {
         prodi: "Teknik Informatika",
         instagram: "", // Mohon diisi secara manual
     },
-    vice_chairman: {
+    secretary_general: {
         name: "Alex F. Munthe",
-        position: "Wakil Ketua Umum",
+        position: "Wakil Ketua Umum",   // Tidak ada SekJen, tetapi ada Wakil Ketua Umum
         photo: "/bph20192020/waketum.png",
         nim: "Angkatan '17",
         prodi: "Teknik Geomatika",
         instagram: "", // Mohon diisi secara manual
     },
-    secretary_general: { // Ini adalah Sekretaris Umum
-        name: "Clara Uli Cartika Simamora",
-        position: "Sekretaris Umum",
-        photo: "/bph20192020/sekum.png",
-        nim: "Angkatan '18",
-        prodi: "Teknik Kimia",
-        instagram: "", // Mohon diisi secara manual
-    },
-    treasurer_general: { // Ini adalah Bendahara Umum
-        name: "Maria Kumalasari",
-        position: "Bendahara Umum",
-        photo: "/bph20192020/bendum.png",
-        nim: "Angkatan '17",
-        prodi: "Farmasi",
-        instagram: "", // Mohon diisi secara manual
-    },
     core_team: [
         { // Jessica Carolina Situmorang (Dana dan Usaha)
             name: "Jessica Carolina Situmorang",
-            position: "Kepala Dana dan Usaha", // Mengikuti struktur input, bukan contoh
+            position: "Kepala Dana dan Usaha", 
             photo: "/bph20192020/danusan.png",
             nim: "Angkatan '18",
             prodi: "Sains Aktuaria",
@@ -47,6 +31,22 @@ export const boardMembers20192020 = {
             photo: "/bph20192020/staffDanusan.png",
             nim: "Angkatan '18",
             prodi: "Sains Aktuaria",
+            instagram: "", // Mohon diisi secara manual
+        },
+        { // Maria Kumalasari (Bendahara Umum)
+            name: "Maria Kumalasari",
+            position: "Bendahara Umum",
+            photo: "/bph20192020/bendum.png",
+            nim: "Angkatan '17",
+            prodi: "Farmasi",
+            instagram: "", // Mohon diisi secara manual
+        },
+        { // Clara Uli Cartika Simamora
+            name: "Clara Uli Cartika Simamora",
+            position: "Sekretaris Umum",
+            photo: "/bph20192020/sekum.png",
+            nim: "Angkatan '18",
+            prodi: "Teknik Kimia",
             instagram: "", // Mohon diisi secara manual
         },
     ],
