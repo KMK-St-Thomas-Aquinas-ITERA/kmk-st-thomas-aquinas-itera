@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -12,6 +12,8 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  ArrowLeft,
+  Clock,
 } from "lucide-react";
 import anime from "animejs/lib/anime.es.js";
 import { useEventById, useEvents } from "@/hooks/useEvents";
@@ -173,12 +175,21 @@ const GalleryImage = ({ src, alt, index, onClick }) => {
 
 export default function EventDetailPage() {
   const params = useParams();
+  const router = useRouter();
   const { event, loading } = useEventById(params.id);
   const { events: allEvents } = useEvents();
   const [modalOpen, setModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const headerRef = useRef(null);
   const contentRef = useRef(null);
+
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      router.back();
+    } else {
+      router.push("/event");
+    }
+  };
 
   const relatedEvents = allEvents
     .filter(
@@ -188,6 +199,8 @@ export default function EventDetailPage() {
 
   useEffect(() => {
     if (event) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
       anime({
         targets: headerRef.current,
         translateY: [-30, 0],
@@ -250,62 +263,219 @@ export default function EventDetailPage() {
   };
 
   return (
-    <div className="min-h-screen bg-yellow-50">
+    <div className="min-h-screen mt-4 lg:mt-2 md:mt-2 bg-yellow-50">
       <div
         ref={headerRef}
-        className="relative bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white py-12 sm:py-16 md:py-20 overflow-hidden"
+        className="relative bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50 text-gray-800 overflow-hidden"
         style={{ opacity: 0, transform: "translateY(-30px)" }}
       >
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex flex-col lg:flex-row items-start gap-6 sm:gap-8">
-            <div className="w-full lg:w-1/3">
-              <div className="relative h-48 sm:h-64 md:h-80 rounded-xl overflow-hidden shadow-2xl mx-auto max-w-sm lg:max-w-none">
-                <Image
-                  src={event.imageUrl}
-                  alt={event.title}
-                  fill
-                  className="object-cover"
-                />
-                <div className="absolute top-4 left-4 bg-[#FC696D] text-white px-3 py-1 rounded-full text-sm font-medium">
-                  {event.category}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-8 right-8 w-32 h-32 border-2 border-amber-300/30 rounded-full"></div>
+          <div className="absolute bottom-12 left-8 w-24 h-24 border-2 border-yellow-300/25 rounded-full"></div>
+          <div className="absolute top-1/3 left-1/4 w-16 h-16 border border-orange-300/30 rounded-lg rotate-45"></div>
+          <div className="absolute bottom-1/4 right-1/3 w-20 h-20 border border-amber-300/20 rounded-lg rotate-12"></div>
+        </div>
+
+        {/* Navigation Bar */}
+        <div className="relative z-20 border-b border-amber-200/50 bg-amber-100/30 backdrop-blur-sm">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div className="flex items-center justify-between">
+              {/* Back Button */}
+              <button
+                onClick={handleBack}
+                className="group flex items-center gap-3 text-gray-700 hover:text-gray-900 transition-all duration-300 hover:-translate-x-1"
+              >
+                <div className="flex items-center justify-center w-10 h-10 rounded-full bg-amber-100/80 transition-all duration-300 group-hover:scale-102 group-hover:shadow-lg">
+                  <ArrowLeft
+                    size={18}
+                    className="group-hover:-translate-x-0.5 cursor-pointer transition-transform duration-300 text-amber-700"
+                  />
                 </div>
-              </div>
-            </div>
-            <div className="w-full lg:w-2/3">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4">
-                {event.title}
-              </h1>
-              <div className="h-1 w-16 sm:w-24 bg-yellow-300 mb-4 sm:mb-6"></div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-4 sm:mb-6">
-                <div className="flex items-center gap-3 text-yellow-100">
-                  <Calendar size={18} className="sm:w-5 sm:h-5 flex-shrink-0" />
-                  <p>{event.date}</p>
+                <div className="hidden sm:block">
+                  <span className="text-sm font-medium block">
+                    Semua Event
+                  </span>
                 </div>
-                <div className="flex items-center gap-3 text-yellow-100">
-                  <MapPin size={18} className="sm:w-5 sm:h-5 flex-shrink-0" />
-                  <p>{event.location}</p>
-                </div>
-                <div className="flex items-center gap-3 text-yellow-100">
-                  <Users size={18} className="sm:w-5 sm:h-5 flex-shrink-0" />
-                  <p>{event.participants}+ Peserta</p>
-                </div>
-              </div>
-              <p className="text-base sm:text-lg text-yellow-100 leading-relaxed max-w-2xl">
-                {event.description}
-              </p>
+              </button>
             </div>
           </div>
+        </div>
+
+        {/* Main Header Content */}
+        <div className="relative z-10 py-6 sm:py-8 md:py-10">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+              {/* Image Section */}
+              <div className="lg:col-span-5">
+                <div className="relative group">
+                  <div className="relative h-48 sm:h-56 md:h-64 rounded-xl overflow-hidden shadow-xl transform transition-transform duration-500 group-hover:scale-[1.02]">
+                    <Image
+                      src={event.imageUrl}
+                      alt={event.title}
+                      fill
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+
+                    {/* Category Badge */}
+                    <div className="absolute top-3 left-3 bg-[#FC696D] text-white px-3 py-1.5 rounded-full text-xs font-semibold shadow-lg backdrop-blur-sm">
+                      {event.category}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Content Section */}
+              <div className="lg:col-span-7 mt-8 lg:mt-0">
+                <div className="space-y-4">
+                  {/* Title and Badge */}
+                  <div>
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="h-1 w-16 bg-amber-400 rounded-full"></div>
+                      <span className="text-amber-700 text-sm font-medium">
+                        Event Detail
+                      </span>
+                    </div>
+                    <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 leading-tight text-gray-900">
+                      {event.title}
+                    </h1>
+                  </div>
+
+                  {/* Event Info Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="flex items-center gap-3 bg-white/60 backdrop-blur-sm rounded-lg p-3 border border-amber-200/50 shadow-sm">
+                      <div className="flex items-center justify-center w-10 h-10 bg-amber-100 rounded-full">
+                        <Calendar size={18} className="text-amber-700" />
+                      </div>
+                      <div>
+                        <p className="text-amber-700 text-xs font-medium">
+                          Tanggal
+                        </p>
+                        <p className="text-gray-800 font-semibold text-sm">
+                          {event.date}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3 bg-white/60 backdrop-blur-sm rounded-lg p-3 border border-amber-200/50 shadow-sm">
+                      <div className="flex items-center justify-center w-10 h-10 bg-amber-100 rounded-full">
+                        <MapPin size={18} className="text-amber-700" />
+                      </div>
+                      <div>
+                        <p className="text-amber-700 text-xs font-medium">
+                          Lokasi
+                        </p>
+                        <p className="text-gray-800 font-semibold text-sm">
+                          {event.location}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3 bg-white/60 backdrop-blur-sm rounded-lg p-3 border border-amber-200/50 shadow-sm">
+                      <div className="flex items-center justify-center w-10 h-10 bg-amber-100 rounded-full">
+                        <Users size={18} className="text-amber-700" />
+                      </div>
+                      <div>
+                        <p className="text-amber-700 text-xs font-medium">
+                          Peserta
+                        </p>
+                        <p className="text-gray-800 font-semibold text-sm">
+                          {event.participants || "50"}+ Orang
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Description */}
+                  <div className="bg-white/40 backdrop-blur-sm rounded-lg p-4 border border-amber-200/30 shadow-sm">
+                    <h3 className="text-lg font-bold text-gray-900 mb-2">
+                      Tentang Kegiatan
+                    </h3>
+                    <p className="text-gray-700 leading-relaxed text-sm">
+                      {event.description}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Wave */}
+        <div className="absolute bottom-0 left-0 right-0">
+          <svg
+            className="w-full h-3 sm:h-4 md:h-6"
+            viewBox="0 0 1200 120"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
+              className="fill-yellow-50"
+            ></path>
+          </svg>
+        </div>
+      </div>
+
+      {/* Separator Section */}
+      <div className="relative py-8 bg-gradient-to-r from-amber-100 via-yellow-50 to-orange-100">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-center">
+            <div className="flex items-center gap-4">
+              <div className="h-px w-16 bg-gradient-to-r from-transparent to-amber-300"></div>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-amber-400 rounded-full"></div>
+                <div className="w-3 h-3 bg-amber-500 rounded-full"></div>
+                <div className="w-2 h-2 bg-amber-400 rounded-full"></div>
+              </div>
+              <div className="h-px w-16 bg-gradient-to-l from-transparent to-amber-300"></div>
+            </div>
+          </div>
+        </div>
+
+        {/* Decorative waves */}
+        <div className="absolute top-0 left-0 right-0">
+          <svg
+            className="w-full h-4"
+            viewBox="0 0 1200 120"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z"
+              className="fill-amber-50 opacity-60"
+            ></path>
+          </svg>
+        </div>
+
+        <div className="absolute bottom-0 left-0 right-0">
+          <svg
+            className="w-full h-4"
+            viewBox="0 0 1200 120"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
+              className="fill-yellow-50"
+            ></path>
+          </svg>
         </div>
       </div>
 
       <div
         ref={contentRef}
-        className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"
+        className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16"
         style={{ opacity: 0, transform: "translateY(50px)" }}
       >
-        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 sm:mb-8">
-          Galeri Foto
-        </h2>
+        <div className="mb-8">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="h-1 w-16 bg-[#FC696D] rounded-full"></div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
+              Galeri Foto
+            </h2>
+          </div>
+          <p className="text-gray-600 mb-8">
+            Dokumentasi kegiatan {event.title} yang telah berlangsung
+          </p>
+        </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4 ...">
           {galleryImages.map((image, index) => (
             <GalleryImage
