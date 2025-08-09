@@ -6,19 +6,7 @@ import TestimonialCard from "./TestimonialCard";
 import { useTestimonials } from "@/hooks/useTestimonials";
 
 export default function TestimonialSection() {
-  const { testimonials, loading } = useTestimonials();
-
-  if (loading) {
-    return (
-      <section className="py-12 sm:py-16 md:py-20 bg-yellow-50">
-        <div className="container mx-auto px-4">
-          <div className="h-96 flex items-center justify-center text-gray-500">
-            Memuat...
-          </div>
-        </div>
-      </section>
-    );
-  }
+  const { testimonials } = useTestimonials();
 
   return (
     <section className="py-12 sm:py-16 md:py-20 bg-yellow-50">
@@ -67,9 +55,7 @@ export default function TestimonialSection() {
           >
             {testimonials.map((testimonial) => (
               <SwiperSlide key={testimonial.id}>
-                <TestimonialCard
-                  testimonial={{ ...testimonial, image: testimonial.imageUrl }}
-                />
+                <TestimonialCard testimonial={testimonial} />
               </SwiperSlide>
             ))}
           </Swiper>
