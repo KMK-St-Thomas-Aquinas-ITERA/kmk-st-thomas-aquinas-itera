@@ -309,3 +309,85 @@ untuk memastikan grid responsif bekerja dengan baik
   animation: fadeIn 0.3s ease-out;
 }
 
+/* src/app/globals.css */
+
+/* Keyframes untuk animasi */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes revealWidth {
+  from {
+    width: 0;
+    opacity: 0.5;
+  }
+  to {
+    width: 4rem; /* Sesuaikan dengan ukuran di kode Anda */
+    opacity: 1;
+  }
+}
+
+/* Base styles untuk elemen yang akan dianimasikan */
+.hero-content > * {
+  opacity: 0;
+}
+
+.hero-image {
+  animation: scaleIn 5s ease-out forwards;
+}
+
+/* Menerapkan animasi ketika slide aktif */
+.swiper-slide-active .hero-content > * {
+  animation-name: fadeInUp;
+  animation-duration: 0.8s;
+  animation-fill-mode: forwards;
+  animation-timing-function: ease-out;
+}
+
+/* Stagger (menunda) animasi untuk setiap elemen */
+.swiper-slide-active .hero-title {
+  animation-delay: 0.3s;
+}
+.swiper-slide-active .hero-divider {
+  animation-name: revealWidth; /* Menggunakan keyframe yang berbeda */
+  animation-delay: 0.8s;
+}
+.swiper-slide-active .hero-subtitle {
+  animation-delay: 1s;
+}
+.swiper-slide-active .hero-description {
+  animation-delay: 1.2s;
+}
+.swiper-slide-active .hero-buttons {
+  animation-delay: 1.4s;
+}
+
+@media (max-width: 639px) {
+  .swiper-button-next,
+  .swiper-button-prev {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .swiper-button-next,
+  .swiper-button-prev {
+    display: flex;
+  }
+}
