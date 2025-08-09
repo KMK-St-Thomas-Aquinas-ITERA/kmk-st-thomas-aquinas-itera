@@ -105,13 +105,13 @@ const HeroSection = () => {
                 <div className="flex flex-wrap gap-2 sm:gap-4 hero-buttons">
                   <Link
                     href="/profil"
-                    className="button group relative overflow-hidden px-4 py-2 text-xs sm:px-6 sm:py-3 sm:text-sm bg-[#FC696D] text-white rounded-lg font-medium transition-all duration-300 hover:shadow-xl"
+                    className="button group relative overflow-hidden px-3 py-1.5 text-[10px] sm:px-6 sm:py-3 sm:text-sm bg-[#FC696D] text-white rounded-lg font-medium transition-all duration-300 hover:shadow-xl flex items-center"
                   >
                     Tentang Kami
                   </Link>
                   <Link
                     href="/event"
-                    className="button relative overflow-hidden px-4 py-2 text-xs sm:px-6 sm:py-3 sm:text-sm bg-white text-[#261A00] rounded-lg font-medium transition-all duration-300 hover:shadow-xl"
+                    className="button group relative overflow-hidden px-3 py-1.5 text-[10px] sm:px-6 sm:py-3 sm:text-sm bg-white text-[#261A00] rounded-lg font-medium transition-all duration-300 hover:shadow-xl flex items-center"
                   >
                     Kegiatan
                   </Link>
