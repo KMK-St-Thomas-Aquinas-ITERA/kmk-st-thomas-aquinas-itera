@@ -82,7 +82,7 @@ const HeroSection = () => {
                 src={slide.image}
                 alt={slide.title}
                 fill
-                priority={index === 0}
+                priority
                 sizes="100vw"
                 style={{ objectFit: "cover" }}
                 className={activeIndex === index ? "hero-image" : ""}

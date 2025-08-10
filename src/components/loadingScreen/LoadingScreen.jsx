@@ -1,7 +1,6 @@
 "use client";
 
 import anime from "animejs/lib/anime.es.js";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useApp } from "../appProvider/AppProvider";
 
