@@ -56,7 +56,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
-    url: "https://kmkitera.com",
+    url: "https://www.kmkitera.com",
     siteName: "KMK St. Thomas Aquinas ITERA",
     title: "KMK St. Thomas Aquinas ITERA | Keluarga Mahasiswa Katolik",
     description:
