@@ -83,15 +83,15 @@ export default function LoadingScreen() {
 
       <div className="relative z-10 flex flex-col items-center">
         <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full flex items-center justify-center">
-          <Image
-            src="/loading-logo-kmk-comp.gif"
-            alt="Logo KMK St. Thomas Aquinas"
-            width={200}
-            height={200}
-            className="rounded-full"
-            priority
-            unoptimized={true}
-          />
+          <video
+            className="w-32 h-32 rounded-full"
+            src="/loading-logo.webm"
+            autoPlay
+            loop
+            muted
+            playsInline
+          >
+          </video>
         </div>
 
         <h1 className="text-xl sm:text-2xl font-bold text-[#0E0D0F] mt-6 mb-1">
