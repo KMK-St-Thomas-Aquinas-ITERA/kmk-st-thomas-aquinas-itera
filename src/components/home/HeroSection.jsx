@@ -87,7 +87,7 @@ const HeroSection = () => {
                 style={{ objectFit: "cover" }}
                 className={activeIndex === index ? "hero-image" : ""}
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#261A00]/90 via-[#261A00]/60 to-[#261A00]/20 z-10" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#261A00]/80 via-[#261A00]/40 to-[#261A00]/20 z-10" />
             </div>
 
             <div className="container mx-auto px-4 sm:px-6 lg:px-10 h-full flex items-center relative z-20">
