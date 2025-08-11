@@ -30,11 +30,10 @@ const ChurchCard = ({ church, index }) => {
     if (cardRef.current) {
       anime({
         targets: cardRef.current,
-        translateY: [50, 0],
+        translateY: [100, 0],
         opacity: [0, 1],
         easing: "easeOutExpo",
-        duration: 800,
-        delay: index * 150,
+        duration: 100,
       });
     }
   }, [index]);
@@ -42,7 +41,7 @@ const ChurchCard = ({ church, index }) => {
   return (
     <div
       ref={cardRef}
-      className="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-500 border border-gray-100 flex flex-col overflow-hidden transform hover:-translate-y-1"
+      className="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-200 border border-gray-100 flex flex-col overflow-hidden transform hover:-translate-y-1"
       style={{ opacity: 0, transform: "translateY(50px)" }}
     >
       {/* Header Card - Responsive padding */}
@@ -55,9 +54,6 @@ const ChurchCard = ({ church, index }) => {
         <h3 className="text-lg sm:text-xl font-bold leading-tight mb-1">
           {church.name}
         </h3>
-        <p className="text-yellow-200 text-xs sm:text-sm">
-          {church.denomination}
-        </p>
       </div>
 
       {/* Church Image - Optimized for mobile */}
@@ -173,8 +169,7 @@ export default function JadwalMisaPage() {
   const churches = [
     {
       id: 1,
-      name: "Gereja Katedral TanjungKarang, Kristus Raja",
-      denomination: "Katolik",
+      name: "Gereja Katedral Tanjung Karang, Kristus Raja",
       address:
         "Jl. Kota Raja No.14, Gn. Sari, Kec. Tj. Karang Pusat, Kota Bandar Lampung, Lampung 35128",
       distance: "11,4 km",
@@ -191,7 +186,6 @@ export default function JadwalMisaPage() {
     {
       id: 2,
       name: "Gereja Katolik Paroki Santo Yohanes Rasul, Kedaton",
-      denomination: "Katolik",
       address:
         "Jl. Tupai No.49, Sidodadi, Kec. Kedaton, Kota Bandar Lampung, Lampung 35123",
       distance: "9,8 km",
@@ -208,7 +202,6 @@ export default function JadwalMisaPage() {
     {
       id: 3,
       name: "Gereja Katolik Santa Maria Immaculata, Stasi Way Kandis",
-      denomination: "Katolik",
       address:
         "Jl. Cempaka 4 No.3, Way Kandis, Kec. Tj. Senang, Kota Bandar Lampung, Lampung 35141",
       distance: "5,3 km",
@@ -223,7 +216,6 @@ export default function JadwalMisaPage() {
     {
       id: 4,
       name: "Gereja Katolik Santo Andreas Rasul, Margo Agung",
-      denomination: "Katolik",
       address:
         "Jl. Margo Agung, Marga Kaya, Jati Agung, South Lampung Regency, Lampung 35365",
       distance: "10,4 km",
@@ -235,7 +227,6 @@ export default function JadwalMisaPage() {
     {
       id: 5,
       name: "Gereja Katolik Stasi Santa Maria, Margo Lestari",
-      denomination: "Katolik",
       address:
         "Margo Lestari, Kec. Jati Agung, Kabupaten Lampung Selatan, Lampung 35365",
       distance: "7,5 km",
@@ -272,26 +263,19 @@ export default function JadwalMisaPage() {
       delay: 400,
     });
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          anime({
-            targets: churchSectionRef.current,
-            opacity: [0, 1],
-            translateY: [30, 0],
-            easing: "easeOutExpo",
-            duration: 800,
-          });
-        }
-      },
-      { threshold: 0.1 }
-    );
+    const timer = setTimeout(() => {
+      if (churchSectionRef.current) {
+        anime({
+          targets: churchSectionRef.current,
+          opacity: [0, 1],
+          translateY: [30, 0],
+          easing: "easeOutExpo",
+          duration: 500,
+        });
+      }
+    }, 200);
 
-    if (churchSectionRef.current) {
-      observer.observe(churchSectionRef.current);
-    }
-
-    return () => observer.disconnect();
+    return () => clearTimeout(timer);
   }, []);
 
   return (
@@ -339,10 +323,26 @@ export default function JadwalMisaPage() {
               style={{ opacity: 0, transform: "translateY(20px)" }}
             >
               <p className="text-base sm:text-lg md:text-xl mt-6 leading-relaxed px-4">
-                Berikut adalah jadwal misa gereja-gereja yang berlokasi di
-                sekitar <br className="hidden sm:block" />
+                Daftar Gereja dan Jadwal Misa di Sekitar{" "}
+                <br className="hidden sm:block" />
                 <span className="font-bold">Institut Teknologi Sumatera</span>
               </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Last Updated Card - Positioned at top right below hero */}
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div className="flex justify-end pt-6 mb-6 relative z-20">
+          <div className="bg-white rounded-lg sm:rounded-xl shadow-lg border border-gray-200/50 p-2 sm:p-3 max-w-xs sm:max-w-sm backdrop-blur-sm">
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <div className="flex items-center justify-center w-4 h-4 sm:w-6 sm:h-6 bg-green-100 rounded-full">
+                <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-green-500 rounded-full"></div>
+              </div>
+              <span className="text-xs sm:text-sm text-gray-700 font-medium">
+                Terakhir diperbarui 11/08/2025
+              </span>
             </div>
           </div>
         </div>
@@ -351,7 +351,7 @@ export default function JadwalMisaPage() {
       {/* Church Section - Enhanced responsive layout */}
       <div
         ref={churchSectionRef}
-        className="py-8 sm:py-12 md:py-16 lg:py-20"
+        className="py-0 sm:py-2 md:py-2 lg:py-2"
         style={{ opacity: 0, transform: "translateY(30px)" }}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -363,7 +363,7 @@ export default function JadwalMisaPage() {
           </div>
 
           {/* Additional Info - Better mobile layout */}
-          <div className="mt-12 sm:mt-16">
+          <div className="mt-12 sm:mt-16 mb-12">
             <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 max-w-4xl mx-auto">
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
                 <div className="p-3 bg-[#8B2E2F]/10 rounded-full">
