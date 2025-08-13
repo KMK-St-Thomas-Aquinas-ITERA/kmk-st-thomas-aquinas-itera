@@ -12,8 +12,8 @@ export const useEvents = () => {
     setError(null);
     try {
       const eventsCollection = collection(db, "events");
-      const q = query(eventsCollection, orderBy("createdAt", "desc"));
-      const eventsSnapshot = await getDocs(q);
+      // Remove the orderBy from here since we'll handle sorting in the component
+      const eventsSnapshot = await getDocs(eventsCollection);
       const eventsList = eventsSnapshot.docs.map(doc => ({
         id: doc.id,
         ...doc.data()

@@ -221,25 +221,34 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
 };
 
 const parseDate = (dateString) => {
+  if (!dateString) return new Date(0);
+  
   const monthMap = {
-    Jan: 0,
-    Feb: 1,
-    Mar: 2,
-    Apr: 3,
-    Mei: 4,
-    Jun: 5,
-    Jul: 6,
-    Agu: 7,
-    Sep: 8,
-    Okt: 9,
-    Nov: 10,
-    Des: 11,
+    Jan: 0, Januari: 0,
+    Feb: 1, Februari: 1,
+    Mar: 2, Maret: 2,
+    Apr: 3, April: 3,
+    Mei: 4, May: 4,
+    Jun: 5, Juni: 5,
+    Jul: 6, Juli: 6,
+    Agu: 7, Agustus: 7,
+    Sep: 8, September: 8,
+    Okt: 9, Oktober: 9,
+    Nov: 10, November: 10,
+    Des: 11, Desember: 11,
   };
-  const parts = dateString.split(" ");
+  
+  // Handle format "12 Oktober 2023" atau "12 Okt 2023"
+  const parts = dateString.trim().split(" ");
   if (parts.length !== 3) return new Date(0);
+  
   const day = parseInt(parts[0], 10);
-  const month = monthMap[parts[1]];
+  const monthName = parts[1];
   const year = parseInt(parts[2], 10);
+  
+  const month = monthMap[monthName];
+  if (month === undefined) return new Date(0);
+  
   return new Date(year, month, day);
 };
 
@@ -251,7 +260,7 @@ export default function EventPage() {
   const itemsPerPage = 6;
   const [searchTerm, setSearchTerm] = useState("");
   const [sortConfig, setSortConfig] = useState({
-    key: "createdAt",
+    key: "date",
     direction: "descending",
   });
   const [currentPage, setCurrentPage] = useState(1);
@@ -306,10 +315,26 @@ export default function EventPage() {
         let aValue = a[sortConfig.key];
         let bValue = b[sortConfig.key];
 
+        // Handle date field specifically
         if (sortConfig.key === "date") {
           aValue = parseDate(a.date);
           bValue = parseDate(b.date);
+          
+          // If parsing failed, put invalid dates at the end
+          if (aValue.getTime() === 0 && bValue.getTime() !== 0) return 1;
+          if (bValue.getTime() === 0 && aValue.getTime() !== 0) return -1;
+          if (aValue.getTime() === 0 && bValue.getTime() === 0) return 0;
         }
+        
+        // Handle string fields (title, category, etc.)
+        if (typeof aValue === "string" && typeof bValue === "string") {
+          aValue = aValue.toLowerCase();
+          bValue = bValue.toLowerCase();
+        }
+
+        // Handle null/undefined values
+        if (aValue === null || aValue === undefined) return 1;
+        if (bValue === null || bValue === undefined) return -1;
 
         if (aValue < bValue)
           return sortConfig.direction === "ascending" ? -1 : 1;
@@ -431,13 +456,13 @@ export default function EventPage() {
                       {/* Opsi dropdown dengan styling baru */}
                       <option
                         className="text-black bg-white"
-                        value="createdAt:descending"
+                        value="date:descending"
                       >
                         Terbaru
                       </option>
                       <option
                         className="text-black bg-white"
-                        value="createdAt:ascending"
+                        value="date:ascending"
                       >
                         Terlama
                       </option>
