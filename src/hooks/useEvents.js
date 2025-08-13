@@ -14,10 +14,16 @@ export const useEvents = () => {
       const eventsCollection = collection(db, "events");
       const q = query(eventsCollection, orderBy("createdAt", "desc"));
       const eventsSnapshot = await getDocs(q);
-      const eventsList = eventsSnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
+      const eventsList = eventsSnapshot.docs.map((doc) => {
+        const data = doc.data();
+        return {
+          id: doc.id,
+          ...data,
+          createdAt: data.createdAt?.toMillis
+            ? data.createdAt.toMillis()
+            : data.createdAt || 0,
+        };
+      });
       setEvents(eventsList);
     } catch (err) {
       console.error("Error fetching events:", err);
@@ -51,7 +57,14 @@ export const useEventById = (id) => {
         const docRef = doc(db, "events", id);
         const docSnap = await getDoc(docRef);
         if (docSnap.exists()) {
-          setEvent({ id: docSnap.id, ...docSnap.data() });
+          const data = docSnap.data();
+          setEvent({
+            id: docSnap.id,
+            ...data,
+            createdAt: data.createdAt?.toMillis
+              ? data.createdAt.toMillis()
+              : data.createdAt || 0,
+          });
         } else {
           setEvent(null);
           console.log("No such document!");
