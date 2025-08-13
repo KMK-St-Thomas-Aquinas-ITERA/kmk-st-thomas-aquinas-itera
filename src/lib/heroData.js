@@ -7,21 +7,21 @@ export const heroSlides = [
       "Bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan.",
   },
   {
-    image: "/bg-01.webp",
+    image: "/bg-01.JPG",
     title: "Kegiatan Kami",
     subtitle: "Mengembangkan Iman & Persaudaraan",
     description:
       "Berbagai kegiatan rohani, sosial, dan pengembangan diri yang memperkuat iman dan persaudaraan.",
   },
   {
-    image: "/bg-03.jpg",
+    image: "/bg-03.JPG",
     title: "Pelayanan Rohani",
     subtitle: "Berbagi Kasih & Kebaikan",
     description:
       "Menghidupkan nilai Katolik melalui pelayanan kepada sesama dan Unit Kegiatan Mahasiswa.",
   },
   {
-    image: "/bg-04.jpg",
+    image: "/bg-04.JPG",
     title: "Unit Kegiatan Mahasiswa",
     subtitle: "Persaudaraan dalam Keberagaman",
     description:
