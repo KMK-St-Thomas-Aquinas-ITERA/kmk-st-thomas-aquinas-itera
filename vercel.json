@@ -3,7 +3,7 @@
   "crons": [
     {
       "path": "/api/renunganData",
-      "schedule": "* 20 * * *"
+      "schedule": "5 * * * *"
     }
   ]
 }
