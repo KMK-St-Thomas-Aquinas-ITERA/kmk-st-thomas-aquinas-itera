@@ -488,24 +488,7 @@ export default function EventDetailPage() {
           ))}
         </div>
 
-        {event.gdriveUrl && (
-          <div className="text-center mt-8 pt-8 border-t border-gray-200">
-            <a
-              href={event.gdriveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-6 py-3 bg-white text-[#4285F4] rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-1 border border-gray-200"
-            >
-              <Image
-                src="/gdrive-logo.png"
-                width={24}
-                height={24}
-                alt="Google Drive Logo"
-              />
-              <span>Lihat Dokumentasi Lengkap di Google Drive</span>
-            </a>
-          </div>
-        )}
+
 
         {relatedEvents.length > 0 && (
           <div className="border-t border-gray-200 pt-6 sm:pt-8">
