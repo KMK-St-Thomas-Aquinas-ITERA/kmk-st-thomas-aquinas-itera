@@ -8,6 +8,13 @@ import VisionMissionSection from "../../components/profil/VisionMissionSection";
 const OrganizationsSection = lazy(() =>
   import("../../components/profil/organization/OrganizationsSection")
 );
+import { generateSlug } from "../../utils/seoHelpers";
+import { boardMembers20252026 } from "../../lib/boardMembers20252026";
+import { boardMembers20242025 } from "../../lib/boardMembers20242025";
+import { boardMembers20232024 } from "../../lib/boardMembers20232024";
+import { boardMembers20222023 } from "../../lib/boardMembers20222023";
+import { boardMembers20202021 } from "../../lib/boardMembers20202021";
+import { boardMembers20192020 } from "../../lib/boardMembers20192020";
 import {
   initialAnimations,
   setupScrollAnimations,
@@ -70,6 +77,83 @@ export default function ProfilePage() {
     };
   }, []);
 
+  // Build Person JSON-LD synchronously for SSR
+  const BASE_URL = "https://www.kmkitera.com";
+  const collectPeopleFromBoard = (board) => {
+    if (!board) return [];
+    const collected = [];
+    const pushMember = (m) => {
+      if (!m || !m.name) return;
+      collected.push({
+        name: m.name,
+        position: m.position,
+        photo: m.photo,
+        instagram: m.instagram,
+      });
+    };
+    pushMember(board.chairman);
+    pushMember(board.secretary_general);
+    (board.core_team || []).forEach(pushMember);
+    (board.departments || []).forEach((dept) => {
+      pushMember(dept.head);
+      if (dept.secretary) pushMember(dept.secretary);
+      (dept.staff || []).forEach(pushMember);
+      (dept.divisions || []).forEach((div) => {
+        pushMember(div.head);
+        (div.staff || []).forEach(pushMember);
+      });
+    });
+    return collected;
+  };
+  const allBoards = [
+    boardMembers20252026,
+    boardMembers20242025,
+    boardMembers20232024,
+    boardMembers20222023,
+    boardMembers20202021,
+    boardMembers20192020,
+  ];
+  const map = new Map();
+  allBoards.forEach((board) => {
+    collectPeopleFromBoard(board).forEach((p) => {
+      map.set(p.name, p);
+    });
+  });
+  const uniquePeople = Array.from(map.values());
+  const peopleLD = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: uniquePeople.map((person, idx) => {
+      const slug = generateSlug(person.name);
+      const fullUrl = `${BASE_URL}/profil#person-${slug}`;
+      const image = person.photo
+        ? `${BASE_URL}${person.photo}`
+        : `${BASE_URL}/default-avatar.jpg`;
+      return {
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "Person",
+          "@id": fullUrl,
+          name: person.name,
+          jobTitle: person.position,
+          url: fullUrl,
+          image,
+          memberOf: { "@id": "https://www.kmkitera.com/profil" },
+        },
+      };
+    }),
+  };
+
+  const organizationMembersLD = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.kmkitera.com/profil",
+    hasMember: (peopleLD.itemListElement || []).map((li) => ({
+      "@id": li.item["@id"],
+    })),
+  };
+
   return (
     <>
       <Head>
@@ -78,7 +162,23 @@ export default function ProfilePage() {
           name="description"
           content="Profil KMK St. Thomas Aquinas ITERA"
         />
+        {/* Keywords include member names and roles for better discoverability */}
+        <meta
+          name="keywords"
+          content={peopleLD.itemListElement
+            .map((li) => `${li.item.name}, ${li.item.jobTitle}`)
+            .join(", ")}
+        />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        {/* Person list JSON-LD to help Google understand members and roles */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(peopleLD) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationMembersLD) }}
+        />
       </Head>
 
       <div className="min-h-screen bg-yellow-50">

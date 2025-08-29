@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
 import Image from 'next/image';
+import { generateSlug } from '../../../utils/seoHelpers';
 
 const OrganizationHierarchyCard = memo(({ member, type = 'default', onClick }) => {
   if (!member) return null;
@@ -83,6 +84,7 @@ const OrganizationHierarchyCard = memo(({ member, type = 'default', onClick }) =
 
   return (
     <div
+      id={`person-${generateSlug(member.name)}`}
       className={getCardClasses()}
       onClick={onClick && member ? () => onClick(member) : undefined}
     >
