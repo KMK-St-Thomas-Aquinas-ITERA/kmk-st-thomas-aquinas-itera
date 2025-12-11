@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useMemo } from "react";
 
 const ValueCard = ({ icon, title, description }) => (
-  <div className="flex flex-col items-center p-4 sm:p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-2 border border-yellow-100 h-full">
+  <div className="flex flex-col items-center p-4 sm:p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-2 border border-[#FCEDC6]/60 h-full">
     <div className="w-12 h-12 sm:w-16 sm:h-16 bg-[#FCEDC6] rounded-full flex items-center justify-center mb-3 sm:mb-4">
       {icon}
     </div>
@@ -106,10 +106,10 @@ export default function WelcomeSection() {
   return (
     <section
       id="welcome-section"
-      className="py-12 sm:py-16 md:py-20 bg-gradient-to-b from-yellow-50 to-yellow-100/70 relative overflow-hidden"
+      className="py-12 sm:py-16 md:py-20 bg-gradient-to-b from-[#FFF8EB] to-[#FCEDC6]/50 relative overflow-hidden"
     >
-      <div className="absolute top-12 left-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-r from-yellow-200/30 to-transparent rounded-full blur-3xl"></div>
-      <div className="absolute bottom-12 right-0 w-32 sm:w-40 h-32 sm:h-40 bg-gradient-to-l from-yellow-200/30 to-transparent rounded-full blur-3xl"></div>
+      <div className="absolute top-12 left-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-r from-[#FCEDC6]/40 to-transparent rounded-full blur-3xl"></div>
+      <div className="absolute bottom-12 right-0 w-32 sm:w-40 h-32 sm:h-40 bg-gradient-to-l from-[#FCEDC6]/40 to-transparent rounded-full blur-3xl"></div>
 
       <div className="container mx-auto px-4 sm:px-6 md:px-10">
         {/* KMK Logo Section */}
@@ -167,7 +167,7 @@ export default function WelcomeSection() {
         </div>
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-yellow-100/70 to-transparent"></div>
+      <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-white to-transparent"></div>
     </section>
   );
 }

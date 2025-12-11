@@ -2,8 +2,8 @@ import React, { forwardRef } from "react";
 
 const MissionItem = ({ number, title, description, icon }) => {
   return (
-    <div className="mission-card bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border-l-4 border-primary group hover:border-secondary">
-      <div className="flex">
+    <div className="mission-card bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border-l-4 border-primary group hover:border-secondary h-full">
+      <div className="flex h-full">
         {/* Number and Icon */}
         <div className="mission-number bg-gradient-to-br from-primary to-secondary p-4 text-white flex items-center justify-center w-20 group-hover:from-secondary group-hover:to-primary transition-all duration-300">
           <div className="text-center">
@@ -13,11 +13,11 @@ const MissionItem = ({ number, title, description, icon }) => {
         </div>
 
         {/* Content */}
-        <div className="mission-content p-4 md:p-6 flex-1">
+        <div className="mission-content p-4 md:p-6 flex-1 flex flex-col">
           <h3 className="font-bold text-lg md:text-xl text-primary mb-2 group-hover:text-secondary transition-colors duration-300">
             {title}
           </h3>
-          <p className="text-gray-700 text-sm md:text-base leading-relaxed">
+          <p className="text-gray-700 text-sm md:text-base leading-relaxed flex-grow">
             {description}
           </p>
         </div>
@@ -168,13 +168,14 @@ const MissionSection = forwardRef((props, ref) => {
             {/* Mission Cards Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
               {missions.map((mission, index) => (
-                <MissionItem
-                  key={index}
-                  number={mission.number}
-                  title={mission.title}
-                  description={mission.description}
-                  icon={mission.icon}
-                />
+                <div key={index} className="flex">
+                  <MissionItem
+                    number={mission.number}
+                    title={mission.title}
+                    description={mission.description}
+                    icon={mission.icon}
+                  />
+                </div>
               ))}
             </div>
 

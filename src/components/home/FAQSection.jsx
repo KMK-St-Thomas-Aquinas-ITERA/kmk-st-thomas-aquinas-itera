@@ -1,17 +1,57 @@
-import React from "react";
+"use client";
 
-const FAQItem = ({ question, answer }) => {
+import React, { useState } from "react";
+
+const FAQItem = ({ question, answer, isOpen, onToggle }) => {
   return (
-    <div className="bg-white p-4 sm:p-6 rounded-xl shadow-md hover:scale-[1.02] transition-transform duration-300">
-      <h3 className="text-sm sm:text-base md:text-lg font-bold text-[#261A00] mb-2 sm:mb-3 flex items-start">
-        <span className="flex-shrink-0 w-5 h-5 sm:w-6 sm:h-6 bg-[#FFDF9E] rounded-full flex items-center justify-center mr-2 sm:mr-3 text-[#795900] text-xs sm:text-sm">
-          Q
+    <div className="bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden border border-gray-100">
+      <button
+        onClick={onToggle}
+        className="w-full p-4 sm:p-5 flex items-center justify-between text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FFDF9E] focus:ring-inset"
+        aria-expanded={isOpen}
+      >
+        <h3 className="text-sm sm:text-base md:text-lg font-bold text-[#261A00] flex items-center pr-4">
+          <span className="flex-shrink-0 w-6 h-6 sm:w-7 sm:h-7 bg-gradient-to-br from-[#FFDF9E] to-[#d9ba6d] rounded-full flex items-center justify-center mr-3 text-[#795900] text-xs sm:text-sm font-bold shadow-sm">
+            Q
+          </span>
+          {question}
+        </h3>
+        <span
+          className={`flex-shrink-0 w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center transition-all duration-300 ${
+            isOpen ? "bg-[#FC696D] rotate-180" : "bg-[#FCEDC6]"
+          }`}
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className={`h-4 w-4 transition-colors duration-300 ${
+              isOpen ? "text-white" : "text-[#795900]"
+            }`}
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M19 9l-7 7-7-7"
+            />
+          </svg>
         </span>
-        {question}
-      </h3>
-      <p className="text-xs sm:text-sm md:text-base text-gray-700 pl-7 sm:pl-9">
-        {answer}
-      </p>
+      </button>
+      <div
+        className={`overflow-hidden transition-all duration-300 ease-in-out ${
+          isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-0">
+          <div className="pl-9 sm:pl-10 border-l-2 border-[#FFDF9E] ml-3">
+            <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+              {answer}
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
@@ -42,8 +82,14 @@ const FAQSection = ({
     },
   ],
 }) => {
+  const [openIndex, setOpenIndex] = useState(null);
+
+  const handleToggle = (index) => {
+    setOpenIndex(openIndex === index ? null : index);
+  };
+
   return (
-    <section className="py-10 sm:py-16 bg-yellow-50">
+    <section className="py-12 sm:py-16 md:py-20 bg-[#FFF8EB]">
       <div className="container mx-auto px-4 sm:px-6 md:px-10">
         <div className="text-center mb-8 sm:mb-12">
           <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-[#261A00] mb-4 sm:mb-6">
@@ -55,9 +101,15 @@ const FAQSection = ({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto">
+        <div className="flex flex-col gap-3 sm:gap-4 max-w-3xl mx-auto">
           {faqs.map((faq, index) => (
-            <FAQItem key={index} question={faq.question} answer={faq.answer} />
+            <FAQItem
+              key={index}
+              question={faq.question}
+              answer={faq.answer}
+              isOpen={openIndex === index}
+              onToggle={() => handleToggle(index)}
+            />
           ))}
         </div>
       </div>

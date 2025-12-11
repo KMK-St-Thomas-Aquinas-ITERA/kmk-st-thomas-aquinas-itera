@@ -7,9 +7,6 @@ import { usePathname } from "next/navigation";
 import {
   AtSign,
   MessageSquareQuote,
-  Link as LinkIcon,
-  Compass,
-  Sparkles,
 } from "lucide-react";
 
 function Footer() {
@@ -32,7 +29,7 @@ function Footer() {
                 className="w-12 h-12"
               />
               <div>
-                <p className="font-rubik font-bold text-[#261A00] text-lg leading-tight whitespace-nowrap">
+                <p className="font-rubik font-bold text-[#261A00] text-lg leading-tight whitespace-nowrap font-playfair">
                   KMK St. Thomas Aquinas
                 </p>
                 <div className="h-0.5 bg-[#FC696D] w-full rounded-full my-1" />
@@ -49,7 +46,6 @@ function Footer() {
 
           <div>
             <h3 className="text-base sm:text-lg font-bold text-[#261A00] mb-4 flex items-center">
-              <Compass size={20} className="mr-2 text-[#795900]" />
               Navigasi
             </h3>
             <div className="flex flex-col space-y-3">
@@ -76,7 +72,6 @@ function Footer() {
 
           <div>
             <h3 className="text-base sm:text-lg font-bold text-[#261A00] mb-4 flex items-center">
-              <Sparkles size={20} className="mr-2 text-[#795900]" />
               Fitur & Sumber Daya
             </h3>
             <div className="flex flex-col space-y-3">
@@ -110,7 +105,6 @@ function Footer() {
 
           <div>
             <h3 className="text-base sm:text-lg font-bold text-[#261A00] mb-4 flex items-center">
-              <LinkIcon size={20} className="mr-2 text-[#795900]" />
               Terhubung dengan Kami
             </h3>
             <div className="flex flex-col space-y-4">

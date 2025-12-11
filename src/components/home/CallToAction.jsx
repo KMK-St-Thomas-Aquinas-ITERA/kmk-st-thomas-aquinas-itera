@@ -3,7 +3,7 @@ import React from "react";
 const CallToAction = ({
   title = "Mari Bergabung dengan KMK St. Thomas Aquinas",
   description = "Kami mengundang semua mahasiswa Katolik ITERA untuk bergabung dan bertumbuh bersama dalam Unit Kegiatan Mahasiswa yang penuh kasih dan kebersamaan.",
-  buttonText = "Hubungi Kami",
+  buttonText = "Gabung Menjadi Anggota",
   buttonLink = "https://www.instagram.com/kmkitera",
   bgStartColor = "#8B2E2F",
   bgEndColor = "#AD7E2D",
@@ -14,7 +14,7 @@ const CallToAction = ({
 
   return (
     <section
-      className="py-10 sm:py-16 relative overflow-hidden"
+      className="py-14 sm:py-20 md:py-24 relative overflow-hidden"
       style={sectionStyle}
     >
       <div className="absolute inset-0 z-0 opacity-10">
@@ -52,21 +52,23 @@ const CallToAction = ({
         </svg>
       </div>
       <div className="container mx-auto px-4 sm:px-6 md:px-10 text-center relative z-10">
-        <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4 sm:mb-6">
+        <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-5 sm:mb-7">
           {title}
         </h2>
-        <div className="h-1 w-16 sm:w-24 md:w-32 bg-[#E6C656] mx-auto mb-4 sm:mb-8"></div>
-        <p className="text-sm sm:text-base md:text-lg text-gray-200 mb-6 sm:mb-8 max-w-2xl mx-auto px-2">
+        <div className="h-1 w-16 sm:w-24 md:w-32 bg-[#E6C656] mx-auto mb-6 sm:mb-10"></div>
+        <p className="text-sm sm:text-base md:text-lg text-gray-200 mb-8 sm:mb-10 max-w-2xl mx-auto px-2">
           {description}
         </p>
         <a
-          className="px-5 py-2.5 sm:px-8 sm:py-4 bg-[#E2B732] text-[#7A1818] rounded-lg text-sm sm:text-base font-medium hover:bg-[#F0CA45] transition-all duration-300 shadow-lg inline-flex items-center gap-1.5 sm:gap-2 hover:scale-105 active:scale-95"
+          className="px-6 py-3 sm:px-10 sm:py-4 bg-white text-[#8B2E2F] rounded-full text-sm sm:text-base font-bold hover:bg-[#FFF8EB] transition-all duration-300 shadow-xl hover:shadow-2xl inline-flex items-center gap-2 sm:gap-3 hover:scale-105 active:scale-95 border-2 border-white/20"
           href={buttonLink}
+          target="_blank"
+          rel="noopener noreferrer"
         >
           <span>{buttonText}</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            className="h-4 w-4 sm:h-5 sm:w-5"
+            className="h-5 w-5 sm:h-6 sm:w-6"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -75,7 +77,7 @@ const CallToAction = ({
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeWidth={2}
-              d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+              d="M13 7l5 5m0 0l-5 5m5-5H6"
             />
           </svg>
         </a>

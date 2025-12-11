@@ -1,6 +1,5 @@
 import React, { useState, useCallback, memo, lazy, Suspense } from "react";
 import PeriodToggle from "../../../components/profil/PeriodToggle";
-import MemberDetailModal from "../organization/MemberDetailModal";
 import {
   availablePeriods,
   boardMembers20252026,
@@ -49,7 +48,7 @@ const OrganizationsSection = memo(() => {
   }, [activePeriod]);
 
   return (
-    <section className="mb-12 md:mb-16" id="struktur-organisasi">
+    <section className="mb-12 mt-6 md:mb-16" id="struktur-organisasi">
       <PeriodToggle
         activePeriod={activePeriod}
         handlePeriodChange={handlePeriodChange}

@@ -1,29 +1,47 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export default function GalleryItem({ item, isAboveTheFold = false, prefetch = false }) {
+export default function GalleryItem({
+  item,
+  isAboveTheFold = false,
+  prefetch = false,
+  variant = "square",
+}) {
   const { id, title, image, category, date, blurDataURL } = item;
 
+  // Masonry variant classes for different aspect ratios
+  const variantClasses = {
+    tall: "aspect-[3/4]",
+    square: "aspect-square",
+    wide: "aspect-[4/3]",
+  };
+
   return (
-    <Link href={`/event/${id}`} className="block" prefetch={prefetch}>
+    <Link
+      href={`/event/${id}`}
+      className="block break-inside-avoid"
+      prefetch={prefetch}
+    >
       <div
-        className="
-          relative overflow-hidden group rounded-lg aspect-square
-          hover:scale-[1.03] transition-transform duration-300
+        className={`
+          relative overflow-hidden group rounded-2xl ${
+            variantClasses[variant] || "aspect-square"
+          }
+          hover:scale-[1.02] transition-all duration-300 shadow-sm hover:shadow-lg
           [content-visibility:auto] [contain-intrinsic-size:400px]
-        "
+        `}
       >
-        <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex flex-col items-center justify-center p-2 sm:p-3 will-change-transform">
-          <span className="text-xs sm:text-sm text-white font-medium text-center line-clamp-2 mb-1">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex flex-col items-center justify-end p-3 sm:p-4 will-change-transform">
+          <span className="text-sm sm:text-base text-white font-semibold text-center line-clamp-2 mb-1">
             {title}
           </span>
           {date && (
-            <span className="text-xs text-white/80 mb-1 sm:mb-2 text-center">
+            <span className="text-xs text-white/90 mb-2 text-center">
               {date}
             </span>
           )}
           {category && (
-            <span className="px-2 py-1 bg-[#795900]/70 text-white text-xs rounded-full text-center truncate max-w-full">
+            <span className="px-3 py-1 bg-white/20 backdrop-blur-sm text-white text-xs rounded-full text-center truncate max-w-full">
               {category}
             </span>
           )}
@@ -54,8 +72,12 @@ export default function GalleryItem({ item, isAboveTheFold = false, prefetch = f
               viewBox="0 0 24 24"
               stroke="currentColor"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1}
-                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={1}
+                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+              />
             </svg>
           </div>
         )}

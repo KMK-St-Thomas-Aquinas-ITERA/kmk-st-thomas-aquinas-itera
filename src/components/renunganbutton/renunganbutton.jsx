@@ -113,13 +113,13 @@ export default function RenunganButton() {
             <div className="text-sm sm:text-base lg:text-lg opacity-80 flex-shrink-0 text-[#8B4513]">
               ✝
             </div>
-            <div className="flex-1 min-w-0">
+            <div className="flex-1 min-w-0 font-playfair">
               {loading ? (
-                <span className="italic opacity-90 text-xs sm:text-xs lg:text-sm">
+                <span className="italic font-playfair opacity-90 text-xs sm:text-xs lg:text-sm">
                   Memuat Renungan...
                 </span>
               ) : renunganData ? (
-                <span className="leading-relaxed text-xs sm:text-sm lg:text-base block font-medium">
+                <span className="leading-relaxed text-xs sm:text-sm lg:text-base block font-playfair font-medium">
                   Renungan Hari Ini
                 </span>
               ) : (

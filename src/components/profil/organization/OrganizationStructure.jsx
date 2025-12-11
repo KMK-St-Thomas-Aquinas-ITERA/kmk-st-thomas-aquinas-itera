@@ -70,7 +70,7 @@ const OrganizationStructure = memo(({ boardData, onMemberClick }) => {
       {/* Floating Cabinet Name OUTSIDE the card */}
       <div className="w-full flex justify-center mb-0">
         <div className="bg-gradient-to-r from-[#FCEDC6] to-[#FFF8E1] shadow-lg px-8 py-3 rounded-2xl border border-yellow-300/60 flex items-center gap-3 ring-2 ring-[#AD7E2D]/10 mt-[-2.5rem] z-30 relative">
-          <span className="text-xl md:text-2xl font-bold text-[#AD7E2D] tracking-widest uppercase drop-shadow-sm">
+          <span className="text-xl md:text-2xl font-semibold text-[#AD7E2D] tracking-widest uppercase drop-shadow-sm font-playfair">
             {boardData.namaKepengurusan}
           </span>
         </div>

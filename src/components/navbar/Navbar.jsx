@@ -78,7 +78,7 @@ const Navbar = () => {
             <div className="h-10 sm:h-12 w-0.5 bg-gradient-to-b from-[#FC696D]/80 via-[#FC696D] to-[#FC696D]/60 rounded-full"></div>
 
             <div className="block text-left">
-              <p className="font-rubik text-xs sm:text-sm md:text-base lg:text-lg font-bold text-[#261A00] line-height-tight">
+              <p className="font-playfair text-xs sm:text-sm md:text-base lg:text-lg font-bold text-[#261A00] line-height-tight">
                 KMK St. Thomas Aquinas
               </p>
               <div className="h-0.5 w-16 sm:w-20 md:w-24 bg-[#FC696D] rounded-full my-0.5"></div>
@@ -100,13 +100,13 @@ const Navbar = () => {
               <Link
                 key={item.path}
                 href={item.path}
-                className={`relative px-3 py-2 rounded-lg font-poppins font-medium text-sm lg:text-base transition-all duration-300 overflow-hidden group ${
+                className={`relative px-3 py-2 rounded-lg font-playfair font-medium text-sm lg:text-base transition-all duration-300 overflow-hidden group ${
                   pathname === item.path
                     ? "text-white bg-[#FC696D] shadow-sm shadow-[#FC696D]/20"
                     : "text-[#261A00] hover:bg-[#FFDF9E]/60"
                 }`}
               >
-                <span className="relative z-10">{item.title}</span>
+                <span className="relative z-10 font-playfair font-semibold">{item.title}</span>
                 {pathname === item.path ? (
                   <span className="absolute inset-0 bg-gradient-to-br from-[#FC696D] to-[#FC696D]/90 -z-0">
                     <span className="absolute top-0 right-0 w-2 h-2 rounded-full bg-white/20"></span>
@@ -192,7 +192,7 @@ const Navbar = () => {
               key={item.path}
               href={item.path}
               onClick={handleItemClick}
-              className={`flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 ${
+              className={`flex items-center px-4 py-2.5 rounded-lg text-sm font-playfair font-medium transition-all duration-300 ${
                 pathname === item.path
                   ? "bg-[#FCEDC6]/80 text-[#FC696D] border-l-4 border-[#FC696D] shadow-sm"
                   : "text-[#261A00] hover:bg-gray-50 hover:pl-5"

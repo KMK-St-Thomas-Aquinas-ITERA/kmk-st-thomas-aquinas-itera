@@ -6,11 +6,17 @@ import GalleryItem from "./GalleryItem";
 import { useEvents } from "@/hooks/useEvents";
 
 const SkeletonLoader = () => (
-  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 sm:gap-3 md:gap-4">
+  <div className="columns-2 sm:columns-3 md:columns-4 gap-3 sm:gap-4 md:gap-5 space-y-3 sm:space-y-4 md:space-y-5">
     {[...Array(8)].map((_, i) => (
       <div
         key={i}
-        className="relative aspect-square bg-gray-200 rounded-lg animate-pulse"
+        className={`relative bg-gray-200 rounded-2xl animate-pulse break-inside-avoid ${
+          i % 3 === 0
+            ? "aspect-[3/4]"
+            : i % 3 === 1
+            ? "aspect-square"
+            : "aspect-[4/3]"
+        }`}
       ></div>
     ))}
   </div>
@@ -50,8 +56,8 @@ export default function GallerySection() {
     if (loading) return <SkeletonLoader />;
 
     return (
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 sm:gap-3 md:gap-4">
-        {events.slice(0, 8).map((event) => (
+      <div className="columns-2 sm:columns-3 md:columns-4 gap-3 sm:gap-4 md:gap-5 space-y-3 sm:space-y-4 md:space-y-5">
+        {events.slice(0, 8).map((event, index) => (
           <GalleryItem
             key={event.id}
             item={{
@@ -61,6 +67,9 @@ export default function GallerySection() {
               category: event.category,
               date: event.date,
             }}
+            variant={
+              index % 3 === 0 ? "tall" : index % 3 === 1 ? "square" : "wide"
+            }
           />
         ))}
       </div>

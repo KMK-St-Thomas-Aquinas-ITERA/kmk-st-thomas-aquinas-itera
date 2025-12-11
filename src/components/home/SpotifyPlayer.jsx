@@ -15,7 +15,7 @@ const SpotifyPlayer = memo(
     return (
       <div className="overflow-hidden rounded-xl shadow-md hover:shadow-xl border border-gray-100">
         <div className="flex flex-col">
-          <div className="bg-gradient-to-r from-[#fcedc6] to-[#795900] p-4 sm:p-5 flex items-center justify-between">
+          <div className="bg-gradient-to-r from-[#fcedc6] to-[#795900] p-5 sm:p-6 flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#d9ba6d] flex items-center justify-center flex-shrink-0">
                 <svg

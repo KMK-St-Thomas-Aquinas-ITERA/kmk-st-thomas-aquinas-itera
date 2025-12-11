@@ -60,8 +60,8 @@ const HistorySection = memo(
                       Awalnya, kegiatan mahasiswa Kristen difasilitasi oleh UKM
                       Komunitas Mahasiswa Kristen Katolik (KMKK) untuk mahasiswa
                       Kristen Protestan dan Katolik. Namun, meningkatnya jumlah
-                      mahasiswa Kristen Protestan dan Katolik mendorong pembentukan unit
-                      khusus.
+                      mahasiswa Kristen Protestan dan Katolik mendorong
+                      pembentukan unit khusus.
                     </p>
                   </div>
 

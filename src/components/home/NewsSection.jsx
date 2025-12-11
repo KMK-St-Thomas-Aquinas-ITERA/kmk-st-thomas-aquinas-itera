@@ -41,14 +41,14 @@ const NewsCard = ({ news }) => (
         </div>
       </div>
     </Link>
-    <div className="flex flex-col p-4 sm:p-6 md:w-2/3 justify-between">
+    <div className="flex flex-col p-5 sm:p-7 md:p-8 md:w-2/3 justify-between">
       <div>
         <Link href={news.slug ? `/berita/${news.slug}` : "#"}>
-          <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 mb-2 sm:mb-3 hover:text-[#FC696D] transition-colors cursor-pointer">
+          <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#261A00] mb-3 sm:mb-4 hover:text-[#FC696D] transition-colors cursor-pointer">
             {news.title}
           </h3>
         </Link>
-        <p className="text-xs sm:text-sm md:text-base text-gray-600 mb-4 sm:mb-6 line-clamp-3">
+        <p className="text-xs sm:text-sm md:text-base text-gray-600 mb-5 sm:mb-7 line-clamp-3">
           {news.content
             ? news.content.replace(/<[^>]*>?/gm, "").substring(0, 300) + "..."
             : "Tidak ada deskripsi."}
@@ -84,10 +84,10 @@ const NewsCard = ({ news }) => (
 const SkeletonCard = () => (
   <div className="flex flex-col md:flex-row overflow-hidden bg-white rounded-xl shadow-sm border border-gray-100">
     <div className="md:w-1/3 h-48 md:h-auto bg-gray-200 animate-pulse"></div>
-    <div className="p-4 sm:p-6 md:w-2/3">
-      <div className="h-4 w-1/4 bg-gray-200 rounded-full animate-pulse mb-3"></div>
-      <div className="h-6 w-full bg-gray-200 rounded-full animate-pulse mb-2"></div>
-      <div className="h-6 w-3/4 bg-gray-200 rounded-full animate-pulse mb-4"></div>
+    <div className="p-5 sm:p-7 md:p-8 md:w-2/3">
+      <div className="h-4 w-1/4 bg-gray-200 rounded-full animate-pulse mb-4"></div>
+      <div className="h-6 w-full bg-gray-200 rounded-full animate-pulse mb-3"></div>
+      <div className="h-6 w-3/4 bg-gray-200 rounded-full animate-pulse mb-5"></div>
       <div className="h-4 w-full bg-gray-200 rounded-full animate-pulse mb-2"></div>
       <div className="h-4 w-full bg-gray-200 rounded-full animate-pulse mb-2"></div>
       <div className="h-4 w-1/2 bg-gray-200 rounded-full animate-pulse"></div>
@@ -263,12 +263,12 @@ export default function NewsSection({
     <section
       id="news-section"
       ref={newsSectionRef}
-      className="py-8 sm:py-12 bg-white"
+      className="py-12 sm:py-16 md:py-20 bg-white"
     >
       <div className="container mx-auto px-4 sm:px-6 md:px-10">
-        <div className="flex flex-col md:flex-row gap-8 md:gap-10">
+        <div className="flex flex-col md:flex-row gap-10 md:gap-12 lg:gap-16">
           <div className="w-full md:w-2/3">
-            <div className="flex justify-between items-center mb-6 sm:mb-8">
+            <div className="flex justify-between items-center mb-8 sm:mb-10">
               <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#261A00] flex items-center">
                 <span className="h-6 sm:h-8 w-1.5 sm:w-2 bg-[#FC696D] mr-2 sm:mr-3 rounded"></span>
                 Berita dan Artikel

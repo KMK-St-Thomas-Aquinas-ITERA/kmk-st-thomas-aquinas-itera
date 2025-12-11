@@ -4,11 +4,11 @@ import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { db } from "@/config/firebase";
 import { collection, getDocs, query, orderBy, limit } from "firebase/firestore";
-import { CalendarX } from 'lucide-react';
+import { CalendarX } from "lucide-react";
 
 const EventCard = ({ event }) => {
   return (
-    <div className="bg-white rounded-xl shadow-md overflow-hidden hover:-translate-y-1 transition-transform duration-300">
+    <div className="bg-white rounded-xl shadow-md overflow-hidden">
       <div className="relative h-40 sm:h-48 bg-gray-200">
         {event.image ? (
           <Image
@@ -23,7 +23,7 @@ const EventCard = ({ event }) => {
         </div>
       </div>
       <div className="p-4 sm:p-6">
-        <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-1.5 sm:mb-2">
+        <h3 className="text-base sm:text-lg md:text-xl font-bold text-[#261A00] mb-1.5 sm:mb-2">
           {event.title}
         </h3>
         <p className="text-xs sm:text-sm text-gray-600 mb-3 sm:mb-4 line-clamp-2">
@@ -97,7 +97,7 @@ export default function UpcomingEvents({
   }, [fetchUpcomingEvents]);
 
   return (
-    <section className="py-10 sm:py-16 bg-yellow-50">
+    <section className="py-10 sm:py-16 bg-white">
       <div className="container mx-auto px-4 sm:px-6 md:px-10">
         <div className="flex flex-col items-center justify-center mb-8 sm:mb-12">
           <div className="text-center">
@@ -106,7 +106,8 @@ export default function UpcomingEvents({
             </h2>
             <div className="h-1 w-16 sm:w-24 bg-[#FC696D] mb-3 sm:mb-4 mx-auto"></div>
             <p className="text-sm sm:text-base md:text-lg text-gray-700 max-w-xl">
-              Jangan lewatkan kegiatan-kegiatan menarik dari KMK St. Thomas Aquinas ITERA.
+              Jangan lewatkan kegiatan-kegiatan menarik dari KMK St. Thomas
+              Aquinas ITERA.
             </p>
           </div>
         </div>

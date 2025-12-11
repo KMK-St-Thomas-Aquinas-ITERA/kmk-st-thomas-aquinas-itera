@@ -177,11 +177,13 @@ export default function ProfilePage() {
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationMembersLD) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationMembersLD),
+          }}
         />
       </Head>
 
-      <div className="min-h-screen bg-yellow-50">
+      <div className="min-h-screen bg-white">
         <div className="relative mt-4 md:mt-2 h-48 sm:h-64 md:h-80 lg:h-96 overflow-hidden">
           <Image
             src="/comp-bg-profil.webp"
@@ -211,7 +213,7 @@ export default function ProfilePage() {
                 >
                   <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 leading-tight drop-shadow-lg">
                     Profil
-                    <span className="block text-white mt-1">
+                    <span className="block text-white mt-1 font-playfair">
                       KMK St. Thomas Aquinas
                     </span>
                   </h1>
@@ -252,14 +254,6 @@ export default function ProfilePage() {
             >
               Struktur Organisasi
             </h2>
-
-            <div className="text-center mb-4 sm:mb-6 md:mb-10 max-w-3xl mx-auto px-4">
-              <p className="text-gray-700 text-sm sm:text-base md:text-lg leading-relaxed">
-                Kepengurusan KMK St. Thomas Aquinas dijalankan oleh
-                mahasiswa-mahasiswa dengan semangat pelayanan dan dedikasi
-                tinggi. Berikut adalah struktur kepengurusan organisasi kami.
-              </p>
-            </div>
 
             <Suspense
               fallback={

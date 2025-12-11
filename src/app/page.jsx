@@ -250,7 +250,7 @@ export default function HomePage() {
     ],
   };
   return (
-    <div className="min-h-screen bg-yellow-50 font-poppins">
+    <div className="min-h-screen bg-white font-lato">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -278,7 +278,7 @@ export default function HomePage() {
       <HeroSection />
       <WelcomeSection />
       <NewsSection showSidebarOnMobile={true}>
-        <div className="space-y-5 sm:space-y-6">
+        <div className="space-y-6 sm:space-y-8">
           <Suspense
             fallback={
               <div className="h-64 bg-gray-100 rounded-lg animate-pulse"></div>

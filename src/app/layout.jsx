@@ -1,4 +1,4 @@
-import { Inter, Poppins } from "next/font/google";
+import { Playfair_Display, Lato } from "next/font/google";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
 import { AuthProvider } from "@/context/AuthContext";
@@ -6,17 +6,18 @@ import PWAManager from "@/components/PWAManager";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const inter = Inter({
+const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-playfair",
 });
 
-const poppins = Poppins({
+const lato = Lato({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["100", "300", "400", "700", "900"],
   display: "swap",
-  variable: "--font-poppins",
+  variable: "--font-lato",
 });
 
 export const metadata = {
@@ -122,7 +123,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id" className={`${inter.variable} ${poppins.variable}`}>
+    <html lang="id" className={`${playfairDisplay.variable} ${lato.variable}`}>
       <head>
         <meta name="application-name" content="KMK St. Thomas Aquinas ITERA" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -138,10 +139,6 @@ export default function RootLayout({ children }) {
           rel="preconnect"
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap"
-          rel="stylesheet"
         />
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" />
@@ -208,7 +205,7 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className="font-inter antialiased">
+      <body className="font-lato antialiased">
         <AuthProvider>
           <AppShell>{children}</AppShell>
           <PWAManager />

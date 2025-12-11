@@ -25,7 +25,7 @@ export default function LaguDetailView({ lagu }) {
       : formatNomorLagu(lagu.nomorLagu, lagu.tipe);
 
   return (
-    <div className="min-h-screen bg-yellow-50 pb-5">
+    <div className="min-h-screen bg-white pb-5">
       <div className="bg-gradient-to-r from-yellow-600 via-amber-600 to-red-800 text-white mt-4 md:mt-2 top-[5rem] md:top-[6rem] z-20 shadow-md">
         <div className="py-4">
           <div className="container mx-auto max-w-7xl px-4">

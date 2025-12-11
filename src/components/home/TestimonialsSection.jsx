@@ -9,7 +9,7 @@ export default function TestimonialSection() {
   const { testimonials } = useTestimonials();
 
   return (
-    <section className="py-12 sm:py-16 md:py-20 bg-yellow-50">
+    <section className="py-12 sm:py-16 md:py-20 bg-[#FFF8EB]">
       <div className="container mx-auto px-4 sm:px-6 md:px-10">
         <div className="text-center mb-8 sm:mb-12">
           <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-[#261A00] mb-4 sm:mb-6">
@@ -17,7 +17,8 @@ export default function TestimonialSection() {
           </h2>
           <div className="h-1 w-16 sm:w-24 bg-[#795900] mx-auto mb-4 sm:mb-8"></div>
           <p className="text-sm sm:text-base md:text-lg text-gray-700 max-w-2xl mx-auto px-2">
-            Dengarkan pengalaman mereka yang telah bergabung dengan KMK St. Thomas Aquinas ITERA
+            Dengarkan pengalaman mereka yang telah bergabung dengan KMK St.
+            Thomas Aquinas ITERA
           </p>
         </div>
 
@@ -30,7 +31,7 @@ export default function TestimonialSection() {
               disableOnInteraction: false,
             }}
             pagination={{
-              clickable: true,
+              clickable: false,
             }}
             breakpoints={{
               320: {
@@ -50,7 +51,7 @@ export default function TestimonialSection() {
                 spaceBetween: 30,
               },
             }}
-            modules={[Autoplay, Pagination]}
+            modules={[Autoplay]}
             className="testimonialSwiper px-1 sm:px-0"
           >
             {testimonials.map((testimonial) => (
