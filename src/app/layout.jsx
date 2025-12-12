@@ -1,8 +1,8 @@
 import { Playfair_Display, Lato } from "next/font/google";
 import "./globals.css";
-import AppShell from "@/components/AppShell";
+import AppShell from "@/components/layout/AppShell";
 import { AuthProvider } from "@/context/AuthContext";
-import PWAManager from "@/components/PWAManager";
+import PWAManager from "@/components/common/PWAManager";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 

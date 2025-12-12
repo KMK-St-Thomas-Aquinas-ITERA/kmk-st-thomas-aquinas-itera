@@ -8,14 +8,14 @@ import { useAuth } from "@/context/AuthContext";
 import { signOut } from "firebase/auth";
 import { auth } from "@/config/firebase";
 import { useRouter } from "next/navigation";
-import LaguMisaManagement from "@/components/admin/LaguMisaManagement";
-import EventManagement from "@/components/admin/EventManagement";
-import TestimonialManagement from "@/components/admin/TestimonialManagement";
-import UpdateCalendarSection from "@/components/admin/UpdateCalendarSection";
-import UpdateRenunganSection from "@/components/admin/UpdateRenunganSection";
-import UpcomingEventsManagement from "@/components/admin/UpcomingEventsManagement";
-import ArticleManagement from "@/components/admin/ArticleManagement";
-import KumpulanDoaManagement from "@/components/admin/KumpulanDoaManagement";
+import LaguMisaManagement from "@/components/features/admin/LaguMisaManagement";
+import EventManagement from "@/components/features/admin/EventManagement";
+import TestimonialManagement from "@/components/features/admin/TestimonialManagement";
+import UpdateCalendarSection from "@/components/features/admin/UpdateCalendarSection";
+import UpdateRenunganSection from "@/components/features/admin/UpdateRenunganSection";
+import UpcomingEventsManagement from "@/components/features/admin/UpcomingEventsManagement";
+import ArticleManagement from "@/components/features/admin/ArticleManagement";
+import KumpulanDoaManagement from "@/components/features/admin/KumpulanDoaManagement";
 import {
   BookText,
   CalendarHeart,
