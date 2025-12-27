@@ -8,12 +8,11 @@ import { id } from "date-fns/locale";
 import {
   FaChevronLeft,
   FaChevronRight,
-  FaCalendarAlt,
   FaBible,
   FaChurch,
-  FaCross,
-  FaPray,
-  FaRegStar,
+  FaQuoteLeft,
+  FaInfoCircle,
+  FaSpinner,
 } from "react-icons/fa";
 
 function KalenderLiturgi() {
@@ -34,13 +33,13 @@ function KalenderLiturgi() {
 
       setSelectedDay(selectedDate.getDate());
 
+      // Use cache or optimize here if possible, but for now strict fetch
       const docRef = doc(db, "kalender", capitalizedNamaBulan, "hari", hari);
       const docSnap = await getDoc(docRef);
 
       if (docSnap.exists()) {
         setLiturgiData(docSnap.data());
       } else {
-        console.log("Tidak ada data liturgi untuk tanggal ini");
         setLiturgiData(null);
       }
     } catch (error) {
@@ -55,221 +54,292 @@ function KalenderLiturgi() {
     fetchLiturgiData(date);
   }, [date]);
 
-  const getColorClass = (color) => {
-    const colorMap = {
-      "Warna Liturgi Ungu": "bg-purple-800",
-      "Warna Liturgi Putih": "bg-gray-50",
-      "Warna Liturgi Merah": "bg-red-700",
-      "Warna Liturgi Hijau": "bg-green-700",
-      "Warna Liturgi Hitam": "bg-black",
-      "Warna Liturgi Merah Muda": "bg-pink-500",
+  const changeMonth = (offset) => {
+    setDate(new Date(date.getFullYear(), date.getMonth() + offset, 1));
+  };
+
+  const getTheme = (colorName) => {
+    const baseTheme = {
+      gradient: "from-[#1a1a1a] to-[#2d2d2d]",
+      accent: "text-[#d9ba6d]",
+      bg: "bg-white",
+      border: "border-[#d9ba6d]/30",
+      pill: "bg-[#d9ba6d] text-white",
+      text: "text-gray-800",
+      icon: "text-[#d9ba6d]",
     };
 
-    return colorMap[color] || "bg-purple-800";
+    if (!colorName) return baseTheme;
+
+    const lowerColor = colorName.toLowerCase();
+
+    if (lowerColor.includes("ungu")) {
+      return {
+        ...baseTheme,
+        gradient: "from-purple-900 to-indigo-950",
+        pill: "bg-purple-700 text-white",
+        accent: "text-purple-600",
+        icon: "text-purple-500",
+      };
+    }
+    if (lowerColor.includes("merah") && !lowerColor.includes("muda")) {
+      return {
+        ...baseTheme,
+        gradient: "from-red-900 to-rose-950",
+        pill: "bg-red-700 text-white",
+        accent: "text-red-700",
+        icon: "text-red-600",
+      };
+    }
+    if (lowerColor.includes("hijau")) {
+      return {
+        ...baseTheme,
+        gradient: "from-emerald-900 to-teal-950",
+        pill: "bg-emerald-700 text-white",
+        accent: "text-emerald-700",
+        icon: "text-emerald-600",
+      };
+    }
+    if (lowerColor.includes("putih") || lowerColor.includes("kuning")) {
+      return {
+        ...baseTheme,
+        gradient: "from-[#d9ba6d] to-[#b38f38]", // Gold gradient
+        pill: "bg-gray-100 text-gray-800 border border-gray-200",
+        accent: "text-[#b38f38]",
+        icon: "text-[#d9ba6d]",
+      };
+    }
+    if (lowerColor.includes("hitam")) {
+      return {
+        ...baseTheme,
+        gradient: "from-gray-800 to-black",
+        pill: "bg-gray-800 text-white",
+        accent: "text-gray-700",
+        icon: "text-gray-600",
+      };
+    }
+    // Merah muda / Rose
+    if (lowerColor.includes("muda") || lowerColor.includes("pink")) {
+      return {
+        ...baseTheme,
+        gradient: "from-pink-800 to-rose-900",
+        pill: "bg-pink-600 text-white",
+        accent: "text-pink-600",
+        icon: "text-pink-500",
+      };
+    }
+
+    return baseTheme;
   };
 
   const handleDayClick = (dayNum) => {
     if (!dayNum) return;
-
     const newDate = new Date(date.getFullYear(), date.getMonth(), dayNum);
+    
+    setLoading(true);
     setDate(newDate);
-    fetchLiturgiData(newDate);
-
-    if (kalenderRef.current) {
-      setTimeout(() => {
-        window.scrollTo({
-          top: kalenderRef.current.offsetTop - 85,
-          behavior: "smooth",
-        });
-      }, 100);
+    // Loading state will clear after fetch finishes in useEffect
+    
+    // Smooth scroll if needed for mobile
+    if (window.innerWidth < 768 && kalenderRef.current) {
+         // Logic for scrolling could go here if the widget becomes very tall
     }
   };
 
-  const renderCalendar = () => {
-    const currentMonth = format(date, "MMMM yyyy", { locale: id });
+  const currentTheme = getTheme(liturgiData?.warna);
+
+  const renderCalendarGrid = () => {
     const daysInMonth = new Date(
       date.getFullYear(),
       date.getMonth() + 1,
       0
     ).getDate();
-    const firstDayOfMonth = new Date(
-      date.getFullYear(),
-      date.getMonth(),
-      1
-    ).getDay();
-    const adjustedFirstDay = firstDayOfMonth === 0 ? 6 : firstDayOfMonth;
-    const days = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
-    const dates = [];
+    const firstDay = new Date(
+        date.getFullYear(), 
+        date.getMonth(), 
+        1
+    ).getDay(); // 0 = Sunday
+    
+    // Adjust for Monday start if needed. Keeping Sunday start as 0.
+    
+    const daysOfWeek = ["M", "S", "S", "R", "K", "J", "S"];
+    const grid = [];
 
-    for (let i = 0; i < adjustedFirstDay; i++) {
-      dates.push(null);
+    // Empty slots
+    for (let i = 0; i < firstDay; i++) {
+        grid.push(<div key={`empty-${i}`} className="h-8 w-8" />);
     }
 
+    // Days
     for (let i = 1; i <= daysInMonth; i++) {
-      dates.push(i);
-    }
+        const isSelected = i === selectedDay;
+        const isToday = 
+            i === new Date().getDate() && 
+            date.getMonth() === new Date().getMonth() && 
+            date.getFullYear() === new Date().getFullYear();
 
-    const today = new Date();
-    const isCurrentMonth =
-      date.getMonth() === today.getMonth() &&
-      date.getFullYear() === today.getFullYear();
+        grid.push(
+            <button
+                key={i}
+                onClick={() => handleDayClick(i)}
+                className={`h-8 w-8 rounded-full flex items-center justify-center text-xs font-medium transition-all duration-300 relative
+                    ${isSelected 
+                        ? "bg-[#d9ba6d] text-white shadow-lg scale-110 z-10" 
+                        : isToday 
+                            ? "bg-[#fcedc6] text-[#795900] ring-1 ring-[#d9ba6d] ring-offset-1" 
+                            : "hover:bg-gray-100 text-gray-600 hover:scale-110"
+                    }`}
+            >
+                {i}
+            </button>
+        );
+    }
 
     return (
-      <div className="bg-white rounded-lg shadow-md p-4 border border-[#d9ba6d]">
-        <div className="flex justify-between items-center mb-4 border-b-2 border-[#d9ba6d] pb-3">
-          <button
-            onClick={() =>
-              setDate(new Date(date.getFullYear(), date.getMonth() - 1, 1))
-            }
-            className="hover:bg-[#fcedc6] p-2 rounded-full text-[#795900] transition-all cursor-pointer"
-            aria-label="Bulan sebelumnya"
-          >
-            <FaChevronLeft />
-          </button>
-          <h2 className="text-xl font-bold text-[#795900] flex items-center">
-            <FaCalendarAlt className="mr-2 text-[#d9ba6d]" />
-            {currentMonth}
-          </h2>
-          <button
-            onClick={() =>
-              setDate(new Date(date.getFullYear(), date.getMonth() + 1, 1))
-            }
-            className="hover:bg-[#fcedc6] p-2 rounded-full text-[#795900] transition-all cursor-pointer"
-            aria-label="Bulan berikutnya"
-          >
-            <FaChevronRight />
-          </button>
-        </div>
-        <div className="grid grid-cols-7 text-center gap-1">
-          {days.map((day) => (
-            <div key={day} className="font-bold text-[#795900] py-1">
-              {day}
+        <div className="w-full">
+            <div className="grid grid-cols-7 gap-1 mb-2">
+                {daysOfWeek.map((d, idx) => (
+                    <div key={idx} className={`text-center text-[10px] uppercase font-bold tracking-wider ${idx === 0 ? 'text-red-500' : 'text-gray-400'}`}>
+                        {d}
+                    </div>
+                ))}
             </div>
-          ))}
-          {dates.map((dateNum, index) => (
-            <div
-              key={index}
-              onClick={() => dateNum && handleDayClick(dateNum)}
-              className={`p-2 rounded-full cursor-pointer transition-all duration-200 ${
-                dateNum === selectedDay
-                  ? "bg-[#d9ba6d] text-white font-bold shadow-md transform scale-105"
-                  : dateNum && isCurrentMonth && dateNum === today.getDate()
-                  ? "bg-[#fcedc6] text-[#795900] font-semibold"
-                  : dateNum
-                  ? "hover:bg-[#fcedc6]/30 text-gray-700"
-                  : ""
-              }`}
-            >
-              {dateNum}
-              {dateNum === selectedDay && (
-                <div className="absolute w-1 h-1 rounded-full bg-white mx-auto left-0 right-0 bottom-1"></div>
-              )}
+            <div className="grid grid-cols-7 gap-1 place-items-center">
+                {grid}
             </div>
-          ))}
         </div>
-      </div>
     );
   };
-
-  const liturgiColor = liturgiData?.warna || "Ungu";
-  const colorClass = getColorClass(liturgiColor);
 
   return (
     <div
       ref={kalenderRef}
-      className="bg-white rounded-xl shadow-2xl border-2 border-[#d9ba6d] overflow-hidden font-poppins"
+      className="bg-white rounded-2xl shadow-xl overflow-hidden font-sans border border-gray-100 relative group flex flex-col h-full"
     >
-      <div className="bg-gradient-to-r from-[#fcedc6] to-[#795900] p-7 sm:p-8 text-center relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center">
-            <FaCross className="text-9xl text-white" />
-          </div>
-        </div>
-        <div className="relative z-10 flex flex-col items-center justify-center">
-          <FaCross className="text-white text-2xl mb-2" />
-          <h1 className="text-3xl font-bold text-white tracking-wide mb-2">
-            Kalender Liturgi
-          </h1>
-          <p className="text-xl font-bold text-white">
-            {format(date, "EEEE, d MMMM yyyy", { locale: id })}
-          </p>
-        </div>
-      </div>
+      {/* Decorative top bar */}
+      <div className={`h-1.5 w-full bg-gradient-to-r ${currentTheme.gradient}`}></div>
 
-      <div className="p-7 sm:p-8 bg-white border-b border-[#fcedc6]">
-        <div className="flex flex-col gap-5">
-          <div className="bg-[#fcedc6]/30 rounded-lg p-4 shadow-sm border border-[#fcedc6] w-full">
-            <div className="flex items-center justify-center mb-3">
-              <FaChurch className="mr-2 text-[#795900]" />
-              <h3 className="font-bold text-[#795900] text-center">Perayaan</h3>
-            </div>
-            <div className="bg-white text-center p-3 rounded-lg text-[#795900] shadow-inner border border-[#fcedc6]">
-              {loading ? (
-                <div className="animate-pulse h-7 bg-gray-200 rounded"></div>
-              ) : (
-                <p className="text-lg font-medium">
-                  {liturgiData?.perayaan || "Perayaan tidak tersedia"}
-                </p>
-              )}
-            </div>
-          </div>
-
-          <div className="bg-[#fcedc6]/30 rounded-lg p-4 shadow-sm border border-[#fcedc6] w-full">
-            <div className="flex items-center justify-center mb-3">
-              <FaPray className="mr-2 text-[#795900]" />
-              <h3 className="font-bold text-[#795900] text-center">
-                Warna Liturgi
-              </h3>
-            </div>
-            <div
-              className={`${colorClass} text-center py-5 px-2 rounded-lg shadow-inner font-semibold ${
-                liturgiColor === "Putih" ? "text-gray-800" : "text-white"
-              }`}
-            ></div>
-          </div>
-        </div>
-      </div>
-
-      <div className="px-7 sm:px-8 pt-5 pb-7 bg-[#fcedc6]/20">
-        <div className="bg-white rounded-lg p-4 shadow-sm border border-[#fcedc6] w-full">
-          <div className="flex items-center justify-center mb-3">
-            <FaBible className="mr-2 text-[#795900]" />
-            <h3 className="font-bold text-[#795900] text-center">
-              Bacaan Hari Ini
-            </h3>
-          </div>
-          <div className="bg-[#fcedc6]/30 p-4 rounded-lg text-[#795900] shadow-inner border border-[#fcedc6]">
-            {loading ? (
-              <div className="space-y-2 animate-pulse">
-                <div className="h-4 bg-gray-200 rounded w-3/4"></div>
-                <div className="h-4 bg-gray-200 rounded"></div>
+      {/* Top Section: Details (Swapped) */}
+      <div className="p-5 flex-1 bg-white relative flex flex-col">
+          <div className="relative z-10 flex-1 flex flex-col">
+              <div className="flex items-center justify-between mb-2">
+                 <h2 className="text-gray-400 font-bold uppercase tracking-widest text-[10px] flex items-center gap-1.5">
+                      <FaInfoCircle className={currentTheme.icon} />
+                      Info Liturgi
+                 </h2>
+                 <div className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider shadow-sm ${currentTheme.pill}`}>
+                     {liturgiData?.warna?.replace("Warna Liturgi ", "") || "Warna"}
+                 </div>
               </div>
-            ) : liturgiData?.bacaan ? (
-              <ul className="space-y-2">
-                {liturgiData.bacaan.map((item, index) => (
-                  <li key={index} className="flex items-start">
-                    <FaRegStar className="mr-2 text-[#d9ba6d] mt-1 text-xs" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>
-                Keb. 2:1a,12-22; Mzm. 34:17-18,19-20,21,23; Yoh. 7:1-2,10,25-30
-              </p>
-            )}
+
+              <div className="mb-5 border-b border-gray-100 pb-3">
+                  <h1 className="text-xl font-serif font-bold text-gray-800 mb-0.5 capitalize">
+                      {format(date, "EEEE, d MMMM yyyy", { locale: id })}
+                  </h1>
+              </div>
+
+              {loading ? (
+                  <div className="flex-1 flex items-center justify-center min-h-[120px]">
+                      <FaSpinner className="animate-spin text-2xl text-[#d9ba6d]" />
+                  </div>
+              ) : (
+                  <div className="space-y-6 flex-1">
+                      {/* Celebration Card - Redesigned */}
+                      <div className="relative overflow-hidden rounded-xl p-4 border border-gray-100 shadow-sm">
+                          {/* Background highlight */}
+                          <div className={`absolute top-0 right-0 w-24 h-24 -mr-8 -mt-8 rounded-full opacity-10 blur-xl ${currentTheme.pill.replace('text-white', 'bg-current')}`}></div>
+                          <div className={`absolute bottom-0 left-0 w-16 h-16 -ml-6 -mb-6 rounded-full opacity-10 blur-xl ${currentTheme.pill.replace('text-white', 'bg-current')}`}></div>
+                          
+                          {/* Left accent bar */}
+                          <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${currentTheme.pill}`}></div>
+
+                          <div className="relative z-10 pl-2">
+                              <div className="flex items-center gap-2 mb-2">
+                                  <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-widest ${currentTheme.pill}`}>
+                                      Perayaan
+                                  </span>
+                              </div>
+                              <p className="text-gray-800 text-lg sm:text-xl font-serif font-bold leading-tight tracking-wide">
+                                  {liturgiData?.perayaan || "Minggu Biasa"}
+                              </p>
+                          </div>
+                          
+                          {/* Decorative Icon */}
+                          <FaChurch className={`absolute right-2 bottom-2 text-5xl opacity-5 transform -rotate-12 ${currentTheme.icon}`} />
+                      </div>
+
+                      {/* Readings Section */}
+                      <div className="space-y-3 pl-1">
+                          <div className="flex items-center gap-2 mb-1">
+                              <FaBible className={`text-sm ${currentTheme.icon}`} />
+                              <h3 className="font-bold text-gray-600 text-[10px] uppercase tracking-widest">Bacaan Injil</h3>
+                          </div>
+                          
+                          {liturgiData?.bacaan ? (
+                              <ul className="space-y-3 relative">
+                                  {/* Dotted Line */}
+                                  <div className="absolute left-[3px] top-1 bottom-1 w-[1px] bg-gray-200"></div>
+                                  
+                                  {liturgiData.bacaan.map((bacaan, idx) => (
+                                      <li key={idx} className="flex gap-3 text-sm relative">
+                                          <span className={`w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 relative z-10 ring-2 ring-white ${currentTheme.pill.split(' ')[0]}`}></span>
+                                          <span className="text-gray-600 leading-relaxed font-medium text-xs sm:text-sm">
+                                              {bacaan}
+                                          </span>
+                                      </li>
+                                  ))}
+                              </ul>
+                          ) : (
+                              <p className="text-xs text-gray-400 italic">Data tidak tersedia.</p>
+                          )}
+                      </div>
+                  </div>
+              )}
           </div>
-        </div>
       </div>
 
-      <div className="p-7 sm:p-8 bg-gradient-to-b from-white to-[#fcedc6]/30">
-        {renderCalendar()}
-      </div>
+      {/* Bottom Section: Month & Calendar (Swapped) */}
+      <div className="bg-gray-50/50 p-5 border-t border-gray-100 backdrop-blur-sm relative overflow-hidden flex flex-col justify-between">
+           {/* Background texture/icon */}
+          <div className="absolute top-0 right-0 -mr-6 -mt-6 opacity-5 pointer-events-none">
+              <FaChurch className="text-8xl text-gray-800" />
+          </div>
 
-      <div className="px-7 sm:px-8 pb-5 text-center">
-        <p className="text-xs text-[#795900] italic">
-          sumber: imankatolik.or.id
-        </p>
+          <div className="flex items-center justify-between mb-4 relative z-10">
+              <button 
+                  onClick={() => changeMonth(-1)}
+                  className="p-1.5 hover:bg-white hover:shadow-md rounded-full text-gray-600 transition-all border border-transparent hover:border-gray-100"
+                  aria-label="Bulan sebelumnya"
+              >
+                  <FaChevronLeft size={10} />
+              </button>
+              <div className="text-center">
+                  <span className="block font-bold text-gray-800 text-sm uppercase tracking-wider">
+                      {format(date, "MMMM", { locale: id })}
+                  </span>
+                  <span className="block text-[10px] text-gray-500 font-medium tracking-wide">
+                      {format(date, "yyyy", { locale: id })}
+                  </span>
+              </div>
+              <button 
+                  onClick={() => changeMonth(1)}
+                  className="p-1.5 hover:bg-white hover:shadow-md rounded-full text-gray-600 transition-all border border-transparent hover:border-gray-100"
+                  aria-label="Bulan berikutnya"
+              >
+                  <FaChevronRight size={10} />
+              </button>
+          </div>
+
+          {renderCalendarGrid()}
+
+          <div className="mt-5 pt-3 border-t border-gray-200/50 text-center relative z-10">
+               <div className="inline-flex items-center gap-1.5 opacity-60 hover:opacity-100 transition-opacity">
+                  <FaQuoteLeft className="text-[8px] text-[#d9ba6d]" />
+                  <p className="text-[9px] text-gray-500 font-serif italic">
+                      Sumber: imankatolik.or.id
+                  </p>
+               </div>
+          </div>
       </div>
     </div>
   );

@@ -186,7 +186,7 @@ const Pagination = memo(({ currentPage, totalPages, onPageChange }) => {
 export default function NewsSection({
   children,
   showSidebarOnMobile = true,
-  defaultItemsPerPage = { mobile: 2, desktop: 5 },
+  defaultItemsPerPage = { mobile: 2, desktop: 3 },
 }) {
   const { articles, loading } = useArticles();
   const newsSectionRef = useRef(null);
