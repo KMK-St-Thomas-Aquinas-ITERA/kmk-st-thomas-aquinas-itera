@@ -12,19 +12,19 @@ const OrganizationHierarchyCard = memo(
 
       switch (type) {
         case "chairman":
-          return `${baseClasses} border-l-4 border-primary w-64 md:w-80 mx-auto`;
+          return `${baseClasses} border-1 border-primary w-64 md:w-80 mx-auto`;
         case "secretary-general":
-          return `${baseClasses} border-l-4 border-secondary w-60 md:w-72 mx-auto`;
+          return `${baseClasses} border-1 border-secondary w-60 md:w-72 mx-auto`;
         case "core-team":
-          return `${baseClasses} border-l-4 border-tertiary w-full`;
+          return `${baseClasses} border-1 border-tertiary w-full`;
         case "department-head":
-          return `${baseClasses} border-l-4 border-primary w-full`;
+          return `${baseClasses} border-1 border-primary w-full`;
         case "division-head":
-          return `${baseClasses} border-l-4 border-secondary w-full`;
+          return `${baseClasses} border-1 border-secondary w-full`;
         case "staff":
-          return `${baseClasses} border-l-4 border-gray-300 w-full`;
+          return `${baseClasses} border-1 border-gray-300 w-full`;
         default:
-          return `${baseClasses} border-l-4 border-gray-300 w-full`;
+          return `${baseClasses} border-1 border-gray-300 w-full`;
       }
     };
 
@@ -65,25 +65,6 @@ const OrganizationHierarchyCard = memo(
       }
     };
 
-    // Image size for the next/image sizing prop
-    const getImageSizes = () => {
-      switch (type) {
-        case "chairman":
-          return "96px";
-        case "secretary-general":
-          return "80px";
-        case "core-team":
-        case "department-head":
-          return "64px";
-        case "division-head":
-          return "56px";
-        case "staff":
-          return "48px";
-        default:
-          return "48px";
-      }
-    };
-
     return (
       <div
         id={`person-${generateSlug(member.name)}`}
@@ -98,7 +79,6 @@ const OrganizationHierarchyCard = memo(
               src={member.photo || "/avatar.png"}
               alt={member.name}
               fill
-              sizes={getImageSizes()}
               loading="lazy"
               style={{ objectFit: "cover" }}
             />

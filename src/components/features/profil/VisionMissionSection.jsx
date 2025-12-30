@@ -173,13 +173,13 @@ const VisionMissionSection = forwardRef((props, ref) => {
                   {missions.map((mission, index) => (
                     <div
                       key={index}
-                      className="mission-item bg-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden border-l-4 border-primary group hover:border-secondary"
+                      className="mission-item bg-white rounded-lg shadow-md overflow-hidden border-l-4 border-primary"
                     >
                       {/* Mobile Layout: Text only, no icon or number */}
                       <div className="flex flex-col sm:hidden p-3">
                         {/* Content for Mobile - No icon/number */}
                         <div className="mission-content text-center">
-                          <h4 className="font-bold text-sm text-primary mb-2 group-hover:text-secondary transition-colors duration-300 leading-tight">
+                          <h4 className="font-bold text-sm text-primary mb-2 leading-tight">
                             {mission.title}
                           </h4>
                           <p className="text-gray-700 text-xs leading-relaxed">
@@ -191,7 +191,7 @@ const VisionMissionSection = forwardRef((props, ref) => {
                       {/* Desktop Layout: Side-by-side layout */}
                       <div className="hidden sm:flex items-start p-4">
                         {/* Number and Icon for Desktop */}
-                        <div className="mission-number bg-gradient-to-br from-primary to-secondary p-3 text-white flex items-center justify-center w-14 h-14 rounded-lg mr-4 group-hover:from-secondary group-hover:to-primary transition-all duration-300 flex-shrink-0">
+                        <div className="mission-number bg-gradient-to-br from-primary to-secondary p-3 text-white flex items-center justify-center w-14 h-14 rounded-lg mr-4 flex-shrink-0">
                           <div className="text-center">
                             <div className="flex justify-center mb-1">
                               {mission.icon}
@@ -204,7 +204,7 @@ const VisionMissionSection = forwardRef((props, ref) => {
 
                         {/* Content for Desktop */}
                         <div className="mission-content flex-1">
-                          <h4 className="font-bold text-base text-primary mb-1 group-hover:text-secondary transition-colors duration-300 leading-tight">
+                          <h4 className="font-bold text-base text-primary mb-1 leading-tight">
                             {mission.title}
                           </h4>
                           <p className="text-gray-700 text-sm leading-relaxed">
