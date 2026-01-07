@@ -205,6 +205,7 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
+      
       <body className="font-lato antialiased">
         <AuthProvider>
           <AppShell>{children}</AppShell>

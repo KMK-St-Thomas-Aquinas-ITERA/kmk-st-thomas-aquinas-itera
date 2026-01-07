@@ -283,7 +283,7 @@ export const boardMembers20252026 = {
       head: {
         name: "Krisna Wati Lubis",
         position: "Kepala Biro Kewirausahaan",
-        photo: "/bph20252026/KrisnaWatiLubis.png",
+        photo: "/bph20252026/KrisnaWatiLubis.webp",
         nim: "Angkatan 23",
         prodi: "Rekayasa Kehutanan",
         instagram: "krisnawati.lubis",
