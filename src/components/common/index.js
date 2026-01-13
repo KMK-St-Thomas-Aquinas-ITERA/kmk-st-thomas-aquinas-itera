@@ -1,4 +1,3 @@
-// Common components barrel export
 export { default as AdvancedSEO } from "./AdvancedSEO";
 export { AppProvider, useApp } from "./AppProvider";
 export { default as BringToTop } from "./BringToTop";

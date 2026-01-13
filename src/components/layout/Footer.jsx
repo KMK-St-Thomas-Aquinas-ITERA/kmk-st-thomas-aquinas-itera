@@ -105,7 +105,7 @@ function Footer() {
 
           <div>
             <h3 className="text-base sm:text-lg font-bold text-[#261A00] mb-4 flex items-center">
-              Terhubung dengan Kami
+              Hubungi Kami
             </h3>
             <div className="flex flex-col space-y-4">
               <div>

@@ -4,28 +4,8 @@ import { usePathname } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ButtonBringToTop from "@/components/common/BringToTop";
-import LoadingScreen from "@/components/common/LoadingScreen";
-import { AppProvider, useApp } from "@/components/common/AppProvider";
+import { AppProvider } from "@/components/common/AppProvider";
 import RenunganButton from "@/components/common/RenunganButton";
-
-const AppContent = ({ children }) => {
-  const { isLoading } = useApp();
-
-  return (
-    <>
-      {isLoading && <LoadingScreen />}
-      <div
-        className={`transition-opacity duration-500 ${
-          isLoading ? "opacity-0" : "opacity-100"
-        }`}
-      >
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
-      </div>
-    </>
-  );
-};
 
 export default function AppShell({ children }) {
   const pathname = usePathname();
