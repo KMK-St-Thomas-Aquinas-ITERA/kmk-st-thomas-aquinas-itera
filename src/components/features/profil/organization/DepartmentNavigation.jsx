@@ -11,7 +11,7 @@ const DepartmentNavigation = ({ departments, activeDepartment, onDepartmentChang
           {departments.map((dept) => (
             <button
               key={dept.id}
-              className={`px-3 py-2 rounded-full text-xs md:text-sm font-medium transition-all whitespace-nowrap cursor-pointer ${
+              className={`px-3 py-2 rounded-lg text-xs md:text-sm font-medium transition-all whitespace-nowrap cursor-pointer ${
                 activeDepartment === dept.id
                   ? "bg-primary text-white shadow-md"
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200"
