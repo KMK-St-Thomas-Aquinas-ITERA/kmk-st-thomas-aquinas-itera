@@ -95,7 +95,7 @@ const PeriodToggle = ({ activePeriod, handlePeriodChange, periods }) => {
 
   return (
     <div className="period-toggle mb-8 md:mb-10">
-      <div className="flex flex-col md:flex-row justify-center items-center gap-4">
+      <div className="flex flex-col md:flex-row justify-center items-center gap-4 p-5 md:p-10">
         <p className="text-gray-700 font-medium shrink-0">Pilih Periode:</p>
 
         <div className="relative w-full md:w-auto max-w-full">

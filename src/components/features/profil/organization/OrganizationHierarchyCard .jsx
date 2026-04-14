@@ -12,7 +12,7 @@ const OrganizationHierarchyCard = memo(
 
       switch (type) {
         case "chairman":
-          return `${baseClasses} border-1 border-primary w-64 md:w-80 mx-auto`;
+          return `${baseClasses} border-1 border-primary w-60 md:w-80 mx-auto`;
         case "secretary-general":
           return `${baseClasses} border-1 border-secondary w-60 md:w-72 mx-auto`;
         case "core-team":
@@ -71,9 +71,13 @@ const OrganizationHierarchyCard = memo(
         className={getCardClasses()}
         onClick={onClick && member ? () => onClick(member) : undefined}
       >
-        <div className="p-4 flex items-center">
+    <div className={`flex items-center ${
+      type === "chairman" ? "p-5 flex-col text-center" : "p-4"
+    }`}>
           <div
-            className={`relative ${getImageSize()} rounded-full overflow-hidden border-2 ${getImageBorderColor()} mr-4 flex-shrink-0`}
+            className={`relative ${getImageSize()} rounded-full overflow-hidden border-2 ${getImageBorderColor()} flex-shrink-0 ${
+              type === "chairman" ? "mb-3 mx-auto" : "mr-4"
+            }`}
           >
             <Image
               src={member.photo || "/avatar.png"}
@@ -83,7 +87,7 @@ const OrganizationHierarchyCard = memo(
               style={{ objectFit: "cover" }}
             />
           </div>
-          <div className="flex-1 min-w-0">
+            <div className={`flex-1 min-w-0 ${type === "chairman" ? "text-center" : ""}`}>
             <h3 className="font-bold text-primary text-sm md:text-base">
               {member.name}
             </h3>
