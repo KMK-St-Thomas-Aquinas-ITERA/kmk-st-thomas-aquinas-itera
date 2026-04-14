@@ -12,7 +12,7 @@ const OrganizationHierarchyCard = memo(
 
       switch (type) {
         case "chairman":
-          return `${baseClasses} border-1 border-primary w-60 md:w-80 mx-auto`;
+          return `${baseClasses} border-1 border-primary w-60 md:w-72 mx-auto`;
         case "secretary-general":
           return `${baseClasses} border-1 border-secondary w-60 md:w-72 mx-auto`;
         case "core-team":
