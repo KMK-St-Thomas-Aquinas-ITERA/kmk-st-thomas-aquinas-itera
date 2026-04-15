@@ -2,14 +2,36 @@ import Image from "next/image";
 import { useMemo } from "react";
 
 const ValueCard = ({ icon, title, description }) => (
-  <div className="flex flex-col items-center p-4 sm:p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-2 border border-[#FCEDC6]/60 h-full">
-    <div className="w-12 h-12 sm:w-16 sm:h-16 bg-[#FCEDC6] rounded-full flex items-center justify-center mb-3 sm:mb-4">
+  <div className="flex flex-col items-center p-6 sm:p-8 
+    bg-gradient-to-br from-[#FFFDF5]/90 via-[#FFF8EB]/60 to-[#FCEDC6]/40
+    backdrop-blur-md 
+    rounded-2xl border border-[#FCEDC6]/80
+    shadow-[0_8px_32px_rgba(121,89,0,0.12)]
+    hover:shadow-[0_16px_48px_rgba(121,89,0,0.2)]
+    hover:-translate-y-2 transition-all duration-300 h-full
+    relative overflow-hidden">
+
+    {/* Efek kilap glassmorphism */}
+    <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#FCEDC6]/90 to-transparent"></div>
+    <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-[#FFF8EB]/40 to-transparent rounded-t-2xl"></div>
+    <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-gradient-to-tl from-[#FCEDC6]/30 to-transparent rounded-br-2xl"></div>
+
+    {/* Icon */}
+    <div className="relative z-10 w-14 h-14 sm:w-16 sm:h-16 
+      bg-gradient-to-br from-[#FCEDC6] to-[#F5D88A]
+      rounded-2xl flex items-center justify-center mb-4
+      shadow-[0_4px_12px_rgba(121,89,0,0.2)]
+      border border-[#FCEDC6]/60">
       {icon}
     </div>
-    <h3 className="text-base sm:text-lg md:text-xl font-bold mb-2 sm:mb-3 text-[#261A00]">
+
+    {/* Title */}
+    <h3 className="relative z-10 text-base sm:text-lg md:text-xl font-bold mb-2 sm:mb-3 text-[#261A00]">
       {title}
     </h3>
-    <p className="text-center text-xs sm:text-sm md:text-base text-gray-600 flex-1 flex items-center">
+
+    {/* Description */}
+    <p className="relative z-10 text-center text-xs sm:text-sm md:text-base text-[#795900]/80 flex-1 flex items-center italic">
       {description}
     </p>
   </div>
@@ -107,10 +129,7 @@ export default function WelcomeSection() {
     <section
       id="welcome-section"
       className="py-12 sm:py-16 md:py-20 bg-gradient-to-b from-[#FFF8EB] to-[#FCEDC6]/50 relative overflow-hidden"
-    >
-      <div className="absolute top-12 left-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-r from-[#FCEDC6]/40 to-transparent rounded-full blur-3xl"></div>
-      <div className="absolute bottom-12 right-0 w-32 sm:w-40 h-32 sm:h-40 bg-gradient-to-l from-[#FCEDC6]/40 to-transparent rounded-full blur-3xl"></div>
-
+    > 
       <div className="container mx-auto px-4 sm:px-6 md:px-10">
         {/* KMK Logo Section */}
         <div className="flex justify-center mb-8 sm:mb-16">
