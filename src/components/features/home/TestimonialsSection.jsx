@@ -55,7 +55,7 @@ export default function TestimonialSection() {
             className="testimonialSwiper px-1 sm:px-0"
           >
             {testimonials.map((testimonial) => (
-              <SwiperSlide key={testimonial.id}>
+              <SwiperSlide key={testimonial.id} className="h-auto">
                 <TestimonialCard testimonial={testimonial} />
               </SwiperSlide>
             ))}

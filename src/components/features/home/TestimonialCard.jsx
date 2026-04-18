@@ -6,13 +6,12 @@ export default function TestimonialCard({ testimonial }) {
   return (
     <div className="bg-white p-5 sm:p-7 rounded-2xl shadow-md hover:-translate-y-1 hover:shadow-lg transition-all duration-300 h-full flex flex-col relative overflow-hidden border border-gray-100">
       {/* Decorative quote mark */}
-      <div className="absolute -top-2 -left-1 text-[80px] sm:text-[100px] font-serif text-[#FCEDC6] leading-none select-none pointer-events-none z-0">
+      {/* <div className="absolute -top-2 -left-1 text-[80px] sm:text-[100px] font-serif text-[#FCEDC6] leading-none select-none pointer-events-none z-0">
         "
-      </div>
+      </div> */}
 
       {/* Content wrapper with z-index */}
-      <div className="relative z-10">
-        <div className="flex items-center mb-4 sm:mb-5">
+      <div className="relative z-10 flex items-center mb-4 sm:mb-5">
           {image ? (
             <div className="relative">
               <Image
@@ -37,10 +36,12 @@ export default function TestimonialCard({ testimonial }) {
             </p>
           </div>
         </div>
-        <p className="text-sm sm:text-base text-gray-700 italic flex-grow leading-relaxed">
+
+        <p className="relative-z text-sm sm:text-base text-gray-700 italic flex-grow leading-relaxed">
           "{content}"
         </p>
-        <div className="mt-4 sm:mt-5 flex text-yellow-500">
+
+        <div className="relative z-10 mt-auto pt-4 sm:pt-5 flex text-yellow-500">
           {[...Array(5)].map((_, i) => (
             <svg
               key={i}
@@ -56,6 +57,5 @@ export default function TestimonialCard({ testimonial }) {
           ))}
         </div>
       </div>
-    </div>
   );
 }
