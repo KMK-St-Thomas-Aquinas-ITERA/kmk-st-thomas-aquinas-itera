@@ -7,12 +7,12 @@ export default function TestimonialCard({ testimonial }) {
     <div className="bg-white p-5 sm:p-7 rounded-2xl shadow-md hover:-translate-y-1 hover:shadow-lg transition-all duration-300 h-full flex flex-col relative overflow-hidden border border-gray-100">
       {/* Decorative quote mark */}
       <div className="absolute -top-2 -left-1 text-[80px] sm:text-[100px] font-serif text-[#FCEDC6] leading-none select-none pointer-events-none z-0">
-        "
+      
       </div>
 
       {/* Content wrapper with z-index */}
       <div className="relative z-10">
-        <div className="flex items-center mb-4 sm:mb-5">
+        <div className="flex items-center mb-4 sm:mb-5 ">
           {image ? (
             <div className="relative">
               <Image

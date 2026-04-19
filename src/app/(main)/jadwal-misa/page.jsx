@@ -62,9 +62,8 @@ const ChurchCard = ({ church, index }) => {
               src={church.imageUrl}
               alt={`Gereja ${church.name}`}
               fill
-              className={`object-cover transition-opacity duration-300 ${
-                imageLoading ? "opacity-0" : "opacity-100"
-              }`}
+              className={`object-cover transition-opacity duration-300 ${imageLoading ? "opacity-0" : "opacity-100"
+                }`}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               priority={index < 2}
               onLoad={() => setImageLoading(false)}
@@ -276,9 +275,19 @@ export default function JadwalMisaPage() {
       {/* Hero Section - Fully responsive */}
       <div
         ref={heroRef}
-        className="relative mt-4 md:mt-2 bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden"
+        className="relative mt-4 md:mt-2 text-white py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden"
         style={{ opacity: 0 }}
       >
+        {/* Gambar background */}
+        <Image
+          src="/header5.jpg"
+          alt="Background Jadwal Misa"
+          fill
+          className="object-cover object-[center_70%]"
+          priority
+        />
+        {/* Overlay gradient agar teks tetap terbaca */}
+        <div className="absolute inset-0 bg-black/40"></div>
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
           <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">

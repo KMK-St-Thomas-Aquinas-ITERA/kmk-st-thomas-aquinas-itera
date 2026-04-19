@@ -23,7 +23,7 @@ export default function TestimonialSection() {
         </div>
 
         <div className="mt-8 sm:mt-12">
-          <Swiper
+          <Swiper style={{ alignItems: "stretch" }}
             spaceBetween={20}
             centeredSlides={false}
             autoplay={{
@@ -55,7 +55,7 @@ export default function TestimonialSection() {
             className="testimonialSwiper px-1 sm:px-0"
           >
             {testimonials.map((testimonial) => (
-              <SwiperSlide key={testimonial.id}>
+              <SwiperSlide key={testimonial.id} className="h-auto">
                 <TestimonialCard testimonial={testimonial} />
               </SwiperSlide>
             ))}
