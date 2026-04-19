@@ -129,14 +129,16 @@ const LirikRenderer = ({ lirik, initialFontSize = 16 }) => {
       
       {/* Lirik content */}
       {viewMode === 'verse' ? (
-        <div className="relative pl-6 sm:pl-8 pr-2">
-          <div className="w-1 absolute left-0 top-0 bottom-0 bg-gradient-to-b from-yellow-600 to-red-800 rounded-full"></div>
+        <div className="relative pl-0 sm:pl-8 pr-2">
           
           <div className="space-y-6 sm:space-y-8" style={{ fontSize: `${fontSize}px` }}>
             {verses.length > 0 ? (
               verses.map((verse, idx) => (
-                <div key={idx} className="verse relative">
-                  <div className="absolute -left-6 sm:-left-8 top-1 w-4 h-4 sm:w-5 sm:h-5 bg-gradient-to-br from-yellow-600 to-red-800 opacity-90 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                <div key={idx} className="verse relative pl-10 sm:pl-12">
+                  {/* Garis vertikal — di-center terhadap lingkaran */}
+                  <div className="absolute left-[9px] sm:left-[11px] top-0 bottom-0 w-1 bg-gradient-to-b from-yellow-600 to-red-800 rounded-full"></div>
+                  
+                  <div className="absolute left-0 top-1 w-5 h-5 sm:w-6 sm:h-6 bg-gradient-to-br from-yellow-600 to-red-800 opacity-90 rounded-full flex items-center justify-center text-white text-xs font-bold z-10">
                     {idx + 1}
                   </div>
                   <p className="text-gray-700 leading-relaxed whitespace-pre-line">
@@ -145,9 +147,9 @@ const LirikRenderer = ({ lirik, initialFontSize = 16 }) => {
                 </div>
               ))
             ) : (
-              // Jika tidak ada bait yang terdeteksi, tampilkan lirik asli
-              <div className="verse relative">
-                <div className="absolute -left-6 sm:-left-8 top-1 w-4 h-4 sm:w-5 sm:h-5 bg-gradient-to-br from-yellow-600 to-red-800 opacity-90 rounded-full flex items-center justify-center text-white text-xs font-bold">
+              <div className="verse relative pl-10 sm:pl-12">
+                <div className="absolute left-[9px] sm:left-[11px] top-0 bottom-0 w-1 bg-gradient-to-b from-yellow-600 to-red-800 rounded-full"></div>
+                <div className="absolute left-0 top-1 w-5 h-5 sm:w-6 sm:h-6 bg-gradient-to-br from-yellow-600 to-red-800 opacity-90 rounded-full flex items-center justify-center text-white text-xs font-bold z-10">
                   1
                 </div>
                 <p className="text-gray-700 leading-relaxed whitespace-pre-line">
