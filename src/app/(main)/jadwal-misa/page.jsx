@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   MapPin,
@@ -9,11 +9,12 @@ import {
   Clock,
   Church,
   Phone,
-  Navigation,
+  Navigation as NavIcon,
   Loader2,
 } from "lucide-react";
 import anime from "animejs/lib/anime.es.js";
 
+// ── Church Card ─────────────────────────────────────────────────
 const ChurchCard = ({ church, index }) => {
   const cardRef = useRef(null);
   const [imageLoading, setImageLoading] = useState(true);
@@ -37,24 +38,12 @@ const ChurchCard = ({ church, index }) => {
       className="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-200 border border-gray-100 flex flex-col overflow-hidden transform hover:-translate-y-1"
       style={{ opacity: 0, transform: "translateY(50px)" }}
     >
-      {/* Header Card - Responsive padding */}
-      <div className="relative bg-gradient-to-r from-[#8B2E2F] to-[#AD7E2D] p-4 sm:p-6 text-white text-center">
-        <div className="flex justify-center mb-3 sm:mb-4">
-          <div className="p-2 sm:p-3 bg-white/20 rounded-full">
-            <Church className="w-6 h-6 sm:w-8 sm:h-8" />
-          </div>
-        </div>
-        <h3 className="text-lg sm:text-xl font-bold leading-tight mb-1">
-          {church.name}
-        </h3>
-      </div>
-
-      {/* Church Image - Optimized for mobile */}
-      <div className="relative w-full h-48 sm:h-56 md:h-64 bg-gray-100">
+      {/* Foto gereja full + overlay nama */}
+      <div className="relative w-full h-48 sm:h-56 md:h-64 overflow-hidden">
         {church.imageUrl && !imageError ? (
           <>
             {imageLoading && (
-              <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
+              <div className="absolute inset-0 flex items-center justify-center bg-gray-100 z-10">
                 <Loader2 className="w-8 h-8 text-gray-400 animate-spin" />
               </div>
             )}
@@ -62,7 +51,7 @@ const ChurchCard = ({ church, index }) => {
               src={church.imageUrl}
               alt={`Gereja ${church.name}`}
               fill
-              className={`object-cover transition-opacity duration-300 ${
+              className={`object-cover transition-all duration-500 group-hover:scale-105 ${
                 imageLoading ? "opacity-0" : "opacity-100"
               }`}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -80,9 +69,22 @@ const ChurchCard = ({ church, index }) => {
             <span className="text-xs text-gray-500">Foto tidak tersedia</span>
           </div>
         )}
+
+        {/* Overlay gelap + nama gereja */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent z-10" />
+        <div className="absolute bottom-0 left-0 right-0 z-20 p-4 sm:p-5">
+          <div className="flex justify-center mb-2">
+            <div className="p-1.5 sm:p-2 bg-white/20 rounded-full backdrop-blur-sm">
+              <Church className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+            </div>
+          </div>
+          <h3 className="text-white text-sm sm:text-base font-bold leading-tight text-center drop-shadow-md">
+            {church.name}
+          </h3>
+        </div>
       </div>
 
-      {/* Card Content - Better spacing for mobile */}
+      {/* Card Content */}
       <div className="p-4 sm:p-6 flex flex-col flex-grow">
         {/* Address Section */}
         <div className="flex items-start gap-3 mb-4 sm:mb-6">
@@ -97,7 +99,7 @@ const ChurchCard = ({ church, index }) => {
           </div>
         </div>
 
-        {/* Mass Schedule - Improved mobile layout */}
+        {/* Mass Schedule */}
         <div className="mb-6 flex-grow">
           <div className="flex items-center gap-2 mb-3">
             <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-gray-500" />
@@ -122,7 +124,7 @@ const ChurchCard = ({ church, index }) => {
           </div>
         </div>
 
-        {/* Action Buttons - Improved touch targets */}
+        {/* Action Buttons */}
         <div className="flex flex-col gap-3">
           <a
             href={church.mapsUrl}
@@ -131,7 +133,7 @@ const ChurchCard = ({ church, index }) => {
             className="w-full bg-[#FCEDC6] hover:bg-[#FC696D] hover:text-white text-[#795900] px-4 py-3 sm:py-4 rounded-lg text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2 touch-manipulation active:scale-95"
             aria-label={`Petunjuk arah ke ${church.name}`}
           >
-            <Navigation className="w-4 h-4" />
+            <NavIcon className="w-4 h-4" />
             <span>Petunjuk Arah</span>
           </a>
           {church.website && (
@@ -152,8 +154,8 @@ const ChurchCard = ({ church, index }) => {
   );
 };
 
+// ── Main Page ───────────────────────────────────────────────────
 export default function JadwalMisaPage() {
-  const heroRef = useRef(null);
   const titleRef = useRef(null);
   const subtitleRef = useRef(null);
   const churchSectionRef = useRef(null);
@@ -232,13 +234,6 @@ export default function JadwalMisaPage() {
 
   useEffect(() => {
     anime({
-      targets: heroRef.current,
-      opacity: [0, 1],
-      easing: "easeOutExpo",
-      duration: 1000,
-    });
-
-    anime({
       targets: titleRef.current,
       translateY: [30, 0],
       opacity: [0, 1],
@@ -273,65 +268,56 @@ export default function JadwalMisaPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-50">
-      {/* Hero Section - Fully responsive */}
-      <div
-        ref={heroRef}
-        className="relative mt-4 md:mt-2 bg-gradient-to-br from-[#8B2E2F] to-[#AD7E2D] text-white py-12 sm:py-16 md:py-20 lg:py-24 overflow-hidden"
-        style={{ opacity: 0 }}
-      >
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern
-                id="eventGrid"
-                width="40"
-                height="40"
-                patternUnits="userSpaceOnUse"
-              >
-                <circle cx="20" cy="20" r="2" fill="white" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#eventGrid)" />
-          </svg>
-        </div>
+
+      {/* ── Hero Single Image ── */}
+      <div className="relative mt-4 md:mt-2 h-48 sm:h-64 md:h-80 lg:h-96 overflow-hidden">
+        <Image
+          src="/jadwalMisa/herojadwalmisa.jpg"
+          alt="Hero Jadwal Misa"
+          fill
+          className="object-cover opacity-75"
+          sizes="100vw"
+          priority
+        />
+
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-black/35" />
 
         {/* Floating Elements */}
-        <div className="absolute top-4 sm:top-10 left-4 sm:left-10 w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-white/10 blur-3xl"></div>
-        <div className="absolute bottom-4 sm:bottom-10 right-4 sm:right-10 w-24 h-24 sm:w-40 sm:h-40 rounded-full bg-yellow-300/20 blur-3xl"></div>
+        <div className="absolute top-4 sm:top-10 left-4 sm:left-10 w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-white/10 blur-3xl" />
+        <div className="absolute bottom-4 sm:bottom-10 right-4 sm:right-10 w-24 h-24 sm:w-40 sm:h-40 rounded-full bg-yellow-300/20 blur-3xl" />
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-4xl mx-auto">
-            <div
-              ref={titleRef}
-              style={{ opacity: 0, transform: "translateY(30px)" }}
-            >
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 leading-tight">
-                Jadwal Misa
-              </h1>
-              <div className="h-1 w-16 sm:w-24 bg-yellow-300 mx-auto"></div>
-            </div>
-            <div
-              ref={subtitleRef}
-              style={{ opacity: 0, transform: "translateY(20px)" }}
-            >
-              <p className="text-base sm:text-lg md:text-xl mt-6 leading-relaxed px-4">
-                Daftar Gereja dan Jadwal Misa di Sekitar{" "}
-                <br className="hidden sm:block" />
-                <span className="font-bold">Institut Teknologi Sumatera</span>
-              </p>
-            </div>
+        {/* Teks */}
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-4 text-center">
+          <div
+            ref={titleRef}
+            style={{ opacity: 0, transform: "translateY(30px)" }}
+          >
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 leading-tight drop-shadow-lg">
+              Jadwal Misa
+            </h1>
+            <div className="h-0.5 sm:h-1 w-16 sm:w-24 bg-yellow-300 mx-auto mb-4 sm:mb-6" />
+          </div>
+          <div
+            ref={subtitleRef}
+            style={{ opacity: 0, transform: "translateY(20px)" }}
+          >
+            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/95 max-w-3xl mx-auto leading-relaxed drop-shadow-md px-4">
+              Daftar Gereja dan Jadwal Misa di Sekitar{" "}
+              <br className="hidden sm:block" />
+              <span className="font-bold">Institut Teknologi Sumatera</span>
+            </p>
           </div>
         </div>
       </div>
 
-      {/* Last Updated Card - Positioned at top right below hero */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="flex justify-end pt-6 mb-6 relative z-20">
-          <div className="bg-white rounded-lg sm:rounded-xl shadow-lg border border-gray-200/50 p-2 sm:p-3 max-w-xs sm:max-w-sm backdrop-blur-sm">
+      {/* Last Updated */}
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-end pt-6 mb-6">
+          <div className="bg-white rounded-lg sm:rounded-xl shadow-lg border border-gray-200/50 p-2 sm:p-3 max-w-xs sm:max-w-sm">
             <div className="flex items-center gap-1.5 sm:gap-2">
               <div className="flex items-center justify-center w-4 h-4 sm:w-6 sm:h-6 bg-green-100 rounded-full">
-                <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-green-500 rounded-full"></div>
+                <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-green-500 rounded-full" />
               </div>
               <span className="text-xs sm:text-sm text-gray-700 font-medium">
                 Terakhir diperbarui 11/08/2025
@@ -341,21 +327,20 @@ export default function JadwalMisaPage() {
         </div>
       </div>
 
-      {/* Church Section - Enhanced responsive layout */}
+      {/* ── Church Section ── */}
       <div
         ref={churchSectionRef}
         className="py-0 sm:py-2 md:py-2 lg:py-2"
         style={{ opacity: 0, transform: "translateY(30px)" }}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Churches Grid - Improved responsive breakpoints */}
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             {churches.map((church, index) => (
               <ChurchCard key={church.id} church={church} index={index} />
             ))}
           </div>
 
-          {/* Additional Info - Better mobile layout */}
+          {/* Additional Info */}
           <div className="mt-12 sm:mt-16 mb-12">
             <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 max-w-4xl mx-auto">
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
