@@ -60,7 +60,7 @@ const CallToAction = ({
           {description}
         </p>
         <a
-          className="px-6 py-3 sm:px-10 sm:py-4 bg-white text-[#8B2E2F] rounded-full text-sm sm:text-base font-bold hover:bg-[#FFF8EB] transition-all duration-300 shadow-xl hover:shadow-2xl inline-flex items-center gap-2 sm:gap-3 hover:scale-105 active:scale-95 border-2 border-white/20"
+          className="px-6 py-3 sm:px-10 sm:py-4 bg-white text-[#8B2E2F] rounded-2xl text-sm sm:text-base font-bold hover:bg-[#FFF8EB] transition-all duration-300 shadow-xl hover:shadow-2xl inline-flex items-center gap-2 sm:gap-3 hover:scale-105 active:scale-95 border-2 border-white/20"
           href={buttonLink}
           target="_blank"
           rel="noopener noreferrer"

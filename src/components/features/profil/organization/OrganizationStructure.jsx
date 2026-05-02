@@ -82,15 +82,26 @@ const OrganizationStructure = memo(({ boardData, onMemberClick }) => {
           </span>
         </div>
       </div>
-      
+
       <div className="h-10"></div>
       <div className="top-leadership mb-12">
-        <div className="mb-6">
+        <div className="mb-6 relative flex justify-center">
           <OrganizationHierarchyCard
             member={boardData.chairman}
             type="chairman"
             onClick={onMemberClick}
           />
+          <div className="absolute top-0 left-[calc(50%+260px)]">
+            <OrganizationHierarchyCard
+              member={{
+                name: "Bayu Aditya Tarigan",
+                position: "Pembina",
+                image: "/ppkosong.jpg",
+              }}
+              type="chairman"
+              onClick={onMemberClick}
+            />
+          </div>
         </div>
 
         <div className="connecting-line h-8 w-1 bg-primary mx-auto mb-6 relative">
@@ -130,7 +141,7 @@ const OrganizationStructure = memo(({ boardData, onMemberClick }) => {
       />
 
       {activeDepartmentData && (
-        <div className="department-section mb-8 p-4 md:p-6">
+        <div className="department-section mb-8 bg-white rounded-xl shadow-lg p-4 md:p-6">
           <div className="department-header mb-6">
             <div className="flex flex-col md:flex-row md:items-center gap-4 mb-4">
               <OrganizationHierarchyCard
@@ -178,7 +189,7 @@ const OrganizationStructure = memo(({ boardData, onMemberClick }) => {
                 />
 
                 {activeDivisionData && (
-                  <div className="division-section">
+                  <div className="division-section mt-6 bg-gray-50 rounded-lg p-4 md:p-6">
                     <div className="flex flex-col gap-4">
                       <OrganizationHierarchyCard
                         member={activeDivisionData.head}

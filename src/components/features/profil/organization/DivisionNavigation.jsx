@@ -64,10 +64,10 @@ const DivisionNavigation = ({ divisions, activeDivision, onDivisionChange }) => 
                         {divisions.map((div) => (
                             <button
                                 key={div.id}
-                                className={`px-3 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all cursor-pointer whitespace-nowrap ${
+                                className={`px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all cursor-pointer whitespace-nowrap ${
                                     activeDivision === div.id
                                     ? "bg-secondary text-white shadow-md"
-                                    : "bg-gray-50 text-gray-700 hover:bg-gray-100"
+                                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                                 }`}
                                 onClick={() => onDivisionChange(div.id)}
                             >

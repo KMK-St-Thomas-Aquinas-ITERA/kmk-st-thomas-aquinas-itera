@@ -23,7 +23,7 @@ export default function TestimonialSection() {
         </div>
 
         <div className="mt-8 sm:mt-12">
-          <Swiper
+          <Swiper style={{ alignItems: "stretch" }}
             spaceBetween={20}
             centeredSlides={false}
             autoplay={{

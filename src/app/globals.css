@@ -9,6 +9,7 @@
   --swiper-pagination-color: #ffdf9e;
   --font-playfair: "Playfair Display", serif;
   --font-lato: "Lato", sans-serif;
+  --rounded-btn: 8px;
 }
 
 body {

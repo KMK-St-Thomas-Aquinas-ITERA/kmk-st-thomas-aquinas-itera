@@ -444,14 +444,14 @@ export default function EventPage() {
                         setSearchTerm(e.target.value);
                         setCurrentPage(1);
                       }}
-                      className="w-full pl-8 sm:pl-10 md:pl-12 lg:pl-14 pr-2 sm:pr-3 md:pr-4 py-2 sm:py-2.5 md:py-3 bg-white/90 text-gray-900 placeholder-gray-500 border border-white/30 rounded-full focus:outline-none focus:ring-2 focus:ring-yellow-300 transition-colors text-xs sm:text-sm md:text-base backdrop-blur-sm shadow-lg"
+                      className="w-full pl-8 sm:pl-10 md:pl-12 lg:pl-14 pr-2 sm:pr-3 md:pr-4 py-2 sm:py-2.5 md:py-3 bg-white/90 text-gray-900 placeholder-gray-500 border border-white/30 rounded-2xl focus:outline-none..."
                     />
                   </div>
 
                   <div className="relative flex-shrink-0">
                     <select
                       onChange={handleSortChange}
-                      className="appearance-none bg-white/90 text-gray-900 border border-white/30 rounded-full py-2 sm:py-2.5 md:py-3 pl-2 sm:pl-3 md:pl-4 pr-6 sm:pr-8 md:pr-10 focus:outline-none focus:ring-2 focus:ring-yellow-300 cursor-pointer w-auto min-w-[120px] sm:min-w-[160px] md:min-w-[200px] text-xs sm:text-sm md:text-base backdrop-blur-sm shadow-lg"
+                      className="appearance-none bg-white/90 text-gray-900 border border-white/30 rounded-xl py-2 sm:py-2.5 md:py-3 pl-2 sm:pl-3 md:pl-4 pr-6 sm:pr-8 md:pr-10 focus:outline-none focus:ring-2 focus:ring-yellow-300 cursor-pointer w-auto min-w-[120px] sm:min-w-[160px] md:min-w-[200px] text-xs sm:text-sm md:text-base backdrop-blur-sm shadow-lg"
                     >
                       {/* Opsi dropdown dengan styling baru */}
                       <option
