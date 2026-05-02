@@ -457,3 +457,12 @@ untuk memastikan grid responsif bekerja dengan baik
     display: flex;
   }
 }
+
+/* Testimonial */
+.testimonialSwiper .swiper-wrapper {
+  align-items: stretch;
+}
+
+.testimonialSwiper .swiper-slide {
+  height: auto;
+}

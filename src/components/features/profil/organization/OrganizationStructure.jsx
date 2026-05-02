@@ -130,7 +130,7 @@ const OrganizationStructure = memo(({ boardData, onMemberClick }) => {
       />
 
       {activeDepartmentData && (
-        <div className="department-section mb-8 bg-white rounded-xl shadow-lg p-4 md:p-6">
+        <div className="department-section mb-8 p-4 md:p-6">
           <div className="department-header mb-6">
             <div className="flex flex-col md:flex-row md:items-center gap-4 mb-4">
               <OrganizationHierarchyCard
@@ -178,7 +178,7 @@ const OrganizationStructure = memo(({ boardData, onMemberClick }) => {
                 />
 
                 {activeDivisionData && (
-                  <div className="division-section mt-6 bg-gray-50 rounded-lg p-4 md:p-6">
+                  <div className="division-section">
                     <div className="flex flex-col gap-4">
                       <OrganizationHierarchyCard
                         member={activeDivisionData.head}

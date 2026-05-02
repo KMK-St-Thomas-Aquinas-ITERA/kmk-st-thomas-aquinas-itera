@@ -55,7 +55,7 @@ const OrganizationsSection = memo(() => {
         periods={availablePeriods}
       />
 
-      <div className="bg-white rounded-xl shadow-lg p-4 md:p-8 max-w-6xl mx-auto">
+      <div className="">
         <Suspense
           fallback={
             <div className="text-center py-12">
