@@ -1,0 +1,6 @@
+{
+  "crons": [{
+    "path": "/api/renunganData",
+    "schedule": "1 0 * * *"
+  }]
+}

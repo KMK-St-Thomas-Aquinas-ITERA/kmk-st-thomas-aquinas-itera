@@ -1,0 +1,104 @@
+"use client";
+
+import anime from "animejs/lib/anime.es.js";
+import { useEffect, useRef, useState } from "react";
+import { useApp } from "@/components/common/AppProvider";
+
+export default function LoadingScreen() {
+  const { isLoading } = useApp();
+  const containerRef = useRef(null);
+  const [loadingProgress, setLoadingProgress] = useState(0);
+
+  useEffect(() => {
+    if (!isLoading) return;
+    const interval = setInterval(() => {
+      setLoadingProgress((prev) => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          return 100;
+        }
+        return prev + 1.5;
+      });
+    }, 30);
+
+    return () => clearInterval(interval);
+  }, [isLoading]);
+
+  useEffect(() => {
+    if (!isLoading && containerRef.current) {
+      anime({
+        targets: containerRef.current,
+        opacity: [1, 0],
+        easing: "easeOutExpo",
+        duration: 800,
+        complete: () => {
+          setLoadingProgress(0);
+        },
+      });
+    }
+  }, [isLoading]);
+
+  if (!isLoading) return null;
+
+  return (
+    <div
+      ref={containerRef}
+      className="fixed inset-0 bg-[#FCEDC6] z-50 flex flex-col items-center justify-center"
+    >
+      <div className="absolute inset-0 z-0 opacity-5">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern
+              id="smallGrid"
+              width="10"
+              height="10"
+              patternUnits="userSpaceOnUse"
+            >
+              <path
+                d="M 10 0 L 0 0 0 10"
+                fill="none"
+                stroke="#795900"
+                strokeWidth="0.5"
+              />
+            </pattern>
+            <pattern
+              id="grid"
+              width="100"
+              height="100"
+              patternUnits="userSpaceOnUse"
+            >
+              <rect width="100" height="100" fill="url(#smallGrid)" />
+              <path
+                d="M 100 0 L 0 0 0 100"
+                fill="none"
+                stroke="#795900"
+                strokeWidth="1"
+              />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid)" />
+        </svg>
+      </div>
+
+      <div className="relative z-10 flex flex-col items-center">
+        <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full flex items-center justify-center">
+          <video
+            className="w-32 h-32 rounded-full"
+            src="/loading-logo.webm"
+            autoPlay
+            loop
+            muted
+            playsInline
+          ></video>
+        </div>
+
+        <h1 className="text-xl sm:text-2xl font-bold text-[#0E0D0F] mt-6 mb-1">
+          KMK St. Thomas Aquinas
+        </h1>
+        <p className="text-sm sm:text-base text-[#0E0D0F]/80">
+          Institut Teknologi Sumatera
+        </p>
+      </div>
+    </div>
+  );
+}

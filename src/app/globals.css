@@ -1,0 +1,468 @@
+@import "tailwindcss";
+
+:root {
+  --foreground-rgb: #3d3d3d;
+  --foreground-heading: #261a00;
+  --background-rgb: #ffffff;
+  --background-cream: #fff8eb;
+  --swiper-navigation-color: #ffdf9e;
+  --swiper-pagination-color: #ffdf9e;
+  --font-playfair: "Playfair Display", serif;
+  --font-lato: "Lato", sans-serif;
+}
+
+body {
+  color: var(--foreground-rgb);
+  background: var(--background-rgb);
+  font-family: var(--font-lato);
+}
+
+/* Text color utilities */
+.text-body {
+  color: var(--foreground-rgb);
+}
+
+.text-heading {
+  color: var(--foreground-heading);
+}
+
+.bg-cream {
+  background-color: var(--background-cream);
+}
+
+/* Typography - Headings use Playfair Display */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-playfair) !important;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+/* Body text and UI elements use Lato (default) */
+* {
+  font-family: var(--font-lato);
+}
+
+/* Paragraph and body text styling */
+p,
+li,
+span,
+div {
+  line-height: 1.6;
+}
+
+/* Small text gets slightly more letter-spacing */
+.text-xs,
+.text-sm {
+  letter-spacing: 0.01em;
+}
+
+/* Utility classes for fonts */
+.font-playfair {
+  font-family: var(--font-playfair) !important;
+  letter-spacing: -0.02em;
+}
+
+.font-lato {
+  font-family: var(--font-lato) !important;
+}
+
+/* Article/Card spacing utilities */
+.article-title {
+  margin-bottom: 0.5rem; /* 8px */
+}
+
+.article-title-lg {
+  margin-bottom: 0.75rem; /* 12px */
+}
+
+.shadow-text {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.animate-slow-zoom {
+  animation: slowZoom 15s ease-in-out infinite alternate;
+}
+
+@keyframes slowZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+.swiper-pagination-bullet {
+  width: 10px !important;
+  height: 10px !important;
+  margin: 0 5px !important;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: #ffffff !important;
+  width: 24px !important;
+  border-radius: 5px !important;
+}
+
+/* Custom Swiper Navigation */
+.swiper-button-prev::after,
+.swiper-button-next::after {
+  font-size: 18px !important;
+  font-weight: bold;
+}
+
+.swiper-button-disabled {
+  opacity: 0.3 !important;
+  cursor: not-allowed !important;
+}
+
+/* Styling khusus untuk search-filter */
+.search-filter-container {
+  position: relative;
+  width: 100%;
+}
+
+.search-filter-input {
+  border-top-left-radius: 9999px;
+  border-bottom-left-radius: 9999px;
+  transition: all 0.2s ease;
+}
+
+.search-filter-input:focus {
+  box-shadow: 0 0 0 3px rgba(153, 27, 27, 0.1);
+}
+
+.search-filter-button {
+  border-top-right-radius: 9999px;
+  border-bottom-right-radius: 9999px;
+  position: relative;
+  overflow: hidden;
+}
+
+.search-filter-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0)
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.search-filter-button:hover::before {
+  opacity: 1;
+}
+
+/* Animasi untuk filter */
+.filter-panel-enter {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.filter-panel-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.3s ease;
+}
+
+.filter-panel-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.filter-panel-exit-active {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+}
+
+/* 
+Tambahkan CSS berikut ke file global.css atau buat file CSS terpisah
+untuk memastikan grid responsif bekerja dengan baik
+*/
+
+/* Custom grid utility classes */
+.grid-cols-dynamic {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Breakpoints yang lebih terperinci untuk kontrol lebih baik */
+@media (max-width: 479px) {
+  /* Extra small - 2 kolom */
+  .grid-cols-dynamic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 480px) and (max-width: 639px) {
+  /* Small - 2 kolom */
+  .grid-cols-dynamic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+  /* Small+ - 2 kolom */
+  .grid-cols-dynamic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Medium - 3 kolom */
+  .grid-cols-dynamic {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  /* Large - 3 kolom */
+  .grid-cols-dynamic {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  /* Extra large - 4 kolom */
+  .grid-cols-dynamic {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+/* Custom scrollbar untuk filter */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.5);
+  border-radius: 9999px;
+}
+
+/* Animasi fade-in untuk cards */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animasi skeleton loading */
+.skeleton-pulse {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-pulse::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Tambahkan CSS ini ke globals.css jika belum ada */
+
+/* Hide scrollbar but allow scrolling */
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+/* Responsive font sizes */
+@media (max-width: 640px) {
+  .lirik-renderer p {
+    font-size: max(14px, calc(1em - 1px));
+    line-height: 1.6;
+  }
+
+  .verse {
+    margin-bottom: 1rem;
+  }
+}
+
+/* For smooth transitions */
+.lirik-renderer button {
+  transition: all 0.2s ease;
+}
+
+/* Improve touch targets on mobile */
+@media (max-width: 640px) {
+  .lirik-renderer button {
+    min-height: 32px;
+    min-width: 32px;
+  }
+}
+
+/* Tambahkan di file app/globals.css */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* src/app/globals.css */
+
+/* Keyframes untuk animasi */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes revealWidth {
+  from {
+    width: 0;
+    opacity: 0.5;
+  }
+  to {
+    width: 4rem; /* Sesuaikan dengan ukuran di kode Anda */
+    opacity: 1;
+  }
+}
+
+/* Base styles untuk elemen yang akan dianimasikan */
+.hero-content > * {
+  opacity: 0;
+}
+
+.hero-image {
+  animation: scaleIn 5s ease-out forwards;
+}
+
+/* Menerapkan animasi ketika slide aktif */
+.swiper-slide-active .hero-content > * {
+  animation-name: fadeInUp;
+  animation-duration: 0.8s;
+  animation-fill-mode: forwards;
+  animation-timing-function: ease-out;
+}
+
+/* Stagger (menunda) animasi untuk setiap elemen */
+.swiper-slide-active .hero-title {
+  animation-delay: 0.3s;
+}
+.swiper-slide-active .hero-divider {
+  animation-name: revealWidth; /* Menggunakan keyframe yang berbeda */
+  animation-delay: 0.8s;
+}
+.swiper-slide-active .hero-subtitle {
+  animation-delay: 1s;
+}
+.swiper-slide-active .hero-description {
+  animation-delay: 1.2s;
+}
+.swiper-slide-active .hero-buttons {
+  animation-delay: 1.4s;
+}
+
+@media (max-width: 639px) {
+  .swiper-button-next,
+  .swiper-button-prev {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .swiper-button-next,
+  .swiper-button-prev {
+    display: flex;
+  }
+}
+
+/* Testimonial */
+.testimonialSwiper .swiper-wrapper {
+  align-items: stretch;
+}
+
+.testimonialSwiper .swiper-slide {
+  height: auto;
+}
