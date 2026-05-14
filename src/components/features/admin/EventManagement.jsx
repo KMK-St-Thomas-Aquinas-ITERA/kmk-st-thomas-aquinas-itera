@@ -2,17 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import Image from "next/image";
-import { db } from "@/config/firebase";
-import {
-  collection,
-  getDocs,
-  addDoc,
-  updateDoc,
-  deleteDoc,
-  doc,
-  serverTimestamp,
-  query,
-} from "firebase/firestore";
+import { fetchWithAuth, fetchPublic } from "@/lib/apiClient";
 import {
   PlusCircle,
   Edit3,
@@ -374,10 +364,17 @@ export default function EventManagement() {
 
   const fetchData = useCallback(async () => {
     setIsLoading(true);
-    const q = query(collection(db, "events"));
-    const snapshot = await getDocs(q);
-    setEvents(snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() })));
-    setIsLoading(false);
+    try {
+      // Fetch dari API Route (publik, tidak perlu auth)
+      const response = await fetchPublic("/api/events?limit=100&orderBy=createdAt&order=desc");
+      setEvents(response.data || []);
+    } catch (error) {
+      console.error("Error fetching events:", error);
+      alert("Gagal mengambil data events: " + error.message);
+      setEvents([]);
+    } finally {
+      setIsLoading(false);
+    }
   }, []);
 
   useEffect(() => {
@@ -437,30 +434,66 @@ export default function EventManagement() {
 
   const handleSave = async (data, id) => {
     setIsLoading(true);
-    const dataToSave = { ...data, updatedAt: serverTimestamp() };
     try {
+      // Pastikan participants adalah number
+      const payload = {
+        ...data,
+        participants: Number(data.participants) || 0,
+        // Pastikan gdriveUrl null jika kosong
+        gdriveUrl: data.gdriveUrl || null,
+      };
+
       if (id) {
-        await updateDoc(doc(db, "events", id), dataToSave);
-      } else {
-        await addDoc(collection(db, "events"), {
-          ...dataToSave,
-          createdAt: serverTimestamp(),
+        // UPDATE - PUT /api/events/[id]
+        const response = await fetchWithAuth(`/api/events/${id}`, {
+          method: "PUT",
+          body: JSON.stringify(payload),
         });
+        
+        if (response.success) {
+          alert("Event berhasil diupdate!");
+        }
+      } else {
+        // CREATE - POST /api/events
+        const response = await fetchWithAuth("/api/events", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+        
+        if (response.success) {
+          alert("Event berhasil dibuat!");
+        }
       }
+      
       setShowForm(false);
       setEditingEvent(null);
       fetchData();
     } catch (error) {
       console.error("Error saving event:", error);
-      alert("Gagal menyimpan event.");
+      alert(`Gagal menyimpan event: ${error.message}`);
+    } finally {
       setIsLoading(false);
     }
   };
 
   const handleDelete = async (id) => {
-    if (window.confirm("Yakin ingin menghapus event ini?")) {
-      await deleteDoc(doc(db, "events", id));
-      fetchData();
+    if (!window.confirm("Yakin ingin menghapus event ini?")) {
+      return;
+    }
+
+    try {
+      // DELETE /api/events/[id]
+      const response = await fetchWithAuth(`/api/events/${id}`, {
+        method: "DELETE",
+      });
+      
+      if (response.success) {
+        alert("Event berhasil dihapus!");
+        fetchData();
+      }
+    } catch (error) {
+      console.error("Error deleting event:", error);
+      alert(`Gagal menghapus event: ${error.message}`);
     }
   };
 

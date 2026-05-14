@@ -2,18 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
-import { db } from "@/config/firebase";
-import {
-  collection,
-  getDocs,
-  addDoc,
-  updateDoc,
-  deleteDoc,
-  doc,
-  serverTimestamp,
-  query,
-  orderBy,
-} from "firebase/firestore";
+import { fetchWithAuth, fetchPublic } from "@/lib/apiClient";
 import {
   PlusCircle,
   Edit3,
@@ -22,15 +11,6 @@ import {
   UploadCloud,
   ImageIcon,
 } from "lucide-react";
-
-const createSlug = (title) => {
-  return title
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-");
-};
 
 const ArticleForm = ({ currentArticle, onSave, onCancel, isLoading }) => {
   const [formData, setFormData] = useState({
@@ -92,14 +72,23 @@ const ArticleForm = ({ currentArticle, onSave, onCancel, isLoading }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    
+    // Konversi tags dari string ke array
+    const tagsArray = formData.tags
+      .split(",")
+      .map((tag) => tag.trim())
+      .filter((tag) => tag);
+    
     const finalData = {
-      ...formData,
-      slug: createSlug(formData.title),
-      tags: formData.tags
-        .split(",")
-        .map((tag) => tag.trim())
-        .filter((tag) => tag),
+      title: formData.title,
+      content: formData.content,
+      author: formData.author,
+      date: formData.date,
+      tags: tagsArray,
+      imageUrl: formData.imageUrl || null,
+      // Slug akan di-generate otomatis di backend, tidak perlu dikirim
     };
+    
     onSave(finalData, currentArticle ? currentArticle.id : null);
   };
 
@@ -210,14 +199,19 @@ export default function ArticleManagement() {
   const [showForm, setShowForm] = useState(false);
   const [editingArticle, setEditingArticle] = useState(null);
 
-  const collectionRef = collection(db, "articles");
-
   const fetchData = useCallback(async () => {
     setIsLoading(true);
-    const q = query(collectionRef, orderBy("createdAt", "desc"));
-    const snapshot = await getDocs(q);
-    setArticles(snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() })));
-    setIsLoading(false);
+    try {
+      // Fetch dari API Route (publik, tidak perlu auth)
+      const response = await fetchPublic("/api/articles?limit=100");
+      setArticles(response.data || []);
+    } catch (error) {
+      console.error("Error fetching articles:", error);
+      alert("Gagal mengambil data artikel: " + error.message);
+      setArticles([]);
+    } finally {
+      setIsLoading(false);
+    }
   }, []);
 
   useEffect(() => {
@@ -228,24 +222,56 @@ export default function ArticleManagement() {
     setIsLoading(true);
     try {
       if (id) {
-        await updateDoc(doc(db, "articles", id), data);
+        // UPDATE - PUT /api/articles/[id]
+        const response = await fetchWithAuth(`/api/articles/${id}`, {
+          method: "PUT",
+          body: JSON.stringify(data),
+        });
+        
+        if (response.success) {
+          alert("Artikel berhasil diupdate!");
+        }
       } else {
-        await addDoc(collectionRef, { ...data, createdAt: serverTimestamp() });
+        // CREATE - POST /api/articles
+        const response = await fetchWithAuth("/api/articles", {
+          method: "POST",
+          body: JSON.stringify(data),
+        });
+        
+        if (response.success) {
+          alert("Artikel berhasil dibuat!");
+        }
       }
-    } catch (error) {
-      console.error(error);
-      alert("Gagal menyimpan artikel.");
-    } finally {
+      
       setShowForm(false);
       setEditingArticle(null);
       fetchData();
+    } catch (error) {
+      console.error("Error saving article:", error);
+      alert(`Gagal menyimpan artikel: ${error.message}`);
+    } finally {
+      setIsLoading(false);
     }
   };
 
   const handleDelete = async (id) => {
-    if (window.confirm("Yakin ingin menghapus artikel ini?")) {
-      await deleteDoc(doc(db, "articles", id));
-      fetchData();
+    if (!window.confirm("Yakin ingin menghapus artikel ini?")) {
+      return;
+    }
+
+    try {
+      // DELETE /api/articles/[id]
+      const response = await fetchWithAuth(`/api/articles/${id}`, {
+        method: "DELETE",
+      });
+      
+      if (response.success) {
+        alert("Artikel berhasil dihapus!");
+        fetchData();
+      }
+    } catch (error) {
+      console.error("Error deleting article:", error);
+      alert(`Gagal menghapus artikel: ${error.message}`);
     }
   };
 

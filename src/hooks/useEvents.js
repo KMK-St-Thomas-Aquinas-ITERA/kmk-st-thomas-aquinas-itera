@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { collection, getDocs, doc, getDoc, query, orderBy } from "firebase/firestore";
-import { db } from "@/config/firebase";
+import { fetchPublic } from "@/lib/apiClient";
 
 export const useEvents = () => {
   const [events, setEvents] = useState([]);
@@ -11,17 +10,13 @@ export const useEvents = () => {
     setLoading(true);
     setError(null);
     try {
-      const eventsCollection = collection(db, "events");
-      // Remove the orderBy from here since we'll handle sorting in the component
-      const eventsSnapshot = await getDocs(eventsCollection);
-      const eventsList = eventsSnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
-      setEvents(eventsList);
+      // Fetch dari API Route
+      const response = await fetchPublic("/api/events?limit=100&orderBy=createdAt&order=desc");
+      setEvents(response.data || []);
     } catch (err) {
       console.error("Error fetching events:", err);
       setError(err);
+      setEvents([]);
     } finally {
       setLoading(false);
     }
@@ -44,21 +39,18 @@ export const useEventById = (id) => {
       setLoading(false);
       return;
     }
+    
     const fetchEvent = async () => {
       setLoading(true);
       setError(null);
       try {
-        const docRef = doc(db, "events", id);
-        const docSnap = await getDoc(docRef);
-        if (docSnap.exists()) {
-          setEvent({ id: docSnap.id, ...docSnap.data() });
-        } else {
-          setEvent(null);
-          console.log("No such document!");
-        }
+        // Fetch dari API Route
+        const response = await fetchPublic(`/api/events/${id}`);
+        setEvent(response.data || null);
       } catch (err) {
         console.error("Error fetching single event:", err);
         setError(err);
+        setEvent(null);
       } finally {
         setLoading(false);
       }

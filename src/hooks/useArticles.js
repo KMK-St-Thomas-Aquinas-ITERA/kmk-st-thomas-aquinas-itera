@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { collection, getDocs, query, where, orderBy, limit, doc, getDoc } from "firebase/firestore";
-import { db } from "@/config/firebase";
+import { fetchPublic } from "@/lib/apiClient";
 
 export const useArticles = () => {
   const [articles, setArticles] = useState([]);
@@ -13,18 +12,13 @@ export const useArticles = () => {
     setLoading(true);
     setError(null);
     try {
-      const articlesCollection = collection(db, "articles");
-      const q = query(articlesCollection, orderBy("createdAt", "desc"));
-      const snapshot = await getDocs(q);
-      const list = snapshot.docs.map(doc => ({ 
-          id: doc.id,
-          slug: doc.data().slug || doc.id,
-          ...doc.data()
-      }));
-      setArticles(list);
+      // Fetch dari API Route
+      const response = await fetchPublic("/api/articles?limit=100");
+      setArticles(response.data || []);
     } catch (err) {
       console.error("Error fetching articles:", err);
       setError(err);
+      setArticles([]);
     } finally {
       setLoading(false);
     }
@@ -50,16 +44,9 @@ export const useArticleBySlug = (slug) => {
     const fetchArticle = async () => {
       setLoading(true);
       try {
-        const articlesCollection = collection(db, "articles");
-        const q = query(articlesCollection, where("slug", "==", slug), limit(1));
-        const snapshot = await getDocs(q);
-
-        if (!snapshot.empty) {
-          const doc = snapshot.docs[0];
-          setArticle({ id: doc.id, ...doc.data() });
-        } else {
-          setArticle(null);
-        }
+        // Fetch dari API Route by slug
+        const response = await fetchPublic(`/api/articles/slug/${slug}`);
+        setArticle(response.data || null);
       } catch (err) {
         console.error("Error fetching article by slug:", err);
         setArticle(null);
