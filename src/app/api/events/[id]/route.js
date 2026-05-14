@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { dbAdmin } from "@/config/firebaseAdmin";
 import { z } from "zod";
+import { verifyToken } from "@/lib/verifyAuth";
 
 // ═══════════════════════════════════════════
 // VALIDATION SCHEMA (sama dengan route.js utama)
@@ -81,6 +82,20 @@ export async function GET(request, { params }) {
 // ═══════════════════════════════════════════
 export async function PUT(request, { params }) {
   try {
+    // Verifikasi token terlebih dahulu
+    try {
+      await verifyToken(request);
+    } catch (authError) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: authError.message,
+          code: authError.code || "UNAUTHORIZED",
+        },
+        { status: 401 }
+      );
+    }
+
     const { id } = params;
 
     if (!id) {
@@ -191,6 +206,20 @@ export async function PUT(request, { params }) {
 // ═══════════════════════════════════════════
 export async function DELETE(request, { params }) {
   try {
+    // Verifikasi token terlebih dahulu
+    try {
+      await verifyToken(request);
+    } catch (authError) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: authError.message,
+          code: authError.code || "UNAUTHORIZED",
+        },
+        { status: 401 }
+      );
+    }
+
     const { id } = params;
 
     if (!id) {

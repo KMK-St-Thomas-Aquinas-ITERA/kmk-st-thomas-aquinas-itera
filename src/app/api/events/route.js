@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { dbAdmin } from "@/config/firebaseAdmin";
 import { z } from "zod";
+import { verifyToken } from "@/lib/verifyAuth";
 
 // ═══════════════════════════════════════════
 // VALIDATION SCHEMA (berdasarkan OpenAPI EventPayload)
@@ -92,6 +93,20 @@ export async function GET(request) {
 // ═══════════════════════════════════════════
 export async function POST(request) {
   try {
+    // Verifikasi token terlebih dahulu
+    try {
+      await verifyToken(request);
+    } catch (authError) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: authError.message,
+          code: authError.code || "UNAUTHORIZED",
+        },
+        { status: 401 }
+      );
+    }
+
     // Parse request body
     const body = await request.json();
 

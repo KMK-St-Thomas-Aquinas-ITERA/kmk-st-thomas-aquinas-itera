@@ -3,6 +3,15 @@
 ## Overview
 API Routes server-side untuk menggantikan operasi Firestore client-side. Semua endpoint menggunakan Firebase Admin SDK dan mengembalikan response format standar `{ success, data/error, code }`.
 
+## Authentication
+Semua endpoint mutasi (POST, PUT, DELETE) **memerlukan Firebase ID Token** di header `Authorization`:
+
+```
+Authorization: Bearer <firebase-id-token>
+```
+
+Endpoint GET bersifat publik dan tidak memerlukan autentikasi.
+
 ---
 
 ## Events API
@@ -45,7 +54,7 @@ Ambil semua event (publik, tidak perlu auth).
 ```
 
 ### `POST /api/events`
-Buat event baru (memerlukan auth - belum diimplementasi).
+Buat event baru (**memerlukan autentikasi**).
 
 **Request Body:**
 ```json
@@ -103,7 +112,7 @@ Ambil detail satu event by ID (publik).
 ```
 
 ### `PUT /api/events/[id]`
-Update event (memerlukan auth - belum diimplementasi).
+Update event (**memerlukan autentikasi**).
 
 **Request Body:** Sama dengan POST
 
@@ -117,7 +126,7 @@ Update event (memerlukan auth - belum diimplementasi).
 ```
 
 ### `DELETE /api/events/[id]`
-Hapus event (memerlukan auth - belum diimplementasi).
+Hapus event (**memerlukan autentikasi**).
 
 **Response (200):**
 ```json
@@ -165,7 +174,7 @@ Ambil semua artikel/berita (publik).
 ```
 
 ### `POST /api/articles`
-Buat artikel baru (memerlukan auth - belum diimplementasi).
+Buat artikel baru (**memerlukan autentikasi**).
 
 **Request Body:**
 ```json
@@ -222,7 +231,7 @@ Ambil artikel by ID (publik).
 ```
 
 ### `PUT /api/articles/[id]`
-Update artikel (memerlukan auth - belum diimplementasi).
+Update artikel (**memerlukan autentikasi**).
 
 **Request Body:** Sama dengan POST
 
@@ -240,7 +249,7 @@ Update artikel (memerlukan auth - belum diimplementasi).
 ```
 
 ### `DELETE /api/articles/[id]`
-Hapus artikel (memerlukan auth - belum diimplementasi).
+Hapus artikel (**memerlukan autentikasi**).
 
 **Response (200):**
 ```json
@@ -288,6 +297,13 @@ Semua error mengikuti format standar:
 ```
 
 **Error Codes:**
+- `MISSING_TOKEN` (401) - Token tidak ditemukan di header
+- `INVALID_TOKEN_FORMAT` (401) - Format token salah (bukan Bearer)
+- `EMPTY_TOKEN` (401) - Token kosong
+- `INVALID_TOKEN` (401) - Token tidak valid
+- `TOKEN_EXPIRED` (401) - Token sudah expired
+- `TOKEN_REVOKED` (401) - Token sudah dicabut
+- `MALFORMED_TOKEN` (401) - Format token rusak
 - `VALIDATION_ERROR` (400) - Input tidak valid
 - `INVALID_JSON` (400) - Request body bukan JSON
 - `MISSING_ID` (400) - Parameter ID tidak ada
@@ -301,37 +317,53 @@ Semua error mengikuti format standar:
 
 ---
 
-## TODO: Authentication
+## Authentication Implementation
 
-Semua endpoint mutasi (POST, PUT, DELETE) perlu ditambahkan middleware auth:
+Auth middleware sudah diimplementasikan menggunakan `src/lib/verifyAuth.js`.
+
+### Cara Mendapatkan Token di Frontend
 
 ```javascript
-// Contoh implementasi di setiap route
-import { getFirebaseAdmin } from "@/config/firebaseAdmin";
+import { auth } from "@/config/firebase";
 
-async function verifyAuth(request) {
-  const authHeader = request.headers.get("authorization");
-  if (!authHeader?.startsWith("Bearer ")) {
-    throw new Error("UNAUTHORIZED");
-  }
+// Setelah user login
+const user = auth.currentUser;
+if (user) {
+  const token = await user.getIdToken();
   
-  const token = authHeader.substring(7);
-  const decodedToken = await getFirebaseAdmin().auth().verifyIdToken(token);
-  return decodedToken;
-}
-
-// Di dalam handler POST/PUT/DELETE:
-try {
-  const user = await verifyAuth(request);
-  // ... lanjutkan operasi
-} catch (error) {
-  return NextResponse.json({
-    success: false,
-    error: "Unauthorized",
-    code: "UNAUTHORIZED"
-  }, { status: 401 });
+  // Gunakan token untuk request
+  const response = await fetch("/api/events", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${token}`
+    },
+    body: JSON.stringify(eventData)
+  });
 }
 ```
+
+### Role-Based Access Control (Optional)
+
+Untuk implementasi admin-only access, gunakan `verifyAdmin()` alih-alih `verifyToken()`:
+
+```javascript
+import { verifyAdmin } from "@/lib/verifyAuth";
+
+// Di dalam handler
+try {
+  await verifyAdmin(request); // Akan throw error jika bukan admin
+  // ... lanjutkan operasi
+} catch (authError) {
+  return NextResponse.json({
+    success: false,
+    error: authError.message,
+    code: authError.code
+  }, { status: authError.code === "FORBIDDEN" ? 403 : 401 });
+}
+```
+
+**Catatan:** Custom claim `admin` harus di-set terlebih dahulu via Firebase Admin SDK.
 
 ---
 
@@ -344,10 +376,12 @@ try {
 curl http://localhost:3000/api/events?limit=5&orderBy=date&order=desc
 ```
 
-**POST Event:**
+**POST Event (dengan auth):**
 ```bash
+# Ganti YOUR_FIREBASE_ID_TOKEN dengan token dari Firebase Auth
 curl -X POST http://localhost:3000/api/events \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_FIREBASE_ID_TOKEN" \
   -d '{
     "title": "Test Event",
     "category": "Test",
