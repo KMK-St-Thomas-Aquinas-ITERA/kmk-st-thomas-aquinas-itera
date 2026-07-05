@@ -94,8 +94,8 @@ const PeriodToggle = ({ activePeriod, handlePeriodChange, periods }) => {
   }, [isDragging, handleDragMove, handleDragEnd]);
 
   return (
-    <div className="period-toggle mb-8 w-full overflow-hidden">
-      <div className="flex flex-col md:flex-row justify-center items-center gap-2 md:gap-4 p-2 pb-4 md:p-6 md:pb-8">
+    <div className="period-toggle w-full overflow-hidden">
+      <div className="flex flex-col md:flex-row justify-center items-center gap-2 md:gap-4 p-2 md:p-4">
         <p className="text-gray-700 font-medium shrink-0">Pilih Periode:</p>
 
         <div className="relative w-full md:w-auto max-w-full">
