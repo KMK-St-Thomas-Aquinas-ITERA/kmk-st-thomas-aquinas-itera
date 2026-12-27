@@ -1,8 +1,13 @@
 import { NextResponse } from "next/server";
 import * as cheerio from "cheerio";
 import { dbAdmin } from "@/config/firebaseAdmin";
+import { handleCorsPreflight, withCors } from "@/lib/cors";
 
-export async function GET() {
+export async function OPTIONS(request) {
+  return handleCorsPreflight(request, "GET, OPTIONS");
+}
+
+export async function GET(request) {
   const tahun = 2025;
   const hasilScraping = [];
   
@@ -13,11 +18,15 @@ export async function GET() {
 
   await simpanKeFirestore(hasilScraping);
 
-  return NextResponse.json({ 
-    success: true, 
-    inserted: hasilScraping.length,
-    tahun: tahun
-  });
+  return withCors(
+    NextResponse.json({
+      success: true,
+      inserted: hasilScraping.length,
+      tahun: tahun,
+    }),
+    request,
+    "GET, OPTIONS"
+  );
 }
 
 async function scrapeDataBulan(bulan, tahun) {

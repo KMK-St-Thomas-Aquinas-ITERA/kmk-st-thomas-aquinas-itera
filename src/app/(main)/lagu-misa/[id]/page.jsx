@@ -103,7 +103,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title,
       description,
-      url: `https://www.kmkitera.com/lagu-misa/${params.id}`,
+      url: `https://kmk.ukm.itera.ac.id/lagu-misa/${params.id}`,
       type: "article",
       images: [
         {
@@ -121,7 +121,7 @@ export async function generateMetadata({ params }) {
       images: [lagu.sheetMusicUrl || "/twitter-lagu-misa.jpg"],
     },
     alternates: {
-      canonical: `https://www.kmkitera.com/lagu-misa/${params.id}`,
+      canonical: `https://kmk.ukm.itera.ac.id/lagu-misa/${params.id}`,
     },
   };
 }
@@ -138,7 +138,7 @@ export default async function LaguDetailPage({ params }) {
   const songSchema = {
     "@context": "https://schema.org",
     "@type": "MusicComposition",
-    "@id": `https://www.kmkitera.com/lagu-misa/${params.id}#song`,
+    "@id": `https://kmk.ukm.itera.ac.id/lagu-misa/${params.id}#song`,
     name: lagu.judul,
     description: `Lagu misa ${lagu.judul} (${nomorLagu}) dalam kategori ${lagu.kategori} untuk perayaan liturgi Katolik.`,
     composer: {
@@ -160,7 +160,7 @@ export default async function LaguDetailPage({ params }) {
     publisher: {
       "@type": "Organization",
       name: "KMK St. Thomas Aquinas ITERA",
-      url: "https://www.kmkitera.com",
+      url: "https://kmk.ukm.itera.ac.id",
     },
     about: {
       "@type": "Thing",
@@ -169,8 +169,8 @@ export default async function LaguDetailPage({ params }) {
     },
     datePublished: "2015-01-01T00:00:00.000Z",
     dateModified: new Date().toISOString(),
-    image: lagu.sheetMusicUrl || "https://www.kmkitera.com/og-lagu-misa.jpg",
-    url: `https://www.kmkitera.com/lagu-misa/${params.id}`,
+    image: lagu.sheetMusicUrl || "https://kmk.ukm.itera.ac.id/og-lagu-misa.jpg",
+    url: `https://kmk.ukm.itera.ac.id/lagu-misa/${params.id}`,
   };
 
   const faqData = [
@@ -243,7 +243,7 @@ export default async function LaguDetailPage({ params }) {
               "@type": "ListItem",
               position: index + 1,
               name: crumb.name,
-              item: `https://www.kmkitera.com${crumb.url}`,
+              item: `https://kmk.ukm.itera.ac.id${crumb.url}`,
             })),
           }),
         }}

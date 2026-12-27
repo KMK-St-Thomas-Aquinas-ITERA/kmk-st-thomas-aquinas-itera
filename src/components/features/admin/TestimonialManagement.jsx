@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import Image from "next/image";
 import { db } from "@/config/firebase";
+import { apiUrl } from "@/lib/api";
 import {
   collection,
   getDocs,
@@ -71,7 +72,7 @@ const TestimonialForm = ({
     const formDataApi = new FormData();
     formDataApi.append("file", file);
     try {
-      const response = await fetch("/api/upload-sheet-music", {
+      const response = await fetch(apiUrl("/api/upload-sheet-music"), {
         method: "POST",
         body: formDataApi,
       });

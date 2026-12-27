@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
 import { dbAdmin } from "@/config/firebaseAdmin";
+import { handleCorsPreflight, withCors } from "@/lib/cors";
+
+export async function OPTIONS(request) {
+  return handleCorsPreflight(request, "GET, OPTIONS");
+}
 
 export async function GET(request) {
   try {
@@ -27,32 +32,44 @@ export async function GET(request) {
     const doc = await docRef.get();
 
     if (!doc.exists) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Data renungan tidak ditemukan untuk tanggal ini",
-          tanggal: tanggalString,
-        },
-        { status: 404 }
+      return withCors(
+        NextResponse.json(
+          {
+            success: false,
+            message: "Data renungan tidak ditemukan untuk tanggal ini",
+            tanggal: tanggalString,
+          },
+          { status: 404 }
+        ),
+        request,
+        "GET, OPTIONS"
       );
     }
 
     const data = doc.data();
 
-    return NextResponse.json({
-      success: true,
-      data: data,
-      tanggal: tanggalString,
-    });
+    return withCors(
+      NextResponse.json({
+        success: true,
+        data: data,
+        tanggal: tanggalString,
+      }),
+      request,
+      "GET, OPTIONS"
+    );
   } catch (error) {
     console.error("Error dalam GET /api/getRenungan:", error);
-    return NextResponse.json(
-      {
-        success: false,
-        message: "Terjadi kesalahan saat mengambil data renungan",
-        error: error.message,
-      },
-      { status: 500 }
+    return withCors(
+      NextResponse.json(
+        {
+          success: false,
+          message: "Terjadi kesalahan saat mengambil data renungan",
+          error: error.message,
+        },
+        { status: 500 }
+      ),
+      request,
+      "GET, OPTIONS"
     );
   }
 }

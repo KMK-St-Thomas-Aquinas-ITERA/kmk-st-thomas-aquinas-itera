@@ -1,7 +1,11 @@
 import { collection, getDocs, query, orderBy, limit } from "firebase/firestore";
 import { db } from "@/config/firebase";
 
-const BASE_URL = "https://www.kmkitera.com";
+export const dynamic = "force-static";
+
+const BASE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://kmk.ukm.itera.ac.id"
+).replace(/\/$/, "");
 
 // Helper function untuk safely parse dan validate tanggal
 function parseTimestamp(timestamp) {
@@ -90,12 +94,6 @@ export default async function sitemap() {
         lastModified: new Date(),
         changeFrequency: "monthly",
         priority: 0.6,
-      },
-      {
-        url: `${BASE_URL}/login`,
-        lastModified: new Date(),
-        changeFrequency: "yearly",
-        priority: 0.2,
       },
     ];
 
@@ -313,19 +311,6 @@ export default async function sitemap() {
         lastModified: new Date(),
         changeFrequency: "monthly",
         priority: 0.6,
-      },
-      // API endpoints (for developer reference, optional)
-      {
-        url: `${BASE_URL}/api/liturgiData`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.1,
-      },
-      {
-        url: `${BASE_URL}/api/getRenungan`,
-        lastModified: new Date(),
-        changeFrequency: "daily",
-        priority: 0.1,
       },
       // Social media integration pages (if any)
       {

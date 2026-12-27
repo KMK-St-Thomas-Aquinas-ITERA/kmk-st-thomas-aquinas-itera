@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 
 export default function RenunganButton() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
@@ -21,8 +22,7 @@ export default function RenunganButton() {
     setLoading(true);
     setError(null);
     try {
-      const apiUrl = `/api/getRenungan`;
-      const response = await fetch(apiUrl);
+      const response = await fetch(apiUrl("/api/getRenungan"));
       const result = await response.json();
 
       if (response.ok && result.success) {

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { v2 as cloudinary } from "cloudinary";
+import { handleCorsPreflight, withCors } from "@/lib/cors";
 
 // Konfigurasi Cloudinary dengan environment variables
 cloudinary.config({
@@ -8,12 +9,20 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
+export async function OPTIONS(request) {
+  return handleCorsPreflight(request, "POST, OPTIONS");
+}
+
 export async function POST(request) {
   const formData = await request.formData();
   const file = formData.get("file");
 
   if (!file) {
-    return NextResponse.json({ error: "No file uploaded." }, { status: 400 });
+    return withCors(
+      NextResponse.json({ error: "No file uploaded." }, { status: 400 }),
+      request,
+      "POST, OPTIONS"
+    );
   }
 
   try {
@@ -42,13 +51,21 @@ export async function POST(request) {
     });
 
     // Kirim kembali URL yang aman dari Cloudinary
-    return NextResponse.json({
-      success: true,
-      url: uploadResult.secure_url,
-    });
+    return withCors(
+      NextResponse.json({
+        success: true,
+        url: uploadResult.secure_url,
+      }),
+      request,
+      "POST, OPTIONS"
+    );
 
   } catch (error) {
     console.error("Cloudinary upload error:", error);
-    return NextResponse.json({ error: "Failed to upload file." }, { status: 500 });
+    return withCors(
+      NextResponse.json({ error: "Failed to upload file." }, { status: 500 }),
+      request,
+      "POST, OPTIONS"
+    );
   }
 }

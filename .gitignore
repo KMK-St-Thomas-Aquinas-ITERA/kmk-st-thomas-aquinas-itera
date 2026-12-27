@@ -43,3 +43,5 @@ next-env.d.ts
 .vercel
 
 certificates
+deploy-kmk.zip
+.static-build-backup/

@@ -6,6 +6,7 @@
     "dev": "next dev",
     "dev:https": "next dev --experimental-https",
     "build": "next build",
+    "build:static": "node scripts/build-static.mjs",
     "start": "next start",
     "lint": "next lint",
     "pwa:check": "npx lighthouse http://localhost:3000 --only-categories=pwa --chrome-flags='--headless'"

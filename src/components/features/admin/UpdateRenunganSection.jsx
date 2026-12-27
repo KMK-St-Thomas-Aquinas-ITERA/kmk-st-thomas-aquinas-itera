@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { RefreshCw, BookOpen } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 
 export default function UpdateRenunganSection() {
   const [isUpdating, setIsUpdating] = useState(false);
@@ -22,7 +23,7 @@ export default function UpdateRenunganSection() {
     setMessageType("info");
 
     try {
-      const response = await fetch("/api/renunganData");
+      const response = await fetch(apiUrl("/api/renunganData"));
       const result = await response.json();
 
       if (!response.ok || !result.success) {

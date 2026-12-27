@@ -72,7 +72,7 @@ export async function generateMetadata() {
     openGraph: {
       title,
       description,
-      url: "https://www.kmkitera.com",
+      url: "https://kmk.ukm.itera.ac.id",
       type: "website",
       siteName: "KMK St. Thomas Aquinas ITERA",
       images: [
@@ -93,7 +93,7 @@ export async function generateMetadata() {
       site: "@kmkitera",
     },
     alternates: {
-      canonical: "https://www.kmkitera.com",
+      canonical: "https://kmk.ukm.itera.ac.id",
     },
     robots: {
       index: true,
@@ -113,7 +113,7 @@ export default function HomePage() {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": "https://www.kmkitera.com#organization",
+    "@id": "https://kmk.ukm.itera.ac.id#organization",
     name: "KMK St. Thomas Aquinas ITERA",
     alternateName: [
       "Unit Kegiatan Mahasiswa Katolik St. Thomas Aquinas ITERA",
@@ -121,9 +121,9 @@ export default function HomePage() {
     ],
     description:
       "Unit Kegiatan Mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera.",
-    url: "https://www.kmkitera.com",
-    logo: "https://www.kmkitera.com/logokmk.png",
-    image: "https://www.kmkitera.com/og-image.jpg",
+    url: "https://kmk.ukm.itera.ac.id",
+    logo: "https://kmk.ukm.itera.ac.id/logokmk.png",
+    image: "https://kmk.ukm.itera.ac.id/og-image.jpg",
     sameAs: [
       "https://www.instagram.com/kmkitera",
       "https://www.youtube.com/@kmkitera",
@@ -188,17 +188,17 @@ export default function HomePage() {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://www.kmkitera.com#website",
+    "@id": "https://kmk.ukm.itera.ac.id#website",
     name: "KMK St. Thomas Aquinas ITERA",
     description:
       "Website resmi Unit Kegiatan Mahasiswa Katolik St. Thomas Aquinas Institut Teknologi Sumatera",
-    url: "https://www.kmkitera.com",
+    url: "https://kmk.ukm.itera.ac.id",
     publisher: {
-      "@id": "https://www.kmkitera.com#organization",
+      "@id": "https://kmk.ukm.itera.ac.id#organization",
     },
     potentialAction: {
       "@type": "SearchAction",
-      target: "https://www.kmkitera.com/search?q={search_term_string}",
+      target: "https://kmk.ukm.itera.ac.id/search?q={search_term_string}",
       "query-input": "required name=search_term_string",
     },
     inLanguage: "id-ID",
@@ -251,7 +251,7 @@ export default function HomePage() {
         "@type": "ListItem",
         position: 1,
         name: "Beranda",
-        item: "https://www.kmkitera.com",
+        item: "https://kmk.ukm.itera.ac.id",
       },
     ],
   };

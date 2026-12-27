@@ -1,14 +1,23 @@
 import { NextResponse } from "next/server";
 import * as cheerio from "cheerio";
 import { dbAdmin } from "@/config/firebaseAdmin";
+import { handleCorsPreflight, withCors } from "@/lib/cors";
+
+export async function OPTIONS(request) {
+  return handleCorsPreflight(request, "GET, OPTIONS");
+}
 
 export async function GET(request) {
   const authHeader = request.headers.get('authorization');
 
   if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
-    return new Response('Unauthorized', {
-      status: 401,
-    });
+    return withCors(
+      new Response('Unauthorized', {
+        status: 401,
+      }),
+      request,
+      "GET, OPTIONS"
+    );
   }
   
   try {
@@ -21,33 +30,45 @@ export async function GET(request) {
     const dataRenungan = await scrapeRenunganHariIni(tahun, bulan, hari);
 
     if (!dataRenungan) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Tidak dapat mengambil data renungan untuk hari ini",
-        },
-        { status: 404 }
+      return withCors(
+        NextResponse.json(
+          {
+            success: false,
+            message: "Tidak dapat mengambil data renungan untuk hari ini",
+          },
+          { status: 404 }
+        ),
+        request,
+        "GET, OPTIONS"
       );
     }
 
     await simpanKeFirestore(dataRenungan, tahun, bulan, hari);
 
-    return NextResponse.json({
-      success: true,
-      data: dataRenungan,
-      tanggal: `${tahun}-${bulan.toString().padStart(2, "0")}-${hari
-        .toString()
-        .padStart(2, "0")}`,
-    });
+    return withCors(
+      NextResponse.json({
+        success: true,
+        data: dataRenungan,
+        tanggal: `${tahun}-${bulan.toString().padStart(2, "0")}-${hari
+          .toString()
+          .padStart(2, "0")}`,
+      }),
+      request,
+      "GET, OPTIONS"
+    );
   } catch (error) {
     console.error("Error dalam GET /api/renunganData:", error);
-    return NextResponse.json(
-      {
-        success: false,
-        message: "Terjadi kesalahan saat mengambil data renungan",
-        error: error.message,
-      },
-      { status: 500 }
+    return withCors(
+      NextResponse.json(
+        {
+          success: false,
+          message: "Terjadi kesalahan saat mengambil data renungan",
+          error: error.message,
+        },
+        { status: 500 }
+      ),
+      request,
+      "GET, OPTIONS"
     );
   }
 }

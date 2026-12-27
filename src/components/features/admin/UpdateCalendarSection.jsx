@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { RefreshCw, Calendar } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 
 export default function UpdateCalendarSection() {
   const [isUpdating, setIsUpdating] = useState(false);
@@ -22,7 +23,7 @@ export default function UpdateCalendarSection() {
     setMessageType("info");
 
     try {
-      const response = await fetch("/api/liturgiData");
+      const response = await fetch(apiUrl("/api/liturgiData"));
       const result = await response.json();
 
       if (!response.ok || !result.success) {

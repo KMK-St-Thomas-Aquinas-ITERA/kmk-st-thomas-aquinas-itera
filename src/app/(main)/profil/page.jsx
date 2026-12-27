@@ -85,7 +85,7 @@ export default function ProfilePage() {
   }, []);
 
   // Build Person JSON-LD synchronously for SSR
-  const BASE_URL = "https://www.kmkitera.com";
+  const BASE_URL = "https://kmk.ukm.itera.ac.id";
   const collectPeopleFromBoard = (board) => {
     if (!board) return [];
     const collected = [];
@@ -146,7 +146,7 @@ export default function ProfilePage() {
           jobTitle: person.position,
           url: fullUrl,
           image,
-          memberOf: { "@id": "https://www.kmkitera.com/profil" },
+          memberOf: { "@id": "https://kmk.ukm.itera.ac.id/profil" },
         },
       };
     }),
@@ -155,7 +155,7 @@ export default function ProfilePage() {
   const organizationMembersLD = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": "https://www.kmkitera.com/profil",
+    "@id": "https://kmk.ukm.itera.ac.id/profil",
     hasMember: (peopleLD.itemListElement || []).map((li) => ({
       "@id": li.item["@id"],
     })),
