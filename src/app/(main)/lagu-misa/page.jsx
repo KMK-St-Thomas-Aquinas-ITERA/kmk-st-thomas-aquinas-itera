@@ -280,14 +280,10 @@ export default function LaguMisaPage() {
 
   return (
     <>
-      <title>{seoData.title}</title>
-      <meta name="description" content={seoData.description} />
-      <meta name="keywords" content={seoData.keywords} />
-
       <div className="min-h-screen bg-yellow-50 pb-2">
         <div className="relative mt-4 md:mt-2 h-64 sm:h-72 md:h-80 lg:h-96 xl:h-[24rem] overflow-hidden">
           <Image
-            src="/bg-lagumisa.jpg"
+            src="/bg-lagumisa.webp"
             alt="Background Hero Lagu Misa"
             fill
             className="object-cover filter opacity-80"

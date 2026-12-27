@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState, lazy, Suspense, useCallback } from "react";
-import Head from "next/head";
 import Image from "next/image";
 import HistorySection from "@/components/features/profil/HistorySection";
 import VisionMissionSection from "@/components/features/profil/VisionMissionSection";
@@ -146,7 +145,7 @@ export default function ProfilePage() {
           jobTitle: person.position,
           url: fullUrl,
           image,
-          memberOf: { "@id": "https://kmk.ukm.itera.ac.id/profil" },
+          memberOf: { "@id": "https://kmk.ukm.itera.ac.id/#organization" },
         },
       };
     }),
@@ -155,7 +154,7 @@ export default function ProfilePage() {
   const organizationMembersLD = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": "https://kmk.ukm.itera.ac.id/profil",
+    "@id": "https://kmk.ukm.itera.ac.id/#organization",
     hasMember: (peopleLD.itemListElement || []).map((li) => ({
       "@id": li.item["@id"],
     })),
@@ -163,32 +162,16 @@ export default function ProfilePage() {
 
   return (
     <>
-      <Head>
-        <title>Profil | KMK St. Thomas Aquinas ITERA</title>
-        <meta
-          name="description"
-          content="Profil KMK St. Thomas Aquinas ITERA"
-        />
-        {/* Keywords include member names and roles for better discoverability */}
-        <meta
-          name="keywords"
-          content={peopleLD.itemListElement
-            .map((li) => `${li.item.name}, ${li.item.jobTitle}`)
-            .join(", ")}
-        />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        {/* Person list JSON-LD to help Google understand members and roles */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(peopleLD) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationMembersLD),
-          }}
-        />
-      </Head>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(peopleLD) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(organizationMembersLD),
+        }}
+      />
 
       <div className="min-h-screen bg-white">
         <div className="relative mt-4 md:mt-2 h-48 sm:h-64 md:h-80 lg:h-96 overflow-hidden">

@@ -92,9 +92,9 @@ export default function LoadingScreen() {
           ></video>
         </div>
 
-        <h1 className="text-xl sm:text-2xl font-bold text-[#0E0D0F] mt-6 mb-1">
+        <p className="text-xl sm:text-2xl font-bold text-[#0E0D0F] mt-6 mb-1">
           KMK St. Thomas Aquinas
-        </h1>
+        </p>
         <p className="text-sm sm:text-base text-[#0E0D0F]/80">
           Institut Teknologi Sumatera
         </p>

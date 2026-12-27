@@ -23,12 +23,11 @@ const lato = Lato({
 export const metadata = {
   metadataBase: new URL("https://kmk.ukm.itera.ac.id"),
   title: {
-    default:
-      "KMK St. Thomas Aquinas ITERA | Keluarga Mahasiswa Katolik Institut Teknologi Sumatera",
-    template: "%s | KMK St. Thomas Aquinas ITERA",
+    default: "KMK St. Thomas Aquinas ITERA | UKM Katolik ITERA",
+    template: "%s | KMK ITERA",
   },
   description:
-    "Keluarga Mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera. Bergabunglah dengan kegiatan rohani, sosial, dan pengembangan diri.",
+    "Website resmi KMK St. Thomas Aquinas ITERA: jadwal misa Lampung, lirik & partitur lagu misa, kumpulan doa Katolik, berita, dan kegiatan mahasiswa Katolik.",
   keywords: [
     "KMK ITERA",
     "Keluarga Mahasiswa Katolik",
@@ -63,7 +62,7 @@ export const metadata = {
       "Keluarga Mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera.",
     images: [
       {
-        url: "/logokmk.png",
+        url: "/opengraph-image.png",
         width: 1200,
         height: 630,
         alt: "KMK St. Thomas Aquinas ITERA",
@@ -96,13 +95,6 @@ export const metadata = {
         color: "#FC696D",
       },
     ],
-  },
-  manifest: "/manifest.js",
-  alternates: {
-    canonical: "https://kmk.ukm.itera.ac.id",
-    languages: {
-      "id-ID": "https://kmk.ukm.itera.ac.id",
-    },
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION,
@@ -154,12 +146,26 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              "@id": "https://kmk.ukm.itera.ac.id/profil",
+              "@id": "https://kmk.ukm.itera.ac.id/#organization",
               name: "KMK St. Thomas Aquinas ITERA",
-              alternateName:
+              alternateName: [
                 "Keluarga Mahasiswa Katolik St. Thomas Aquinas Institut Teknologi Sumatera",
-              url: "https://kmk.ukm.itera.ac.id",
+                "Unit Kegiatan Mahasiswa Katolik St. Thomas Aquinas ITERA",
+                "KMK ITERA",
+              ],
+              url: "https://kmk.ukm.itera.ac.id/",
               logo: "https://kmk.ukm.itera.ac.id/logokmk.png",
+              image: "https://kmk.ukm.itera.ac.id/opengraph-image.png",
+              foundingDate: "2015",
+              parentOrganization: {
+                "@type": "EducationalOrganization",
+                name: "Institut Teknologi Sumatera",
+                url: "https://www.itera.ac.id",
+              },
+              memberOf: {
+                "@type": "Organization",
+                name: "Keuskupan Tanjungkarang",
+              },
               sameAs: [
                 "https://www.instagram.com/kmkitera",
                 "https://www.youtube.com/@kmkitera",
@@ -186,19 +192,13 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              "@id": "https://kmk.ukm.itera.ac.id",
-              url: "https://kmk.ukm.itera.ac.id",
+              "@id": "https://kmk.ukm.itera.ac.id/#website",
+              url: "https://kmk.ukm.itera.ac.id/",
               name: "KMK St. Thomas Aquinas ITERA",
               description:
                 "Website resmi Keluarga Mahasiswa Katolik St. Thomas Aquinas Institut Teknologi Sumatera",
               publisher: {
-                "@id": "https://kmk.ukm.itera.ac.id/profil",
-              },
-              potentialAction: {
-                "@type": "SearchAction",
-                target:
-                  "https://kmk.ukm.itera.ac.id/lagu-misa?search={search_term_string}",
-                "query-input": "required name=search_term_string",
+                "@id": "https://kmk.ukm.itera.ac.id/#organization",
               },
               inLanguage: "id-ID",
             }),

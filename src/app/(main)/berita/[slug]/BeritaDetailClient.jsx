@@ -15,12 +15,13 @@ import {
 } from "lucide-react";
 import { useParams, notFound } from "next/navigation";
 import { useArticleBySlug } from "@/hooks/useArticles";
-import AdvancedSEO from "@/components/common/AdvancedSEO";
 
-export default function DetailBeritaPage() {
+export default function DetailBeritaPage({ initialArticle = null }) {
   const params = useParams();
   const slug = params?.slug || "";
-  const { article, loading } = useArticleBySlug(slug);
+  const { article: fetchedArticle, loading: hookLoading } = useArticleBySlug(slug);
+  const article = fetchedArticle || initialArticle;
+  const loading = !article && hookLoading;
 
   const [progress, setProgress] = useState(0);
   useEffect(() => {
@@ -127,22 +128,6 @@ export default function DetailBeritaPage() {
           />
         </div>
       </div>
-
-      <AdvancedSEO
-        title={`${article.title} | KMK St. Thomas Aquinas ITERA`}
-        description={(article.content || "")
-          .replace(/<[^>]*>/g, " ")
-          .trim()
-          .slice(0, 150)}
-        canonical={`https://www.kmkitera.com/berita/${slug}`}
-        image={article.imageUrl || "/og-image.jpg"}
-        imageAlt={article.title}
-        type="article"
-        author={article.author}
-        section={allTags[0]}
-        tags={allTags}
-        keywords={allTags?.join(", ")}
-      />
 
       <article className="container mx-auto max-w-4xl px-4 py-10 md:py-16">
         <div className="mb-4">

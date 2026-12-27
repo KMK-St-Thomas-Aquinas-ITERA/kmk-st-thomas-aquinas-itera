@@ -1,6 +1,59 @@
-import { collection, getDocs, limit, query } from "firebase/firestore";
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  limit,
+  query,
+  where,
+} from "firebase/firestore";
 import { db } from "@/config/firebase";
+import { extractPreview, generateKeywords } from "@/lib/utils/seoHelpers";
 import BeritaDetailClient from "./BeritaDetailClient";
+
+const BASE_URL = "https://kmk.ukm.itera.ac.id";
+
+function serializeFirestoreDoc(obj) {
+  if (!obj || typeof obj !== "object") return obj;
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) {
+    if (v && typeof v.toDate === "function") {
+      out[k] = v.toDate().toISOString();
+    } else if (v && typeof v === "object" && "seconds" in v && "nanoseconds" in v) {
+      out[k] = new Date(v.seconds * 1000).toISOString();
+    } else if (Array.isArray(v)) {
+      out[k] = v.map(serializeFirestoreDoc);
+    } else {
+      out[k] = v;
+    }
+  }
+  return out;
+}
+
+async function getArticleBySlug(slug) {
+  if (!slug || slug === "index") return null;
+
+  try {
+    const q = query(
+      collection(db, "articles"),
+      where("slug", "==", slug),
+      limit(1)
+    );
+    const snap = await getDocs(q);
+    if (!snap.empty) {
+      const d = snap.docs[0];
+      return { id: d.id, ...d.data() };
+    }
+
+    const byId = await getDoc(doc(db, "articles", slug));
+    if (byId.exists()) {
+      return { id: byId.id, ...byId.data() };
+    }
+  } catch (error) {
+    console.warn("[berita/getArticleBySlug]", error.message);
+  }
+  return null;
+}
 
 export async function generateStaticParams() {
   try {
@@ -8,9 +61,9 @@ export async function generateStaticParams() {
     const snapshot = await getDocs(articlesQuery);
 
     const params = snapshot.docs
-      .map((doc) => {
-        const data = doc.data();
-        const slug = data.slug || doc.id;
+      .map((d) => {
+        const data = d.data();
+        const slug = data.slug || d.id;
         return slug ? { slug: String(slug) } : null;
       })
       .filter(Boolean);
@@ -22,6 +75,116 @@ export async function generateStaticParams() {
   }
 }
 
-export default function DetailBeritaPage() {
-  return <BeritaDetailClient />;
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const article = await getArticleBySlug(slug);
+
+  if (!article) {
+    return {
+      title: "Berita & Artikel Rohani",
+      description:
+        "Artikel, berita kegiatan, dan refleksi rohani Keluarga Mahasiswa Katolik St. Thomas Aquinas ITERA.",
+      alternates: {
+        canonical: `${BASE_URL}/berita/${slug}/`,
+      },
+    };
+  }
+
+  const plainContent = (article.content || "").replace(/<[^>]*>/g, " ");
+  const description =
+    extractPreview(plainContent, 150) ||
+    `Baca artikel "${article.title}" dari KMK St. Thomas Aquinas ITERA.`;
+  const tags = Array.isArray(article.tags) ? article.tags : [];
+  const imageUrl = article.imageUrl || "/opengraph-image.png";
+
+  return {
+    title: article.title,
+    description,
+    keywords: generateKeywords(["berita KMK ITERA", "artikel rohani Katolik"], tags),
+    alternates: {
+      canonical: `${BASE_URL}/berita/${slug}/`,
+    },
+    openGraph: {
+      title: `${article.title} | KMK ITERA`,
+      description,
+      url: `${BASE_URL}/berita/${slug}/`,
+      type: "article",
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: article.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${article.title} | KMK ITERA`,
+      description,
+      images: [imageUrl],
+    },
+  };
+}
+
+export default async function DetailBeritaPage({ params }) {
+  const { slug } = await params;
+  const article = await getArticleBySlug(slug);
+
+  const plainContent = (article?.content || "").replace(/<[^>]*>/g, " ");
+  const articleSchema = article
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: article.title,
+        description: extractPreview(plainContent, 155),
+        image: article.imageUrl
+          ? [article.imageUrl]
+          : [`${BASE_URL}/opengraph-image.png`],
+        author: {
+          "@type": "Person",
+          name: article.author || "Tim Media KMK ITERA",
+        },
+        publisher: {
+          "@id": `${BASE_URL}/#organization`,
+        },
+        mainEntityOfPage: `${BASE_URL}/berita/${slug}/`,
+        inLanguage: "id-ID",
+      }
+    : null;
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Beranda",
+        item: `${BASE_URL}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: article?.title || "Berita",
+        item: `${BASE_URL}/berita/${slug}/`,
+      },
+    ],
+  };
+
+  return (
+    <>
+      {articleSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        />
+      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <BeritaDetailClient initialArticle={serializeFirestoreDoc(article)} />
+    </>
+  );
 }

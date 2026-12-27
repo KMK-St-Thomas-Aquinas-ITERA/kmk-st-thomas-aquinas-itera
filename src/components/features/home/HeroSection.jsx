@@ -82,7 +82,8 @@ const HeroSection = () => {
                 src={slide.image}
                 alt={slide.title}
                 fill
-                priority
+                priority={index === 0}
+                loading={index === 0 ? "eager" : "lazy"}
                 sizes="100vw"
                 style={{ objectFit: "cover" }}
                 className={activeIndex === index ? "hero-image" : ""}
@@ -92,9 +93,15 @@ const HeroSection = () => {
 
             <div className="container mx-auto px-4 sm:px-6 lg:px-10 h-full flex items-center relative z-20">
               <div className="max-w-2xl text-white ml-0 sm:ml-8 md:ml-12 hero-content">
-                <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 font-poppins leading-tight hero-title">
-                  {slide.title}
-                </h1>
+                {index === 0 ? (
+                  <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 font-poppins leading-tight hero-title">
+                    {slide.title}
+                  </h1>
+                ) : (
+                  <h2 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 font-poppins leading-tight hero-title">
+                    {slide.title}
+                  </h2>
+                )}
                 <div className="h-0.5 sm:h-1 bg-[#FC696D] mb-3 sm:mb-6 shadow-lg hero-divider" />
                 <p className="text-xs sm:text-lg md:text-xl lg:text-2xl font-light drop-shadow mb-4 sm:mb-6 hero-subtitle">
                   {slide.subtitle}

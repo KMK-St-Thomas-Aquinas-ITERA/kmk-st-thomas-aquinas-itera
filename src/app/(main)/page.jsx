@@ -48,15 +48,14 @@ const GallerySection = dynamic(
 );
 
 export async function generateMetadata() {
-  const title =
-    "KMK St. Thomas Aquinas ITERA | Unit Kegiatan Mahasiswa Katolik Institut Teknologi Sumatera";
+  const title = "KMK St. Thomas Aquinas ITERA | UKM Katolik Kampus ITERA";
   const description =
-    "Unit Kegiatan Mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera. Bergabunglah dengan kegiatan rohani, sosial, dan pengembangan diri.";
+    "Unit Kegiatan Mahasiswa Katolik St. Thomas Aquinas ITERA. Temukan kegiatan rohani, jadwal misa sekitar ITERA, lirik & partitur lagu misa, doa, dan berita.";
 
   const keywords = generateKeywords([
     "unit kegiatan mahasiswa katolik",
     "mahasiswa katolik ITERA",
-    "UKM katolik",
+    "UKM katolik Lampung",
     "kegiatan rohani kampus",
     "institut teknologi sumatera",
     "st thomas aquinas",
@@ -66,18 +65,20 @@ export async function generateMetadata() {
   ]);
 
   return {
-    title,
+    title: {
+      absolute: title,
+    },
     description,
     keywords,
     openGraph: {
       title,
       description,
-      url: "https://kmk.ukm.itera.ac.id",
+      url: "https://kmk.ukm.itera.ac.id/",
       type: "website",
       siteName: "KMK St. Thomas Aquinas ITERA",
       images: [
         {
-          url: "/og-home.jpg",
+          url: "/opengraph-image.png",
           width: 1200,
           height: 630,
           alt: "KMK St. Thomas Aquinas ITERA - Unit Kegiatan Mahasiswa Katolik",
@@ -88,12 +89,12 @@ export async function generateMetadata() {
       card: "summary_large_image",
       title,
       description,
-      images: ["/twitter-home.jpg"],
+      images: ["/opengraph-image.png"],
       creator: "@kmkitera",
       site: "@kmkitera",
     },
     alternates: {
-      canonical: "https://kmk.ukm.itera.ac.id",
+      canonical: "https://kmk.ukm.itera.ac.id/",
     },
     robots: {
       index: true,
@@ -110,100 +111,6 @@ export async function generateMetadata() {
 }
 
 export default function HomePage() {
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": "https://kmk.ukm.itera.ac.id#organization",
-    name: "KMK St. Thomas Aquinas ITERA",
-    alternateName: [
-      "Unit Kegiatan Mahasiswa Katolik St. Thomas Aquinas ITERA",
-      "KMK ITERA",
-    ],
-    description:
-      "Unit Kegiatan Mahasiswa Katolik yang bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan di Institut Teknologi Sumatera.",
-    url: "https://kmk.ukm.itera.ac.id",
-    logo: "https://kmk.ukm.itera.ac.id/logokmk.png",
-    image: "https://kmk.ukm.itera.ac.id/og-image.jpg",
-    sameAs: [
-      "https://www.instagram.com/kmkitera",
-      "https://www.youtube.com/@kmkitera",
-      "https://open.spotify.com/artist/1tUkmTNgsYiwQjtIXsLlCO",
-    ],
-    foundingDate: "2015",
-    founder: {
-      "@type": "Organization",
-      name: "Institut Teknologi Sumatera",
-    },
-    parentOrganization: {
-      "@type": "EducationalOrganization",
-      name: "Institut Teknologi Sumatera",
-      url: "https://www.itera.ac.id",
-    },
-    location: {
-      "@type": "Place",
-      name: "Institut Teknologi Sumatera",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Lampung Selatan",
-        addressRegion: "Lampung",
-        addressCountry: "ID",
-      },
-    },
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "general",
-      availableLanguage: ["Indonesian"],
-    },
-    memberOf: {
-      "@type": "Organization",
-      name: "Keuskupan Tanjungkarang",
-    },
-    knowsAbout: [
-      "Kegiatan Rohani Katolik",
-      "Pembinaan Iman",
-      "Musik Liturgi",
-      "Pelayanan Sosial",
-      "Pengembangan Mahasiswa",
-    ],
-    offers: [
-      {
-        "@type": "Service",
-        name: "Kegiatan Rohani",
-        description: "Misa, doa bersama, pendalaman iman, dan rekoleksi",
-      },
-      {
-        "@type": "Service",
-        name: "Pengembangan Diri",
-        description:
-          "Pelatihan kepemimpinan, soft skills, dan pengembangan talenta",
-      },
-      {
-        "@type": "Service",
-        name: "Pelayanan Sosial",
-        description: "Kegiatan bakti sosial dan pelayanan kepada masyarakat",
-      },
-    ],
-  };
-
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": "https://kmk.ukm.itera.ac.id#website",
-    name: "KMK St. Thomas Aquinas ITERA",
-    description:
-      "Website resmi Unit Kegiatan Mahasiswa Katolik St. Thomas Aquinas Institut Teknologi Sumatera",
-    url: "https://kmk.ukm.itera.ac.id",
-    publisher: {
-      "@id": "https://kmk.ukm.itera.ac.id#organization",
-    },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://kmk.ukm.itera.ac.id/search?q={search_term_string}",
-      "query-input": "required name=search_term_string",
-    },
-    inLanguage: "id-ID",
-  };
-
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -251,24 +158,12 @@ export default function HomePage() {
         "@type": "ListItem",
         position: 1,
         name: "Beranda",
-        item: "https://kmk.ukm.itera.ac.id",
+        item: "https://kmk.ukm.itera.ac.id/",
       },
     ],
   };
   return (
     <div className="min-h-screen bg-white font-lato">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(organizationSchema),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(websiteSchema),
-        }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

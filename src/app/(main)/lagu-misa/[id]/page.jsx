@@ -59,7 +59,12 @@ async function getLaguData(id) {
       delete cleanData.updatedAt;
       delete cleanData.createdAt;
 
-      return cleanData;
+      return {
+        ...cleanData,
+        lastModifiedISO: data.updatedAt
+          ? convertTimestampToISOString(data.updatedAt)
+          : undefined,
+      };
     }
     return null;
   } catch (error) {
@@ -73,16 +78,16 @@ export async function generateMetadata({ params }) {
 
   if (!lagu) {
     return {
-      title: "Lagu Tidak Ditemukan | KMK St. Thomas Aquinas ITERA",
+      title: "Lagu Tidak Ditemukan",
       description:
         "Lagu yang Anda cari tidak ditemukan dalam koleksi lagu misa KMK St. Thomas Aquinas ITERA.",
     };
   }
 
   const nomorLagu = formatLaguNumber(lagu.tipe, lagu.nomorLagu);
-  const title = `${nomorLagu} - ${lagu.judul} | Lagu Misa KMK St. Thomas Aquinas ITERA`;
-  const lirikPreview = extractPreview(lagu.lirik, 120);
-  const description = `Lirik lengkap lagu misa ${lagu.judul} (${nomorLagu}) kategori ${lagu.kategori}. ${lirikPreview} - Koleksi lagu liturgi KMK St. Thomas Aquinas ITERA.`;
+  const title = `${nomorLagu} - ${lagu.judul} (Lagu ${lagu.kategori})`;
+  const lirikPreview = extractPreview(lagu.lirik, 95);
+  const description = `Lirik & partitur lagu misa ${lagu.judul} (${nomorLagu}) kategori ${lagu.kategori}: ${lirikPreview}`;
 
   const keywords = generateKeywords([
     lagu.judul,
@@ -101,13 +106,13 @@ export async function generateMetadata({ params }) {
     description,
     keywords,
     openGraph: {
-      title,
+      title: `${title} | KMK ITERA`,
       description,
-      url: `https://kmk.ukm.itera.ac.id/lagu-misa/${params.id}`,
+      url: `https://kmk.ukm.itera.ac.id/lagu-misa/${params.id}/`,
       type: "article",
       images: [
         {
-          url: lagu.sheetMusicUrl || "/og-lagu-misa.jpg",
+          url: lagu.sheetMusicUrl || "/opengraph-image.png",
           width: 1200,
           height: 630,
           alt: `Partitur ${lagu.judul} - ${nomorLagu}`,
@@ -116,12 +121,12 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: `${title} | KMK ITERA`,
       description,
-      images: [lagu.sheetMusicUrl || "/twitter-lagu-misa.jpg"],
+      images: [lagu.sheetMusicUrl || "/opengraph-image.png"],
     },
     alternates: {
-      canonical: `https://kmk.ukm.itera.ac.id/lagu-misa/${params.id}`,
+      canonical: `https://kmk.ukm.itera.ac.id/lagu-misa/${params.id}/`,
     },
   };
 }
@@ -167,10 +172,11 @@ export default async function LaguDetailPage({ params }) {
       name: lagu.kategori,
       description: `Lagu untuk bagian ${lagu.kategori} dalam perayaan misa Katolik`,
     },
-    datePublished: "2015-01-01T00:00:00.000Z",
-    dateModified: new Date().toISOString(),
-    image: lagu.sheetMusicUrl || "https://kmk.ukm.itera.ac.id/og-lagu-misa.jpg",
-    url: `https://kmk.ukm.itera.ac.id/lagu-misa/${params.id}`,
+    ...(lagu.lastModifiedISO ? { dateModified: lagu.lastModifiedISO } : {}),
+    image:
+      lagu.sheetMusicUrl ||
+      "https://kmk.ukm.itera.ac.id/opengraph-image.png",
+    url: `https://kmk.ukm.itera.ac.id/lagu-misa/${params.id}/`,
   };
 
   const faqData = [
@@ -260,7 +266,7 @@ export async function generateStaticParams() {
       "firebase/firestore"
     );
 
-    const laguQuery = query(collection(db, "lagu-misa"), limit(50));
+    const laguQuery = query(collection(db, "lagu-misa"), limit(500));
 
     const snapshot = await getDocs(laguQuery);
 

@@ -1,34 +1,34 @@
 export const heroSlides = [
   {
-    image: "/bg-2.JPG",
+    image: "/bg-2.webp",
     title: "KMK St. Thomas Aquinas",
     subtitle: "Unit Kegiatan Mahasiswa Katolik Institut Teknologi Sumatera",
     description:
       "Bersatu dalam iman, bertumbuh dalam pengetahuan, dan berbagi dalam pelayanan.",
   },
   {
-    image: "/bg-1.JPG",
+    image: "/bg-1.webp",
     title: "Kegiatan Kami",
     subtitle: "Mengembangkan Iman & Persaudaraan",
     description:
       "Berbagai kegiatan rohani, sosial, dan pengembangan diri yang memperkuat iman dan persaudaraan.",
   },
   {
-    image: "/bg-3.JPG",
+    image: "/bg-3.webp",
     title: "Pelayanan Rohani",
     subtitle: "Berbagi Kasih & Kebaikan",
     description:
       "Menghidupkan nilai Katolik melalui pelayanan kepada sesama dan Unit Kegiatan Mahasiswa.",
   },
   {
-    image: "/bg-4.JPG",
+    image: "/bg-4.webp",
     title: "Unit Kegiatan Mahasiswa",
     subtitle: "Persaudaraan dalam Keberagaman",
     description:
       "Membangun relasi dan persahabatan yang menghormati perbedaan di lingkungan kampus.",
   },
   {
-    image: "/bg-5.jpg",
+    image: "/bg-5.webp",
     title: "Pengembangan Talenta",
     subtitle: "Talenta untuk Kemuliaan Tuhan",
     description:

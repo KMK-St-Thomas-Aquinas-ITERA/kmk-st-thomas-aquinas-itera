@@ -189,7 +189,7 @@ export default function KumpulanDoaPage() {
     <div className="min-h-screen bg-yellow-50">
       <div className="relative mt-4 md:mt-2 h-64 sm:h-72 md:h-80 lg:h-96 xl:h-[24rem] overflow-hidden">
         <Image
-          src="/bg-gereja.jpg"
+          src="/bg-gereja.webp"
           alt="Background Hero Kumpulan Doa"
           fill
           className="object-cover filter opacity-80"
@@ -215,9 +215,9 @@ export default function KumpulanDoaPage() {
                   ref={titleRef}
                   style={{ opacity: 0, transform: "translateY(30px)" }}
                 >
-                  <h4 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 leading-tight drop-shadow-lg flex items-center justify-center gap-3">
+                  <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 leading-tight drop-shadow-lg flex items-center justify-center gap-3">
                     Doa Katolik
-                  </h4>
+                  </h1>
                   <div className="h-0.5 sm:h-1 w-16 sm:w-20 md:w-24 bg-yellow-300 mx-auto mb-4 sm:mb-6"></div>
                 </div>
                 <div

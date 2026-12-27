@@ -16,8 +16,10 @@ Disallow: /api/
 Disallow: /api/*
 Disallow: /login
 
-# Block development dan temporary files
-Disallow: /_next/
+# Allow Next.js static CSS/JS chunks for Googlebot rendering
+Allow: /_next/static/
+
+# Block development dan sensitive paths
 Disallow: /node_modules/
 Disallow: /.git/
 Disallow: /.env*

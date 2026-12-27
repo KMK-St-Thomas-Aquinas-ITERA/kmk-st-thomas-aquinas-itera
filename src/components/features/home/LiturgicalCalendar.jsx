@@ -220,9 +220,9 @@ function KalenderLiturgi() {
           </div>
 
           <div className="mb-5 border-b border-gray-100 pb-3">
-            <h1 className="text-xl font-serif font-bold text-gray-800 mb-0.5 capitalize">
+            <h3 className="text-xl font-serif font-bold text-gray-800 mb-0.5 capitalize">
               {format(date, "EEEE, d MMMM yyyy", { locale: id })}
-            </h1>
+            </h3>
           </div>
 
           {loading ? (

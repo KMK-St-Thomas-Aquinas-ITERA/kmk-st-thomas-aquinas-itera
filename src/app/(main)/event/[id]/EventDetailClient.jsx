@@ -173,10 +173,12 @@ const GalleryImage = ({ src, alt, index, onClick }) => {
   );
 };
 
-export default function EventDetailPage() {
+export default function EventDetailPage({ initialEvent = null }) {
   const params = useParams();
   const router = useRouter();
-  const { event, loading } = useEventById(params.id);
+  const { event: fetchedEvent, loading: hookLoading } = useEventById(params.id);
+  const event = fetchedEvent || initialEvent;
+  const loading = !event && hookLoading;
   const { events: allEvents } = useEvents();
   const [modalOpen, setModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
