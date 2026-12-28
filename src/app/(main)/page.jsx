@@ -3,7 +3,10 @@ import { Suspense } from "react";
 import HeroSection from "@/components/features/home/HeroSection";
 import WelcomeSection from "@/components/features/home/WelcomeSection";
 import NewsSection from "@/components/features/home/NewsSection";
-import { generateKeywords } from "@/lib/utils/seoHelpers";
+import { collection, getDocs, limit, orderBy, query } from "firebase/firestore";
+import { db } from "@/config/firebase";
+import { HOME_FAQS } from "@/lib/data/homeFaqs";
+import { generateKeywords, serializeFirestoreDoc } from "@/lib/utils/seoHelpers";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
@@ -110,44 +113,41 @@ export async function generateMetadata() {
   };
 }
 
-export default function HomePage() {
+async function getInitialArticles() {
+  try {
+    const q = query(
+      collection(db, "articles"),
+      orderBy("createdAt", "desc"),
+      limit(12)
+    );
+    const snap = await getDocs(q);
+    return snap.docs.map((d) =>
+      serializeFirestoreDoc({
+        id: d.id,
+        slug: d.data().slug || d.id,
+        ...d.data(),
+      })
+    );
+  } catch (err) {
+    console.warn("[home/getInitialArticles]", err.message);
+    return [];
+  }
+}
+
+export default async function HomePage() {
+  const initialArticles = await getInitialArticles();
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Apa itu KMK St. Thomas Aquinas ITERA?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "KMK St. Thomas Aquinas ITERA adalah Unit Kegiatan Mahasiswa Katolik di Institut Teknologi Sumatera yang didirikan pada tahun 2015. Kami adalah wadah berkumpulnya mahasiswa Katolik untuk bertumbuh dalam iman, pengetahuan, dan pelayanan.",
-        },
+    mainEntity: HOME_FAQS.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
       },
-      {
-        "@type": "Question",
-        name: "Bagaimana cara bergabung dengan KMK St. Thomas Aquinas ITERA?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Anda dapat bergabung dengan menghubungi pengurus KMK melalui media sosial kami atau datang langsung pada kegiatan rutin kami. Semua mahasiswa Katolik ITERA dipersilakan bergabung.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Apa saja kegiatan yang ada di KMK St. Thomas Aquinas ITERA?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Kegiatan kami meliputi misa rutin, pendalaman iman, kegiatan sosial, pengembangan diri, musik liturgi (Caecilia Choir), rekoleksi, dan berbagai acara rohani sesuai kalender liturgi Katolik.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Dimana lokasi sekretariat KMK St. Thomas Aquinas ITERA?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Saat ini KMK St. Thomas Aquinas belum memiliki lokasi sekretariat yang tetap. Untuk informasi lebih lanjut tentang lokasi pertemuan, silakan hubungi pengurus KMK.",
-        },
-      },
-    ],
+    })),
   };
 
   const breadcrumbSchema = {
@@ -178,15 +178,17 @@ export default function HomePage() {
       />
       <HeroSection />
       <WelcomeSection />
-      <NewsSection showSidebarOnMobile={true}>
+      <NewsSection initialArticles={initialArticles} showSidebarOnMobile={true}>
         <div className="space-y-6 sm:space-y-8">
-          <Suspense
-            fallback={
-              <div className="h-64 bg-gray-100 rounded-lg animate-pulse"></div>
-            }
-          >
-            <LiturgicalCalendar />
-          </Suspense>
+          <div id="liturgical-calendar">
+            <Suspense
+              fallback={
+                <div className="h-64 bg-gray-100 rounded-lg animate-pulse"></div>
+              }
+            >
+              <LiturgicalCalendar />
+            </Suspense>
+          </div>
           <Suspense
             fallback={
               <div className="h-64 bg-gray-100 rounded-lg animate-pulse"></div>

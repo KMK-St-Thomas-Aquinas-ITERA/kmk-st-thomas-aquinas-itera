@@ -49,6 +49,7 @@ try {
       env: {
         ...process.env,
         BUILD_TARGET: "static",
+        NEXT_PUBLIC_STATIC_EXPORT: "true",
       },
       shell: isWindows,
     }

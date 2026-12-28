@@ -1,26 +1,15 @@
 import { collection, doc, getDoc, getDocs, limit, query } from "firebase/firestore";
 import { db } from "@/config/firebase";
-import { extractPreview, generateKeywords } from "@/lib/utils/seoHelpers";
+import {
+  clampTitleBase,
+  extractPreview,
+  generateKeywords,
+  parseToIsoDate,
+  serializeFirestoreDoc,
+} from "@/lib/utils/seoHelpers";
 import EventDetailClient from "./EventDetailClient";
 
 const BASE_URL = "https://kmk.ukm.itera.ac.id";
-
-function serializeFirestoreDoc(obj) {
-  if (!obj || typeof obj !== "object") return obj;
-  const out = {};
-  for (const [k, v] of Object.entries(obj)) {
-    if (v && typeof v.toDate === "function") {
-      out[k] = v.toDate().toISOString();
-    } else if (v && typeof v === "object" && "seconds" in v && "nanoseconds" in v) {
-      out[k] = new Date(v.seconds * 1000).toISOString();
-    } else if (Array.isArray(v)) {
-      out[k] = v.map(serializeFirestoreDoc);
-    } else {
-      out[k] = v;
-    }
-  }
-  return out;
-}
 
 async function getEventData(id) {
   if (!id || id === "index") return null;
@@ -63,6 +52,7 @@ export async function generateMetadata({ params }) {
     };
   }
 
+  const shortTitle = clampTitleBase(event.title, 48);
   const plainDesc = (event.description || "").replace(/<[^>]*>/g, " ");
   const description =
     extractPreview(plainDesc, 150) ||
@@ -70,7 +60,7 @@ export async function generateMetadata({ params }) {
   const imageUrl = event.imageUrl || "/opengraph-image.png";
 
   return {
-    title: event.title,
+    title: shortTitle,
     description,
     keywords: generateKeywords([
       event.title,
@@ -107,6 +97,41 @@ export default async function DetailEventPage({ params }) {
   const { id } = await params;
   const event = await getEventData(id);
 
+  const startDateIso =
+    parseToIsoDate(event?.date) || parseToIsoDate(event?.createdAt);
+  const plainDesc = (event?.description || "").replace(/<[^>]*>/g, " ");
+
+  const eventSchema =
+    event && startDateIso
+      ? {
+          "@context": "https://schema.org",
+          "@type": "Event",
+          name: event.title,
+          description:
+            extractPreview(plainDesc, 155) ||
+            `Kegiatan ${event.title} oleh KMK St. Thomas Aquinas ITERA.`,
+          startDate: startDateIso,
+          eventStatus: "https://schema.org/EventScheduled",
+          eventAttendanceMode:
+            "https://schema.org/OfflineEventAttendanceMode",
+          location: {
+            "@type": "Place",
+            name: event.location || "Institut Teknologi Sumatera (ITERA)",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Lampung Selatan",
+              addressRegion: "Lampung",
+              addressCountry: "ID",
+            },
+          },
+          image: [event.imageUrl || `${BASE_URL}/opengraph-image.png`],
+          organizer: {
+            "@id": `${BASE_URL}/#organization`,
+          },
+          url: `${BASE_URL}/event/${id}/`,
+        }
+      : null;
+
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -134,6 +159,12 @@ export default async function DetailEventPage({ params }) {
 
   return (
     <>
+      {eventSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

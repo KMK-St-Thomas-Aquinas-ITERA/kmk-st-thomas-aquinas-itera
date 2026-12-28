@@ -131,7 +131,7 @@ export default function LaguDetailView({ lagu }) {
                   >
                     <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-100 hover:shadow-md hover:border-red-200 transition-all duration-300 relative">
                       <div className="absolute top-2 right-2 bg-yellow-500 text-white px-2 py-0.5 rounded-full text-xs">
-                        {formatNomorLagu(relatedLagu.nomorLagu)}
+                        {formatNomorLagu(relatedLagu.nomorLagu, relatedLagu.tipe)}
                       </div>
                       <h3 className="font-medium text-gray-800 mb-1 group-hover:text-red-800 transition-colors">
                         {relatedLagu.judul}

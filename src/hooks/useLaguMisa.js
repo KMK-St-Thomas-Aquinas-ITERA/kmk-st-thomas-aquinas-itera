@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { db } from '@/config/firebase';
+import { normalizeTitleCase } from '@/lib/utils/seoHelpers';
 import { collection, getDocs, query, orderBy, limit, startAfter, where, doc, getDoc } from 'firebase/firestore';
 
 export const useLaguMisa = (pageSize = 100) => {
@@ -30,10 +31,14 @@ export const useLaguMisa = (pageSize = 100) => {
       }
 
       const snapshot = await getDocs(q);
-      let newLagu = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
+      let newLagu = snapshot.docs.map(doc => {
+        const raw = doc.data();
+        return {
+          id: doc.id,
+          ...raw,
+          judul: normalizeTitleCase(raw.judul || ''),
+        };
+      });
 
       // Client-side sorting untuk menghindari composite index
       newLagu.sort((a, b) => {

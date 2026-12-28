@@ -8,27 +8,16 @@ import {
   where,
 } from "firebase/firestore";
 import { db } from "@/config/firebase";
-import { extractPreview, generateKeywords } from "@/lib/utils/seoHelpers";
+import {
+  clampTitleBase,
+  extractPreview,
+  generateKeywords,
+  parseToIsoDate,
+  serializeFirestoreDoc,
+} from "@/lib/utils/seoHelpers";
 import BeritaDetailClient from "./BeritaDetailClient";
 
 const BASE_URL = "https://kmk.ukm.itera.ac.id";
-
-function serializeFirestoreDoc(obj) {
-  if (!obj || typeof obj !== "object") return obj;
-  const out = {};
-  for (const [k, v] of Object.entries(obj)) {
-    if (v && typeof v.toDate === "function") {
-      out[k] = v.toDate().toISOString();
-    } else if (v && typeof v === "object" && "seconds" in v && "nanoseconds" in v) {
-      out[k] = new Date(v.seconds * 1000).toISOString();
-    } else if (Array.isArray(v)) {
-      out[k] = v.map(serializeFirestoreDoc);
-    } else {
-      out[k] = v;
-    }
-  }
-  return out;
-}
 
 async function getArticleBySlug(slug) {
   if (!slug || slug === "index") return null;
@@ -90,6 +79,7 @@ export async function generateMetadata({ params }) {
     };
   }
 
+  const shortTitle = clampTitleBase(article.title, 48);
   const plainContent = (article.content || "").replace(/<[^>]*>/g, " ");
   const description =
     extractPreview(plainContent, 150) ||
@@ -98,9 +88,12 @@ export async function generateMetadata({ params }) {
   const imageUrl = article.imageUrl || "/opengraph-image.png";
 
   return {
-    title: article.title,
+    title: shortTitle,
     description,
-    keywords: generateKeywords(["berita KMK ITERA", "artikel rohani Katolik"], tags),
+    keywords: generateKeywords(
+      ["berita KMK ITERA", "artikel rohani Katolik"],
+      tags
+    ),
     alternates: {
       canonical: `${BASE_URL}/berita/${slug}/`,
     },
@@ -132,6 +125,11 @@ export default async function DetailBeritaPage({ params }) {
   const article = await getArticleBySlug(slug);
 
   const plainContent = (article?.content || "").replace(/<[^>]*>/g, " ");
+  const publishedIso =
+    parseToIsoDate(article?.date) || parseToIsoDate(article?.createdAt);
+  const modifiedIso =
+    parseToIsoDate(article?.updatedAt) || publishedIso;
+
   const articleSchema = article
     ? {
         "@context": "https://schema.org",
@@ -141,6 +139,8 @@ export default async function DetailBeritaPage({ params }) {
         image: article.imageUrl
           ? [article.imageUrl]
           : [`${BASE_URL}/opengraph-image.png`],
+        ...(publishedIso ? { datePublished: publishedIso } : {}),
+        ...(modifiedIso ? { dateModified: modifiedIso } : {}),
         author: {
           "@type": "Person",
           name: article.author || "Tim Media KMK ITERA",
@@ -166,7 +166,13 @@ export default async function DetailBeritaPage({ params }) {
       {
         "@type": "ListItem",
         position: 2,
-        name: article?.title || "Berita",
+        name: "Berita",
+        item: `${BASE_URL}/berita/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: article?.title || "Artikel",
         item: `${BASE_URL}/berita/${slug}/`,
       },
     ],

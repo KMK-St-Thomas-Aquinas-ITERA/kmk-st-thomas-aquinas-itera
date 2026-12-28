@@ -3,7 +3,7 @@ export const boardMembers20222023 = {
     chairman: {
         name: "Kristomi Yahya Sinaga",
         position: "Ketua Umum",
-        photo: "/bph20222023/KristomiYahyaSinaga.png",
+        photo: "/bph20222023/KristomiYahyaSinaga.webp",
         nim: "Angakatan 19",
         prodi: "Teknik Kimia",
         instagram: "kristomi_sinaga",
@@ -11,7 +11,7 @@ export const boardMembers20222023 = {
     secretary_general: {
         name: "Adrian",
         position: "Sekretaris Jendral",
-        photo: "/bph20222023/Adrian.png",
+        photo: "/bph20222023/Adrian.webp",
         nim: "Angakatan 19",
         prodi: "Teknik Pertambangan",
         instagram: "",
@@ -20,7 +20,7 @@ export const boardMembers20222023 = {
         {
             name: "Novita M.T. Sihite",
             position: "Sekretaris Umum",
-            photo: "/bph20222023/NovitaM.T.Sihite.png",
+            photo: "/bph20222023/NovitaM.T.Sihite.webp",
             nim: "Angkatan 19",
             prodi: "Teknik Kimia",
             instagram: "",
@@ -28,7 +28,7 @@ export const boardMembers20222023 = {
         {
             name: "Yoseva Charmelina Sinaga",
             position: "Wakil Sekretaris Umum",
-            photo: "/bph20222023/YosevaCharmelinaSinaga.png",
+            photo: "/bph20222023/YosevaCharmelinaSinaga.webp",
             nim: "Angkatan 20",
             prodi: "Teknik Lingkungan",
             instagram: "yosevacs_",
@@ -36,7 +36,7 @@ export const boardMembers20222023 = {
         {
             name: "Meilinta Vinsensia BR Sitepu",
             position: "Bendahara Umum",
-            photo: "/bph20222023/MeilintaVinsensiaBRSitepu.png",
+            photo: "/bph20222023/MeilintaVinsensiaBRSitepu.webp",
             nim: "Angkatan 19",
             prodi: "Teknik Telekomunikasi",
             instagram: "meilinta_vinsensia",
@@ -44,7 +44,7 @@ export const boardMembers20222023 = {
         {
             name: "Yuli L. Marlina Simanjuntak",
             position: "Wakil Bendahara Umum",
-            photo: "/bph20222023/YuliL.MarlinaSimanjuntak.png",
+            photo: "/bph20222023/YuliL.MarlinaSimanjuntak.webp",
             nim: "Angkatan 19",
             prodi: "Teknologi Pangan",
             instagram: "-",
@@ -59,7 +59,7 @@ export const boardMembers20222023 = {
             head: {
                 name: "Partina Oktaviana Pakpahan",
                 position: "Kepala Departemen Medkominfo",
-                photo: "/bph20222023/PartinaOktavianaPakpahan.png",
+                photo: "/bph20222023/PartinaOktavianaPakpahan.webp",
                 nim: "Angkatan 19",
                 prodi: "Teknik Biosistem",
                 instagram: "",
@@ -67,7 +67,7 @@ export const boardMembers20222023 = {
             secretary: {
                 name: "Wiwin Elprida Sitinjak",
                 position: "Sekretaris Departemen",
-                photo: "/bph20222023/WiwinElpridaSitinjak.png",
+                photo: "/bph20222023/WiwinElpridaSitinjak.webp",
                 nim: "Angkatan 20",
                 prodi: "Teknologi Industri Pertanian",
                 instagram: "",
@@ -79,7 +79,7 @@ export const boardMembers20222023 = {
                     head: {
                         name: "Jefri Dabukke",
                         position: "Kepala Divisi Publikasi & Dokumentasi",
-                        photo: "/bph20222023/JefriDabukke.png",
+                        photo: "/bph20222023/JefriDabukke.webp",
                         nim: "Angkatan 20",
                         prodi: "Sains Lingkungan Kelautan",
                         instagram: "",
@@ -88,7 +88,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Maria Margaretha Sirait",
                             position: "Staf Publikasi & Dokumentasi",
-                            photo: "/bph20222023/MariaMargarethaSirait.png",
+                            photo: "/bph20222023/MariaMargarethaSirait.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Industri",
                             instagram: "",
@@ -96,7 +96,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Santa Maharani Sitio",
                             position: "Staf Publikasi & Dokumentasi",
-                            photo: "/bph20222023/SantaMaharaniSitio.png",
+                            photo: "/bph20222023/SantaMaharaniSitio.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Geofisika",
                             instagram: "",
@@ -104,7 +104,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Agus Rayendy Gurning",
                             position: "Staf Publikasi & Dokumentasi",
-                            photo: "/bph20222023/AgusRayendyGurning.png",
+                            photo: "/bph20222023/AgusRayendyGurning.webp",
                             nim: "Angkatan 20",
                             prodi: "Biologi",
                             instagram: "oktavianipakpahan_",
@@ -117,7 +117,7 @@ export const boardMembers20222023 = {
                     head: {
                         name: "Alvin Mario",
                         position: "Kepala Divisi Desain",
-                        photo: "/bph20222023/AlvinMario.png",
+                        photo: "/bph20222023/AlvinMario.webp",
                         nim: "Angkatan 19",
                         prodi: "Arsitektur",
                         instagram: "",
@@ -126,7 +126,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Antonius Prasetyo",
                             position: "Staf Desain",
-                            photo: "/bph20222023/AntoniusPrasetyo.png",
+                            photo: "/bph20222023/AntoniusPrasetyo.webp",
                             nim: "Angkatan 19",
                             prodi: "Teknik Kimia",
                             instagram: "",
@@ -134,7 +134,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Silva A. Manurung",
                             position: "Staf Desain",
-                            photo: "/bph20222023/SilvaA.Manurung.png",
+                            photo: "/bph20222023/SilvaA.Manurung.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Geofisika",
                             instagram: "",
@@ -142,7 +142,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Hotlas Silverius Situmorang",
                             position: "Staf Desain",
-                            photo: "/bph20222023/HotlasSilveriusSitumorang.png",
+                            photo: "/bph20222023/HotlasSilveriusSitumorang.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Elektro",
                             instagram: "",
@@ -157,7 +157,7 @@ export const boardMembers20222023 = {
             head: {
                 name: "Josua Nico Batistuta Sihombing",
                 position: "Kepala Departemen Eksternal",
-                photo: "/bph20222023/JosuaNicoBatistutaSihombing.png",
+                photo: "/bph20222023/JosuaNicoBatistutaSihombing.webp",
                 nim: "Angkatan 19",
                 prodi: "Teknik Geofisika",
                 instagram: "",
@@ -165,7 +165,7 @@ export const boardMembers20222023 = {
             secretary: {
                 name: "Lasriama K Dabukke",
                 position: "Sekretaris Departemen",
-                photo: "/bph20222023/LasriamaKDabukke.png",
+                photo: "/bph20222023/LasriamaKDabukke.webp",
                 nim: "Angkatan 20",
                 prodi: "Biologi",
                 instagram: "",
@@ -177,7 +177,7 @@ export const boardMembers20222023 = {
                     head: {
                         name: "Rowin Abraham Bago",
                         position: "Kepala Divisi Intrakampus",
-                        photo: "/bph20222023/RowinAbrahamBago.png",
+                        photo: "/bph20222023/RowinAbrahamBago.webp",
                         nim: "Angkatan 20",
                         prodi: "Teknik Elektro",
                         instagram: "",
@@ -186,7 +186,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Agata Sinurat",
                             position: "Staf Intrakampus",
-                            photo: "/bph20222023/AgataSinurat.png",
+                            photo: "/bph20222023/AgataSinurat.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Kimia",
                             instagram: "",
@@ -194,7 +194,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Desi T.R. Sitohang",
                             position: "Staf Intrakampus",
-                            photo: "/bph20222023/DesiT.R.Sitohang.png",
+                            photo: "/bph20222023/DesiT.R.Sitohang.webp",
                             nim: "Angakatan 20",
                             prodi: "Teknik Lingkungan",
                             instagram: "",
@@ -202,7 +202,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Josua Bredi I. Sitepu",
                             position: "Staf Intrakampus",
-                            photo: "/bph20222023/JosuaBrediI.Sitepu.png",
+                            photo: "/bph20222023/JosuaBrediI.Sitepu.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Pertambangan",
                             instagram: "",
@@ -210,7 +210,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Yosa Melinta Tarigan",
                             position: "Staf Intrakampus",
-                            photo: "/bph20222023/YosaMelintaTarigan.png",
+                            photo: "/bph20222023/YosaMelintaTarigan.webp",
                             nim: "Angakatan 20",
                             prodi: "Perencanaan Wilayah dan Kota",
                             instagram: "",
@@ -223,7 +223,7 @@ export const boardMembers20222023 = {
                     head: {
                         name: "Alpon Toli Simamora",
                         position: "Kepala Divisi Ekstrakampus",
-                        photo: "/bph20222023/AlponToliSimamora.png",
+                        photo: "/bph20222023/AlponToliSimamora.webp",
                         nim: "Angkatan 19",
                         prodi: "Teknik Geofisika",
                         instagram: "",
@@ -232,7 +232,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Anggi Ejastri Sinaga",
                             position: "Staf Ekstrakampus",
-                            photo: "/bph20222023/AnggiEjastriSinaga.png",
+                            photo: "/bph20222023/AnggiEjastriSinaga.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Biosistem",
                             instagram: "",
@@ -240,7 +240,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Febriani Panjaitan",
                             position: "Staf Ekstrakampus",
-                            photo: "/bph20222023/FebrianiPanjaitan.png",
+                            photo: "/bph20222023/FebrianiPanjaitan.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Biosistem",
                             instagram: "",
@@ -248,7 +248,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Mario Pandapotan Mahulae",
                             position: "Staf Ekstrakampus",
-                            photo: "/bph20222023/MarioPandapotanMahulae.png",
+                            photo: "/bph20222023/MarioPandapotanMahulae.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Pertambangan",
                             instagram: "",
@@ -256,7 +256,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Maria Septi Susan Anjani",
                             position: "Staf Ekstrakampus",
-                            photo: "/bph20222023/MariaSeptiSusanAnjani.png",
+                            photo: "/bph20222023/MariaSeptiSusanAnjani.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Geologi",
                             instagram: "",
@@ -271,7 +271,7 @@ export const boardMembers20222023 = {
             head: {
                 name: "Jhon Laenderta Kacaribu",
                 position: "Kepala Departemen Internal",
-                photo: "/bph20222023/JhonLaendertaKacaribu.png",
+                photo: "/bph20222023/JhonLaendertaKacaribu.webp",
                 nim: "Angakatan 19",
                 prodi: "Teknik Kimia",
                 instagram: "",
@@ -279,7 +279,7 @@ export const boardMembers20222023 = {
             secretary: {
                 name: "Astin Laura Butarbutar",
                 position: "Sekretaris Departemen",
-                photo: "/bph20222023/AstinLauraButarbutar.png",
+                photo: "/bph20222023/AstinLauraButarbutar.webp",
                 nim: "Angkatan 20",
                 prodi: "Kimia",
                 instagram: "",
@@ -291,7 +291,7 @@ export const boardMembers20222023 = {
                     head: {
                         name: "Evan Saragih",
                         position: "Kepala Divisi Logistik",
-                        photo: "/bph20222023/EvanSaragih.png",
+                        photo: "/bph20222023/EvanSaragih.webp",
                         nim: "Angkatan 19",
                         prodi: "Teknik Industri",
                         instagram: "",
@@ -300,7 +300,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Owen Sanjaya Ginting",
                             position: "Staf Logistik",
-                            photo: "/bph20222023/OwenSanjayaGinting.png",
+                            photo: "/bph20222023/OwenSanjayaGinting.webp",
                             nim: "Angkatan 19",
                             prodi: "Perencanaan Wilayah dan Kota",
                             instagram: "",
@@ -308,7 +308,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Feryanto Sitanggang",
                             position: "Staf Logistik",
-                            photo: "/bph20222023/FeryantoSitanggang.png",
+                            photo: "/bph20222023/FeryantoSitanggang.webp",
                             nim: "Angkatan 20",
                             prodi: "Sains Atmosfer dan Keplanetan",
                             instagram: "",
@@ -316,7 +316,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Luter Evons Periode Talisochi Zebua",
                             position: "Staf Logistik",
-                            photo: "/bph20222023/LuterEvonsPeriodeTalisochiZebua.png",
+                            photo: "/bph20222023/LuterEvonsPeriodeTalisochiZebua.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Kimia",
                             instagram: "",
@@ -329,7 +329,7 @@ export const boardMembers20222023 = {
                     head: {
                         name: "Lidya Manurung",
                         position: "Kepala Divisi Kekeluargaan",
-                        photo: "/bph20222023/LidyaManurung.png",
+                        photo: "/bph20222023/LidyaManurung.webp",
                         nim: "Angkatan 20",
                         prodi: "Matematika",
                         instagram: "",
@@ -338,7 +338,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Marcel Bintang Astadi",
                             position: "Staf Kekeluargaan",
-                            photo: "/bph20222023/MarcelBintangAstadi.png",
+                            photo: "/bph20222023/MarcelBintangAstadi.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Eletro",
                             instagram: "",
@@ -346,7 +346,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Elsa Claudia Sidabutar",
                             position: "Staf Kekeluargaan",
-                            photo: "/bph20222023/ElsaClaudiaSidabutar.png",
+                            photo: "/bph20222023/ElsaClaudiaSidabutar.webp",
                             nim: "Angkatan 20",
                             prodi: "Sains Atmosfer dan Keplanetan",
                             instagram: "",
@@ -354,7 +354,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Samuel Simbolon",
                             position: "Staf Kekeluargaan",
-                            photo: "/bph20222023/SamuelSimbolon.png",
+                            photo: "/bph20222023/SamuelSimbolon.webp",
                             nim: "Angakatan 20",
                             prodi: "Teknik Elektro",
                             instagram: "",
@@ -362,7 +362,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Venita Crisanti Simbolon",
                             position: "Staf Kekeluargaan",
-                            photo: "/bph20222023/VenitaCrisantiSimbolon.png",
+                            photo: "/bph20222023/VenitaCrisantiSimbolon.webp",
                             nim: "Angakatan 20",
                             prodi: "Perencanaan Wilayah dan Kota",
                             instagram: "",
@@ -377,7 +377,7 @@ export const boardMembers20222023 = {
             head: {
                 name: "Brigita Charmelia P",
                 position: "Kepala Departemen Kerohanian",
-                photo: "/bph20222023/BrigitaCharmeliaP.png",
+                photo: "/bph20222023/BrigitaCharmeliaP.webp",
                 nim: "Angkatan 19",
                 prodi: "Perencanaan Wilayah dan Kota",
                 instagram: "",
@@ -385,7 +385,7 @@ export const boardMembers20222023 = {
             secretary: {
                 name: "Gresy Vercelli Haloho",
                 position: "Sekretaris Departemen",
-                photo: "/bph20222023/GresyVercelliHaloho.png",
+                photo: "/bph20222023/GresyVercelliHaloho.webp",
                 nim: "Angkatan 20",
                 prodi: "Farmasi",
                 instagram: "",
@@ -397,7 +397,7 @@ export const boardMembers20222023 = {
                     head: {
                         name: "B. Tiara Basae",
                         position: "Kepala Divisi Liturgi",
-                        photo: "/bph20222023/B.TiaraBasae.png",
+                        photo: "/bph20222023/B.TiaraBasae.webp",
                         nim: "Angkatan 20",
                         prodi: "Teknik Kimia",
                         instagram: "",
@@ -406,7 +406,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Agnes Apriliana A.R. Purba",
                             position: "Staf Liturgi",
-                            photo: "/bph20222023/AgnesAprilianaA.R.Purba.png",
+                            photo: "/bph20222023/AgnesAprilianaA.R.Purba.webp",
                             nim: "Angkatan 20",
                             prodi: "Rekayasa Kehutanan",
                             instagram: "",
@@ -414,7 +414,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Misya Vana Sitepu",
                             position: "Staf Liturgi",
-                            photo: "/bph20222023/MisyaVanaSitepu.png",
+                            photo: "/bph20222023/MisyaVanaSitepu.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Industri",
                             instagram: "",
@@ -422,7 +422,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Mahardika P. Tumanggor",
                             position: "Staf Liturgi",
-                            photo: "/bph20222023/MahardikaP.Tumanggor.png",
+                            photo: "/bph20222023/MahardikaP.Tumanggor.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Biosistem",
                             instagram: "",
@@ -430,7 +430,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Patricia Ivana",
                             position: "Staf Liturgi",
-                            photo: "/bph20222023/PatriciaIvana.png",
+                            photo: "/bph20222023/PatriciaIvana.webp",
                             nim: "Angkatan 20",
                             prodi: "Farmasi",
                             instagram: "",
@@ -443,7 +443,7 @@ export const boardMembers20222023 = {
                     head: {
                         name: "Agnes BR. Lingga",
                         position: "Kepala Divisi Pelayanan",
-                        photo: "/bph20222023/AgnesBR.Lingga.png",
+                        photo: "/bph20222023/AgnesBR.Lingga.webp",
                         nim: "Angkatan 19",
                         prodi: "Teknik Lingukan",
                         instagram: "",
@@ -452,7 +452,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Ribka Restiani",
                             position: "Staf Pelayanan",
-                            photo: "/bph20222023/RibkaRestiani.png",
+                            photo: "/bph20222023/RibkaRestiani.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Telekomunikasi",
                             instagram: "",
@@ -460,7 +460,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Gevisol Wahyuni Sinaga",
                             position: "Staf Pelayanan",
-                            photo: "/bph20222023/GevisolWahyuniSinaga.png",
+                            photo: "/bph20222023/GevisolWahyuniSinaga.webp",
                             nim: "Angkatan 20",
                             prodi: "Matematika",
                             instagram: "",
@@ -468,7 +468,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Venan S. Siburian",
                             position: "Staf Pelayanan",
-                            photo: "/bph20222023/VenanS.Siburian.png",
+                            photo: "/bph20222023/VenanS.Siburian.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Sipil",
                             instagram: "",
@@ -476,7 +476,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Silva G. Passia Sianipar",
                             position: "Staf Pelayanan",
-                            photo: "/bph20222023/SilvaG.PassiaSianipar.png",
+                            photo: "/bph20222023/SilvaG.PassiaSianipar.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Geofisika",
                             instagram: "",
@@ -484,7 +484,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Mikhael Sharon Naibaho",
                             position: "Staf Pelayanan",
-                            photo: "/bph20222023/MikhaelSharonNaibaho.png",
+                            photo: "/bph20222023/MikhaelSharonNaibaho.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Geologi",
                             instagram: "",
@@ -499,7 +499,7 @@ export const boardMembers20222023 = {
             head: {
                 name: "Yosephine T.P. Manurung",
                 position: "Kepala Departemen Kewirusahaan",
-                photo: "/bph20222023/YosephineT.P.Manurung.png",
+                photo: "/bph20222023/YosephineT.P.Manurung.webp",
                 nim: "Angkatan 19",
                 prodi: "Teknik Geofisika",
                 instagram: "",
@@ -519,7 +519,7 @@ export const boardMembers20222023 = {
                     // head: {
                     //     name: "Radot Andiko Sagala",
                     //     position: "Kepala Departemen Dana dan Usaha",
-                    //     photo: "/bph20222023/RadotAndikoSagala.png",
+                    //     photo: "/bph20222023/RadotAndikoSagala.webp",
                     //     nim: "",
                     //     prodi: "",
                     //     instagram: "radotandriko",
@@ -528,7 +528,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Andreas Dian Permata",
                             position: "Staf Divisi Kewirausahaan",
-                            photo: "/bph20222023/AndreasDianPermata.png",
+                            photo: "/bph20222023/AndreasDianPermata.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Sipil",
                             instagram: "",
@@ -536,7 +536,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Khatlia Siboro",
                             position: "Staf Divisi Kewirausahaan",
-                            photo: "/bph20222023/KhatliaSiboro.png",
+                            photo: "/bph20222023/KhatliaSiboro.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknologi Industri Pertanian",
                             instagram: "",
@@ -544,7 +544,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Windy D.C. Simatupang",
                             position: "Staf Divisi Kewirausahaan",
-                            photo: "/bph20222023/WindyD.C.Simatupang.png",
+                            photo: "/bph20222023/WindyD.C.Simatupang.webp",
                             nim: "Angkatan 20",
                             prodi: "Kimia",
                             instagram: "",
@@ -552,7 +552,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Weny Fransiska Malau",
                             position: "Staf Divisi Kewirausahaan",
-                            photo: "/bph20222023/WenyFransiskaMalau.png",
+                            photo: "/bph20222023/WenyFransiskaMalau.webp",
                             nim: "Angkatan 20",
                             prodi: "Teknik Industri",
                             instagram: "",
@@ -560,7 +560,7 @@ export const boardMembers20222023 = {
                         {
                             name: "Renata M. Sinabutar",
                             position: "Staf Divisi Kewirausahaan",
-                            photo: "/bph20222023/RenataM.Sinabutar.png",
+                            photo: "/bph20222023/RenataM.Sinabutar.webp",
                             nim: "Angkatan 19",
                             prodi: "Teknik Kimia",
                             instagram: "",

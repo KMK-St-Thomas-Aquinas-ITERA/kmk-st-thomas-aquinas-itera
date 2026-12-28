@@ -10,11 +10,6 @@ const OrganizationsSection = lazy(() =>
 import PeriodToggle from "@/components/features/profil/PeriodToggle";
 import { generateSlug } from "@/lib/utils/seoHelpers";
 import { boardMembers20252026 } from "@/lib/data/board-members/boardMembers20252026";
-import { boardMembers20242025 } from "@/lib/data/board-members/boardMembers20242025";
-import { boardMembers20232024 } from "@/lib/data/board-members/boardMembers20232024";
-import { boardMembers20222023 } from "@/lib/data/board-members/boardMembers20222023";
-import { boardMembers20202021 } from "@/lib/data/board-members/boardMembers20202021";
-import { boardMembers20192020 } from "@/lib/data/board-members/boardMembers20192020";
 import {
   initialAnimations,
   setupScrollAnimations,
@@ -83,9 +78,9 @@ export default function ProfilePage() {
     };
   }, []);
 
-  // Build Person JSON-LD synchronously for SSR
+  // Build lightweight Person JSON-LD for active executive board only (~2 KB instead of 154 KB)
   const BASE_URL = "https://kmk.ukm.itera.ac.id";
-  const collectPeopleFromBoard = (board) => {
+  const collectCoreBoard = (board) => {
     if (!board) return [];
     const collected = [];
     const pushMember = (m) => {
@@ -94,44 +89,20 @@ export default function ProfilePage() {
         name: m.name,
         position: m.position,
         photo: m.photo,
-        instagram: m.instagram,
       });
     };
     pushMember(board.chairman);
     pushMember(board.secretary_general);
     (board.core_team || []).forEach(pushMember);
-    (board.departments || []).forEach((dept) => {
-      pushMember(dept.head);
-      if (dept.secretary) pushMember(dept.secretary);
-      (dept.staff || []).forEach(pushMember);
-      (dept.divisions || []).forEach((div) => {
-        pushMember(div.head);
-        (div.staff || []).forEach(pushMember);
-      });
-    });
     return collected;
   };
-  const allBoards = [
-    boardMembers20252026,
-    boardMembers20242025,
-    boardMembers20232024,
-    boardMembers20222023,
-    boardMembers20202021,
-    boardMembers20192020,
-  ];
-  const map = new Map();
-  allBoards.forEach((board) => {
-    collectPeopleFromBoard(board).forEach((p) => {
-      map.set(p.name, p);
-    });
-  });
-  const uniquePeople = Array.from(map.values());
+  const uniquePeople = collectCoreBoard(boardMembers20252026);
   const peopleLD = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     itemListElement: uniquePeople.map((person, idx) => {
       const slug = generateSlug(person.name);
-      const fullUrl = `${BASE_URL}/profil#person-${slug}`;
+      const fullUrl = `${BASE_URL}/profil/#person-${slug}`;
       const image = person.photo
         ? `${BASE_URL}${person.photo}`
         : `${BASE_URL}/default-avatar.jpg`;
@@ -197,10 +168,7 @@ export default function ProfilePage() {
           <div className="relative z-10 h-full flex items-center justify-center px-4">
             <div className="container mx-auto text-center">
               <div className="max-w-4xl mx-auto">
-                <div
-                  ref={titleRef}
-                  style={{ opacity: 0, transform: "translateY(30px)" }}
-                >
+                <div ref={titleRef}>
                   <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 leading-tight drop-shadow-lg">
                     Profil
                     <span className="block text-white mt-1 font-playfair">
@@ -210,10 +178,7 @@ export default function ProfilePage() {
                   <div className="h-0.5 sm:h-1 w-16 sm:w-20 md:w-24 bg-yellow-300 mx-auto mb-4 sm:mb-6"></div>
                 </div>
 
-                <div
-                  ref={subtitleRef}
-                  style={{ opacity: 0, transform: "translateY(20px)" }}
-                >
+                <div ref={subtitleRef}>
                   <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/95 mb-4 sm:mb-6 max-w-3xl mx-auto leading-relaxed drop-shadow-md px-4">
                     Unit Kegiatan Mahasiswa Katolik
                     <span className="block">Institut Teknologi Sumatera</span>

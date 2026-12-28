@@ -2,12 +2,15 @@ User-agent: *
 Allow: /
 
 # Prioritas halaman untuk crawling
-Allow: /profil
-Allow: /event
-Allow: /lagu-misa
-Allow: /jadwal-misa
-Allow: /kumpulan-doa
-Allow: /berita
+Allow: /profil/
+Allow: /event/
+Allow: /lagu-misa/
+Allow: /jadwal-misa/
+Allow: /kumpulan-doa/
+Allow: /berita/
+
+# Allow Next.js static CSS/JS chunks for Googlebot rendering
+Allow: /_next/static/
 
 # Block admin dan API routes dari indexing
 Disallow: /admin
@@ -16,55 +19,14 @@ Disallow: /api/
 Disallow: /api/*
 Disallow: /login
 
-# Allow Next.js static CSS/JS chunks for Googlebot rendering
-Allow: /_next/static/
-
 # Block development dan sensitive paths
 Disallow: /node_modules/
 Disallow: /.git/
 Disallow: /.env*
 
-# Allow media files untuk SEO gambar
-Allow: /images/
-Allow: /galery-*.webp
-Allow: /bph*/*.png
-Allow: /logokmk.png
-Allow: /og-image.jpg
-Allow: /favicon.ico
-
-# Sitemap location
-Sitemap: https://kmk.ukm.itera.ac.id/sitemap.xml
-
-# Specific rules untuk Google Bot
-User-agent: Googlebot
-Allow: /
-
-# Specific rules untuk Bing Bot
-User-agent: Bingbot
-Allow: /
-
-# Block problematic bots
-User-agent: SemrushBot
-Disallow: /
-
-User-agent: AhrefsBot
-Disallow: /
-
+# Block aggressive scraper bot
 User-agent: MJ12bot
 Disallow: /
 
-# Allow social media crawlers
-User-agent: facebookexternalhit
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: LinkedInBot
-Allow: /
-
-User-agent: WhatsApp
-Allow: /
-
-User-agent: TelegramBot
-Allow: /
+# Sitemap location
+Sitemap: https://kmk.ukm.itera.ac.id/sitemap.xml

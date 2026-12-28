@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { HOME_FAQS } from "@/lib/data/homeFaqs";
 
 const FAQItem = ({ question, answer, isOpen, onToggle }) => {
   return (
@@ -59,28 +60,7 @@ const FAQItem = ({ question, answer, isOpen, onToggle }) => {
 const FAQSection = ({
   title = "Pertanyaan yang Sering Diajukan",
   description = "Temukan jawaban atas pertanyaan umum seputar KMK St. Thomas Aquinas ITERA",
-  faqs = [
-    {
-      question: "Bagaimana cara bergabung dengan KMK St. Thomas Aquinas ITERA?",
-      answer:
-        "Kamu dapat bergabung dengan menghubungi pengurus KMK melalui kontak yang tersedia atau datang langsung pada kegiatan rutin kami.",
-    },
-    {
-      question: "Apa saja kegiatan rutin KMK St. Thomas Aquinas?",
-      answer:
-        "Kegiatan rutin kami meliputi pertemuan mingguan, pendalaman iman, perayaan Ekaristi, kegiatan sosial, dan berbagai kegiatan pengembangan diri.",
-    },
-    {
-      question: "Dimana lokasi sekretariat KMK St. Thomas Aquinas?",
-      answer:
-        "Saat ini KMK St. Thomas Aquinas belum memiliki lokasi sekretariat yang tetap. Untuk informasi lebih lanjut tentang lokasi pertemuan, silakan hubungi pengurus KMK.",
-    },
-    {
-      question: "Apakah ada biaya keanggotaan untuk bergabung?",
-      answer:
-        "Tidak ada biaya keanggotaan wajib. Namun, kami memiliki iuran sukarela untuk mendukung berbagai kegiatan.",
-    },
-  ],
+  faqs = HOME_FAQS,
 }) => {
   const [openIndex, setOpenIndex] = useState(null);
 

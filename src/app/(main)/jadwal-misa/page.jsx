@@ -36,7 +36,6 @@ const ChurchCard = ({ church, index }) => {
     <div
       ref={cardRef}
       className="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-200 border border-gray-100 flex flex-col overflow-hidden transform hover:-translate-y-1"
-      style={{ opacity: 0, transform: "translateY(50px)" }}
     >
       {/* Foto gereja full + overlay nama */}
       <div className="relative w-full h-48 sm:h-56 md:h-64 overflow-hidden">
@@ -167,9 +166,10 @@ export default function JadwalMisaPage() {
       name: "Gereja Katedral Tanjung Karang, Kristus Raja",
       address:
         "Jl. Kota Raja No.14, Gn. Sari, Kec. Tj. Karang Pusat, Kota Bandar Lampung, Lampung 35128",
+      locality: "Bandar Lampung",
+      postalCode: "35128",
       distance: "11,4 km",
-      phone: "(0721) 253456",
-      imageUrl: "/jadwalMisa/kristusRaja.jpg",
+      imageUrl: "/jadwalMisa/kristusRaja.webp",
       mapsUrl: "https://maps.app.goo.gl/HfLNhsyF2NWET5vw6",
       massSchedule: [
         { day: "Sabtu", time: "16:30 WIB" },
@@ -183,9 +183,10 @@ export default function JadwalMisaPage() {
       name: "Gereja Katolik Paroki Santo Yohanes Rasul, Kedaton",
       address:
         "Jl. Tupai No.49, Sidodadi, Kec. Kedaton, Kota Bandar Lampung, Lampung 35123",
+      locality: "Bandar Lampung",
+      postalCode: "35123",
       distance: "9,8 km",
-      phone: "(0721) 267890",
-      imageUrl: "/jadwalMisa/kedaton.jpg",
+      imageUrl: "/jadwalMisa/kedaton.webp",
       mapsUrl: "https://maps.app.goo.gl/k6Yk5r1nHSJPgBr18",
       massSchedule: [
         { day: "Sabtu", time: "16:30 WIB" },
@@ -199,9 +200,10 @@ export default function JadwalMisaPage() {
       name: "Gereja Katolik Santa Maria Immaculata, Stasi Way Kandis",
       address:
         "Jl. Cempaka 4 No.3, Way Kandis, Kec. Tj. Senang, Kota Bandar Lampung, Lampung 35141",
+      locality: "Bandar Lampung",
+      postalCode: "35141",
       distance: "5,3 km",
-      phone: "(0721) 781234",
-      imageUrl: "/jadwalMisa/wayKandis.jpg",
+      imageUrl: "/jadwalMisa/wayKandis.webp",
       mapsUrl: "https://maps.app.goo.gl/ve97bLmLg9TepLg89",
       massSchedule: [
         { day: "Sabtu", time: "17:00 WIB" },
@@ -212,10 +214,11 @@ export default function JadwalMisaPage() {
       id: 4,
       name: "Gereja Katolik Santo Andreas Rasul, Margo Agung",
       address:
-        "Jl. Margo Agung, Marga Kaya, Jati Agung, South Lampung Regency, Lampung 35365",
+        "Jl. Margo Agung, Marga Kaya, Kec. Jati Agung, Kabupaten Lampung Selatan, Lampung 35365",
+      locality: "Lampung Selatan",
+      postalCode: "35365",
       distance: "10,4 km",
-      phone: "(0721) 345678",
-      imageUrl: "/jadwalMisa/margoAgung.jpg",
+      imageUrl: "/jadwalMisa/margoAgung.webp",
       mapsUrl: "https://maps.app.goo.gl/qJze2XbdxxWSvGpT8",
       massSchedule: [{ day: "Minggu", time: "07:30 WIB" }],
     },
@@ -224,13 +227,57 @@ export default function JadwalMisaPage() {
       name: "Gereja Katolik Stasi Santa Maria, Margo Lestari",
       address:
         "Margo Lestari, Kec. Jati Agung, Kabupaten Lampung Selatan, Lampung 35365",
+      locality: "Lampung Selatan",
+      postalCode: "35365",
       distance: "7,5 km",
-      phone: "(0721) 567890",
-      imageUrl: "/jadwalMisa/lestari.jpg",
+      imageUrl: "/jadwalMisa/lestari.webp",
       mapsUrl: "https://maps.app.goo.gl/VfYxn27QkHSpxkcY8",
       massSchedule: [{ day: "Minggu", time: "07:30 WIB" }],
     },
   ];
+
+  const churchListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Daftar Gereja Katolik & Jadwal Misa Sekitar ITERA Lampung",
+    itemListElement: churches.map((c, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: {
+        "@type": "CatholicChurch",
+        name: c.name,
+        image: `https://kmk.ukm.itera.ac.id${c.imageUrl}`,
+        hasMap: c.mapsUrl,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: c.address,
+          addressLocality: c.locality,
+          addressRegion: "Lampung",
+          postalCode: c.postalCode,
+          addressCountry: "ID",
+        },
+      },
+    })),
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Beranda",
+        item: "https://kmk.ukm.itera.ac.id/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Jadwal Misa",
+        item: "https://kmk.ukm.itera.ac.id/jadwal-misa/",
+      },
+    ],
+  };
 
   useEffect(() => {
     anime({
@@ -268,12 +315,20 @@ export default function JadwalMisaPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(churchListSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
 
       {/* ── Hero Single Image ── */}
       <div className="relative mt-4 md:mt-2 h-48 sm:h-64 md:h-80 lg:h-96 overflow-hidden">
         <Image
-          src="/jadwalMisa/herojadwalmisa.jpg"
-          alt="Hero Jadwal Misa"
+          src="/jadwalMisa/herojadwalmisa.webp"
+          alt="Jadwal Misa Gereja Katolik Sekitar ITERA Lampung"
           fill
           className="object-cover opacity-75"
           sizes="100vw"
@@ -289,23 +344,18 @@ export default function JadwalMisaPage() {
 
         {/* Teks */}
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-4 text-center">
-          <div
-            ref={titleRef}
-            style={{ opacity: 0, transform: "translateY(30px)" }}
-          >
+          <div ref={titleRef}>
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 leading-tight drop-shadow-lg">
               Jadwal Misa
             </h1>
             <div className="h-0.5 sm:h-1 w-16 sm:w-24 bg-yellow-300 mx-auto mb-4 sm:mb-6" />
           </div>
-          <div
-            ref={subtitleRef}
-            style={{ opacity: 0, transform: "translateY(20px)" }}
-          >
+          <div ref={subtitleRef}>
             <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/95 max-w-3xl mx-auto leading-relaxed drop-shadow-md px-4">
-              Daftar Gereja dan Jadwal Misa di Sekitar{" "}
-              <br className="hidden sm:block" />
-              <span className="font-bold">Institut Teknologi Sumatera</span>
+              Daftar Gereja Katolik & Jadwal Misa terdekat dari kawasan{" "}
+              <span className="font-bold">
+                ITERA, Way Huwi, Sukarame, Jati Agung, Kedaton, dan Bandar Lampung
+              </span>
             </p>
           </div>
         </div>
@@ -331,7 +381,6 @@ export default function JadwalMisaPage() {
       <div
         ref={churchSectionRef}
         className="py-0 sm:py-2 md:py-2 lg:py-2"
-        style={{ opacity: 0, transform: "translateY(30px)" }}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">

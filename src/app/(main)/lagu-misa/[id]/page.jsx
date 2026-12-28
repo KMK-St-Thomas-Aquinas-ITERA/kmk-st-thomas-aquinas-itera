@@ -8,6 +8,8 @@ import {
   createBreadcrumbs,
   extractPreview,
   formatLaguNumber,
+  normalizeTitleCase,
+  clampTitleBase,
 } from "@/lib/utils/seoHelpers";
 
 function convertTimestampToISOString(timestamp) {
@@ -22,12 +24,12 @@ function convertTimestampToISOString(timestamp) {
       return timestamp.toISOString();
     }
     if (typeof timestamp === "string") {
-      return new Date(timestamp).toISOString();
+      const d = new Date(timestamp);
+      if (!isNaN(d.getTime())) return d.toISOString();
     }
-    return new Date().toISOString();
-  } catch (error) {
-    console.warn("Error converting timestamp:", error);
-    return new Date().toISOString();
+    return undefined;
+  } catch {
+    return undefined;
   }
 }
 
@@ -38,32 +40,18 @@ async function getLaguData(id) {
 
     if (docSnap.exists()) {
       const data = docSnap.data();
+      const normalizedJudul = normalizeTitleCase(data.judul || "");
 
-      const cleanData = {
+      return {
         id: docSnap.id,
-        judul: data.judul || "",
+        judul: normalizedJudul,
         kategori: data.kategori || "",
         tipe: data.tipe || "MB",
         nomorLagu: data.nomorLagu || "",
         lirik: data.lirik ? data.lirik.replace(/\\n/g, "\n") : "",
         sheetMusicUrl: data.sheetMusicUrl || "",
         lirikPreview: data.lirikPreview || "",
-        updatedAt: data.updatedAt
-          ? convertTimestampToISOString(data.updatedAt)
-          : new Date().toISOString(),
-        createdAt: data.createdAt
-          ? convertTimestampToISOString(data.createdAt)
-          : new Date().toISOString(),
-      };
-
-      delete cleanData.updatedAt;
-      delete cleanData.createdAt;
-
-      return {
-        ...cleanData,
-        lastModifiedISO: data.updatedAt
-          ? convertTimestampToISOString(data.updatedAt)
-          : undefined,
+        lastModifiedISO: convertTimestampToISOString(data.updatedAt),
       };
     }
     return null;
@@ -73,8 +61,21 @@ async function getLaguData(id) {
   }
 }
 
+function buildSongTitle(nomorLagu, judul, kategori) {
+  const baseNoCat = `${nomorLagu} - ${judul}`;
+  const lowerJudul = judul.toLowerCase();
+  const lowerKat = (kategori || "").toLowerCase();
+
+  if (kategori && !lowerJudul.includes(lowerKat)) {
+    const withCat = `${baseNoCat} (Lagu ${kategori})`;
+    if (withCat.length <= 48) return withCat;
+  }
+  return clampTitleBase(baseNoCat, 48);
+}
+
 export async function generateMetadata({ params }) {
-  const lagu = await getLaguData(params.id);
+  const { id } = await params;
+  const lagu = await getLaguData(id);
 
   if (!lagu) {
     return {
@@ -85,9 +86,11 @@ export async function generateMetadata({ params }) {
   }
 
   const nomorLagu = formatLaguNumber(lagu.tipe, lagu.nomorLagu);
-  const title = `${nomorLagu} - ${lagu.judul} (Lagu ${lagu.kategori})`;
-  const lirikPreview = extractPreview(lagu.lirik, 95);
-  const description = `Lirik & partitur lagu misa ${lagu.judul} (${nomorLagu}) kategori ${lagu.kategori}: ${lirikPreview}`;
+  const title = buildSongTitle(nomorLagu, lagu.judul, lagu.kategori);
+  const lirikPreview = extractPreview(lagu.lirik, 76);
+  const description = lirikPreview
+    ? `Lirik & partitur lagu misa ${lagu.judul} (${nomorLagu}) kategori ${lagu.kategori}: ${lirikPreview}`
+    : `Partitur dan informasi lagu misa ${lagu.judul} (${nomorLagu}) untuk bagian ${lagu.kategori} dalam perayaan Ekaristi Katolik di koleksi KMK ITERA.`;
 
   const keywords = generateKeywords([
     lagu.judul,
@@ -96,9 +99,8 @@ export async function generateMetadata({ params }) {
     "lagu misa",
     "liturgi katolik",
     "lirik lagu gereja",
-    "musik gereja",
+    "partitur misa",
     "caecilia choir",
-    "nyanyian misa",
   ]);
 
   return {
@@ -108,7 +110,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: `${title} | KMK ITERA`,
       description,
-      url: `https://kmk.ukm.itera.ac.id/lagu-misa/${params.id}/`,
+      url: `https://kmk.ukm.itera.ac.id/lagu-misa/${id}/`,
       type: "article",
       images: [
         {
@@ -126,13 +128,14 @@ export async function generateMetadata({ params }) {
       images: [lagu.sheetMusicUrl || "/opengraph-image.png"],
     },
     alternates: {
-      canonical: `https://kmk.ukm.itera.ac.id/lagu-misa/${params.id}/`,
+      canonical: `https://kmk.ukm.itera.ac.id/lagu-misa/${id}/`,
     },
   };
 }
 
 export default async function LaguDetailPage({ params }) {
-  const lagu = await getLaguData(params.id);
+  const { id } = await params;
+  const lagu = await getLaguData(id);
 
   if (!lagu) {
     notFound();
@@ -143,18 +146,22 @@ export default async function LaguDetailPage({ params }) {
   const songSchema = {
     "@context": "https://schema.org",
     "@type": "MusicComposition",
-    "@id": `https://kmk.ukm.itera.ac.id/lagu-misa/${params.id}#song`,
+    "@id": `https://kmk.ukm.itera.ac.id/lagu-misa/${id}/#song`,
     name: lagu.judul,
     description: `Lagu misa ${lagu.judul} (${nomorLagu}) dalam kategori ${lagu.kategori} untuk perayaan liturgi Katolik.`,
     composer: {
       "@type": "Organization",
-      name: "Traditional Catholic Church",
+      name: "Gereja Katolik",
     },
-    lyrics: {
-      "@type": "CreativeWork",
-      text: lagu.lirik || "",
-      inLanguage: "id",
-    },
+    ...(lagu.lirik
+      ? {
+          lyrics: {
+            "@type": "CreativeWork",
+            text: lagu.lirik,
+            inLanguage: "id",
+          },
+        }
+      : {}),
     genre: ["Liturgical Music", "Sacred Music", "Catholic Hymn"],
     inLanguage: "id-ID",
     isPartOf: {
@@ -163,9 +170,7 @@ export default async function LaguDetailPage({ params }) {
       albumProductionType: "https://schema.org/StudioAlbum",
     },
     publisher: {
-      "@type": "Organization",
-      name: "KMK St. Thomas Aquinas ITERA",
-      url: "https://kmk.ukm.itera.ac.id",
+      "@id": "https://kmk.ukm.itera.ac.id/#organization",
     },
     about: {
       "@type": "Thing",
@@ -174,42 +179,13 @@ export default async function LaguDetailPage({ params }) {
     },
     ...(lagu.lastModifiedISO ? { dateModified: lagu.lastModifiedISO } : {}),
     image:
-      lagu.sheetMusicUrl ||
-      "https://kmk.ukm.itera.ac.id/opengraph-image.png",
-    url: `https://kmk.ukm.itera.ac.id/lagu-misa/${params.id}/`,
+      lagu.sheetMusicUrl || "https://kmk.ukm.itera.ac.id/opengraph-image.png",
+    url: `https://kmk.ukm.itera.ac.id/lagu-misa/${id}/`,
   };
 
-  const faqData = [
-    {
-      question: `Bagaimana cara menggunakan lagu ${lagu.judul} dalam misa?`,
-      answer: `Lagu ${lagu.judul} termasuk dalam kategori ${
-        lagu.kategori
-      }, sehingga cocok digunakan pada bagian ${lagu.kategori.toLowerCase()} dalam perayaan Ekaristi. ${
-        lagu.sheetMusicUrl
-          ? "Partitur tersedia untuk membantu paduan suara."
-          : ""
-      }`,
-    },
-    {
-      question: `Apakah lagu ${nomorLagu} cocok untuk semua perayaan?`,
-      answer: `Lagu ini dirancang khusus untuk kategori ${lagu.kategori} dalam liturgi Katolik. Penggunaannya disesuaikan dengan kalender liturgi dan tema perayaan.`,
-    },
-    {
-      question: "Bisakah saya mengunduh partitur lagu ini?",
-      answer: lagu.sheetMusicUrl
-        ? "Ya, partitur tersedia dan dapat diunduh dengan mengklik tombol 'Lihat Partitur' kemudian pilih opsi download."
-        : "Partitur untuk lagu ini belum tersedia dalam bentuk digital. Silakan hubungi pengurus untuk informasi lebih lanjut.",
-    },
-    {
-      question: "Siapa yang boleh menggunakan lagu-lagu dari koleksi ini?",
-      answer:
-        "Koleksi lagu misa ini terbuka untuk semua umat Katolik, paduan suara gereja, dan Unit Kegiatan Mahasiswa yang membutuhkan untuk keperluan liturgi dan perayaan iman.",
-    },
-  ];
-
-  const breadcrumbItems = createBreadcrumbs(`/lagu-misa/${params.id}`, {
+  const breadcrumbItems = createBreadcrumbs(`/lagu-misa/${id}`, {
     "lagu-misa": "Lagu Misa",
-    [params.id]: lagu.judul,
+    [id]: lagu.judul,
   });
 
   return (
@@ -218,24 +194,6 @@ export default async function LaguDetailPage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(songSchema),
-        }}
-      />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqData.map((item) => ({
-              "@type": "Question",
-              name: item.question,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: item.answer,
-              },
-            })),
-          }),
         }}
       />
 
@@ -267,11 +225,10 @@ export async function generateStaticParams() {
     );
 
     const laguQuery = query(collection(db, "lagu-misa"), limit(500));
-
     const snapshot = await getDocs(laguQuery);
 
-    return snapshot.docs.map((doc) => ({
-      id: doc.id,
+    return snapshot.docs.map((d) => ({
+      id: d.id,
     }));
   } catch (error) {
     console.error("Error generating static params:", error);

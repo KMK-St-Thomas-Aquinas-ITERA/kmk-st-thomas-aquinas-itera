@@ -122,7 +122,6 @@ export default function RootLayout({ children }) {
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="KMK ITERA" />
         <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="msapplication-config" content="/browserconfig.xml" />
         <meta name="msapplication-TileColor" content="#FC696D" />
         <meta name="msapplication-tap-highlight" content="no" />
 
@@ -133,7 +132,6 @@ export default function RootLayout({ children }) {
           crossOrigin="anonymous"
         />
         <link rel="preconnect" href="https://res.cloudinary.com" />
-        <link rel="preconnect" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="//fonts.googleapis.com" />
         <link rel="dns-prefetch" href="//fonts.gstatic.com" />
         <link rel="dns-prefetch" href="//res.cloudinary.com" />
@@ -156,7 +154,7 @@ export default function RootLayout({ children }) {
               url: "https://kmk.ukm.itera.ac.id/",
               logo: "https://kmk.ukm.itera.ac.id/logokmk.png",
               image: "https://kmk.ukm.itera.ac.id/opengraph-image.png",
-              foundingDate: "2015",
+              foundingDate: "2019",
               parentOrganization: {
                 "@type": "EducationalOrganization",
                 name: "Institut Teknologi Sumatera",
@@ -168,18 +166,22 @@ export default function RootLayout({ children }) {
               },
               sameAs: [
                 "https://www.instagram.com/kmkitera",
-                "https://www.youtube.com/@kmkitera",
+                "https://www.youtube.com/@kmkitera6600",
+                "https://www.tiktok.com/@kmk.itera",
                 "https://open.spotify.com/artist/1tUkmTNgsYiwQjtIXsLlCO",
               ],
               contactPoint: {
                 "@type": "ContactPoint",
                 contactType: "general",
+                email: "katolikitera@gmail.com",
                 availableLanguage: ["Indonesian"],
               },
               address: {
                 "@type": "PostalAddress",
+                streetAddress: "Jl. Terusan Ryacudu, Way Huwi, Kec. Jati Agung",
                 addressLocality: "Lampung Selatan",
                 addressRegion: "Lampung",
+                postalCode: "35365",
                 addressCountry: "ID",
               },
             }),
@@ -212,8 +214,12 @@ export default function RootLayout({ children }) {
           <PWAManager />
           {/* <WelcomeModal /> */}
         </AuthProvider>
-        <Analytics />
-        <SpeedInsights />
+        {process.env.NEXT_PUBLIC_STATIC_EXPORT !== "true" && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );

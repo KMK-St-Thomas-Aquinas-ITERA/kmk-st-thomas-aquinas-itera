@@ -1,11 +1,14 @@
 import { collection, getDocs, query, orderBy, limit } from "firebase/firestore";
 import { db } from "@/config/firebase";
 
+import { parseToIsoDate } from "@/lib/utils/seoHelpers";
+
 export const dynamic = "force-static";
 
 const BASE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://kmk.ukm.itera.ac.id"
 ).replace(/\/$/, "");
+const BUILD_DATE = new Date();
 
 function parseTimestamp(timestamp) {
   if (!timestamp) return undefined;
@@ -42,31 +45,43 @@ export default async function sitemap() {
   const staticRoutes = [
     {
       url: `${BASE_URL}/`,
+      lastModified: BUILD_DATE,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: `${BASE_URL}/profil/`,
+      lastModified: BUILD_DATE,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${BASE_URL}/jadwal-misa/`,
+      lastModified: BUILD_DATE,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${BASE_URL}/lagu-misa/`,
+      lastModified: BUILD_DATE,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${BASE_URL}/kumpulan-doa/`,
+      lastModified: BUILD_DATE,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${BASE_URL}/event/`,
+      lastModified: BUILD_DATE,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/berita/`,
+      lastModified: BUILD_DATE,
       changeFrequency: "weekly",
       priority: 0.8,
     },
@@ -126,10 +141,14 @@ export default async function sitemap() {
     beritaRoutes = beritaSnapshot.docs.map((doc) => {
       const data = doc.data();
       const slug = data.slug || doc.id;
-      const lastModified = parseTimestamp(data.updatedAt || data.date);
+      const parsedIso =
+        parseToIsoDate(data.updatedAt) ||
+        parseToIsoDate(data.date) ||
+        parseToIsoDate(data.createdAt);
+      const lastModified = parsedIso ? new Date(parsedIso) : BUILD_DATE;
       return {
         url: `${BASE_URL}/berita/${slug}/`,
-        ...(lastModified ? { lastModified } : {}),
+        lastModified,
         changeFrequency: "monthly",
         priority: 0.7,
       };

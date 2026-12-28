@@ -185,10 +185,13 @@ const Pagination = memo(({ currentPage, totalPages, onPageChange }) => {
 
 export default function NewsSection({
   children,
+  initialArticles = [],
   showSidebarOnMobile = true,
   defaultItemsPerPage = { mobile: 2, desktop: 3 },
 }) {
-  const { articles, loading } = useArticles();
+  const { articles, loading: hookLoading } = useArticles();
+  const activeArticles = articles.length > 0 ? articles : initialArticles;
+  const loading = activeArticles.length === 0 && hookLoading;
   const newsSectionRef = useRef(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(
@@ -197,12 +200,7 @@ export default function NewsSection({
       : defaultItemsPerPage.desktop
   );
 
-  const [filteredNews, setFilteredNews] = useState([]);
-
-  // Update filteredNews when articles change
-  useEffect(() => {
-    setFilteredNews(articles);
-  }, [articles]);
+  const filteredNews = activeArticles;
 
   useEffect(() => {
     const handleResize = () => {
@@ -268,11 +266,17 @@ export default function NewsSection({
       <div className="container mx-auto px-4 sm:px-6 md:px-10">
         <div className="flex flex-col md:flex-row gap-10 md:gap-12 lg:gap-16">
           <div className="w-full md:w-2/3">
-            <div className="flex justify-between items-center mb-8 sm:mb-10">
+            <div className="flex justify-between items-center mb-8 sm:mb-10 gap-4">
               <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#261A00] flex items-center">
                 <span className="h-6 sm:h-8 w-1.5 sm:w-2 bg-[#FC696D] mr-2 sm:mr-3 rounded"></span>
                 Berita dan Artikel
               </h2>
+              <Link
+                href="/berita"
+                className="text-xs sm:text-sm font-semibold text-[#795900] hover:text-[#FC696D] transition-colors whitespace-nowrap"
+              >
+                Lihat Semua Berita →
+              </Link>
             </div>
 
             <div className="space-y-6 sm:space-y-8">

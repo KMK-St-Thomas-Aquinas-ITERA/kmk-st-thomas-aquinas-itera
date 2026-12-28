@@ -77,7 +77,7 @@ const Navbar = () => {
 
             <div className="h-10 sm:h-12 w-0.5 bg-gradient-to-b from-[#FC696D]/80 via-[#FC696D] to-[#FC696D]/60 rounded-full"></div>
 
-            <div className="block text-left">
+            <Link href="/" className="block text-left hover:opacity-85 transition-opacity">
               <p className="font-playfair text-xs sm:text-sm md:text-base lg:text-lg font-bold text-[#261A00] line-height-tight">
                 KMK St. Thomas Aquinas
               </p>
@@ -85,7 +85,7 @@ const Navbar = () => {
               <p className="font-rubik text-[10px] sm:text-xs md:text-sm lg:text-base font-medium text-[#261A00]/90">
                 Institut Teknologi Sumatera
               </p>
-            </div>
+            </Link>
           </div>
 
           <div className="hidden md:flex items-center space-x-1 lg:space-x-2">
