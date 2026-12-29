@@ -84,9 +84,12 @@ export const metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico" },
-      { url: "/logo-kmk-72.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/logo-kmk-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/logo-kmk-144.png", sizes: "144x144", type: "image/png" },
+      { url: "/logo-kmk-192.png", sizes: "192x192", type: "image/png" },
     ],
+    shortcut: [{ url: "/favicon.ico" }],
     apple: [{ url: "/logo-kmk-180.png", sizes: "180x180", type: "image/png" }],
     other: [
       {
