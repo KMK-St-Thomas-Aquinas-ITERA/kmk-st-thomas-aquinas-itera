@@ -120,9 +120,33 @@ export async function generateMetadata({ params }) {
   };
 }
 
+async function getRelatedArticles(currentSlug) {
+  try {
+    const snap = await getDocs(query(collection(db, "articles"), limit(20)));
+    return snap.docs
+      .map((d) => {
+        const raw = d.data();
+        return serializeFirestoreDoc({
+          id: d.id,
+          slug: raw.slug || d.id,
+          title: raw.title || "",
+          date: raw.date || "",
+          imageUrl: raw.imageUrl || "",
+        });
+      })
+      .filter((item) => item.slug && item.slug !== currentSlug)
+      .slice(0, 3);
+  } catch {
+    return [];
+  }
+}
+
 export default async function DetailBeritaPage({ params }) {
   const { slug } = await params;
-  const article = await getArticleBySlug(slug);
+  const [article, relatedArticles] = await Promise.all([
+    getArticleBySlug(slug),
+    getRelatedArticles(slug),
+  ]);
 
   const plainContent = (article?.content || "").replace(/<[^>]*>/g, " ");
   const publishedIso =
@@ -190,7 +214,10 @@ export default async function DetailBeritaPage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <BeritaDetailClient initialArticle={serializeFirestoreDoc(article)} />
+      <BeritaDetailClient
+        initialArticle={serializeFirestoreDoc(article)}
+        relatedArticles={relatedArticles}
+      />
     </>
   );
 }

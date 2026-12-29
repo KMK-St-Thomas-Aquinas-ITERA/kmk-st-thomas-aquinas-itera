@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState, useMemo } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { db } from "@/config/firebase";
 import { collection, query, orderBy, onSnapshot } from "firebase/firestore";
 import { Search, BookText, ChevronDown, ChevronUp } from "lucide-react";
+import { generateSlug } from "@/lib/utils/seoHelpers";
 import anime from "animejs/lib/anime.es.js";
 
 export default function KumpulanDoaPage({ initialPrayers = [] }) {
@@ -21,7 +23,7 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
     new Map()
   );
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 6;
+  const itemsPerPage = 12;
   const listRef = useRef(null);
   const titleRef = useRef(null);
   const subtitleRef = useRef(null);
@@ -324,12 +326,26 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
                           <div className="pt-4 text-gray-700 leading-relaxed whitespace-pre-line text-sm">
                             {doa.content}
                           </div>
-                          <div className="mt-4 pt-3 border-t border-gray-100">
-                            <div className="text-xs text-gray-400 text-center">
+                          <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+                            <span className="text-gray-400">
                               Klik judul untuk menutup
-                            </div>
+                            </span>
+                            <Link
+                              href={`/kumpulan-doa/${generateSlug(doa.title) || doa.id}`}
+                              className="font-semibold text-[#8B2E2F] hover:underline"
+                            >
+                              Buka Halaman Doa →
+                            </Link>
                           </div>
                         </div>
+                      </div>
+                      <div className="px-6 py-2.5 bg-amber-50/50 border-t border-yellow-100 flex justify-end">
+                        <Link
+                          href={`/kumpulan-doa/${generateSlug(doa.title) || doa.id}`}
+                          className="text-xs font-medium text-[#795900] hover:text-[#8B2E2F] transition-colors"
+                        >
+                          Baca Halaman Penuh →
+                        </Link>
                       </div>
                     </div>
                   );

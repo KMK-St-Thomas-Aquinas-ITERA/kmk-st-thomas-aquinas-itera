@@ -19,7 +19,16 @@ const serverOnlyTargets = [
 function moveIfExists(from, to) {
   if (!fs.existsSync(from)) return false;
   fs.mkdirSync(path.dirname(to), { recursive: true });
-  fs.renameSync(from, to);
+  try {
+    fs.renameSync(from, to);
+  } catch (err) {
+    if (err && (err.code === "EPERM" || err.code === "EBUSY" || err.code === "EXDEV")) {
+      fs.cpSync(from, to, { recursive: true });
+      fs.rmSync(from, { recursive: true, force: true });
+    } else {
+      throw err;
+    }
+  }
   return true;
 }
 

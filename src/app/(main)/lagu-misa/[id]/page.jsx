@@ -87,9 +87,11 @@ export async function generateMetadata({ params }) {
 
   const nomorLagu = formatLaguNumber(lagu.tipe, lagu.nomorLagu);
   const title = buildSongTitle(nomorLagu, lagu.judul, lagu.kategori);
-  const lirikPreview = extractPreview(lagu.lirik, 76);
+  const descPrefix = `Lirik & partitur lagu misa ${lagu.judul} (${nomorLagu}) kategori ${lagu.kategori}: `;
+  const maxPreviewLen = Math.max(32, 154 - descPrefix.length);
+  const lirikPreview = extractPreview(lagu.lirik, maxPreviewLen);
   const description = lirikPreview
-    ? `Lirik & partitur lagu misa ${lagu.judul} (${nomorLagu}) kategori ${lagu.kategori}: ${lirikPreview}`
+    ? `${descPrefix}${lirikPreview}`
     : `Partitur dan informasi lagu misa ${lagu.judul} (${nomorLagu}) untuk bagian ${lagu.kategori} dalam perayaan Ekaristi Katolik di koleksi KMK ITERA.`;
 
   const keywords = generateKeywords([

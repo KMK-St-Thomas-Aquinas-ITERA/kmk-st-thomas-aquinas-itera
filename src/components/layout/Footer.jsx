@@ -94,6 +94,12 @@ function Footer() {
                 Kumpulan Doa
               </Link>
               <Link
+                href="/berita"
+                className="text-sm text-gray-700 hover:text-[#FC696D] transition-colors"
+              >
+                Berita & Artikel
+              </Link>
+              <Link
                 href="/#liturgical-calendar"
                 scroll={true}
                 className="text-sm text-gray-700 hover:text-[#FC696D] transition-colors"

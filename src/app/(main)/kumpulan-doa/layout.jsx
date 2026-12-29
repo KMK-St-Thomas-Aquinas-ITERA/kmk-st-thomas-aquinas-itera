@@ -5,7 +5,10 @@ const description =
   "Kumpulan doa pokok, doa harian, rosario, novena, doa sebelum belajar/ujian, dan devosi Katolik lengkap untuk mahasiswa serta umat Katolik.";
 
 export const metadata = {
-  title,
+  title: {
+    default: title,
+    template: "%s | KMK ITERA",
+  },
   description,
   keywords: generateKeywords([
     "kumpulan doa Katolik",

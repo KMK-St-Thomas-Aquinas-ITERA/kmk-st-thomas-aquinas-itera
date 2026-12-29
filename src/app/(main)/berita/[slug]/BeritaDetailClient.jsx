@@ -16,7 +16,10 @@ import {
 import { useParams, notFound } from "next/navigation";
 import { useArticleBySlug } from "@/hooks/useArticles";
 
-export default function DetailBeritaPage({ initialArticle = null }) {
+export default function DetailBeritaPage({
+  initialArticle = null,
+  relatedArticles = [],
+}) {
   const params = useParams();
   const slug = params?.slug || "";
   const { article: fetchedArticle, loading: hookLoading } = useArticleBySlug(slug);
@@ -132,12 +135,12 @@ export default function DetailBeritaPage({ initialArticle = null }) {
       <article className="container mx-auto max-w-4xl px-4 py-10 md:py-16">
         <div className="mb-4">
           <Link
-            href="/"
+            href="/berita"
             className="inline-flex items-center gap-2 text-[#795900] hover:text-[#4d3d00] text-sm font-medium"
-            aria-label="Kembali ke beranda"
+            aria-label="Kembali ke daftar berita"
           >
             <ArrowLeft className="h-4 w-4" />
-            Kembali ke Beranda
+            Kembali ke Berita & Artikel
           </Link>
         </div>
 
@@ -201,10 +204,10 @@ export default function DetailBeritaPage({ initialArticle = null }) {
 
           <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <Link
-              href="/"
+              href="/berita"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 hover:bg-gray-50 text-gray-700"
             >
-              <ArrowLeft className="h-4 w-4" /> Kembali
+              <ArrowLeft className="h-4 w-4" /> Semua Berita
             </Link>
             <div className="flex items-center gap-2 text-sm text-gray-600">
               <span>Bagikan:</span>
@@ -217,6 +220,35 @@ export default function DetailBeritaPage({ initialArticle = null }) {
             </div>
           </div>
         </div>
+
+        {relatedArticles.length > 0 && (
+          <section className="mt-12">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#261A00] mb-5">
+              Artikel & Renungan Lainnya
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              {relatedArticles.map((item) => (
+                <Link
+                  key={item.id}
+                  href={`/berita/${item.slug}`}
+                  className="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-all p-4 flex flex-col justify-between group"
+                >
+                  <div>
+                    {item.date && (
+                      <p className="text-xs text-gray-500 mb-1.5">{item.date}</p>
+                    )}
+                    <h3 className="font-semibold text-gray-800 group-hover:text-[#FC696D] transition-colors line-clamp-2 text-sm sm:text-base">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <span className="mt-3 text-xs font-semibold text-[#795900]">
+                    Baca Artikel →
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </article>
     </div>
   );
