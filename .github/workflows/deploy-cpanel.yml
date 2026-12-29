@@ -83,17 +83,26 @@ jobs:
           CPANEL_API_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
         run: |
           set -euo pipefail
-          AUTH_HEADER="Authorization: cpanel ${CPANEL_USER}:${CPANEL_API_TOKEN}"
+          USER_CLEAN=$(printf '%s' "${CPANEL_USER}" | tr -d '[:space:]')
+          TOKEN_CLEAN=$(printf '%s' "${CPANEL_API_TOKEN}" | tr -d '[:space:]')
+          AUTH_HEADER="Authorization: cpanel ${USER_CLEAN}:${TOKEN_CLEAN}"
 
-          echo "1) Uploading deploy-kmk.zip to public_html..."
-          UPLOAD_RES=$(curl -sS --fail-with-body -m 180 \
+          echo "1) Uploading deploy-kmk.zip to public_html (user length: ${#USER_CLEAN})..."
+          HTTP_CODE=$(curl -sS -o /tmp/upload_res.txt -w "%{http_code}" -m 180 \
             -H "${AUTH_HEADER}" \
+            -A "Mozilla/5.0 (compatible; GitHub-Actions-Deploy)" \
             -F "dir=public_html" \
             -F "overwrite=1" \
             -F "file-1=@deploy-kmk.zip" \
             "${CPANEL_HOST}/execute/Fileman/upload_files")
-          echo "${UPLOAD_RES}"
-          echo "${UPLOAD_RES}" | python3 -c "import sys,json; d=json.load(sys.stdin); assert d.get('status')==1, d"
+          echo "HTTP status: ${HTTP_CODE}"
+          head -c 600 /tmp/upload_res.txt || true
+          echo ""
+          if [ "${HTTP_CODE}" -ne 200 ]; then
+            echo "Upload failed with HTTP ${HTTP_CODE}"
+            exit 1
+          fi
+          python3 -c "import json; d=json.load(open('/tmp/upload_res.txt')); assert d.get('status')==1, d"
 
           echo "2) Extracting deploy-kmk.zip into public_html..."
           EXTRACT_RES=$(curl -sS --fail-with-body -m 180 \
