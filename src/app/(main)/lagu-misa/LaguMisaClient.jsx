@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, {
+  useState,
+  useEffect,
+  useMemo,
+  useRef,
+  useCallback,
+} from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useLaguMisa } from "@/hooks/useLaguMisa";
@@ -18,6 +24,210 @@ import { db } from "@/config/firebase";
 import { collection, getDocs, query, orderBy } from "firebase/firestore";
 import { generateKeywords } from "@/lib/utils/seoHelpers";
 import anime from "animejs/lib/anime.es.js";
+
+const CategoryScrollBar = ({
+  categories,
+  selectedCategory,
+  onSelectCategory,
+}) => {
+  const scrollContainerRef = useRef(null);
+  const trackRef = useRef(null);
+  const buttonRefs = useRef({});
+  const indicatorRef = useRef(null);
+
+  const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, ready: false });
+  const [indicatorStyle, setIndicatorStyle] = useState({ width: 0, left: 0 });
+  const [isScrollable, setIsScrollable] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const activeKey = selectedCategory || "__ALL__";
+
+  const updatePill = useCallback(() => {
+    const activeBtn = buttonRefs.current[activeKey];
+    const track = trackRef.current;
+    if (!activeBtn || !track) return;
+    setPillStyle({
+      left: activeBtn.offsetLeft,
+      width: activeBtn.offsetWidth,
+      ready: true,
+    });
+  }, [activeKey]);
+
+  const calculateIndicator = useCallback(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const { clientWidth, scrollWidth, scrollLeft } = container;
+    const canScroll = scrollWidth > clientWidth + 1;
+    setIsScrollable(canScroll);
+
+    if (canScroll) {
+      const width = (clientWidth / scrollWidth) * clientWidth;
+      const maxIndicatorLeft = clientWidth - width;
+      const scrollPercentage = scrollLeft / (scrollWidth - clientWidth);
+      const left = scrollPercentage * maxIndicatorLeft;
+      setIndicatorStyle({ width, left });
+    }
+  }, []);
+
+  useEffect(() => {
+    updatePill();
+    const activeBtn = buttonRefs.current[activeKey];
+    if (activeBtn && isScrollable) {
+      activeBtn.scrollIntoView({
+        behavior: "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+    }
+  }, [activeKey, categories, updatePill, isScrollable]);
+
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const timer = setTimeout(() => {
+      updatePill();
+      calculateIndicator();
+    }, 80);
+
+    const handleResize = () => {
+      updatePill();
+      calculateIndicator();
+    };
+
+    window.addEventListener("resize", handleResize);
+    container.addEventListener("scroll", calculateIndicator);
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("resize", handleResize);
+      container.removeEventListener("scroll", calculateIndicator);
+    };
+  }, [updatePill, calculateIndicator, categories]);
+
+  const handleDragStart = useCallback((e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(true);
+  }, []);
+
+  const handleDragMove = useCallback(
+    (clientX) => {
+      if (!isDragging || !scrollContainerRef.current || !indicatorRef.current)
+        return;
+
+      const container = scrollContainerRef.current;
+      const indicator = indicatorRef.current;
+      const rect = indicator.parentElement.getBoundingClientRect();
+      const { clientWidth, scrollWidth } = container;
+      const indicatorWidth = indicatorStyle.width;
+
+      const relativeX = clientX - rect.left;
+      const maxIndicatorLeft = clientWidth - indicatorWidth;
+      const newLeft = Math.max(0, Math.min(relativeX, maxIndicatorLeft));
+      const scrollPercentage =
+        maxIndicatorLeft > 0 ? newLeft / maxIndicatorLeft : 0;
+
+      container.scrollLeft = scrollPercentage * (scrollWidth - clientWidth);
+    },
+    [isDragging, indicatorStyle.width]
+  );
+
+  const handleDragEnd = useCallback(() => {
+    setIsDragging(false);
+  }, []);
+
+  useEffect(() => {
+    const handleMouseMove = (e) => handleDragMove(e.clientX);
+    const handleTouchMove = (e) => handleDragMove(e.touches[0].clientX);
+
+    if (isDragging) {
+      window.addEventListener("mousemove", handleMouseMove);
+      window.addEventListener("mouseup", handleDragEnd);
+      window.addEventListener("touchmove", handleTouchMove);
+      window.addEventListener("touchend", handleDragEnd);
+    }
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseup", handleDragEnd);
+      window.removeEventListener("touchmove", handleTouchMove);
+      window.removeEventListener("touchend", handleDragEnd);
+    };
+  }, [isDragging, handleDragMove, handleDragEnd]);
+
+  const items = [
+    { key: "__ALL__", value: "", label: "Semua Kategori" },
+    ...categories.map((cat) => ({ key: cat, value: cat, label: cat })),
+  ];
+
+  return (
+    <div className="w-full overflow-hidden">
+      <div
+        ref={scrollContainerRef}
+        onScroll={calculateIndicator}
+        className="overflow-x-auto hide-scrollbar pb-1.5"
+      >
+        <div
+          ref={trackRef}
+          className="relative flex flex-nowrap gap-2 min-w-max"
+        >
+          {pillStyle.ready && (
+            <span
+              aria-hidden="true"
+              className="absolute top-0 bottom-0 left-0 z-10 rounded-full bg-[#8B2E2F] shadow-sm transition-[transform,width] duration-300 ease-out pointer-events-none"
+              style={{
+                width: `${pillStyle.width}px`,
+                transform: `translateX(${pillStyle.left}px)`,
+              }}
+            />
+          )}
+
+          {items.map((item) => {
+            const isActive = activeKey === item.key;
+            return (
+              <button
+                key={item.key}
+                ref={(el) => {
+                  buttonRefs.current[item.key] = el;
+                }}
+                type="button"
+                className={`px-4 py-1.5 rounded-full text-xs md:text-sm font-medium transition-colors duration-200 whitespace-nowrap cursor-pointer ${
+                  isActive
+                    ? pillStyle.ready
+                      ? "relative z-20 text-[#FFF8EB]"
+                      : "relative z-20 bg-[#8B2E2F] text-[#FFF8EB] shadow-sm"
+                    : "relative z-0 bg-white border border-[#E6D6B0]/80 text-[#4A3F32] hover:bg-[#FAF3E0]"
+                }`}
+                onClick={() => onSelectCategory(item.value)}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {isScrollable && (
+        <div
+          onMouseDown={handleDragStart}
+          onTouchStart={handleDragStart}
+          className="w-full h-1.5 bg-[#E6D6B0]/60 rounded-full mt-1.5 relative cursor-pointer"
+        >
+          <div
+            ref={indicatorRef}
+            className="absolute h-1.5 bg-[#8B2E2F] rounded-full pointer-events-none"
+            style={{
+              width: `${indicatorStyle.width}px`,
+              transform: `translateX(${indicatorStyle.left}px)`,
+            }}
+          />
+        </div>
+      )}
+    </div>
+  );
+};
 
 export default function LaguMisaPage({ initialLaguMisa = [] }) {
   const [searchTerm, setSearchTerm] = useState("");
@@ -314,90 +524,86 @@ export default function LaguMisaPage({ initialLaguMisa = [] }) {
           </div>
         </div>
 
-        <div className="bg-yellow-50 shadow-md border-b border-gray-200 py-4 sticky top-14 sm:top-16 md:top-20 z-20">
+        <div className="bg-[#FBF7EE]/95 backdrop-blur-sm border-b border-[#E6D6B0] py-3.5 sticky top-14 sm:top-16 md:top-20 z-20">
           <div className="container mx-auto max-w-7xl px-4">
-            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3.5">
               {/* Bagian Kiri: Opsi Tampilan */}
               <div className="flex items-center gap-3 flex-shrink-0">
-                <div className="flex items-center border border-gray-200 rounded-full overflow-hidden bg-white">
+                <div className="flex items-center border border-[#E6D6B0] rounded-full overflow-hidden bg-white p-0.5">
                   <button
-                    className={`p-2 transition-colors ${
+                    type="button"
+                    className={`p-1.5 rounded-full transition-colors cursor-pointer ${
                       viewMode === "grid"
-                        ? "bg-red-100 text-red-800"
-                        : "text-gray-500 hover:bg-gray-100"
+                        ? "bg-[#8B2E2F] text-[#FFF8EB]"
+                        : "text-[#5C4E3E] hover:bg-[#FAF3E0]"
                     }`}
                     onClick={() => setViewMode("grid")}
                     aria-label="Tampilan Grid"
                   >
-                    <Grid size={18} />
+                    <Grid size={16} />
                   </button>
                   <button
-                    className={`p-2 transition-colors ${
+                    type="button"
+                    className={`p-1.5 rounded-full transition-colors cursor-pointer ${
                       viewMode === "list"
-                        ? "bg-red-100 text-red-800"
-                        : "text-gray-500 hover:bg-gray-100"
+                        ? "bg-[#8B2E2F] text-[#FFF8EB]"
+                        : "text-[#5C4E3E] hover:bg-[#FAF3E0]"
                     }`}
                     onClick={() => setViewMode("list")}
                     aria-label="Tampilan Daftar"
                   >
-                    <List size={18} />
+                    <List size={16} />
                   </button>
                 </div>
               </div>
 
-              {/* Bagian Kanan: Filter Kategori (Bisa di-scroll) */}
-              <div className="w-full overflow-hidden">
-                <div className="scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent pb-1 -mb-1 overflow-x-auto">
-                  <div className="flex flex-nowrap gap-2 min-w-max">
-                    <button
-                      className={`px-4 py-1.5 rounded-full text-sm whitespace-nowrap cursor-pointer transition-colors ${
-                        selectedCategory === ""
-                          ? "bg-red-800 text-white"
-                          : "bg-gray-100 text-gray-800 hover:bg-gray-200"
-                      }`}
-                      onClick={() => setSelectedCategory("")}
-                    >
-                      Semua Kategori
-                    </button>
-                    {categories.map((category) => (
-                      <button
-                        key={category}
-                        className={`px-4 py-1.5 rounded-full text-sm whitespace-nowrap cursor-pointer transition-colors ${
-                          selectedCategory === category
-                            ? "text-white " + getCategoryColor(category)
-                            : "bg-gray-100 text-gray-800 hover:bg-gray-200"
-                        }`}
-                        onClick={() => setSelectedCategory(category)}
-                      >
-                        {category}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
+              {/* Bagian Kanan: Filter Kategori dengan animasi & scrollbar seperti Departemen */}
+              <CategoryScrollBar
+                categories={categories}
+                selectedCategory={selectedCategory}
+                onSelectCategory={setSelectedCategory}
+              />
             </div>
           </div>
         </div>
 
         {/* Main Content */}
-        <div className="container mx-auto max-w-7xl px-4 py-6 md:py-8">
-          <div className="mb-6 md:mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-            <h2 className="text-xl md:text-2xl font-bold text-gray-800 flex items-center">
-              <BookOpen size={24} className="mr-2 text-red-800" />
-              {selectedCategory
-                ? `Lagu ${selectedCategory}`
-                : "Semua Lagu Misa"}
-            </h2>
+        <div className="container mx-auto max-w-7xl px-4 py-7 md:py-9">
+          <header className="mb-7 md:mb-8 pb-4 border-b border-[#E6D6B0] flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p className="inline-flex items-center gap-2 text-xs font-semibold text-[#8B2E2F] mb-1.5">
+                <span
+                  aria-hidden="true"
+                  className="w-4 h-[1.5px] bg-[#D4AF37] rounded-full"
+                />
+                <span>
+                  {selectedCategory ? "Kategori Liturgi" : "Koleksi Liturgi"}
+                </span>
+              </p>
+              <div className="flex items-baseline flex-wrap gap-x-3 gap-y-1">
+                <h2 className="font-playfair text-2xl md:text-3xl font-semibold text-[#261A00] leading-tight">
+                  {selectedCategory
+                    ? `Lagu ${selectedCategory}`
+                    : "Semua Lagu Misa"}
+                </h2>
+                {!loading && (
+                  <span className="text-xs sm:text-sm font-medium text-[#8C7A5E] tabular-nums">
+                    ({filteredLagu.length} lagu)
+                  </span>
+                )}
+              </div>
+            </div>
 
-            {selectedCategory && (
+            {(selectedCategory || searchTerm) && (
               <button
-                className="text-red-800 hover:text-red-900 text-sm font-medium flex items-center cursor-pointer"
+                type="button"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#8B2E2F] hover:text-[#681F20] transition-colors cursor-pointer self-start sm:self-auto"
                 onClick={resetFilters}
               >
                 Lihat semua lagu
               </button>
             )}
-          </div>
+          </header>
 
           {/* Content Grid/Table */}
           {!loading ? (
