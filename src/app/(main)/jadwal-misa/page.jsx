@@ -8,7 +8,6 @@ import {
   ImageIcon,
   Clock,
   Church,
-  Instagram,
   ArrowUpRight,
   Navigation as NavIcon,
   Loader2,
@@ -379,17 +378,10 @@ export default function JadwalMisaPage() {
 
       {/* Last Updated */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-end pt-6 mb-6">
-          <div className="bg-white rounded-lg sm:rounded-xl shadow-lg border border-gray-200/50 p-2 sm:p-3 max-w-xs sm:max-w-sm">
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <div className="flex items-center justify-center w-4 h-4 sm:w-6 sm:h-6 bg-green-100 rounded-full">
-                <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-green-500 rounded-full" />
-              </div>
-              <span className="text-xs sm:text-sm text-gray-700 font-medium">
-                Terakhir diperbarui 11/08/2025
-              </span>
-            </div>
-          </div>
+        <div className="flex justify-end pt-6 pb-4">
+          <p className="text-xs sm:text-sm text-[#6B5D4D] tabular-nums">
+            Terakhir diperbarui 11/08/2025
+          </p>
         </div>
       </div>
 
@@ -408,66 +400,40 @@ export default function JadwalMisaPage() {
           {/* Additional Info */}
           <aside
             aria-labelledby="informasi-tambahan-heading"
-            className="mt-12 sm:mt-16 mb-14"
+            className="mt-12 sm:mt-16 pb-16"
           >
-            <div className="relative bg-[#FFFEFB] rounded-2xl border border-[#261A00]/10 shadow-[0_2px_12px_rgba(38,26,0,0.05)] max-w-4xl mx-auto overflow-hidden">
-              {/* Quiet editorial liturgical top hairline */}
-              <span
-                aria-hidden="true"
-                className="block h-[3px] w-full bg-gradient-to-r from-[#8B2E2F] via-[#AD7E2D] to-[#E8D5A3]"
-              />
+            <div className="max-w-4xl mx-auto border-t border-[#261A00]/12 pt-8 sm:pt-10 flex flex-col md:flex-row md:items-start md:justify-between gap-6 md:gap-12">
+              <div className="max-w-xl">
+                <h2
+                  id="informasi-tambahan-heading"
+                  className="font-playfair text-xl sm:text-2xl font-medium text-[#261A00] mb-3"
+                >
+                  Informasi Tambahan
+                </h2>
+                <p className="text-sm sm:text-[15px] leading-relaxed text-[#4A3F32] text-pretty">
+                  Untuk informasi lebih lanjut mengenai jadwal misa khusus,
+                  perayaan liturgi, atau kegiatan gereja lainnya, silakan
+                  hubungi langsung gereja yang bersangkutan. Pastikan untuk
+                  memverifikasi jadwal sebelum datang, karena jadwal dapat
+                  berubah sewaktu-waktu.
+                </p>
+              </div>
 
-              <div className="p-6 sm:p-8 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6 sm:gap-8">
-                <div className="flex-1 text-left">
-                  <div className="flex items-center gap-3.5 mb-4">
-                    <div className="w-11 h-11 rounded-xl bg-[#FDF4DC] border border-[#795900]/12 flex items-center justify-center text-[#8B2E2F] flex-shrink-0">
-                      <Church
-                        className="w-5 h-5"
-                        strokeWidth={1.6}
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <h2
-                      id="informasi-tambahan-heading"
-                      className="font-playfair text-xl sm:text-2xl font-semibold text-[#261A00] leading-snug text-balance"
-                    >
-                      Informasi Tambahan
-                    </h2>
-                  </div>
-
-                  <p className="text-sm sm:text-[0.95rem] leading-[1.7] text-[#3F3526] text-pretty max-w-2xl">
-                    Untuk informasi lebih lanjut mengenai jadwal misa khusus,
-                    perayaan liturgi, atau kegiatan gereja lainnya, silakan
-                    hubungi langsung gereja yang bersangkutan. Pastikan untuk
-                    memverifikasi jadwal sebelum datang, karena jadwal dapat
-                    berubah sewaktu-waktu.
-                  </p>
-                </div>
-
-                <div className="md:border-l md:border-[#261A00]/10 md:pl-8 flex flex-col items-stretch md:items-center justify-center gap-2.5 flex-shrink-0">
-                  <a
-                    href="https://www.instagram.com/kmkitera"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2.5 bg-[#8B2E2F] hover:bg-[#742426] active:bg-[#5E1C1E] text-[#FFF8EB] px-6 py-3.5 rounded-xl font-medium text-sm sm:text-[0.95rem] shadow-[0_2px_8px_rgba(139,46,47,0.2)] hover:shadow-[0_4px_14px_rgba(139,46,47,0.28)] transition-[background-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B2E2F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFEFB] touch-manipulation whitespace-nowrap"
-                    aria-label="Hubungi KMK St. Thomas Aquinas ITERA via Instagram"
-                  >
-                    <Instagram
-                      className="w-4 h-4 sm:w-[18px] sm:h-[18px]"
-                      strokeWidth={1.8}
-                      aria-hidden="true"
-                    />
-                    <span>Hubungi Kami</span>
-                    <ArrowUpRight
-                      className="w-4 h-4 opacity-80"
-                      strokeWidth={1.8}
-                      aria-hidden="true"
-                    />
-                  </a>
-                  <span className="text-xs text-[#795900] font-medium text-center">
-                    Instagram @kmkitera
-                  </span>
-                </div>
+              <div className="flex-shrink-0 md:pt-1">
+                <a
+                  href="https://www.instagram.com/kmkitera"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#8B2E2F] hover:bg-[#732324] active:bg-[#5E1C1D] text-[#FFF8EB] px-5 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B2E2F] focus-visible:ring-offset-2 touch-manipulation"
+                  aria-label="Hubungi KMK St. Thomas Aquinas ITERA via Instagram"
+                >
+                  <span>Hubungi Kami</span>
+                  <ArrowUpRight
+                    className="w-4 h-4"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                </a>
               </div>
             </div>
           </aside>
