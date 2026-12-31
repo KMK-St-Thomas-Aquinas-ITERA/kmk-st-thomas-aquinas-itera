@@ -24,11 +24,15 @@ const getExcerpt = (htmlContent) => {
   return plain.slice(0, 200).replace(/\s+\S*$/, "") + "...";
 };
 
-const NewsCard = ({ news }) => {
+const NewsCard = ({ news, stretch = false }) => {
   const href = news.slug ? `/berita/${news.slug}/` : "#";
 
   return (
-    <article className="group bg-[#FFFEFB] rounded-xl border border-[#261A00]/10 hover:border-[#261A00]/22 shadow-[0_1px_3px_rgba(38,26,0,0.04)] transition-colors duration-150 overflow-hidden flex flex-col sm:flex-row">
+    <article
+      className={`group bg-[#FFFEFB] rounded-xl border border-[#261A00]/10 hover:border-[#261A00]/22 shadow-[0_1px_3px_rgba(38,26,0,0.04)] transition-colors duration-150 overflow-hidden flex flex-col sm:flex-row ${
+        stretch ? "md:flex-1" : ""
+      }`}
+    >
       <Link
         href={href}
         className="relative sm:w-56 lg:w-64 flex-shrink-0 aspect-[16/10] sm:aspect-auto sm:min-h-[210px] bg-[#F2ECE0] overflow-hidden block"
@@ -111,7 +115,7 @@ const Pagination = memo(({ currentPage, totalPages, onPageChange }) => {
   return (
     <nav
       aria-label="Navigasi halaman berita"
-      className="flex justify-center mt-8"
+      className="flex justify-center mt-auto pt-7"
     >
       <div className="inline-flex items-center gap-1 p-1.5 rounded-full bg-[#F5EFE2] border border-[#261A00]/10">
         <button
@@ -266,8 +270,8 @@ export default function NewsSection({
       className="py-12 sm:py-16 md:py-20 bg-white"
     >
       <div className="container mx-auto px-4 sm:px-6 md:px-10">
-        <div className="flex flex-col md:flex-row gap-10 md:gap-12 lg:gap-16">
-          <div className="w-full md:w-2/3">
+        <div className="flex flex-col md:flex-row md:items-stretch gap-10 md:gap-12 lg:gap-16">
+          <div className="w-full md:w-2/3 flex flex-col">
             <div className="flex items-baseline justify-between gap-4 border-b border-[#261A00]/12 pb-4 mb-7 sm:mb-8">
               <h2 className="font-playfair text-2xl sm:text-3xl font-medium text-[#261A00]">
                 Berita &amp; Artikel
@@ -285,12 +289,16 @@ export default function NewsSection({
               </Link>
             </div>
 
-            <div className="space-y-5 sm:space-y-6">
+            <div className="flex-1 flex flex-col gap-5 sm:gap-6">
               {loading ? (
                 [...Array(3)].map((_, i) => <SkeletonCard key={i} />)
               ) : currentNews.length > 0 ? (
                 currentNews.map((news) => (
-                  <NewsCard key={news.id} news={news} />
+                  <NewsCard
+                    key={news.id}
+                    news={news}
+                    stretch={currentNews.length >= 3}
+                  />
                 ))
               ) : (
                 <p className="text-center text-[#7A6C5D] py-10 text-sm">
@@ -309,7 +317,7 @@ export default function NewsSection({
 
           {children && (
             <aside
-              className={`w-full md:w-1/3 ${
+              className={`w-full md:w-1/3 flex flex-col ${
                 !showSidebarOnMobile ? "hidden md:block" : ""
               }`}
             >
