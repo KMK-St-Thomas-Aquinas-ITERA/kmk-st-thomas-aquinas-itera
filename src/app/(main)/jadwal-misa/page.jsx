@@ -62,9 +62,13 @@ const ChurchCard = ({ church, index }) => {
       <div className="p-5 sm:p-6 flex flex-col flex-grow bg-gradient-to-b from-white to-[#FFFDF7]">
         {/* Jarak + Nama Gereja + Alamat */}
         <header className="mb-4">
-          <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FAF3E0] border border-[#E6D6B0] text-[11px] font-semibold text-[#795900] tabular-nums mb-2.5">
-            {church.distance} dari ITERA
-          </span>
+          <p className="inline-flex items-center gap-2 text-xs font-semibold text-[#8B2E2F] tabular-nums mb-2">
+            <span
+              aria-hidden="true"
+              className="w-4 h-[1.5px] bg-[#D4AF37] rounded-full"
+            />
+            <span>{church.distance} dari ITERA</span>
+          </p>
           <h2 className="font-playfair text-lg sm:text-[1.25rem] font-semibold text-[#795900] group-hover:text-[#8B2E2F] transition-colors duration-200 leading-snug text-balance mb-2">
             {church.name}
           </h2>

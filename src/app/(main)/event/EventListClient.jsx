@@ -46,14 +46,23 @@ const EventCard = ({ event }) => {
       </Link>
 
       <div className="p-5 sm:p-6 flex flex-col flex-grow bg-gradient-to-b from-white to-[#FFFDF7]">
-        <div className="flex items-center flex-wrap gap-2 mb-2.5">
+        <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1 text-xs mb-2">
           {event.category && (
-            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FAF3E0] border border-[#E6D6B0] text-[11px] font-semibold text-[#795900]">
-              {event.category}
+            <span className="inline-flex items-center gap-2 font-semibold text-[#8B2E2F]">
+              <span
+                aria-hidden="true"
+                className="w-3.5 h-[1.5px] bg-[#D4AF37] rounded-full"
+              />
+              <span>{event.category}</span>
+            </span>
+          )}
+          {event.category && event.date && (
+            <span aria-hidden="true" className="text-[#D4AF37]">
+              ·
             </span>
           )}
           {event.date && (
-            <time className="text-xs font-medium text-[#9A8565] tabular-nums">
+            <time className="font-medium text-[#8C7A5E] tabular-nums">
               {event.date}
             </time>
           )}
