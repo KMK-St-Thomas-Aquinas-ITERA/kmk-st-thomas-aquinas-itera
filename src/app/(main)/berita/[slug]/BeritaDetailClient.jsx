@@ -135,7 +135,7 @@ export default function DetailBeritaPage({
       <article className="container mx-auto max-w-4xl px-4 py-10 md:py-16">
         <div className="mb-4">
           <Link
-            href="/berita"
+            href="/berita/"
             className="inline-flex items-center gap-2 text-[#795900] hover:text-[#4d3d00] text-sm font-medium"
             aria-label="Kembali ke daftar berita"
           >
@@ -188,7 +188,7 @@ export default function DetailBeritaPage({
                 src={article.imageUrl}
                 alt={article.title}
                 fill
-                className="object-cover"
+                className="object-cover object-[50%_22%]"
                 sizes="(max-width: 1024px) 100vw, 896px"
                 priority
                 unoptimized
@@ -204,7 +204,7 @@ export default function DetailBeritaPage({
 
           <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <Link
-              href="/berita"
+              href="/berita/"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 hover:bg-gray-50 text-gray-700"
             >
               <ArrowLeft className="h-4 w-4" /> Semua Berita
@@ -230,7 +230,7 @@ export default function DetailBeritaPage({
               {relatedArticles.map((item) => (
                 <Link
                   key={item.id}
-                  href={`/berita/${item.slug}`}
+                  href={`/berita/${item.slug}/`}
                   className="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-all p-4 flex flex-col justify-between group"
                 >
                   <div>

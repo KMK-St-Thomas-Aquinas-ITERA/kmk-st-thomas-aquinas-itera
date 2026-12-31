@@ -466,3 +466,32 @@ untuk memastikan grid responsif bekerja dengan baik
 .testimonialSwiper .swiper-slide {
   height: auto;
 }
+
+/* Editorial article typography & blockquote styling for all Berita & Artikel */
+#article-content p {
+  margin-bottom: 1.125rem;
+  line-height: 1.8;
+  color: #3f3526;
+}
+
+#article-content h2,
+#article-content h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: #261a00;
+}
+
+#article-content blockquote {
+  border-left: 3px solid #8b2e2f !important;
+  padding: 1rem 1.25rem 1rem 1.5rem !important;
+  margin: 1.75rem 0 !important;
+  background-color: #faf6ec !important;
+  border-radius: 0 0.5rem 0.5rem 0 !important;
+  color: #3f3526 !important;
+  font-style: italic;
+  line-height: 1.75 !important;
+}
+
+#article-content blockquote p:last-child {
+  margin-bottom: 0;
+}
