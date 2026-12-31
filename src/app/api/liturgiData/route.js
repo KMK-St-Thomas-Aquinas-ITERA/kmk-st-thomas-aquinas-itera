@@ -8,25 +8,47 @@ export async function OPTIONS(request) {
 }
 
 export async function GET(request) {
-  const tahun = 2025;
-  const hasilScraping = [];
-  
-  for (let bulan = 1; bulan <= 12; bulan++) {
-    const dataPerBulan = await scrapeDataBulan(bulan, tahun);
-    hasilScraping.push(...dataPerBulan);
+  try {
+    const { searchParams } = new URL(request.url);
+    const tahunParam = parseInt(searchParams.get("tahun") || "", 10);
+    const tahun =
+      !isNaN(tahunParam) && tahunParam >= 2020 && tahunParam <= 2100
+        ? tahunParam
+        : new Date().getFullYear();
+
+    const hasilScraping = [];
+
+    for (let bulan = 1; bulan <= 12; bulan++) {
+      const dataPerBulan = await scrapeDataBulan(bulan, tahun);
+      hasilScraping.push(...dataPerBulan);
+    }
+
+    await simpanKeFirestore(hasilScraping);
+
+    return withCors(
+      NextResponse.json({
+        success: true,
+        inserted: hasilScraping.length,
+        tahun: tahun,
+      }),
+      request,
+      "GET, OPTIONS"
+    );
+  } catch (error) {
+    console.error("Error dalam GET /api/liturgiData:", error);
+    return withCors(
+      NextResponse.json(
+        {
+          success: false,
+          message: "Terjadi kesalahan saat memperbarui kalender liturgi",
+          error: error.message,
+        },
+        { status: 500 }
+      ),
+      request,
+      "GET, OPTIONS"
+    );
   }
-
-  await simpanKeFirestore(hasilScraping);
-
-  return withCors(
-    NextResponse.json({
-      success: true,
-      inserted: hasilScraping.length,
-      tahun: tahun,
-    }),
-    request,
-    "GET, OPTIONS"
-  );
 }
 
 async function scrapeDataBulan(bulan, tahun) {

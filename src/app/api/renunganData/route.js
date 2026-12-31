@@ -21,10 +21,13 @@ export async function GET(request) {
   }
   
   try {
-    const today = new Date();
-    const tahun = today.getFullYear();
-    const bulan = today.getMonth() + 1;
-    const hari = today.getDate() - 1;
+    const targetDate = new Date(
+      new Date().toLocaleString("en-US", { timeZone: "Asia/Jakarta" })
+    );
+    targetDate.setDate(targetDate.getDate() - 1);
+    const tahun = targetDate.getFullYear();
+    const bulan = targetDate.getMonth() + 1;
+    const hari = targetDate.getDate();
 
     console.log(`Mengambil renungan untuk tanggal: ${hari}/${bulan}/${tahun}`);
     const dataRenungan = await scrapeRenunganHariIni(tahun, bulan, hari);

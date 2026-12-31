@@ -13,12 +13,28 @@ export async function GET(request) {
 
     let tanggalString;
     if (tanggalParam) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggalParam)) {
+        return withCors(
+          NextResponse.json(
+            {
+              success: false,
+              message: "Format tanggal tidak valid (gunakan YYYY-MM-DD)",
+            },
+            { status: 400 }
+          ),
+          request,
+          "GET, OPTIONS"
+        );
+      }
       tanggalString = tanggalParam;
     } else {
-      const today = new Date();
-      const tahun = today.getFullYear();
-      const bulan = today.getMonth() + 1;
-      const hari = today.getDate() - 1;
+      const nowWib = new Date(
+        new Date().toLocaleString("en-US", { timeZone: "Asia/Jakarta" })
+      );
+      nowWib.setDate(nowWib.getDate() - 1);
+      const tahun = nowWib.getFullYear();
+      const bulan = nowWib.getMonth() + 1;
+      const hari = nowWib.getDate();
       tanggalString = `${tahun}-${bulan.toString().padStart(2, "0")}-${hari
         .toString()
         .padStart(2, "0")}`;
