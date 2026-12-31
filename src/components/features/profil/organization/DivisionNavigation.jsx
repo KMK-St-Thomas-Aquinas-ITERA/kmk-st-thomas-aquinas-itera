@@ -137,74 +137,72 @@ const DivisionNavigation = ({
 
   return (
     <div className="divisions-navigation mb-6">
-      <h3 className="text-sm md:text-base font-medium text-[#795900] mb-3 text-center">
+      <h3 className="text-base md:text-lg font-medium text-secondary mb-3 text-center">
         Divisi
       </h3>
 
-      <div className="flex justify-center">
-        <div className="relative w-full md:w-auto max-w-full">
+      <div className="relative">
+        <div
+          ref={scrollContainerRef}
+          onScroll={calculateIndicator}
+          className="overflow-x-auto hide-scrollbar pb-2"
+        >
           <div
-            ref={scrollContainerRef}
-            onScroll={calculateIndicator}
-            className="overflow-x-auto hide-scrollbar pb-2"
+            ref={trackRef}
+            className="relative flex flex-nowrap justify-center min-w-min gap-2 md:gap-3 mx-auto max-w-full"
           >
-            <div
-              ref={trackRef}
-              className="relative flex p-1 bg-[#F5EFE2] border border-[#261A00]/10 rounded-xl gap-1 min-w-max mx-auto"
-            >
-              {pillStyle.ready && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-1 bottom-1 left-0 rounded-lg bg-[#795900] transition-[transform,width] duration-300 ease-out pointer-events-none"
-                  style={{
-                    width: `${pillStyle.width}px`,
-                    transform: `translateX(${pillStyle.left}px)`,
-                  }}
-                />
-              )}
-
-              {divisions.map((div) => {
-                const isActive = activeDivision === div.id;
-                return (
-                  <button
-                    key={div.id}
-                    ref={(el) => {
-                      buttonRefs.current[div.id] = el;
-                    }}
-                    type="button"
-                    className={`relative z-10 px-3.5 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-colors duration-200 whitespace-nowrap cursor-pointer ${
-                      isActive
-                        ? pillStyle.ready
-                          ? "text-[#FFF8EB]"
-                          : "bg-[#795900] text-[#FFF8EB]"
-                        : "text-[#4A3F32] hover:bg-[#261A00]/5"
-                    }`}
-                    onClick={() => onDivisionChange(div.id)}
-                  >
-                    {div.name}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {isScrollable && (
-            <div
-              onMouseDown={handleDragStart}
-              onTouchStart={handleDragStart}
-              className="w-full h-1.5 bg-[#261A00]/10 rounded-full mt-2 relative cursor-pointer"
-            >
-              <div
-                ref={indicatorRef}
-                className="absolute h-1.5 bg-[#795900] rounded-full pointer-events-none"
+            {pillStyle.ready && (
+              <span
+                aria-hidden="true"
+                className="absolute top-0 bottom-0 left-0 z-10 rounded-full bg-secondary shadow-md transition-[transform,width] duration-300 ease-out pointer-events-none"
                 style={{
-                  width: `${indicatorStyle.width}px`,
-                  transform: `translateX(${indicatorStyle.left}px)`,
+                  width: `${pillStyle.width}px`,
+                  transform: `translateX(${pillStyle.left}px)`,
                 }}
               />
-            </div>
-          )}
+            )}
+
+            {divisions.map((div) => {
+              const isActive = activeDivision === div.id;
+              return (
+                <button
+                  key={div.id}
+                  ref={(el) => {
+                    buttonRefs.current[div.id] = el;
+                  }}
+                  type="button"
+                  className={`px-3 py-1.5 rounded-full text-xs md:text-sm font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap ${
+                    isActive
+                      ? pillStyle.ready
+                        ? "relative z-20 text-white"
+                        : "relative z-20 bg-secondary text-white shadow-md"
+                      : "relative z-0 bg-gray-50 text-gray-700 hover:bg-gray-100"
+                  }`}
+                  onClick={() => onDivisionChange(div.id)}
+                >
+                  {div.name}
+                </button>
+              );
+            })}
+          </div>
         </div>
+
+        {isScrollable && (
+          <div
+            onMouseDown={handleDragStart}
+            onTouchStart={handleDragStart}
+            className="w-full h-1.5 bg-gray-200 rounded-full mt-2 relative cursor-pointer"
+          >
+            <div
+              ref={indicatorRef}
+              className="absolute h-1.5 bg-secondary rounded-full pointer-events-none"
+              style={{
+                width: `${indicatorStyle.width}px`,
+                transform: `translateX(${indicatorStyle.left}px)`,
+              }}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

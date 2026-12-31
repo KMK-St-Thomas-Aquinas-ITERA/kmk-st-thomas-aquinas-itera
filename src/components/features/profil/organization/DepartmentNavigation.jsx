@@ -137,74 +137,72 @@ const DepartmentNavigation = ({
 
   return (
     <div className="departments-navigation mb-8">
-      <h3 className="font-playfair text-lg md:text-xl font-medium text-[#261A00] mb-4 text-center">
+      <h3 className="text-lg md:text-xl font-semibold text-primary mb-4 text-center">
         Departemen &amp; Badan
       </h3>
 
-      <div className="flex justify-center">
-        <div className="relative w-full md:w-auto max-w-full">
+      <div className="relative">
+        <div
+          ref={scrollContainerRef}
+          onScroll={calculateIndicator}
+          className="overflow-x-auto hide-scrollbar pb-2"
+        >
           <div
-            ref={scrollContainerRef}
-            onScroll={calculateIndicator}
-            className="overflow-x-auto hide-scrollbar pb-2"
+            ref={trackRef}
+            className="relative flex flex-nowrap justify-center min-w-min gap-2 md:gap-3 mx-auto max-w-full"
           >
-            <div
-              ref={trackRef}
-              className="relative flex p-1 bg-[#F5EFE2] border border-[#261A00]/10 rounded-xl gap-1 min-w-max mx-auto"
-            >
-              {pillStyle.ready && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-1 bottom-1 left-0 rounded-lg bg-[#8B2E2F] transition-[transform,width] duration-300 ease-out pointer-events-none"
-                  style={{
-                    width: `${pillStyle.width}px`,
-                    transform: `translateX(${pillStyle.left}px)`,
-                  }}
-                />
-              )}
-
-              {departments.map((dept) => {
-                const isActive = activeDepartment === dept.id;
-                return (
-                  <button
-                    key={dept.id}
-                    ref={(el) => {
-                      buttonRefs.current[dept.id] = el;
-                    }}
-                    type="button"
-                    className={`relative z-10 px-4 py-2 rounded-lg text-xs md:text-sm font-medium transition-colors duration-200 whitespace-nowrap cursor-pointer ${
-                      isActive
-                        ? pillStyle.ready
-                          ? "text-[#FFF8EB]"
-                          : "bg-[#8B2E2F] text-[#FFF8EB]"
-                        : "text-[#4A3F32] hover:bg-[#261A00]/5"
-                    }`}
-                    onClick={() => onDepartmentChange(dept.id)}
-                  >
-                    {dept.name}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {isScrollable && (
-            <div
-              onMouseDown={handleDragStart}
-              onTouchStart={handleDragStart}
-              className="w-full h-1.5 bg-[#261A00]/10 rounded-full mt-2 relative cursor-pointer"
-            >
-              <div
-                ref={indicatorRef}
-                className="absolute h-1.5 bg-[#8B2E2F] rounded-full pointer-events-none"
+            {pillStyle.ready && (
+              <span
+                aria-hidden="true"
+                className="absolute top-0 bottom-0 left-0 z-10 rounded-full bg-primary shadow-md transition-[transform,width] duration-300 ease-out pointer-events-none"
                 style={{
-                  width: `${indicatorStyle.width}px`,
-                  transform: `translateX(${indicatorStyle.left}px)`,
+                  width: `${pillStyle.width}px`,
+                  transform: `translateX(${pillStyle.left}px)`,
                 }}
               />
-            </div>
-          )}
+            )}
+
+            {departments.map((dept) => {
+              const isActive = activeDepartment === dept.id;
+              return (
+                <button
+                  key={dept.id}
+                  ref={(el) => {
+                    buttonRefs.current[dept.id] = el;
+                  }}
+                  type="button"
+                  className={`px-3 py-2 rounded-full text-xs md:text-sm font-medium transition-colors duration-200 whitespace-nowrap cursor-pointer ${
+                    isActive
+                      ? pillStyle.ready
+                        ? "relative z-20 text-white"
+                        : "relative z-20 bg-primary text-white shadow-md"
+                      : "relative z-0 bg-gray-100 text-gray-700 hover:bg-gray-200"
+                  }`}
+                  onClick={() => onDepartmentChange(dept.id)}
+                >
+                  {dept.name}
+                </button>
+              );
+            })}
+          </div>
         </div>
+
+        {isScrollable && (
+          <div
+            onMouseDown={handleDragStart}
+            onTouchStart={handleDragStart}
+            className="w-full h-1.5 bg-gray-200 rounded-full mt-2 relative cursor-pointer"
+          >
+            <div
+              ref={indicatorRef}
+              className="absolute h-1.5 bg-primary rounded-full pointer-events-none"
+              style={{
+                width: `${indicatorStyle.width}px`,
+                transform: `translateX(${indicatorStyle.left}px)`,
+              }}
+            />
+          </div>
+        )}
       </div>
     </div>
   );
