@@ -50,6 +50,29 @@ jobs:
           NEXT_PUBLIC_GOOGLE_VERIFICATION: ${{ secrets.NEXT_PUBLIC_GOOGLE_VERIFICATION }}
         run: npm run build:static
 
+      - name: Verify build completeness before publishing (SEO safety guard)
+        run: |
+          set -euo pipefail
+          HTML_COUNT=$(find out -name "*.html" | wc -l)
+          LOC_COUNT=$(grep -c "<loc>" out/sitemap.xml || true)
+          echo "Built HTML pages: ${HTML_COUNT}"
+          echo "Sitemap <loc> URLs: ${LOC_COUNT}"
+
+          test -f out/index.html || { echo "ERROR: out/index.html missing"; exit 1; }
+          test -f out/.htaccess || { echo "ERROR: out/.htaccess missing"; exit 1; }
+          test -f out/sitemap.xml || { echo "ERROR: out/sitemap.xml missing"; exit 1; }
+          test -f out/google7e37cf965aaa53c8.html || { echo "ERROR: GSC verification file missing"; exit 1; }
+
+          if [ "${HTML_COUNT}" -lt 350 ]; then
+            echo "ERROR: Incomplete build (${HTML_COUNT} HTML pages < 350). Likely Firestore quota issue; aborting publish to protect live SEO."
+            exit 1
+          fi
+
+          if [ "${LOC_COUNT}" -lt 350 ]; then
+            echo "ERROR: Incomplete sitemap (${LOC_COUNT} URLs < 350). Aborting publish to protect live SEO."
+            exit 1
+          fi
+
       - name: Add .cpanel.yml for cPanel Git Version Control deployment
         run: |
           cat <<'EOF' > out/.cpanel.yml
