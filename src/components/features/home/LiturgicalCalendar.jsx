@@ -150,7 +150,7 @@ function KalenderLiturgi() {
 
     // Empty slots
     for (let i = 0; i < firstDay; i++) {
-      grid.push(<div key={`empty-${i}`} className="h-8 w-8" />);
+      grid.push(<div key={`empty-${i}`} className="h-7 w-7" />);
     }
 
     // Days
@@ -165,13 +165,13 @@ function KalenderLiturgi() {
         <button
           key={i}
           onClick={() => handleDayClick(i)}
-          className={`h-8 w-8 rounded-full cursor-pointer flex items-center justify-center text-xs font-medium transition-all duration-300 relative
+          className={`h-7 w-7 rounded-full cursor-pointer flex items-center justify-center text-xs font-medium tabular-nums transition-colors duration-150 relative
                     ${
                       isSelected
-                        ? "bg-[#d9ba6d] text-white shadow-lg scale-110 z-10"
+                        ? "bg-[#8B2E2F] text-[#FFF8EB] z-10"
                         : isToday
-                        ? "bg-[#fcedc6] text-[#795900] ring-1 ring-[#d9ba6d] ring-offset-1"
-                        : "hover:bg-gray-100 text-gray-600 hover:scale-110"
+                        ? "bg-[#fcedc6] text-[#795900] ring-1 ring-[#d9ba6d]"
+                        : "hover:bg-[#261A00]/8 text-[#3F3526]"
                     }`}
         >
           {i}
@@ -181,21 +181,21 @@ function KalenderLiturgi() {
 
     return (
       <div className="w-full">
-        <div className="grid grid-cols-7 gap-1 mb-3">
+        <div className="grid grid-cols-7 gap-0.5 mb-2">
           {daysOfWeek.map((d, idx) => (
             <div
               key={idx}
-              className={`text-center text-[10px] uppercase font-semibold tracking-[0.25em] pb-2 border-b ${
+              className={`text-center text-[10px] font-semibold pb-1.5 border-b ${
                 idx === 0
-                  ? "text-red-500 border-red-100"
-                  : "text-gray-400 border-gray-200"
+                  ? "text-[#8B2E2F] border-[#8B2E2F]/15"
+                  : "text-[#7A6C5D] border-[#261A00]/10"
               }`}
             >
               {d}
             </div>
           ))}
         </div>
-        <div className="grid grid-cols-7 gap-1 place-items-center">{grid}</div>
+        <div className="grid grid-cols-7 gap-0.5 place-items-center">{grid}</div>
       </div>
     );
   };
@@ -203,96 +203,71 @@ function KalenderLiturgi() {
   return (
     <div
       ref={kalenderRef}
-      className="bg-white rounded-2xl shadow-xl overflow-hidden font-sans border border-gray-100 relative group flex flex-col h-full"
+      className="bg-[#FFFEFB] rounded-xl shadow-[0_1px_3px_rgba(38,26,0,0.05)] overflow-hidden font-sans border border-[#261A00]/10 relative flex flex-col"
     >
-      <div className="p-5 flex-1 bg-white relative flex flex-col">
+      <div className="p-4 flex-1 relative flex flex-col">
         <div className="relative z-10 flex-1 flex flex-col">
-          <div className="flex items-center justify-between mb-2">
-            <h2 className="text-gray-400 font-bold uppercase tracking-widest text-[10px] flex items-center gap-1.5">
+          <div className="flex items-center justify-between mb-1.5">
+            <h2 className="text-[#7A6C5D] font-medium text-xs flex items-center gap-1.5">
               <FaInfoCircle className={currentTheme.icon} />
               Info Liturgi
             </h2>
             <div
-              className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider shadow-sm ${currentTheme.pill}`}
+              className={`px-2 py-0.5 rounded text-[10px] font-semibold ${currentTheme.pill}`}
             >
               {liturgiData?.warna?.replace("Warna Liturgi ", "") || "Warna"}
             </div>
           </div>
 
-          <div className="mb-5 border-b border-gray-100 pb-3">
-            <h3 className="text-xl font-serif font-bold text-gray-800 mb-0.5 capitalize">
+          <div className="mb-3 border-b border-[#261A00]/10 pb-2.5">
+            <h3 className="font-playfair text-lg font-medium text-[#261A00] capitalize">
               {format(date, "EEEE, d MMMM yyyy", { locale: id })}
             </h3>
           </div>
 
           {loading ? (
-            <div className="flex-1 flex items-center justify-center min-h-[120px]">
-              <FaSpinner className="animate-spin text-2xl text-[#d9ba6d]" />
+            <div className="flex-1 flex items-center justify-center min-h-[100px]">
+              <FaSpinner className="animate-spin text-xl text-[#d9ba6d]" />
             </div>
           ) : (
-            <div className="space-y-6 flex-1">
-              <div className="relative overflow-hidden rounded-xl p-4 border border-gray-100 shadow-sm">
-                <div
-                  className={`absolute top-0 right-0 w-24 h-24 -mr-8 -mt-8 rounded-full opacity-10 blur-xl ${currentTheme.pill.replace(
-                    "text-white",
-                    "bg-current"
-                  )}`}
-                ></div>
-                <div
-                  className={`absolute bottom-0 left-0 w-16 h-16 -ml-6 -mb-6 rounded-full opacity-10 blur-xl ${currentTheme.pill.replace(
-                    "text-white",
-                    "bg-current"
-                  )}`}
-                ></div>
-
-                <div className="relative z-10 pl-2">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span
-                      className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-widest ${currentTheme.pill}`}
-                    >
-                      Perayaan
-                    </span>
-                  </div>
-                  <p className="text-gray-800 text-lg sm:text-xl font-serif font-bold leading-tight tracking-wide">
-                    "{liturgiData?.perayaan || "Minggu Biasa"}"
-                  </p>
-                </div>
-
-                {/* Decorative Icon */}
-                <FaChurch
-                  className={`absolute right-2 bottom-2 text-5xl opacity-5 transform -rotate-12 ${currentTheme.icon}`}
-                />
+            <div className="space-y-3.5 flex-1">
+              <div className="rounded-lg p-3 bg-[#FAF6EC]/80 border border-[#261A00]/8">
+                <span className="block text-[11px] font-medium text-[#795900] mb-1">
+                  Perayaan
+                </span>
+                <p className="font-playfair text-[#261A00] text-[15px] sm:text-base font-medium leading-snug">
+                  {liturgiData?.perayaan || "Minggu Biasa"}
+                </p>
               </div>
 
               {/* Readings Section */}
-              <div className="space-y-3 pl-1">
-                <div className="flex items-center gap-2 mb-1">
-                  <FaBible className={`text-sm ${currentTheme.icon}`} />
-                  <h3 className="font-bold text-gray-600 text-[10px] uppercase tracking-widest">
+              <div className="space-y-2 pl-0.5">
+                <div className="flex items-center gap-1.5">
+                  <FaBible className={`text-xs ${currentTheme.icon}`} />
+                  <h3 className="font-medium text-[#7A6C5D] text-xs">
                     Bacaan Injil
                   </h3>
                 </div>
 
                 {liturgiData?.bacaan ? (
-                  <ul className="space-y-3 relative">
-                    {/* Dotted Line */}
-                    <div className="absolute left-[3px] top-1 bottom-1 w-[1px] bg-gray-200"></div>
+                  <ul className="space-y-1.5 relative">
+                    <div className="absolute left-[3px] top-1.5 bottom-1.5 w-[1px] bg-[#261A00]/12"></div>
 
                     {liturgiData.bacaan.map((bacaan, idx) => (
-                      <li key={idx} className="flex gap-3 text-sm relative">
+                      <li key={idx} className="flex gap-2.5 text-xs sm:text-[13px] relative">
                         <span
-                          className={`w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 relative z-10 ring-2 ring-white ${
+                          className={`w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 relative z-10 ring-2 ring-[#FFFEFB] ${
                             currentTheme.pill.split(" ")[0]
                           }`}
                         ></span>
-                        <span className="text-gray-600 leading-relaxed font-medium text-xs sm:text-sm">
+                        <span className="text-[#3F3526] leading-snug">
                           {bacaan}
                         </span>
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-xs text-gray-400 italic">
+                  <p className="text-xs text-[#7A6C5D]">
                     Data tidak tersedia.
                   </p>
                 )}
@@ -302,30 +277,23 @@ function KalenderLiturgi() {
         </div>
       </div>
 
-      <div className="bg-gray-50/50 p-5 border-t border-gray-100 backdrop-blur-sm relative overflow-hidden flex flex-col justify-between">
-        <div className="absolute top-0 right-0 -mr-6 -mt-6 opacity-5 pointer-events-none">
-          <FaChurch className="text-8xl text-gray-800" />
-        </div>
-
-        <div className="flex items-center justify-between mb-4 relative z-10">
+      <div className="bg-[#FAF6EC]/60 p-4 border-t border-[#261A00]/10 relative flex flex-col justify-between">
+        <div className="flex items-center justify-between mb-2.5 relative z-10">
           <button
             onClick={() => changeMonth(-1)}
-            className="p-1.5 hover:bg-white hover:shadow-md cursor-pointer rounded-full text-gray-600 transition-all border border-transparent hover:border-gray-100"
+            className="p-1.5 hover:bg-white cursor-pointer rounded-full text-[#4A3F32] transition-colors"
             aria-label="Bulan sebelumnya"
           >
             <FaChevronLeft size={10} />
           </button>
           <div className="text-center">
-            <span className="block font-bold text-gray-800 text-sm uppercase tracking-wider">
-              {format(date, "MMMM", { locale: id })}
-            </span>
-            <span className="block text-[10px] text-gray-500 font-medium tracking-wide">
-              {format(date, "yyyy", { locale: id })}
+            <span className="font-medium text-[#261A00] text-sm">
+              {format(date, "MMMM yyyy", { locale: id })}
             </span>
           </div>
           <button
             onClick={() => changeMonth(1)}
-            className="p-1.5 hover:bg-white hover:shadow-md cursor-pointer rounded-full text-gray-600 transition-all border border-transparent hover:border-gray-100"
+            className="p-1.5 hover:bg-white cursor-pointer rounded-full text-[#4A3F32] transition-colors"
             aria-label="Bulan berikutnya"
           >
             <FaChevronRight size={10} />
@@ -334,13 +302,10 @@ function KalenderLiturgi() {
 
         {renderCalendarGrid()}
 
-        <div className="mt-5 pt-3 border-t border-gray-200/50 text-center relative z-10">
-          <div className="inline-flex items-center gap-1.5 opacity-60 hover:opacity-100 transition-opacity">
-            <FaQuoteLeft className="text-[8px] text-[#d9ba6d]" />
-            <p className="text-[9px] text-gray-500 font-serif italic">
-              Sumber: imankatolik.or.id
-            </p>
-          </div>
+        <div className="mt-3 pt-2 border-t border-[#261A00]/8 text-center">
+          <p className="text-[11px] text-[#7A6C5D]">
+            Sumber: imankatolik.or.id
+          </p>
         </div>
       </div>
     </div>

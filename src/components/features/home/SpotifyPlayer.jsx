@@ -14,7 +14,7 @@ const SpotifyPlayer = memo(
 
     if (isActivated) {
       return (
-        <div className="overflow-hidden rounded-xl shadow-md border border-gray-200 animate-in fade-in zoom-in duration-500 w-full mb-6 sm:mb-8 bg-white">
+        <div className="overflow-hidden rounded-xl border border-[#261A00]/12 w-full bg-[#191414]">
           <iframe
             src={`https://open.spotify.com/embed/artist/${artistId}?utm_source=generator&theme=${theme}&view=list`}
             width="100%"
@@ -31,30 +31,32 @@ const SpotifyPlayer = memo(
     }
 
     return (
-      <div
+      <button
+        type="button"
         onClick={() => setIsActivated(true)}
-        className="relative w-full h-[152px] rounded-xl overflow-hidden cursor-pointer group/player bg-[#191414] p-4 flex flex-col items-center justify-center shadow-md border border-gray-800 hover:shadow-xl hover:scale-[1.01] transition-all duration-300 mb-6 sm:mb-8"
+        className="w-full rounded-xl cursor-pointer group/player bg-[#191414] hover:bg-[#221c1c] px-4 py-3.5 flex items-center gap-3.5 border border-[#261A00]/15 transition-colors duration-150 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1DB954] focus-visible:ring-offset-2"
+        aria-label={`Putar ${title} di Spotify`}
       >
-        <div className="absolute top-0 right-0 w-32 h-32 -mr-8 -mt-8 bg-[#1DB954] rounded-full opacity-10 blur-2xl group-hover/player:opacity-20 transition-opacity"></div>
-        <div className="absolute bottom-0 left-0 w-24 h-24 -ml-6 -mb-6 bg-[#1DB954] rounded-full opacity-10 blur-2xl group-hover/player:opacity-20 transition-opacity"></div>
-
-        <FaSpotify className="absolute -bottom-4 -right-4 text-7xl text-[#1DB954] opacity-10 transform rotate-12 transition-transform group-hover/player:opacity-20" />
-
-        <div className="z-10 flex flex-col items-center gap-2">
-          <div className="w-12 h-12 rounded-full bg-[#1DB954] text-white flex items-center justify-center shadow-lg group-hover/player:scale-110 transition-transform duration-300">
-            <FaPlay className="ml-1 text-lg" />
-          </div>
-          <div className="text-center">
-            <h3 className="font-bold text-white text-sm">{title}</h3>
-            <h4 className="font-bold text-white text-xs">{subtitle}</h4>
-            <p className="text-[10px] text-gray-400 font-medium">
-              Klik untuk memutar playlist
-            </p>
-          </div>
+        <div className="w-10 h-10 rounded-full bg-[#1DB954] text-white flex items-center justify-center flex-shrink-0">
+          <FaPlay className="ml-0.5 text-sm" aria-hidden="true" />
         </div>
-      </div>
+        <div className="min-w-0 flex-1">
+          <h3 className="font-medium text-white text-sm leading-snug truncate">
+            {title}
+          </h3>
+          <p className="text-xs text-gray-400 truncate">
+            {subtitle} · Klik untuk memutar
+          </p>
+        </div>
+        <FaSpotify
+          className="text-2xl text-[#1DB954] flex-shrink-0 opacity-90"
+          aria-hidden="true"
+        />
+      </button>
     );
   }
 );
+
+SpotifyPlayer.displayName = "SpotifyPlayer";
 
 export default SpotifyPlayer;

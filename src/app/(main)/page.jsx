@@ -180,7 +180,7 @@ export default async function HomePage() {
       <HeroSection />
       <WelcomeSection />
       <NewsSection initialArticles={initialArticles} showSidebarOnMobile={true}>
-        <div className="space-y-6 sm:space-y-8">
+        <div className="space-y-4">
           <div id="liturgical-calendar">
             <Suspense
               fallback={
