@@ -4,109 +4,89 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Calendar,
   MapPin,
-  Users,
   ImageIcon,
   Search,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ArrowRight,
 } from "lucide-react";
 import anime from "animejs/lib/anime.es.js";
 import { useEvents } from "@/hooks/useEvents";
 
-const EventCard = ({ event, index }) => {
-  const cardRef = useRef(null);
-
-  useEffect(() => {
-    if (cardRef.current) {
-      anime({
-        targets: cardRef.current,
-        translateY: [50, 0],
-        opacity: [0, 1],
-        easing: "easeOutExpo",
-        duration: 800,
-        delay: index * 100,
-      });
-    }
-  }, [index]);
+const EventCard = ({ event }) => {
+  const href = `/event/${event.id}/`;
 
   return (
-    <div
-      ref={cardRef}
-      className="group bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 border border-gray-100 h-full flex flex-col"
-    >
-      <div className="relative h-48 overflow-hidden bg-gray-100">
+    <article className="group bg-[#FFFEFB] rounded-xl border border-[#261A00]/10 hover:border-[#261A00]/22 shadow-[0_1px_3px_rgba(38,26,0,0.04)] transition-colors duration-150 overflow-hidden h-full flex flex-col">
+      <Link
+        href={href}
+        className="relative aspect-[16/10] w-full overflow-hidden bg-[#F2ECE0] block"
+      >
         {event.imageUrl ? (
           <Image
             src={event.imageUrl}
             alt={event.title}
             fill
-            className="object-cover transition-transform duration-700"
-            sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-gray-300">
-            <ImageIcon className="w-12 h-12 text-gray-300" />
+          <div className="w-full h-full flex items-center justify-center text-[#7A6C5D]/50">
+            <ImageIcon className="w-9 h-9" strokeWidth={1.5} aria-hidden="true" />
           </div>
         )}
-        <div className="absolute top-4 left-4 bg-[#FC696D] text-white px-3 py-1 rounded-full text-xs font-semibold mb-1">
-          {event.category}
+      </Link>
+
+      <div className="p-5 sm:p-6 flex flex-col flex-grow">
+        <div className="flex items-center flex-wrap gap-x-2 gap-y-1 text-xs mb-2">
+          {event.category && (
+            <span className="font-medium text-[#795900]">{event.category}</span>
+          )}
+          {event.category && event.date && (
+            <span aria-hidden="true" className="text-[#261A00]/25">
+              ·
+            </span>
+          )}
+          {event.date && (
+            <time className="text-[#7A6C5D] tabular-nums">{event.date}</time>
+          )}
         </div>
 
-        <div className="absolute bottom-2 sm:bottom-4 left-2 sm:left-4 right-2 sm:right-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <div className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm mb-1 sm:mb-2">
-            <Calendar size={14} className="sm:w-4 sm:h-4" />
-            <span className="truncate">{event.date}</span>
-          </div>
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm">
-              <Users size={14} className="sm:w-4 sm:h-4" />
-              <span className="hidden sm:inline">
-                {event.participants || "50+"} peserta
-              </span>
-              <span className="sm:hidden">{event.participants || "50+"}+</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="p-4 flex flex-col flex-grow">
-        <Link href={`/event/${event.id}`}>
-          <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3 group-hover:text-[#FC696D] transition-colors duration-300 line-clamp-2 cursor-pointer hover:text-[#FC696D]">
+        <Link href={href} className="block">
+          <h3 className="font-playfair text-lg sm:text-[1.2rem] font-medium text-[#261A00] group-hover:text-[#8B2E2F] transition-colors duration-150 leading-snug mb-2 line-clamp-2 text-balance">
             {event.title}
           </h3>
         </Link>
-        <p className="text-gray-600 text-sm leading-relaxed mb-3 sm:mb-4 line-clamp-2 sm:line-clamp-3">
+
+        <p className="text-[#4A3F32] text-sm leading-relaxed mb-5 line-clamp-3 text-pretty flex-grow">
           {event.description}
         </p>
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
-          <div className="flex items-center gap-2 text-gray-500 text-sm">
-            <MapPin size={14} className="flex-shrink-0" />
+
+        <div className="mt-auto pt-4 border-t border-[#261A00]/8 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-1.5 text-[#5C4E3E] text-xs min-w-0 flex-1">
+            <MapPin
+              className="w-3.5 h-3.5 flex-shrink-0 text-[#7A6C5D]"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
             <span className="truncate">{event.location || "ITERA"}</span>
           </div>
           <Link
-            href={`/event/${event.id}`}
-            className="inline-flex items-center justify-center gap-1 bg-[#FCEDC6] hover:bg-[#FC696D] hover:text-white text-[#795900] px-2 sm:px-3 py-1.5 sm:py-2 rounded-md text-xs sm:text-sm font-medium transition-all duration-300 flex-shrink-0"
+            href={href}
+            className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[#8B2E2F] hover:text-[#681F20] transition-colors duration-150 flex-shrink-0 whitespace-nowrap"
           >
-            <span className="inline"> Lihat Galeri</span>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-3 w-3 sm:h-4 sm:w-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
-            </svg>
+            <span>Lihat Galeri</span>
+            <ArrowRight
+              className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+              strokeWidth={1.6}
+              aria-hidden="true"
+            />
           </Link>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 
@@ -114,55 +94,28 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
   if (totalPages <= 1) return null;
 
   return (
-    <div className="mt-12 mb-8">
-      <div className="flex flex-col items-center space-y-4">
-        {/* Mobile Pagination */}
-        <div className="flex sm:hidden items-center justify-between w-full max-w-sm space-x-3">
-          <button
-            onClick={() => onPageChange(currentPage - 1)}
-            disabled={currentPage === 1}
-            className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-              currentPage === 1
-                ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white"
-            }`}
-          >
-            ‹ Sebelumnya
-          </button>
+    <nav
+      aria-label="Navigasi halaman kegiatan"
+      className="mt-10 mb-8 flex justify-center"
+    >
+      <div className="inline-flex items-center gap-1 p-1.5 rounded-full bg-[#F5EFE2] border border-[#261A00]/10">
+        <button
+          type="button"
+          onClick={() => onPageChange(currentPage - 1)}
+          disabled={currentPage === 1}
+          className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-150 ${
+            currentPage === 1
+              ? "text-[#261A00]/25 cursor-not-allowed"
+              : "text-[#4A3F32] hover:bg-[#261A00]/8 hover:text-[#261A00] cursor-pointer"
+          }`}
+          aria-label="Halaman sebelumnya"
+        >
+          <ChevronLeft className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+        </button>
 
-          <div className="flex items-center gap-1 px-3 py-2 bg-[#FC696D] text-white rounded-lg text-sm font-medium min-w-[60px] justify-center">
-            <span>{currentPage}</span>
-            <span className="text-red-200">/</span>
-            <span>{totalPages}</span>
-          </div>
+        <span aria-hidden="true" className="w-px h-4 bg-[#261A00]/12 mx-0.5" />
 
-          <button
-            onClick={() => onPageChange(currentPage + 1)}
-            disabled={currentPage === totalPages}
-            className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-              currentPage === totalPages
-                ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white"
-            }`}
-          >
-            Selanjutnya ›
-          </button>
-        </div>
-
-        {/* Desktop Pagination */}
-        <div className="hidden sm:flex items-center space-x-2">
-          <button
-            onClick={() => onPageChange(currentPage - 1)}
-            disabled={currentPage === 1}
-            className={`px-3 py-2 rounded-lg text-sm cursor-pointer font-medium transition-colors ${
-              currentPage === 1
-                ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white hover:border-[#FC696D]"
-            }`}
-          >
-            Sebelumnya
-          </button>
-
+        <div className="flex items-center gap-1">
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
             const showPage =
               page === 1 ||
@@ -170,17 +123,23 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
               Math.abs(page - currentPage) <= 1;
 
             if (!showPage) {
-              if (page === 2 && currentPage > 4) {
+              if (page === 2 && currentPage > 3) {
                 return (
-                  <span key={page} className="px-2 text-gray-400">
-                    ...
+                  <span
+                    key={page}
+                    className="w-7 text-center text-xs text-[#7A6C5D] select-none"
+                  >
+                    …
                   </span>
                 );
               }
-              if (page === totalPages - 1 && currentPage < totalPages - 3) {
+              if (page === totalPages - 1 && currentPage < totalPages - 2) {
                 return (
-                  <span key={page} className="px-2 text-gray-400">
-                    ...
+                  <span
+                    key={page}
+                    className="w-7 text-center text-xs text-[#7A6C5D] select-none"
+                  >
+                    …
                   </span>
                 );
               }
@@ -190,32 +149,39 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
             return (
               <button
                 key={page}
+                type="button"
                 onClick={() => onPageChange(page)}
-                className={`px-3 py-2 rounded-lg text-sm cursor-pointer font-medium transition-colors ${
+                className={`w-8 h-8 rounded-full text-sm font-medium tabular-nums transition-colors duration-150 cursor-pointer ${
                   currentPage === page
-                    ? "bg-[#FC696D] text-white border-[#FC696D]"
-                    : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white hover:border-[#FC696D]"
+                    ? "bg-[#8B2E2F] text-[#FFF8EB]"
+                    : "text-[#4A3F32] hover:bg-[#261A00]/6"
                 }`}
+                aria-label={`Halaman ${page}`}
+                aria-current={currentPage === page ? "page" : undefined}
               >
                 {page}
               </button>
             );
           })}
-
-          <button
-            onClick={() => onPageChange(currentPage + 1)}
-            disabled={currentPage === totalPages}
-            className={`px-3 py-2 rounded-lg text-sm font-medium cursor-pointer transition-colors ${
-              currentPage === totalPages
-                ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white hover:border-[#FC696D]"
-            }`}
-          >
-            Selanjutnya
-          </button>
         </div>
+
+        <span aria-hidden="true" className="w-px h-4 bg-[#261A00]/12 mx-0.5" />
+
+        <button
+          type="button"
+          onClick={() => onPageChange(currentPage + 1)}
+          disabled={currentPage === totalPages}
+          className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-150 ${
+            currentPage === totalPages
+              ? "text-[#261A00]/25 cursor-not-allowed"
+              : "text-[#4A3F32] hover:bg-[#261A00]/8 hover:text-[#261A00] cursor-pointer"
+          }`}
+          aria-label="Halaman berikutnya"
+        >
+          <ChevronRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+        </button>
       </div>
-    </div>
+    </nav>
   );
 };
 
