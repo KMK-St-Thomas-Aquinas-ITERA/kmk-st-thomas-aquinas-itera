@@ -100,10 +100,13 @@ function KalenderLiturgi() {
     if (lowerColor.includes("putih") || lowerColor.includes("kuning")) {
       return {
         ...baseTheme,
-        gradient: "from-[#d9ba6d] to-[#b38f38]", // Gold gradient
-        pill: "bg-gray-100 text-gray-800 border border-gray-200",
-        accent: "text-[#b38f38]",
-        icon: "text-[#d9ba6d]",
+        gradient: "from-[#d9ba6d] to-[#b38f38]",
+        pill: "bg-gradient-to-r from-[#FFFDF7] via-[#FCECC4] to-[#FFFDF7] text-[#855E0B] border border-[#D4AF37]/55 shadow-[0_1px_6px_rgba(212,175,55,0.22)]",
+        cardBg: "bg-gradient-to-br from-[#FFFEFA] via-[#FFF9E8] to-[#FDF2D0]/55 border-[#D4AF37]/40",
+        dot: "bg-[#D4AF37]",
+        blur: "bg-[#D4AF37]",
+        accent: "text-[#9A7114]",
+        icon: "text-[#C59B27]",
       };
     }
     if (lowerColor.includes("hitam")) {
@@ -231,18 +234,22 @@ function KalenderLiturgi() {
             </div>
           ) : (
             <div className="space-y-6 flex-1">
-              <div className="relative overflow-hidden rounded-xl p-4 border border-gray-100 shadow-sm">
+              <div
+                className={`relative overflow-hidden rounded-xl p-4 border shadow-sm ${
+                  currentTheme.cardBg || "border-gray-100"
+                }`}
+              >
                 <div
-                  className={`absolute top-0 right-0 w-24 h-24 -mr-8 -mt-8 rounded-full opacity-10 blur-xl ${currentTheme.pill.replace(
-                    "text-white",
-                    "bg-current"
-                  )}`}
+                  className={`absolute top-0 right-0 w-24 h-24 -mr-8 -mt-8 rounded-full opacity-15 blur-xl ${
+                    currentTheme.blur ||
+                    currentTheme.pill.replace("text-white", "bg-current")
+                  }`}
                 ></div>
                 <div
-                  className={`absolute bottom-0 left-0 w-16 h-16 -ml-6 -mb-6 rounded-full opacity-10 blur-xl ${currentTheme.pill.replace(
-                    "text-white",
-                    "bg-current"
-                  )}`}
+                  className={`absolute bottom-0 left-0 w-16 h-16 -ml-6 -mb-6 rounded-full opacity-15 blur-xl ${
+                    currentTheme.blur ||
+                    currentTheme.pill.replace("text-white", "bg-current")
+                  }`}
                 ></div>
 
                 <div className="relative z-10 pl-2">
@@ -282,7 +289,7 @@ function KalenderLiturgi() {
                       <li key={idx} className="flex gap-3 text-sm relative">
                         <span
                           className={`w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 relative z-10 ring-2 ring-white ${
-                            currentTheme.pill.split(" ")[0]
+                            currentTheme.dot || currentTheme.pill.split(" ")[0]
                           }`}
                         ></span>
                         <span className="text-gray-600 leading-relaxed font-medium text-xs sm:text-sm">
