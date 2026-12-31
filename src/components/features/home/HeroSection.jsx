@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Navigation, EffectFade } from "swiper/modules";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { heroSlides } from "@/lib/heroData";
 import "swiper/css";
 import "swiper/css/pagination";
@@ -31,44 +32,28 @@ const useIsDesktop = () => {
   return isDesktop;
 };
 
-const ArrowIcon = ({ direction = "left" }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    className="h-4 w-4"
-    fill="none"
-    viewBox="0 0 24 24"
-    stroke="currentColor"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      d={direction === "left" ? "M15 19l-7-7 7-7" : "M9 5l7 7-7 7"}
-    />
-  </svg>
-);
-
 const HeroSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const swiperRef = useRef(null);
   const isDesktop = useIsDesktop();
+
   const handlePrev = () => swiperRef.current?.swiper.slidePrev();
   const handleNext = () => swiperRef.current?.swiper.slideNext();
   const handleGoTo = (index) => swiperRef.current?.swiper.slideToLoop(index);
 
   return (
-    <section className="relative h-[45vh] sm:h-[80vh] md:h-[90vh] overflow-hidden">
+    <section className="relative h-[62vh] sm:h-[82vh] md:h-[88vh] min-h-[460px] max-h-[860px] overflow-hidden bg-[#140E05]">
       <Swiper
         ref={swiperRef}
         spaceBetween={0}
         centeredSlides={true}
         effect="fade"
-        speed={1200}
+        speed={1000}
         autoplay={{
-          delay: 3000,
+          delay: 5000,
           disableOnInteraction: false,
         }}
-        navigation={isDesktop ? true : false}
+        navigation={isDesktop}
         pagination={false}
         modules={[Autoplay, Pagination, Navigation, EffectFade]}
         className="mySwiper h-full w-full"
@@ -88,39 +73,65 @@ const HeroSection = () => {
                 style={{ objectFit: "cover" }}
                 className={activeIndex === index ? "hero-image" : ""}
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#261A00]/60 via-[#261A00]/40 to-[#261A00]/20 z-10" />
+              {/* Cinematic directional scrim: razor-sharp text on left, clear faces on right */}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#140E05]/88 via-[#140E05]/54 to-[#140E05]/15 z-10" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#140E05]/75 via-[#140E05]/15 to-[#140E05]/25 z-10" />
             </div>
 
-            <div className="container mx-auto px-4 sm:px-6 lg:px-10 h-full flex items-center relative z-20">
-              <div className="max-w-2xl text-white ml-0 sm:ml-8 md:ml-12 hero-content">
+            <div className="container mx-auto px-5 sm:px-8 lg:px-12 h-full flex items-center relative z-20">
+              <div className="max-w-2xl text-[#FFF8EB] ml-0 sm:ml-8 md:ml-12 hero-content">
+                {/* Ornamental gold eyebrow */}
+                <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs md:text-sm font-medium tracking-[0.06em] text-[#FCEDC6] drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)] mb-3 sm:mb-4 hero-subtitle">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex items-center gap-1.5"
+                  >
+                    <span className="w-6 sm:w-8 h-[1.5px] bg-gradient-to-r from-transparent to-[#F5D68E]" />
+                    <span className="w-1.5 h-1.5 rotate-45 bg-[#F5D68E]" />
+                  </span>
+                  <span>{slide.subtitle}</span>
+                </div>
+
                 {index === 0 ? (
-                  <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 font-poppins leading-tight hero-title">
+                  <h1 className="font-playfair text-3xl sm:text-5xl md:text-[3.5rem] lg:text-[4rem] font-semibold text-[#FFF8EB] drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)] mb-4 sm:mb-5 leading-[1.08] tracking-[-0.02em] hero-title">
                     {slide.title}
                   </h1>
                 ) : (
-                  <h2 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 font-poppins leading-tight hero-title">
+                  <h2 className="font-playfair text-3xl sm:text-5xl md:text-[3.5rem] lg:text-[4rem] font-semibold text-[#FFF8EB] drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)] mb-4 sm:mb-5 leading-[1.08] tracking-[-0.02em] hero-title">
                     {slide.title}
                   </h2>
                 )}
-                <div className="h-0.5 sm:h-1 bg-[#FC696D] mb-3 sm:mb-6 shadow-lg hero-divider" />
-                <p className="text-xs sm:text-lg md:text-xl lg:text-2xl font-light drop-shadow mb-4 sm:mb-6 hero-subtitle">
-                  {slide.subtitle}
-                </p>
-                <p className="text-[10px] sm:text-sm md:text-base lg:text-lg max-w-lg opacity-90 drop-shadow mb-6 sm:mb-8 pl-3 border-l-2 border-[#FC696D]/70 hero-description">
+
+                {/* Tapered gold-to-maroon ornamental divider */}
+                <div
+                  aria-hidden="true"
+                  className="flex items-center gap-2 mb-4 sm:mb-5"
+                >
+                  <span className="w-2 h-2 rotate-45 bg-[#F5D68E] flex-shrink-0" />
+                  <span className="w-24 sm:w-32 h-[2px] bg-gradient-to-r from-[#F5D68E] via-[#D4AF37]/80 to-transparent rounded-full" />
+                </div>
+
+                <p className="text-xs sm:text-base md:text-[1.08rem] max-w-xl text-[#FFF8EB]/92 drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)] leading-relaxed mb-7 sm:mb-9 hero-description text-pretty">
                   {slide.description}
                 </p>
-                <div className="flex flex-wrap gap-2 sm:gap-4 hero-buttons">
+
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4 hero-buttons">
                   <Link
-                    href="/profil"
-                    className="button group relative overflow-hidden px-3 py-1.5 text-[10px] sm:px-6 sm:py-3 sm:text-sm bg-[#FC696D] text-white rounded-lg font-medium transition-all duration-300 hover:shadow-xl flex items-center"
+                    href="/profil/"
+                    className="group inline-flex items-center gap-2.5 px-6 py-2.5 sm:px-7 sm:py-3 rounded-lg bg-gradient-to-r from-[#F5D68E] via-[#FCEDC6] to-[#F5D68E] hover:from-[#FFE4A0] hover:to-[#FFE4A0] text-[#261A00] text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 shadow-[0_8px_24px_rgba(245,214,142,0.28)] hover:shadow-[0_10px_28px_rgba(245,214,142,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCEDC6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#140E05]"
                   >
-                    Tentang Kami
+                    <span>Tentang Kami</span>
+                    <ArrowRight
+                      className="w-4 h-4 text-[#795900] transition-transform duration-200 group-hover:translate-x-0.5"
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    />
                   </Link>
                   <Link
-                    href="/event"
-                    className="button group relative overflow-hidden px-3 py-1.5 text-[10px] sm:px-6 sm:py-3 sm:text-sm bg-white text-[#261A00] rounded-lg font-medium transition-all duration-300 hover:shadow-xl flex items-center"
+                    href="/event/"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 sm:px-7 sm:py-3 rounded-lg bg-[#261A00]/50 hover:bg-[#8B2E2F] text-[#FFF8EB] backdrop-blur-md border border-[#FCEDC6]/45 hover:border-[#8B2E2F] text-xs sm:text-sm font-medium tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCEDC6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#140E05]"
                   >
-                    Kegiatan
+                    <span>Lihat Kegiatan</span>
                   </Link>
                 </div>
               </div>
@@ -129,42 +140,65 @@ const HeroSection = () => {
         ))}
       </Swiper>
 
-      {!isDesktop && (
-        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-30">
-          <div className="flex items-center space-x-3 bg-black/20 backdrop-blur-sm rounded-full px-3 py-2 shadow-lg">
+      {/* Centered slide indicators */}
+      {isDesktop ? (
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5">
+          {heroSlides.map((_, index) => (
             <button
+              key={index}
+              type="button"
+              onClick={() => handleGoTo(index)}
+              className={`h-[3px] transition-all duration-300 cursor-pointer ${
+                activeIndex === index
+                  ? "bg-[#E8D5A3] w-8"
+                  : "bg-white/45 hover:bg-white/75 w-4"
+              }`}
+              aria-label={`Ke slide ${index + 1}`}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30">
+          <div className="flex items-center gap-2.5 bg-[#140E05]/45 backdrop-blur-md border border-white/10 rounded-full px-3 py-1.5">
+            <button
+              type="button"
               onClick={handlePrev}
-              className="w-8 h-8 flex items-center justify-center bg-white/20 rounded-full text-white hover:bg-white/30 transition-colors"
-              aria-label="Previous slide"
+              className="w-7 h-7 flex items-center justify-center rounded-full text-[#FFF8EB]/85 hover:bg-white/15 transition-colors"
+              aria-label="Slide sebelumnya"
             >
-              <ArrowIcon direction="left" />
+              <ChevronLeft className="w-4 h-4" strokeWidth={1.8} />
             </button>
 
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center gap-1.5">
               {heroSlides.map((_, index) => (
                 <button
                   key={index}
+                  type="button"
                   onClick={() => handleGoTo(index)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    activeIndex === index ? "bg-white w-4" : "bg-white/50 w-2"
+                  className={`h-[3px] transition-all duration-300 ${
+                    activeIndex === index
+                      ? "bg-[#E8D5A3] w-5"
+                      : "bg-white/45 w-2"
                   }`}
-                  aria-label={`Go to slide ${index + 1}`}
+                  aria-label={`Ke slide ${index + 1}`}
                 />
               ))}
             </div>
 
             <button
+              type="button"
               onClick={handleNext}
-              className="w-8 h-8 flex items-center justify-center bg-white/20 rounded-full text-white hover:bg-white/30 transition-colors"
-              aria-label="Next slide"
+              className="w-7 h-7 flex items-center justify-center rounded-full text-[#FFF8EB]/85 hover:bg-white/15 transition-colors"
+              aria-label="Slide berikutnya"
             >
-              <ArrowIcon direction="right" />
+              <ChevronRight className="w-4 h-4" strokeWidth={1.8} />
             </button>
           </div>
         </div>
       )}
 
-      <div className="absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-white to-transparent"></div>
+      {/* Seamless transition into WelcomeSection (#FFF8EB) */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-t from-[#FFF8EB] to-transparent" />
     </section>
   );
 };
