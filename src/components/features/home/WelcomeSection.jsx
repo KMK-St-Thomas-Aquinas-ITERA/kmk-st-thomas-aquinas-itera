@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { HandHeart, HeartHandshake } from "lucide-react";
 
-const LatinCrossIcon = ({ className, strokeWidth = 1.5, ...props }) => (
+const LatinCrossIcon = ({ className, strokeWidth = 1.1, ...props }) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -42,23 +42,23 @@ const VALUE_PILLARS = [
 ];
 
 const ValuePillar = ({ title, verse, reference, Icon }) => (
-  <article className="flex flex-col justify-between py-6 md:py-2 md:px-7 first:pt-0 first:md:pl-0 last:pb-0 last:md:pr-0 text-left">
-    <div>
-      <div className="flex items-center gap-2.5 mb-3">
-        <Icon
-          className="w-[19px] h-[19px] text-[#8B2E2F] flex-shrink-0"
-          strokeWidth={1.5}
-          aria-hidden="true"
-        />
-        <h3 className="font-playfair text-xl sm:text-[1.35rem] font-medium text-[#261A00] leading-snug">
-          {title}
-        </h3>
-      </div>
+  <article className="relative overflow-hidden flex flex-col justify-between py-6 md:py-3 md:px-7 first:pt-2 first:md:pl-2 last:pb-2 last:md:pr-4 text-left">
+    {/* Large angled translucent liturgical watermark icon */}
+    <Icon
+      aria-hidden="true"
+      strokeWidth={1.1}
+      className="pointer-events-none select-none absolute -right-1 bottom-0 md:right-2 md:-bottom-1 w-24 h-24 sm:w-28 sm:h-28 text-[#AD7E2D]/[0.13] -rotate-12"
+    />
+
+    <div className="relative z-10">
+      <h3 className="font-playfair text-xl sm:text-[1.35rem] font-medium text-[#261A00] leading-snug mb-3">
+        {title}
+      </h3>
       <blockquote className="text-sm sm:text-[15px] leading-[1.7] text-[#4A3F32] text-pretty mb-4">
         &ldquo;{verse}&rdquo;
       </blockquote>
     </div>
-    <cite className="not-italic text-xs sm:text-[13px] font-medium text-[#8B2E2F] tracking-wide">
+    <cite className="relative z-10 not-italic text-xs sm:text-[13px] font-medium text-[#8B2E2F] tracking-wide">
       {reference}
     </cite>
   </article>
