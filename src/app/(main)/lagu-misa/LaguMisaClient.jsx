@@ -6,7 +6,15 @@ import Image from "next/image";
 import { useLaguMisa } from "@/hooks/useLaguMisa";
 import { filterLagu, getCategoryColor } from "@/lib/utils/laguMisaHelpers";
 import LaguMisaCard from "@/components/features/lagu-misa/LaguMisaCard";
-import { BookOpen, Heart, Grid, List, Search } from "lucide-react";
+import {
+  BookOpen,
+  Heart,
+  Grid,
+  List,
+  Search,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { db } from "@/config/firebase";
 import { collection, getDocs, query, orderBy } from "firebase/firestore";
 import { generateKeywords } from "@/lib/utils/seoHelpers";
@@ -159,55 +167,35 @@ export default function LaguMisaPage({ initialLaguMisa = [] }) {
     if (totalPages <= 1) return null;
 
     return (
-      <div className="mt-12 mb-8">
-        <div className="flex flex-col items-center space-y-4">
-          {/* Mobile Pagination */}
-          <div className="flex sm:hidden items-center justify-between w-full max-w-sm space-x-3">
-            <button
-              onClick={() => onPageChange(currentPage - 1)}
-              disabled={currentPage === 1}
-              className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                currentPage === 1
-                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                  : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white"
-              }`}
-            >
-              ‹ Sebelumnya
-            </button>
+      <nav
+        aria-label="Navigasi halaman lagu misa"
+        className="mt-10 mb-8 flex justify-center"
+      >
+        <div className="inline-flex items-center gap-1 p-1.5 rounded-full bg-[#F5EFE2] border border-[#261A00]/10">
+          <button
+            type="button"
+            onClick={() => onPageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+            className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-150 ${
+              currentPage === 1
+                ? "text-[#261A00]/25 cursor-not-allowed"
+                : "text-[#4A3F32] hover:bg-[#261A00]/8 hover:text-[#261A00] cursor-pointer"
+            }`}
+            aria-label="Halaman sebelumnya"
+          >
+            <ChevronLeft
+              className="w-4 h-4"
+              strokeWidth={1.6}
+              aria-hidden="true"
+            />
+          </button>
 
-            <div className="flex items-center gap-1 px-3 py-2 bg-[#FC696D] text-white rounded-lg text-sm font-medium min-w-[60px] justify-center">
-              <span>{currentPage}</span>
-              <span className="text-red-200">/</span>
-              <span>{totalPages}</span>
-            </div>
+          <span
+            aria-hidden="true"
+            className="w-px h-4 bg-[#261A00]/12 mx-0.5"
+          />
 
-            <button
-              onClick={() => onPageChange(currentPage + 1)}
-              disabled={currentPage === totalPages}
-              className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                currentPage === totalPages
-                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                  : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white"
-              }`}
-            >
-              Selanjutnya ›
-            </button>
-          </div>
-
-          {/* Desktop Pagination */}
-          <div className="hidden sm:flex items-center space-x-2">
-            <button
-              onClick={() => onPageChange(currentPage - 1)}
-              disabled={currentPage === 1}
-              className={`px-3 py-2 rounded-lg text-sm cursor-pointer font-medium transition-colors ${
-                currentPage === 1
-                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                  : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white hover:border-[#FC696D]"
-              }`}
-            >
-              Sebelumnya
-            </button>
-
+          <div className="flex items-center gap-1">
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
               const showPage =
                 page === 1 ||
@@ -215,17 +203,23 @@ export default function LaguMisaPage({ initialLaguMisa = [] }) {
                 Math.abs(page - currentPage) <= 1;
 
               if (!showPage) {
-                if (page === 2 && currentPage > 4) {
+                if (page === 2 && currentPage > 3) {
                   return (
-                    <span key={page} className="px-2 text-gray-400">
-                      ...
+                    <span
+                      key={page}
+                      className="w-7 text-center text-xs text-[#7A6C5D] select-none"
+                    >
+                      …
                     </span>
                   );
                 }
-                if (page === totalPages - 1 && currentPage < totalPages - 3) {
+                if (page === totalPages - 1 && currentPage < totalPages - 2) {
                   return (
-                    <span key={page} className="px-2 text-gray-400">
-                      ...
+                    <span
+                      key={page}
+                      className="w-7 text-center text-xs text-[#7A6C5D] select-none"
+                    >
+                      …
                     </span>
                   );
                 }
@@ -235,32 +229,46 @@ export default function LaguMisaPage({ initialLaguMisa = [] }) {
               return (
                 <button
                   key={page}
+                  type="button"
                   onClick={() => onPageChange(page)}
-                  className={`px-3 py-2 rounded-lg text-sm cursor-pointer font-medium transition-colors ${
+                  className={`min-w-[2rem] h-8 px-2 rounded-full text-sm font-medium tabular-nums transition-colors duration-150 cursor-pointer ${
                     currentPage === page
-                      ? "bg-[#FC696D] text-white border-[#FC696D]"
-                      : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white hover:border-[#FC696D]"
+                      ? "bg-[#8B2E2F] text-[#FFF8EB]"
+                      : "text-[#4A3F32] hover:bg-[#261A00]/6"
                   }`}
+                  aria-label={`Halaman ${page}`}
+                  aria-current={currentPage === page ? "page" : undefined}
                 >
                   {page}
                 </button>
               );
             })}
-
-            <button
-              onClick={() => onPageChange(currentPage + 1)}
-              disabled={currentPage === totalPages}
-              className={`px-3 py-2 rounded-lg text-sm font-medium cursor-pointer transition-colors ${
-                currentPage === totalPages
-                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                  : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white hover:border-[#FC696D]"
-              }`}
-            >
-              Selanjutnya
-            </button>
           </div>
+
+          <span
+            aria-hidden="true"
+            className="w-px h-4 bg-[#261A00]/12 mx-0.5"
+          />
+
+          <button
+            type="button"
+            onClick={() => onPageChange(currentPage + 1)}
+            disabled={currentPage === totalPages}
+            className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-150 ${
+              currentPage === totalPages
+                ? "text-[#261A00]/25 cursor-not-allowed"
+                : "text-[#4A3F32] hover:bg-[#261A00]/8 hover:text-[#261A00] cursor-pointer"
+            }`}
+            aria-label="Halaman berikutnya"
+          >
+            <ChevronRight
+              className="w-4 h-4"
+              strokeWidth={1.6}
+              aria-hidden="true"
+            />
+          </button>
         </div>
-      </div>
+      </nav>
     );
   };
 
