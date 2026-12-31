@@ -524,18 +524,18 @@ export default function LaguMisaPage({ initialLaguMisa = [] }) {
           </div>
         </div>
 
-        <div className="bg-[#FBF7EE]/95 backdrop-blur-sm border-b border-[#E6D6B0] py-3.5 sticky top-14 sm:top-16 md:top-20 z-20">
+        <div className="bg-white/95 backdrop-blur-sm border-b border-[#E6D6B0]/80 shadow-[0_1px_4px_rgba(38,26,0,0.04)] py-3.5 sticky top-14 sm:top-16 md:top-20 z-20">
           <div className="container mx-auto max-w-7xl px-4">
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3.5">
               {/* Bagian Kiri: Opsi Tampilan */}
               <div className="flex items-center gap-3 flex-shrink-0">
-                <div className="flex items-center border border-[#E6D6B0] rounded-full overflow-hidden bg-white p-0.5">
+                <div className="flex items-center border border-gray-200 rounded-full overflow-hidden bg-gray-100 p-0.5">
                   <button
                     type="button"
                     className={`p-1.5 rounded-full transition-colors cursor-pointer ${
                       viewMode === "grid"
-                        ? "bg-[#8B2E2F] text-[#FFF8EB]"
-                        : "text-[#5C4E3E] hover:bg-[#FAF3E0]"
+                        ? "bg-[#8B2E2F] text-white"
+                        : "text-gray-600 hover:bg-gray-200"
                     }`}
                     onClick={() => setViewMode("grid")}
                     aria-label="Tampilan Grid"
@@ -546,8 +546,8 @@ export default function LaguMisaPage({ initialLaguMisa = [] }) {
                     type="button"
                     className={`p-1.5 rounded-full transition-colors cursor-pointer ${
                       viewMode === "list"
-                        ? "bg-[#8B2E2F] text-[#FFF8EB]"
-                        : "text-[#5C4E3E] hover:bg-[#FAF3E0]"
+                        ? "bg-[#8B2E2F] text-white"
+                        : "text-gray-600 hover:bg-gray-200"
                     }`}
                     onClick={() => setViewMode("list")}
                     aria-label="Tampilan Daftar"
@@ -569,7 +569,7 @@ export default function LaguMisaPage({ initialLaguMisa = [] }) {
 
         {/* Main Content */}
         <div className="container mx-auto max-w-7xl px-4 py-7 md:py-9">
-          <header className="mb-7 md:mb-8 pb-4 border-b border-[#E6D6B0] flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <header className="mb-7 md:mb-8 pb-4 border-b border-[#E6D6B0] flex items-end justify-between gap-4">
             <div>
               <p className="inline-flex items-center gap-2 text-xs font-semibold text-[#8B2E2F] mb-1.5">
                 <span
@@ -580,28 +580,17 @@ export default function LaguMisaPage({ initialLaguMisa = [] }) {
                   {selectedCategory ? "Kategori Liturgi" : "Koleksi Liturgi"}
                 </span>
               </p>
-              <div className="flex items-baseline flex-wrap gap-x-3 gap-y-1">
-                <h2 className="font-playfair text-2xl md:text-3xl font-semibold text-[#261A00] leading-tight">
-                  {selectedCategory
-                    ? `Lagu ${selectedCategory}`
-                    : "Semua Lagu Misa"}
-                </h2>
-                {!loading && (
-                  <span className="text-xs sm:text-sm font-medium text-[#8C7A5E] tabular-nums">
-                    ({filteredLagu.length} lagu)
-                  </span>
-                )}
-              </div>
+              <h2 className="font-playfair text-2xl md:text-3xl font-semibold text-[#261A00] leading-tight">
+                {selectedCategory
+                  ? `Lagu ${selectedCategory}`
+                  : "Semua Lagu Misa"}
+              </h2>
             </div>
 
-            {(selectedCategory || searchTerm) && (
-              <button
-                type="button"
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-[#E6D6B0] text-xs sm:text-sm font-medium text-[#8B2E2F] hover:bg-[#8B2E2F] hover:text-[#FFF8EB] hover:border-[#8B2E2F] transition-colors duration-200 cursor-pointer self-start sm:self-end mt-1 sm:mt-0 sm:mb-0.5 shadow-[0_1px_2px_rgba(121,89,0,0.06)]"
-                onClick={resetFilters}
-              >
-                <span>Lihat semua lagu</span>
-              </button>
+            {!loading && (
+              <p className="text-xs sm:text-sm font-medium text-[#795900] tabular-nums whitespace-nowrap pb-0.5">
+                {filteredLagu.length} lagu
+              </p>
             )}
           </header>
 
