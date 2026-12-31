@@ -1,6 +1,9 @@
 name: Build Static Dist Branch for cPanel Git
 
 on:
+  push:
+    branches:
+      - hybrid-cpanel
   workflow_dispatch:
   schedule:
     # Rebuild mingguan (Senin 02:00 WIB / Minggu 19:00 UTC) agar konten baru
