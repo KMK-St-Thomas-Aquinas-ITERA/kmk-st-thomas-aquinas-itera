@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Calendar, User, ArrowRight } from "lucide-react";
-import { collection, getDocs, limit, orderBy, query } from "firebase/firestore";
+import { collection, getDocs, limit, query } from "firebase/firestore";
 import { db } from "@/config/firebase";
 import {
   extractPreview,
   generateKeywords,
   serializeFirestoreDoc,
+  sortArticlesNewestFirst,
 } from "@/lib/utils/seoHelpers";
 
 const BASE_URL = "https://kmk.ukm.itera.ac.id";
@@ -50,19 +51,16 @@ export const metadata = {
 
 async function getAllArticles() {
   try {
-    const q = query(
-      collection(db, "articles"),
-      orderBy("createdAt", "desc"),
-      limit(200)
-    );
+    const q = query(collection(db, "articles"), limit(200));
     const snap = await getDocs(q);
-    return snap.docs.map((d) =>
+    const items = snap.docs.map((d) =>
       serializeFirestoreDoc({
         id: d.id,
         slug: d.data().slug || d.id,
         ...d.data(),
       })
     );
+    return sortArticlesNewestFirst(items);
   } catch (err) {
     console.warn("[berita/getAllArticles]", err.message);
     return [];

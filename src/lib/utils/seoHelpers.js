@@ -184,3 +184,17 @@ export const parseToIsoDate = (val) => {
   }
   return undefined;
 };
+
+export const sortArticlesNewestFirst = (articles = []) => {
+  const getTime = (item) => {
+    const iso =
+      parseToIsoDate(item?.date) ||
+      parseToIsoDate(item?.createdAt) ||
+      parseToIsoDate(item?.updatedAt);
+    if (!iso) return 0;
+    const ms = Date.parse(iso);
+    return Number.isNaN(ms) ? 0 : ms;
+  };
+
+  return [...articles].sort((a, b) => getTime(b) - getTime(a));
+};

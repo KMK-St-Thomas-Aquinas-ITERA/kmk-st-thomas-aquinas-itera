@@ -12,6 +12,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useArticles } from "@/hooks/useArticles";
+import { sortArticlesNewestFirst } from "@/lib/utils/seoHelpers";
 
 const getExcerpt = (htmlContent) => {
   if (!htmlContent) return "Tidak ada deskripsi.";
@@ -185,7 +186,13 @@ export default function NewsSection({
   defaultItemsPerPage = { mobile: 2, desktop: 3 },
 }) {
   const { articles, loading: hookLoading } = useArticles();
-  const activeArticles = articles.length > 0 ? articles : initialArticles;
+  const activeArticles = useMemo(
+    () =>
+      sortArticlesNewestFirst(
+        articles.length > 0 ? articles : initialArticles
+      ),
+    [articles, initialArticles]
+  );
   const loading = activeArticles.length === 0 && hookLoading;
   const newsSectionRef = useRef(null);
   const [currentPage, setCurrentPage] = useState(1);

@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { collection, getDocs, query, where, orderBy, limit, doc, getDoc } from "firebase/firestore";
+import { collection, getDocs, query, where, limit } from "firebase/firestore";
 import { db } from "@/config/firebase";
+import { sortArticlesNewestFirst } from "@/lib/utils/seoHelpers";
 
 export const useArticles = () => {
   const [articles, setArticles] = useState([]);
@@ -14,14 +15,13 @@ export const useArticles = () => {
     setError(null);
     try {
       const articlesCollection = collection(db, "articles");
-      const q = query(articlesCollection, orderBy("createdAt", "desc"));
-      const snapshot = await getDocs(q);
-      const list = snapshot.docs.map(doc => ({ 
-          id: doc.id,
-          slug: doc.data().slug || doc.id,
-          ...doc.data()
+      const snapshot = await getDocs(articlesCollection);
+      const list = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        slug: doc.data().slug || doc.id,
+        ...doc.data(),
       }));
-      setArticles(list);
+      setArticles(sortArticlesNewestFirst(list));
     } catch (err) {
       console.error("Error fetching articles:", err);
       setError(err);

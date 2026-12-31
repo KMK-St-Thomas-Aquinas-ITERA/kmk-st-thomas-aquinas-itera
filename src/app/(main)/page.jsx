@@ -3,10 +3,14 @@ import { Suspense } from "react";
 import HeroSection from "@/components/features/home/HeroSection";
 import WelcomeSection from "@/components/features/home/WelcomeSection";
 import NewsSection from "@/components/features/home/NewsSection";
-import { collection, getDocs, limit, orderBy, query } from "firebase/firestore";
+import { collection, getDocs, limit, query } from "firebase/firestore";
 import { db } from "@/config/firebase";
 import { HOME_FAQS } from "@/lib/data/homeFaqs";
-import { generateKeywords, serializeFirestoreDoc } from "@/lib/utils/seoHelpers";
+import {
+  generateKeywords,
+  serializeFirestoreDoc,
+  sortArticlesNewestFirst,
+} from "@/lib/utils/seoHelpers";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
@@ -115,19 +119,16 @@ export async function generateMetadata() {
 
 async function getInitialArticles() {
   try {
-    const q = query(
-      collection(db, "articles"),
-      orderBy("createdAt", "desc"),
-      limit(12)
-    );
+    const q = query(collection(db, "articles"), limit(50));
     const snap = await getDocs(q);
-    return snap.docs.map((d) =>
+    const items = snap.docs.map((d) =>
       serializeFirestoreDoc({
         id: d.id,
         slug: d.data().slug || d.id,
         ...d.data(),
       })
     );
+    return sortArticlesNewestFirst(items).slice(0, 12);
   } catch (err) {
     console.warn("[home/getInitialArticles]", err.message);
     return [];
