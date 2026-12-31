@@ -104,14 +104,15 @@ const PeriodToggle = ({ activePeriod, handlePeriodChange, periods }) => {
             onScroll={calculateIndicator}
             className="overflow-x-auto hide-scrollbar pb-2"
           >
-            <div className="flex p-1 bg-gray-100 rounded-xl space-x-2 min-w-max">
+            <div className="flex p-1 bg-[#F5EFE2] border border-[#261A00]/10 rounded-xl gap-1 min-w-max">
               {[...periods].reverse().map((period) => (
                 <button
                   key={period.id}
-                  className={`period-btn px-4 py-2 rounded-lg text-sm md:text-base font-medium transition-all cursor-pointer  whitespace-nowrap ${activePeriod === period.id
-                      ? "bg-white shadow-md text-primary"
-                      : "text-gray-600 hover:bg-gray-200"
-                    }`}
+                  className={`period-btn px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-150 cursor-pointer whitespace-nowrap tabular-nums ${
+                    activePeriod === period.id
+                      ? "bg-[#8B2E2F] text-[#FFF8EB]"
+                      : "text-[#4A3F32] hover:bg-[#261A00]/5"
+                  }`}
                   onClick={() => handlePeriodChange(period.id)}
                 >
                   {period.label}

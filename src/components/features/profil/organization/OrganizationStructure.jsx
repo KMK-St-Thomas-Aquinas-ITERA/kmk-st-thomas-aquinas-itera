@@ -75,15 +75,20 @@ const OrganizationStructure = memo(({ boardData, onMemberClick }) => {
 
   return (
     <div className="organization-structure relative">
-      <div className="w-full flex justify-center mb-8 -mt-4 sm:-mt-5">
-        <div className="bg-gradient-to-r from-[#FCEDC6] to-[#FFF8E1] shadow-lg px-8 py-3 rounded-2xl border border-yellow-300/60 flex items-center gap-3 ring-2 ring-[#AD7E2D]/10 z-30 relative">
-          <span className="text-xl md:text-2xl font-semibold text-[#AD7E2D] tracking-widest uppercase drop-shadow-sm font-playfair">
-            {boardData.namaKepengurusan}
-          </span>
-        </div>
-      </div>
-      
-      <div className="h-10"></div>
+      {boardData.namaKepengurusan && (
+        <header className="w-full max-w-md mx-auto text-center pt-4 pb-10 px-4">
+          <p className="text-xs sm:text-[13px] font-medium text-[#795900] mb-2">
+            Kabinet Kepengurusan
+          </p>
+          <div className="flex items-center justify-center gap-4">
+            <span aria-hidden="true" className="h-px flex-1 bg-[#261A00]/15" />
+            <h3 className="font-playfair text-2xl sm:text-3xl font-medium text-[#261A00] leading-tight whitespace-nowrap">
+              {boardData.namaKepengurusan}
+            </h3>
+            <span aria-hidden="true" className="h-px flex-1 bg-[#261A00]/15" />
+          </div>
+        </header>
+      )}
       <div className="top-leadership mb-12">
         <div className="mb-6">
           <OrganizationHierarchyCard
