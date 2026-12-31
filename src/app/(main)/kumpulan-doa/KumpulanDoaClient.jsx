@@ -275,7 +275,7 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-start">
                 {currentPrayers.map((doa) => {
                   const isExpanded = expandedCards.has(doa.id);
                   const doaHref = `/kumpulan-doa/${generateSlug(doa.title) || doa.id}/`;
@@ -283,62 +283,83 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
                     <article
                       key={`${doa.id}-${searchTerm}-${sortConfig.key}-${sortConfig.direction}`}
                       data-doa-id={doa.id}
-                      className={`doa-card bg-[#FFFEFB] rounded-xl border shadow-[0_1px_3px_rgba(38,26,0,0.04)] transition-colors duration-150 overflow-hidden ${
+                      className={`group doa-card bg-white rounded-2xl border border-l-[4px] overflow-hidden transition-[box-shadow,transform,border-color] duration-200 ${
                         isExpanded
-                          ? "border-[#8B2E2F]/35"
-                          : "border-[#261A00]/10 hover:border-[#261A00]/22"
+                          ? "border-[#D4AF37]/40 border-l-[#8B2E2F] shadow-[0_12px_30px_rgba(121,89,0,0.12)]"
+                          : "border-[#E8DEC8] border-l-[#D4AF37] shadow-[0_2px_10px_rgba(121,89,0,0.06)] hover:shadow-[0_10px_24px_rgba(121,89,0,0.12)] hover:-translate-y-0.5 hover:border-l-[#8B2E2F]"
                       }`}
                     >
                       <button
                         type="button"
                         onClick={() => toggleCardExpansion(doa.id)}
                         aria-expanded={isExpanded}
-                        className="w-full p-5 sm:p-6 text-left cursor-pointer select-none hover:bg-[#FAF6EC]/40 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8B2E2F]"
+                        className="w-full p-5 sm:p-6 text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8B2E2F]"
                       >
                         <div className="flex items-start justify-between gap-3">
-                          <h2 className="font-playfair text-lg sm:text-xl font-medium text-[#261A00] leading-snug text-balance">
+                          <h2 className="font-playfair text-lg sm:text-[1.3rem] font-semibold text-[#261A00] group-hover:text-[#8B2E2F] transition-colors duration-200 leading-snug text-balance">
                             {doa.title}
                           </h2>
-                          <ChevronDown
-                            className={`w-4 h-4 mt-1.5 flex-shrink-0 text-[#7A6C5D] transition-transform duration-200 ${
-                              isExpanded ? "rotate-180 text-[#8B2E2F]" : ""
+                          <span
+                            className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors duration-200 ${
+                              isExpanded
+                                ? "bg-[#8B2E2F] text-[#FFF8EB]"
+                                : "bg-[#FAF2DD] text-[#795900] group-hover:bg-[#8B2E2F] group-hover:text-[#FFF8EB]"
                             }`}
-                            strokeWidth={1.6}
-                            aria-hidden="true"
-                          />
+                          >
+                            <ChevronDown
+                              className={`w-4 h-4 transition-transform duration-300 ${
+                                isExpanded ? "rotate-180" : ""
+                              }`}
+                              strokeWidth={2}
+                              aria-hidden="true"
+                            />
+                          </span>
                         </div>
 
                         {!isExpanded && doa.content && (
-                          <p className="mt-2.5 text-sm text-[#5C4E3E] leading-relaxed line-clamp-2 text-pretty">
+                          <p className="mt-3 text-sm text-[#5C4E3E] leading-relaxed line-clamp-2 text-pretty">
                             {doa.content}
                           </p>
                         )}
                       </button>
 
-                      {isExpanded && (
-                        <div className="px-5 sm:px-6 pb-5 sm:pb-6 border-t border-[#261A00]/8">
-                          <div className="pt-4 text-[#3F3526] leading-[1.8] whitespace-pre-line text-sm sm:text-[15px]">
-                            {doa.content}
+                      {/* Smooth grid-row accordion */}
+                      <div
+                        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                          isExpanded
+                            ? "grid-rows-[1fr] opacity-100"
+                            : "grid-rows-[0fr] opacity-0"
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="px-5 sm:px-6 pb-6 pt-1 bg-gradient-to-b from-white to-[#FFFDF7]">
+                            <div
+                              aria-hidden="true"
+                              className="w-10 h-[2px] bg-[#D4AF37]/60 rounded-full mb-4"
+                            />
+                            <div className="text-[#2F2418] leading-[1.85] whitespace-pre-line text-sm sm:text-[15px]">
+                              {doa.content}
+                            </div>
                           </div>
                         </div>
-                      )}
+                      </div>
 
-                      <div className="px-5 sm:px-6 py-3 bg-[#FAF6EC]/60 border-t border-[#261A00]/8 flex items-center justify-between gap-3 text-xs">
+                      <div className="px-5 sm:px-6 py-3.5 bg-[#FAF4E4]/75 border-t border-[#E8DEC8]/70 flex items-center justify-between gap-3">
                         <button
                           type="button"
                           onClick={() => toggleCardExpansion(doa.id)}
-                          className="font-medium text-[#7A6C5D] hover:text-[#261A00] transition-colors duration-150 cursor-pointer"
+                          className="text-xs font-medium text-[#795900] hover:text-[#261A00] transition-colors duration-150 cursor-pointer"
                         >
                           {isExpanded ? "Tutup doa" : "Baca di sini"}
                         </button>
                         <Link
                           href={doaHref}
-                          className="inline-flex items-center gap-1 font-medium text-[#8B2E2F] hover:text-[#681F20] transition-colors duration-150"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#D4AF37]/45 text-xs font-medium text-[#8B2E2F] hover:bg-[#8B2E2F] hover:text-[#FFF8EB] hover:border-[#8B2E2F] transition-colors duration-200 shadow-[0_1px_2px_rgba(121,89,0,0.06)]"
                         >
                           <span>Halaman Penuh</span>
                           <ArrowRight
                             className="w-3.5 h-3.5"
-                            strokeWidth={1.6}
+                            strokeWidth={1.8}
                             aria-hidden="true"
                           />
                         </Link>
