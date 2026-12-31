@@ -92,28 +92,28 @@ export default async function BeritaIndexPage() {
   };
 
   return (
-    <div className="min-h-screen bg-yellow-50 pb-16">
+    <div className="min-h-screen bg-[#FBF7EE] pb-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      <section className="relative mt-4 md:mt-2 h-56 sm:h-64 md:h-72 overflow-hidden">
+      <section className="relative mt-4 md:mt-2 h-48 sm:h-64 md:h-80 lg:h-96 overflow-hidden">
         <Image
           src="/comp-bg-profil.webp"
           alt="Berita dan Artikel KMK St. Thomas Aquinas ITERA"
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-75"
+          className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#261A00]/75 via-[#261A00]/60 to-[#261A00]/75" />
+        <div className="absolute inset-0 bg-[#1A1206]/55" />
         <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 leading-tight drop-shadow-lg">
-            Berita & Artikel Rohani
+          <h1 className="font-playfair text-3xl sm:text-4xl md:text-5xl font-semibold text-[#FFF8EB] mb-3 sm:mb-4 leading-tight">
+            Berita &amp; Artikel Rohani
           </h1>
-          <div className="h-1 w-20 bg-yellow-300 mx-auto mb-4" />
-          <p className="text-sm sm:text-base md:text-lg text-white/95 max-w-2xl">
+          <div className="h-[2px] w-14 sm:w-20 bg-[#E8D5A3] mx-auto mb-4 sm:mb-5" />
+          <p className="text-sm sm:text-base md:text-lg text-[#FFF8EB]/90 max-w-2xl leading-relaxed text-pretty">
             Kabar kegiatan, refleksi iman, dan tulisan mahasiswa Katolik KMK St.
             Thomas Aquinas ITERA
           </p>

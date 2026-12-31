@@ -150,43 +150,33 @@ export default function ProfilePage() {
             src="/comp-bg-profil.webp"
             alt="Background Profil KMK St. Thomas Aquinas"
             fill
-            className="object-cover filter opacity-75"
+            className="object-cover"
             sizes="100vw"
             priority
           />
 
-          <div className="absolute inset-0 bg-gradient-to-r from-[#fcedc6]/35 via-[#261A00]/61 to-[#fcedc6]/35"></div>
-          <div className="absolute inset-0 bg-black/25"></div>
-
-          <div className="absolute inset-0 opacity-20 hidden sm:block">
-            <div className="absolute top-10 right-10 w-32 h-32 border-2 border-white/30 rounded-full"></div>
-            <div className="absolute bottom-20 left-10 w-24 h-24 border-2 border-white/20 rounded-full"></div>
-            <div className="absolute top-1/2 left-1/4 w-16 h-16 border border-white/25 rounded-lg rotate-45"></div>
-            <div className="absolute bottom-1/3 right-1/4 w-20 h-20 border border-white/15 rounded-lg rotate-12"></div>
-          </div>
+          <div className="absolute inset-0 bg-[#1A1206]/55" />
 
           <div className="relative z-10 h-full flex items-center justify-center px-4">
             <div className="container mx-auto text-center">
-              <div className="max-w-4xl mx-auto">
+              <div className="max-w-3xl mx-auto">
                 <div ref={titleRef}>
-                  <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 leading-tight drop-shadow-lg">
+                  <h1 className="font-playfair text-3xl sm:text-4xl md:text-5xl font-semibold text-[#FFF8EB] mb-3 sm:mb-4 leading-tight">
                     Profil
-                    <span className="block text-white mt-1 font-playfair">
+                    <span className="block mt-1">
                       KMK St. Thomas Aquinas
                     </span>
                   </h1>
-                  <div className="h-0.5 sm:h-1 w-16 sm:w-20 md:w-24 bg-yellow-300 mx-auto mb-4 sm:mb-6"></div>
+                  <div className="h-[2px] w-14 sm:w-20 bg-[#E8D5A3] mx-auto mb-4 sm:mb-5" />
                 </div>
 
                 <div ref={subtitleRef}>
-                  <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/95 mb-4 sm:mb-6 max-w-3xl mx-auto leading-relaxed drop-shadow-md px-4">
-                    Unit Kegiatan Mahasiswa Katolik
-                    <span className="block">Institut Teknologi Sumatera</span>
+                  <p className="text-sm sm:text-base md:text-lg text-[#FFF8EB]/90 max-w-2xl mx-auto leading-relaxed px-4 text-pretty">
+                    Unit Kegiatan Mahasiswa Katolik{" "}
+                    <span className="block sm:inline">
+                      Institut Teknologi Sumatera
+                    </span>
                   </p>
-                </div>
-
-                <div className="flex justify-center">
-                  <div className="w-16 sm:w-24 h-1 bg-gradient-to-r from-transparent via-white to-transparent rounded-full"></div>
                 </div>
               </div>
             </div>

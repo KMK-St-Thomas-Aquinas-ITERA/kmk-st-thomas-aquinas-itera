@@ -188,39 +188,31 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
   };
 
   return (
-    <div className="min-h-screen bg-yellow-50">
-      <div className="relative mt-4 md:mt-2 h-64 sm:h-72 md:h-80 lg:h-96 xl:h-[24rem] overflow-hidden">
+    <div className="min-h-screen bg-[#FBF7EE]">
+      <div className="relative mt-4 md:mt-2 h-64 sm:h-72 md:h-80 lg:h-96 overflow-hidden">
         <Image
           src="/bg-gereja.webp"
           alt="Background Hero Kumpulan Doa"
           fill
-          className="object-cover filter opacity-80"
+          className="object-cover"
           sizes="100vw"
           priority
         />
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#fcedc6]/35 via-[#261A00]/61 to-[#fcedc6]/35"></div>
-        <div className="absolute inset-0 bg-black/25"></div>
-
-        <div className="absolute inset-0 opacity-20 hidden sm:block">
-          <div className="absolute top-4 sm:top-6 md:top-10 right-4 sm:right-6 md:right-10 w-16 sm:w-24 md:w-32 h-16 sm:h-24 md:h-32 border-2 border-white/30 rounded-full"></div>
-          <div className="absolute bottom-12 sm:bottom-16 md:bottom-20 left-4 sm:left-6 md:left-10 w-12 sm:w-18 md:w-24 h-12 sm:h-18 md:h-24 border-2 border-white/20 rounded-full"></div>
-          <div className="absolute top-1/2 left-1/4 w-8 sm:w-12 md:w-16 h-8 sm:h-12 md:h-16 border border-white/25 rounded-lg rotate-45"></div>
-          <div className="absolute bottom-1/3 right-1/4 w-10 sm:w-16 md:w-20 h-10 sm:h-16 md:h-20 border border-white/15 rounded-lg rotate-12"></div>
-        </div>
+        <div className="absolute inset-0 bg-[#1A1206]/55" />
 
         <div className="relative z-10 h-full flex items-center justify-center px-3 sm:px-4 md:px-6">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div className="max-w-3xl mx-auto">
               <div className="mb-4 sm:mb-6">
                 <div ref={titleRef}>
-                  <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 leading-tight drop-shadow-lg flex items-center justify-center gap-3">
+                  <h1 className="font-playfair text-3xl sm:text-4xl md:text-5xl font-semibold text-[#FFF8EB] mb-3 sm:mb-4 leading-tight">
                     Doa Katolik
                   </h1>
-                  <div className="h-0.5 sm:h-1 w-16 sm:w-20 md:w-24 bg-yellow-300 mx-auto mb-4 sm:mb-6"></div>
+                  <div className="h-[2px] w-14 sm:w-20 bg-[#E8D5A3] mx-auto mb-4 sm:mb-5" />
                 </div>
                 <div ref={subtitleRef}>
-                  <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/95 mb-6 sm:mb-8 max-w-3xl mx-auto leading-relaxed drop-shadow-md px-3 sm:px-4">
+                  <p className="text-sm sm:text-base md:text-lg text-[#FFF8EB]/90 mb-5 sm:mb-6 max-w-2xl mx-auto leading-relaxed px-3 sm:px-4 text-pretty">
                     Temukan berbagai doa harian, devosi, dan doa-doa penting
                   </p>
                 </div>
@@ -240,15 +232,12 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
                     size={16}
                   />
                   {searchTerm && (
-                    <div className="absolute -bottom-8 left-0 right-0 text-center">
-                      <div className="inline-flex items-center space-x-2 text-sm text-yellow-100 bg-black/20 px-3 py-1 rounded-full backdrop-blur-sm">
-                        <div className="w-2 h-2 bg-yellow-300 rounded-full animate-pulse"></div>
-                        <span className="font-medium">
-                          {filteredPrayers.length > 0
-                            ? `${filteredPrayers.length} doa ditemukan`
-                            : "Tidak ada doa yang cocok"}
-                        </span>
-                      </div>
+                    <div className="absolute -bottom-7 left-0 right-0 text-center">
+                      <span className="text-xs sm:text-sm text-[#FFF8EB]/90 font-medium tabular-nums">
+                        {filteredPrayers.length > 0
+                          ? `${filteredPrayers.length} doa ditemukan`
+                          : "Tidak ada doa yang cocok"}
+                      </span>
                     </div>
                   )}
                 </div>

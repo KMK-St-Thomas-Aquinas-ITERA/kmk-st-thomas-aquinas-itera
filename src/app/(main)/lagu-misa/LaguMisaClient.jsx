@@ -277,34 +277,33 @@ export default function LaguMisaPage({ initialLaguMisa = [] }) {
 
   return (
     <>
-      <div className="min-h-screen bg-yellow-50 pb-2">
-        <div className="relative mt-4 md:mt-2 h-64 sm:h-72 md:h-80 lg:h-96 xl:h-[24rem] overflow-hidden">
+      <div className="min-h-screen bg-[#FBF7EE] pb-2">
+        <div className="relative mt-4 md:mt-2 h-64 sm:h-72 md:h-80 lg:h-96 overflow-hidden">
           <Image
             src="/bg-lagumisa.webp"
             alt="Background Hero Lagu Misa"
             fill
-            className="object-cover filter opacity-80"
+            className="object-cover"
             sizes="100vw"
             priority
           />
 
-          <div className="absolute inset-0 bg-gradient-to-r from-[#fcedc6]/35 via-[#261A00]/61 to-[#fcedc6]/35"></div>
-          <div className="absolute inset-0 bg-black/25"></div>
+          <div className="absolute inset-0 bg-[#1A1206]/55" />
 
           <div className="relative z-10 h-full flex items-center justify-center px-3 sm:px-4 md:px-6">
             <div className="container mx-auto max-w-7xl text-center">
               <div ref={titleRef}>
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 md:mb-6 leading-tight drop-shadow-lg">
+                <h1 className="font-playfair text-3xl sm:text-4xl md:text-5xl font-semibold text-[#FFF8EB] mb-3 sm:mb-4 leading-tight">
                   {selectedCategory
                     ? `Lagu ${selectedCategory}`
                     : showFavorites
                     ? "Lagu Favorit"
                     : "Lagu Misa"}
                 </h1>
-                <div className="h-0.5 sm:h-1 w-16 sm:w-20 md:w-24 bg-yellow-300 mx-auto mb-4 sm:mb-6"></div>
+                <div className="h-[2px] w-14 sm:w-20 bg-[#E8D5A3] mx-auto mb-4 sm:mb-5" />
               </div>
               <div ref={subtitleRef}>
-                <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/95 mb-4 sm:mb-6 md:mb-8 max-w-3xl mx-auto leading-relaxed drop-shadow-md px-3 sm:px-4">
+                <p className="text-sm sm:text-base md:text-lg text-[#FFF8EB]/90 mb-5 sm:mb-6 max-w-2xl mx-auto leading-relaxed px-3 sm:px-4 text-pretty">
                   Kumpulan lagu-lagu misa untuk mengiringi perayaan liturgi
                 </p>
               </div>
