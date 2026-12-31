@@ -10,7 +10,7 @@ const BASE_URL = (
 
 // Real substantive revision timestamps for purely code-driven static pages
 const PROFIL_REVISION_DATE = new Date("2025-10-01T00:00:00+07:00");
-const JADWAL_MISA_REVISION_DATE = new Date("2025-08-11T00:00:00+07:00");
+const JADWAL_MISA_REVISION_DATE = new Date("2026-12-31T00:00:00+07:00");
 
 function parseTimestamp(timestamp) {
   const iso = parseToIsoDate(timestamp);

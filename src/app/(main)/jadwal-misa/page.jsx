@@ -110,12 +110,12 @@ const ChurchCard = ({ church, index }) => {
             {church.massSchedule.map((schedule, idx) => (
               <div
                 key={idx}
-                className="flex flex-col sm:flex-row sm:justify-between sm:items-center p-3 bg-gray-50 rounded-lg gap-1 sm:gap-0"
+                className="flex flex-col sm:flex-row sm:justify-between sm:items-center p-3 bg-gray-50 rounded-lg gap-1 sm:gap-3"
               >
                 <span className="text-xs sm:text-sm font-medium text-gray-900">
                   {schedule.day}
                 </span>
-                <span className="text-xs sm:text-sm text-gray-600 font-mono">
+                <span className="text-xs sm:text-sm text-gray-600 font-mono tabular-nums whitespace-nowrap flex-shrink-0">
                   {schedule.time}
                 </span>
               </div>
@@ -174,10 +174,11 @@ export default function JadwalMisaPage() {
       imageUrl: "/jadwalMisa/kristusRaja.webp",
       mapsUrl: "https://maps.app.goo.gl/HfLNhsyF2NWET5vw6",
       massSchedule: [
-        { day: "Sabtu", time: "16:30 WIB" },
-        { day: "Minggu Pagi 1", time: "06:30 WIB" },
-        { day: "Minggu Pagi 2", time: "08:30 WIB" },
-        { day: "Minggu Sore", time: "16:30 WIB" },
+        { day: "Misa Harian (Senin - Jumat)", time: "06:00 WIB" },
+        { day: "Misa Sabtu", time: "16:30 WIB" },
+        { day: "Misa Minggu Pagi 1", time: "06:30 WIB" },
+        { day: "Misa Minggu Pagi 2", time: "08:30 WIB" },
+        { day: "Misa Minggu Sore", time: "16:30 WIB" },
       ],
     },
     {
@@ -193,10 +194,11 @@ export default function JadwalMisaPage() {
       imageUrl: "/jadwalMisa/kedaton.webp",
       mapsUrl: "https://maps.app.goo.gl/k6Yk5r1nHSJPgBr18",
       massSchedule: [
-        { day: "Sabtu", time: "16:30 WIB" },
-        { day: "Minggu Pagi 1", time: "06:30 WIB" },
-        { day: "Minggu Pagi 2", time: "09:00 WIB" },
-        { day: "Minggu Sore", time: "16:30 WIB" },
+        { day: "Misa Harian (Senin - Jumat)", time: "05:45 WIB" },
+        { day: "Misa Sabtu", time: "16:30 WIB" },
+        { day: "Misa Minggu Pagi 1", time: "06:30 WIB" },
+        { day: "Misa Minggu Pagi 2", time: "09:00 WIB" },
+        { day: "Misa Minggu Sore", time: "16:30 WIB" },
       ],
     },
     {
@@ -212,12 +214,37 @@ export default function JadwalMisaPage() {
       imageUrl: "/jadwalMisa/wayKandis.webp",
       mapsUrl: "https://maps.app.goo.gl/ve97bLmLg9TepLg89",
       massSchedule: [
-        { day: "Sabtu", time: "17:00 WIB" },
-        { day: "Minggu", time: "07:00 WIB" },
+        {
+          day: "Misa Harian (Senin - Jumat, kecuali Jumat Pertama)",
+          time: "05:30 WIB",
+        },
+        { day: "Misa Jumat Pertama", time: "18:00 WIB" },
+        { day: "Misa Sabtu", time: "17:00 WIB" },
+        { day: "Misa Minggu", time: "07:00 WIB" },
       ],
     },
     {
       id: 4,
+      name: "Gereja Katolik Paroki Ratu Damai, Teluk Betung",
+      address:
+        "Jl. Ikan Kakap, Pesawahan, Kec. Telukbetung Selatan, Kota Bandar Lampung, Lampung 35223",
+      locality: "Bandar Lampung",
+      postalCode: "35223",
+      lat: -5.4472,
+      lng: 105.2625,
+      distance: "15,2 km",
+      imageUrl: null,
+      mapsUrl:
+        "https://www.google.com/maps/search/?api=1&query=Gereja+Ratu+Damai+Teluk+Betung+Bandar+Lampung",
+      massSchedule: [
+        { day: "Misa Sabtu", time: "18:00 WIB" },
+        { day: "Misa Minggu Pagi 1", time: "06:30 WIB" },
+        { day: "Misa Minggu Pagi 2", time: "09:00 WIB" },
+        { day: "Misa Minggu Sore", time: "17:00 WIB" },
+      ],
+    },
+    {
+      id: 5,
       name: "Gereja Katolik Santo Andreas Rasul, Margo Agung",
       address:
         "Jl. Margo Agung, Marga Kaya, Kec. Jati Agung, Kabupaten Lampung Selatan, Lampung 35365",
@@ -228,10 +255,10 @@ export default function JadwalMisaPage() {
       distance: "10,4 km",
       imageUrl: "/jadwalMisa/margoAgung.webp",
       mapsUrl: "https://maps.app.goo.gl/qJze2XbdxxWSvGpT8",
-      massSchedule: [{ day: "Minggu", time: "07:30 WIB" }],
+      massSchedule: [{ day: "Misa Minggu", time: "07:30 WIB" }],
     },
     {
-      id: 5,
+      id: 6,
       name: "Gereja Katolik Stasi Santa Maria, Margo Lestari",
       address:
         "Margo Lestari, Kec. Jati Agung, Kabupaten Lampung Selatan, Lampung 35365",
@@ -242,7 +269,7 @@ export default function JadwalMisaPage() {
       distance: "7,5 km",
       imageUrl: "/jadwalMisa/lestari.webp",
       mapsUrl: "https://maps.app.goo.gl/VfYxn27QkHSpxkcY8",
-      massSchedule: [{ day: "Minggu", time: "07:30 WIB" }],
+      massSchedule: [{ day: "Misa Minggu", time: "07:30 WIB" }],
     },
   ];
 
@@ -256,7 +283,9 @@ export default function JadwalMisaPage() {
       item: {
         "@type": "CatholicChurch",
         name: c.name,
-        image: `https://kmk.ukm.itera.ac.id${c.imageUrl}`,
+        ...(c.imageUrl
+          ? { image: `https://kmk.ukm.itera.ac.id${c.imageUrl}` }
+          : {}),
         hasMap: c.mapsUrl,
         geo: {
           "@type": "GeoCoordinates",
@@ -380,7 +409,7 @@ export default function JadwalMisaPage() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-end pt-6 pb-4">
           <p className="text-xs sm:text-sm text-[#6B5D4D] tabular-nums">
-            Terakhir diperbarui 11/08/2025
+            Terakhir diperbarui 31/12/2026
           </p>
         </div>
       </div>
