@@ -1,80 +1,39 @@
 import Image from "next/image";
-import { HandHeart, Heart, Users } from "lucide-react";
 
 const VALUE_PILLARS = [
   {
-    number: "01",
     title: "Pelayanan",
     verse:
       "Sebab Anak Manusia juga datang bukan untuk dilayani, melainkan untuk melayani.",
     reference: "Markus 10:45",
-    Icon: HandHeart,
   },
   {
-    number: "02",
     title: "Iman",
     verse:
       "Segala perkara dapat kutanggung di dalam Dia yang memberi kekuatan kepadaku.",
     reference: "Filipi 4:13",
-    Icon: Heart,
   },
   {
-    number: "03",
     title: "Persaudaraan",
     verse:
       "Beginilah kamu ketahui, bahwa kamu adalah murid-murid-Ku, yaitu jikalau kamu saling mengasihi.",
     reference: "Yohanes 13:35",
-    Icon: Users,
   },
 ];
 
-const ValueCard = ({ number, title, verse, reference, Icon }) => (
-  <article className="group relative flex flex-col justify-between bg-[#FFFEFB] rounded-2xl border border-[#261A00]/10 p-6 sm:p-7 text-left shadow-[0_2px_10px_rgba(38,26,0,0.04)] hover:border-[#AD7E2D]/45 hover:shadow-[0_10px_28px_rgba(38,26,0,0.08)] transition-[border-color,box-shadow] duration-200 h-full overflow-hidden">
-    {/* Quiet editorial top hairline accent */}
-    <span
-      aria-hidden="true"
-      className="absolute inset-x-0 top-0 h-[3px] bg-[#E8D5A3] group-hover:bg-[#8B2E2F] transition-colors duration-200"
-    />
-
-    {/* Header: icon + pillar number + serif title */}
-    <header className="mb-5">
-      <div className="flex items-center justify-between mb-5">
-        <div className="w-11 h-11 rounded-xl bg-[#FDF4DC] border border-[#795900]/12 flex items-center justify-center text-[#795900] group-hover:bg-[#8B2E2F] group-hover:text-[#FFF8EB] transition-colors duration-200">
-          <Icon className="w-5 h-5" strokeWidth={1.6} aria-hidden="true" />
-        </div>
-        <span className="font-playfair text-sm font-medium tracking-wide text-[#795900]/60 tabular-nums">
-          {number}
-        </span>
-      </div>
-
-      <h3 className="font-playfair text-xl sm:text-2xl font-semibold text-[#261A00] leading-snug text-balance">
+const ValuePillar = ({ title, verse, reference }) => (
+  <article className="flex flex-col justify-between py-6 md:py-2 md:px-7 first:pt-0 first:md:pl-0 last:pb-0 last:md:pr-0 text-left">
+    <div>
+      <h3 className="font-playfair text-xl sm:text-[1.35rem] font-medium text-[#261A00] leading-snug mb-3">
         {title}
       </h3>
-    </header>
-
-    {/* Scripture verse */}
-    <blockquote className="relative flex-1 mb-6">
-      <span
-        aria-hidden="true"
-        className="block font-playfair text-4xl leading-none text-[#AD7E2D]/30 select-none mb-1"
-      >
-        &ldquo;
-      </span>
-      <p className="text-sm sm:text-[0.95rem] leading-[1.7] text-[#3F3526] text-pretty">
-        {verse}
-      </p>
-    </blockquote>
-
-    {/* Citation aligned cleanly along the bottom baseline */}
-    <footer className="pt-4 border-t border-[#261A00]/8 flex items-center gap-2.5">
-      <span
-        aria-hidden="true"
-        className="w-4 h-px bg-[#8B2E2F]/60 flex-shrink-0"
-      />
-      <cite className="not-italic text-xs sm:text-sm font-medium text-[#795900] tracking-wide">
-        {reference}
-      </cite>
-    </footer>
+      <blockquote className="text-sm sm:text-[15px] leading-[1.7] text-[#4A3F32] text-pretty mb-4">
+        &ldquo;{verse}&rdquo;
+      </blockquote>
+    </div>
+    <cite className="not-italic text-xs sm:text-[13px] font-medium text-[#8B2E2F] tracking-wide">
+      {reference}
+    </cite>
   </article>
 );
 
@@ -119,9 +78,9 @@ export default function WelcomeSection() {
           </div>
         </div>
 
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 px-2 sm:px-0">
+        <div className="max-w-4xl mx-auto border-t border-b border-[#261A00]/12 py-6 md:py-8 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#261A00]/12 px-2 sm:px-0">
           {VALUE_PILLARS.map((pillar) => (
-            <ValueCard key={pillar.number} {...pillar} />
+            <ValuePillar key={pillar.title} {...pillar} />
           ))}
         </div>
       </div>
