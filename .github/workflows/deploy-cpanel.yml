@@ -1,25 +1,27 @@
-name: Deploy Static Frontend to cPanel
+name: Build Static Dist Branch for cPanel Git
 
 on:
-  push:
-    branches:
-      - hybrid-cpanel
+  workflow_dispatch:
   schedule:
     # Rebuild mingguan (Senin 02:00 WIB / Minggu 19:00 UTC) agar konten baru
     # (lagu misa, berita, event, doa) dan sitemap.xml ikut ter-update otomatis
     - cron: "0 19 * * 0"
-  workflow_dispatch:
+
+permissions:
+  contents: write
 
 concurrency:
-  group: deploy-cpanel
+  group: build-cpanel-dist
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  build-and-publish-dist:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout hybrid-cpanel
         uses: actions/checkout@v4
+        with:
+          ref: hybrid-cpanel
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -45,90 +47,25 @@ jobs:
           NEXT_PUBLIC_GOOGLE_VERIFICATION: ${{ secrets.NEXT_PUBLIC_GOOGLE_VERIFICATION }}
         run: npm run build:static
 
-      - name: Pack ./out into deploy-kmk.zip (0644 permissions)
+      - name: Add .cpanel.yml for cPanel Git Version Control deployment
         run: |
-          python3 - <<'EOF'
-          import os, time, zipfile
-
-          out_dir = "out"
-          zip_path = "deploy-kmk.zip"
-          skip_exact = {".user.ini", "php.ini"}
-
-          count = 0
-          with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
-              for root, dirs, files in os.walk(out_dir):
-                  dirs[:] = [d for d in dirs if d != ".well-known"]
-                  for fname in files:
-                      if fname in skip_exact:
-                          continue
-                      full_path = os.path.join(root, fname)
-                      arcname = os.path.relpath(full_path, out_dir).replace(os.sep, "/")
-                      st = os.stat(full_path)
-                      dt = time.localtime(st.st_mtime)[:6]
-                      zinfo = zipfile.ZipInfo(arcname, date_time=dt)
-                      zinfo.compress_type = zipfile.ZIP_DEFLATED
-                      zinfo.create_system = 3
-                      zinfo.external_attr = 0o100644 << 16
-                      with open(full_path, "rb") as f:
-                          zf.writestr(zinfo, f.read())
-                      count += 1
-
-          print(f"Packed {count} files ({os.path.getsize(zip_path)/1024/1024:.2f} MB)")
+          cat <<'EOF' > out/.cpanel.yml
+          ---
+          deployment:
+            tasks:
+              - export DEPLOYPATH=/home/kmkukmiteraac/public_html/
+              - /bin/rsync -a --delete --exclude='.git' --exclude='.cpanel.yml' --exclude='cgi-bin' --exclude='.well-known' --exclude='.user.ini' --exclude='php.ini' ./ $DEPLOYPATH
           EOF
 
-      - name: Upload, extract, and cleanup via cPanel API (HTTPS 2083)
-        env:
-          CPANEL_HOST: "https://host.itera.ac.id:2083"
-          CPANEL_USER: ${{ secrets.FTP_USERNAME }}
-          CPANEL_API_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
+      - name: Publish ./out to cpanel-dist branch
         run: |
           set -euo pipefail
-          USER_CLEAN=$(printf '%s' "${CPANEL_USER}" | tr -d '[:space:]')
-          TOKEN_CLEAN=$(printf '%s' "${CPANEL_API_TOKEN}" | tr -d '[:space:]')
-          AUTH_HEADER="Authorization: cpanel ${USER_CLEAN}:${TOKEN_CLEAN}"
-
-          echo "1) Uploading deploy-kmk.zip to public_html (user length: ${#USER_CLEAN})..."
-          HTTP_CODE=$(curl -sS -o /tmp/upload_res.txt -w "%{http_code}" -m 180 \
-            -H "${AUTH_HEADER}" \
-            -A "Mozilla/5.0 (compatible; GitHub-Actions-Deploy)" \
-            -F "dir=public_html" \
-            -F "overwrite=1" \
-            -F "file-1=@deploy-kmk.zip" \
-            "${CPANEL_HOST}/execute/Fileman/upload_files")
-          echo "HTTP status: ${HTTP_CODE}"
-          head -c 600 /tmp/upload_res.txt || true
-          echo ""
-          if [ "${HTTP_CODE}" -ne 200 ]; then
-            echo "Upload failed with HTTP ${HTTP_CODE}"
-            exit 1
-          fi
-          python3 -c "import json; d=json.load(open('/tmp/upload_res.txt')); assert d.get('status')==1, d"
-
-          echo "2) Extracting deploy-kmk.zip into public_html..."
-          EXTRACT_RES=$(curl -sS --fail-with-body -m 180 \
-            -H "${AUTH_HEADER}" \
-            --get \
-            --data-urlencode "cpanel_jsonapi_apiversion=2" \
-            --data-urlencode "cpanel_jsonapi_module=Fileman" \
-            --data-urlencode "cpanel_jsonapi_func=fileop" \
-            --data-urlencode "op=extract" \
-            --data-urlencode "sourcefiles=public_html/deploy-kmk.zip" \
-            --data-urlencode "destfiles=public_html" \
-            --data-urlencode "doubledecode=1" \
-            "${CPANEL_HOST}/json-api/cpanel")
-          echo "${EXTRACT_RES}" | head -c 500
-          echo ""
-          echo "${EXTRACT_RES}" | python3 -c "import sys,json; d=json.load(sys.stdin); assert d.get('cpanelresult',{}).get('event',{}).get('result')==1, d"
-
-          echo "3) Deleting temporary deploy-kmk.zip from public_html..."
-          curl -sS --fail-with-body -m 60 \
-            -H "${AUTH_HEADER}" \
-            --get \
-            --data-urlencode "cpanel_jsonapi_apiversion=2" \
-            --data-urlencode "cpanel_jsonapi_module=Fileman" \
-            --data-urlencode "cpanel_jsonapi_func=fileop" \
-            --data-urlencode "op=unlink" \
-            --data-urlencode "sourcefiles=public_html/deploy-kmk.zip" \
-            "${CPANEL_HOST}/json-api/cpanel" > /dev/null
-
-          echo "Deploy to cPanel completed successfully!"
+          cd out
+          git init
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b cpanel-dist
+          git add -A
+          git commit -m "build: static export for cPanel ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin cpanel-dist
