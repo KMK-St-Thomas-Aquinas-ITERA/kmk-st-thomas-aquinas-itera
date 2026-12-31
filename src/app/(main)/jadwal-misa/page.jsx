@@ -1,56 +1,34 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
-import {
-  MapPin,
-  Eye,
-  ImageIcon,
-  Clock,
-  Church,
-  ArrowUpRight,
-  Navigation as NavIcon,
-  Loader2,
-} from "lucide-react";
-import anime from "animejs/lib/anime.es.js";
+import { ImageIcon, ArrowUpRight, Loader2 } from "lucide-react";
 
 // ── Church Card ─────────────────────────────────────────────────
 const ChurchCard = ({ church, index }) => {
-  const cardRef = useRef(null);
   const [imageLoading, setImageLoading] = useState(true);
   const [imageError, setImageError] = useState(false);
 
-  useEffect(() => {
-    if (cardRef.current) {
-      anime({
-        targets: cardRef.current,
-        translateY: [100, 0],
-        opacity: [0, 1],
-        easing: "easeOutExpo",
-        duration: 100,
-      });
-    }
-  }, [index]);
-
   return (
-    <div
-      ref={cardRef}
-      className="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-200 border border-gray-100 flex flex-col overflow-hidden transform hover:-translate-y-1"
-    >
-      {/* Foto gereja full + overlay nama */}
-      <div className="relative w-full h-48 sm:h-56 md:h-64 overflow-hidden">
+    <article className="bg-[#FFFEFB] rounded-xl border border-[#261A00]/10 shadow-[0_1px_3px_rgba(38,26,0,0.04)] hover:border-[#261A00]/22 transition-colors duration-150 flex flex-col overflow-hidden">
+      {/* Foto gereja bersih tanpa overlay ikon/teks */}
+      <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#F2ECE0]">
         {church.imageUrl && !imageError ? (
           <>
             {imageLoading && (
-              <div className="absolute inset-0 flex items-center justify-center bg-gray-100 z-10">
-                <Loader2 className="w-8 h-8 text-gray-400 animate-spin" />
+              <div className="absolute inset-0 flex items-center justify-center bg-[#F2ECE0] z-10">
+                <Loader2
+                  className="w-5 h-5 text-[#795900]/50 animate-spin"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
               </div>
             )}
             <Image
               src={church.imageUrl}
               alt={`Gereja ${church.name}`}
               fill
-              className={`object-cover transition-all duration-500 group-hover:scale-105 ${
+              className={`object-cover transition-opacity duration-300 ${
                 imageLoading ? "opacity-0" : "opacity-100"
               }`}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -63,101 +41,78 @@ const ChurchCard = ({ church, index }) => {
             />
           </>
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center bg-gray-50">
-            <ImageIcon className="w-10 h-10 sm:w-12 sm:h-12 text-gray-400 mb-2" />
-            <span className="text-xs text-gray-500">Foto tidak tersedia</span>
+          <div className="w-full h-full flex flex-col items-center justify-center bg-[#F2ECE0] text-[#7A6C5D]">
+            <ImageIcon
+              className="w-7 h-7 mb-2 opacity-60"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+            <span className="text-xs">Foto tidak tersedia</span>
           </div>
         )}
-
-        {/* Overlay gelap + nama gereja */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent z-10" />
-        <div className="absolute bottom-0 left-0 right-0 z-20 p-4 sm:p-5">
-          <div className="flex justify-center mb-2">
-            <div className="p-1.5 sm:p-2 bg-white/20 rounded-full backdrop-blur-sm">
-              <Church className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-            </div>
-          </div>
-          <h3 className="text-white text-sm sm:text-base font-bold leading-tight text-center drop-shadow-md">
-            {church.name}
-          </h3>
-        </div>
       </div>
 
-      {/* Card Content */}
-      <div className="p-4 sm:p-6 flex flex-col flex-grow">
-        {/* Address Section */}
-        <div className="flex items-start gap-3 mb-4 sm:mb-6">
-          <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-gray-500 mt-1 flex-shrink-0" />
-          <div className="min-w-0 flex-1">
-            <p className="text-gray-700 text-xs sm:text-sm leading-relaxed break-words">
-              {church.address}
-            </p>
-            <p className="text-gray-500 text-xs mt-1 font-medium">
-              📍 {church.distance} dari ITERA
-            </p>
-          </div>
-        </div>
+      {/* Konten kartu */}
+      <div className="p-5 sm:p-6 flex flex-col flex-grow">
+        {/* Jarak + Nama Gereja + Alamat */}
+        <header className="mb-5">
+          <p className="text-xs font-medium text-[#795900] tabular-nums mb-1.5">
+            {church.distance} dari ITERA
+          </p>
+          <h2 className="font-playfair text-lg sm:text-[1.2rem] font-medium text-[#261A00] leading-snug text-balance mb-2">
+            {church.name}
+          </h2>
+          <p className="text-xs sm:text-[13px] leading-relaxed text-[#5C4E3E] text-pretty">
+            {church.address}
+          </p>
+        </header>
 
-        {/* Mass Schedule */}
+        {/* Tabel Jadwal Misa */}
         <div className="mb-6 flex-grow">
-          <div className="flex items-center gap-2 mb-3">
-            <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-gray-500" />
-            <h4 className="font-semibold text-gray-900 text-sm sm:text-base">
-              Jadwal Misa
-            </h4>
-          </div>
-          <div className="space-y-2">
+          <h3 className="text-xs font-medium text-[#7A6C5D] mb-2">
+            Jadwal Misa
+          </h3>
+          <dl className="divide-y divide-[#261A00]/8 border-t border-b border-[#261A00]/10">
             {church.massSchedule.map((schedule, idx) => (
               <div
                 key={idx}
-                className="flex flex-col sm:flex-row sm:justify-between sm:items-center p-3 bg-gray-50 rounded-lg gap-1 sm:gap-3"
+                className="py-2.5 flex items-baseline justify-between gap-4"
               >
-                <span className="text-xs sm:text-sm font-medium text-gray-900">
+                <dt className="text-[13px] sm:text-sm text-[#3F3526] leading-snug">
                   {schedule.day}
-                </span>
-                <span className="text-xs sm:text-sm text-gray-600 font-mono tabular-nums whitespace-nowrap flex-shrink-0">
+                </dt>
+                <dd className="text-[13px] sm:text-sm font-medium text-[#261A00] tabular-nums whitespace-nowrap flex-shrink-0">
                   {schedule.time}
-                </span>
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex flex-col gap-3">
+        {/* Tombol Petunjuk Arah */}
+        <div className="mt-auto">
           <a
             href={church.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full bg-[#FCEDC6] hover:bg-[#FC696D] hover:text-white text-[#795900] px-4 py-3 sm:py-4 rounded-lg text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2 touch-manipulation active:scale-95"
+            className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-lg border border-[#261A00]/15 bg-[#FAF6EC] hover:bg-[#8B2E2F] hover:border-[#8B2E2F] hover:text-[#FFF8EB] text-[#261A00] text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B2E2F] focus-visible:ring-offset-2 touch-manipulation"
             aria-label={`Petunjuk arah ke ${church.name}`}
           >
-            <NavIcon className="w-4 h-4" />
             <span>Petunjuk Arah</span>
+            <ArrowUpRight
+              className="w-4 h-4 opacity-75"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
           </a>
-          {church.website && (
-            <a
-              href={church.website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-3 sm:py-4 rounded-lg text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2 touch-manipulation active:scale-95"
-              aria-label={`Kunjungi website ${church.name}`}
-            >
-              <Eye className="w-4 h-4" />
-              <span>Website</span>
-            </a>
-          )}
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 
 // ── Main Page ───────────────────────────────────────────────────
 export default function JadwalMisaPage() {
-  const titleRef = useRef(null);
-  const subtitleRef = useRef(null);
-  const churchSectionRef = useRef(null);
 
   // Data gereja-gereja di sekitar ITERA
   const churches = [
@@ -233,7 +188,7 @@ export default function JadwalMisaPage() {
       lat: -5.4472,
       lng: 105.2625,
       distance: "15,2 km",
-      imageUrl: null,
+      imageUrl: "/jadwalMisa/ratuDamai.webp",
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=Gereja+Ratu+Damai+Teluk+Betung+Bandar+Lampung",
       massSchedule: [
@@ -323,42 +278,8 @@ export default function JadwalMisaPage() {
     ],
   };
 
-  useEffect(() => {
-    anime({
-      targets: titleRef.current,
-      translateY: [30, 0],
-      opacity: [0, 1],
-      easing: "easeOutExpo",
-      duration: 800,
-      delay: 200,
-    });
-
-    anime({
-      targets: subtitleRef.current,
-      translateY: [20, 0],
-      opacity: [0, 1],
-      easing: "easeOutExpo",
-      duration: 800,
-      delay: 400,
-    });
-
-    const timer = setTimeout(() => {
-      if (churchSectionRef.current) {
-        anime({
-          targets: churchSectionRef.current,
-          opacity: [0, 1],
-          translateY: [30, 0],
-          easing: "easeOutExpo",
-          duration: 500,
-        });
-      }
-    }, 200);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-50">
+    <div className="min-h-screen bg-[#FBF7EE]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(churchListSchema) }}
@@ -374,30 +295,26 @@ export default function JadwalMisaPage() {
           src="/jadwalMisa/herojadwalmisa.webp"
           alt="Jadwal Misa Gereja Katolik Sekitar ITERA Lampung"
           fill
-          className="object-cover opacity-75"
+          className="object-cover"
           sizes="100vw"
           priority
         />
 
         {/* Overlay */}
-        <div className="absolute inset-0 bg-black/35" />
-
-        {/* Floating Elements */}
-        <div className="absolute top-4 sm:top-10 left-4 sm:left-10 w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-white/10 blur-3xl" />
-        <div className="absolute bottom-4 sm:bottom-10 right-4 sm:right-10 w-24 h-24 sm:w-40 sm:h-40 rounded-full bg-yellow-300/20 blur-3xl" />
+        <div className="absolute inset-0 bg-[#1A1206]/55" />
 
         {/* Teks */}
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-4 text-center">
-          <div ref={titleRef}>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4 leading-tight drop-shadow-lg">
+          <div>
+            <h1 className="font-playfair text-3xl sm:text-4xl md:text-5xl font-semibold text-[#FFF8EB] mb-3 sm:mb-4 leading-tight">
               Jadwal Misa
             </h1>
-            <div className="h-0.5 sm:h-1 w-16 sm:w-24 bg-yellow-300 mx-auto mb-4 sm:mb-6" />
+            <div className="h-[2px] w-14 sm:w-20 bg-[#E8D5A3] mx-auto mb-4 sm:mb-5" />
           </div>
-          <div ref={subtitleRef}>
-            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/95 max-w-3xl mx-auto leading-relaxed drop-shadow-md px-4">
-              Daftar Gereja Katolik & Jadwal Misa terdekat dari kawasan{" "}
-              <span className="font-bold">
+          <div>
+            <p className="text-sm sm:text-base md:text-lg text-[#FFF8EB]/90 max-w-2xl mx-auto leading-relaxed px-4 text-pretty">
+              Daftar Gereja Katolik &amp; Jadwal Misa terdekat dari kawasan{" "}
+              <span className="font-medium text-white">
                 ITERA, Way Huwi, Sukarame, Jati Agung, Kedaton, dan Bandar Lampung
               </span>
             </p>
@@ -415,12 +332,9 @@ export default function JadwalMisaPage() {
       </div>
 
       {/* ── Church Section ── */}
-      <div
-        ref={churchSectionRef}
-        className="py-0 sm:py-2 md:py-2 lg:py-2"
-      >
+      <div className="py-2">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
             {churches.map((church, index) => (
               <ChurchCard key={church.id} church={church} index={index} />
             ))}
