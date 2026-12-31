@@ -10,7 +10,13 @@ const ChurchCard = ({ church, index }) => {
   const [imageError, setImageError] = useState(false);
 
   return (
-    <article className="bg-[#FFFEFB] rounded-xl border border-[#261A00]/10 shadow-[0_1px_3px_rgba(38,26,0,0.04)] hover:border-[#261A00]/22 transition-colors duration-150 flex flex-col overflow-hidden">
+    <article className="group bg-white rounded-2xl border border-[#E6D6B0] shadow-[0_4px_14px_rgba(121,89,0,0.08)] hover:shadow-[0_12px_28px_rgba(121,89,0,0.15)] hover:-translate-y-1 hover:border-[#AD7E2D]/70 transition-[box-shadow,transform,border-color] duration-200 flex flex-col overflow-hidden">
+      {/* Warm gold-to-maroon liturgical top bar */}
+      <div
+        aria-hidden="true"
+        className="h-1 w-full bg-gradient-to-r from-[#D4AF37] via-[#AD7E2D] to-[#8B2E2F]"
+      />
+
       {/* Foto gereja bersih tanpa overlay ikon/teks */}
       <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#F2ECE0]">
         {church.imageUrl && !imageError ? (
@@ -53,13 +59,13 @@ const ChurchCard = ({ church, index }) => {
       </div>
 
       {/* Konten kartu */}
-      <div className="p-5 sm:p-6 flex flex-col flex-grow">
+      <div className="p-5 sm:p-6 flex flex-col flex-grow bg-gradient-to-b from-white to-[#FFFDF7]">
         {/* Jarak + Nama Gereja + Alamat */}
-        <header className="mb-5">
-          <p className="text-xs font-medium text-[#795900] tabular-nums mb-1.5">
+        <header className="mb-4">
+          <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FAF3E0] border border-[#E6D6B0] text-[11px] font-semibold text-[#795900] tabular-nums mb-2.5">
             {church.distance} dari ITERA
-          </p>
-          <h2 className="font-playfair text-lg sm:text-[1.2rem] font-medium text-[#261A00] leading-snug text-balance mb-2">
+          </span>
+          <h2 className="font-playfair text-lg sm:text-[1.25rem] font-semibold text-[#795900] group-hover:text-[#8B2E2F] transition-colors duration-200 leading-snug text-balance mb-2">
             {church.name}
           </h2>
           <p className="text-xs sm:text-[13px] leading-relaxed text-[#5C4E3E] text-pretty">
@@ -68,44 +74,47 @@ const ChurchCard = ({ church, index }) => {
         </header>
 
         {/* Tabel Jadwal Misa */}
-        <div className="mb-6 flex-grow">
-          <h3 className="text-xs font-medium text-[#7A6C5D] mb-2">
+        <div className="flex-grow">
+          <h3 className="text-[11px] font-semibold text-[#9A8565] mb-2">
             Jadwal Misa
           </h3>
-          <dl className="divide-y divide-[#261A00]/8 border-t border-b border-[#261A00]/10">
+          <dl className="rounded-xl bg-[#FFFDF5] border border-[#E6D6B0]/65 px-3.5 py-0.5 divide-y divide-[#E6D6B0]/50">
             {church.massSchedule.map((schedule, idx) => (
               <div
                 key={idx}
-                className="py-2.5 flex items-baseline justify-between gap-4"
+                className="py-2 flex items-baseline justify-between gap-3"
               >
-                <dt className="text-[13px] sm:text-sm text-[#3F3526] leading-snug">
+                <dt className="text-[13px] text-[#3F3526] leading-snug">
                   {schedule.day}
                 </dt>
-                <dd className="text-[13px] sm:text-sm font-medium text-[#261A00] tabular-nums whitespace-nowrap flex-shrink-0">
+                <dd className="text-[13px] font-semibold text-[#795900] tabular-nums whitespace-nowrap flex-shrink-0">
                   {schedule.time}
                 </dd>
               </div>
             ))}
           </dl>
         </div>
+      </div>
 
-        {/* Tombol Petunjuk Arah */}
-        <div className="mt-auto">
-          <a
-            href={church.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-lg border border-[#261A00]/15 bg-[#FAF6EC] hover:bg-[#8B2E2F] hover:border-[#8B2E2F] hover:text-[#FFF8EB] text-[#261A00] text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B2E2F] focus-visible:ring-offset-2 touch-manipulation"
-            aria-label={`Petunjuk arah ke ${church.name}`}
-          >
-            <span>Petunjuk Arah</span>
-            <ArrowUpRight
-              className="w-4 h-4 opacity-75"
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
-          </a>
-        </div>
+      {/* Footer seragam dengan kartu Doa */}
+      <div className="px-5 sm:px-6 py-3.5 bg-gradient-to-r from-[#FAF3E0]/85 to-[#FDF8EB] border-t border-[#E6D6B0]/70 flex items-center justify-between gap-3">
+        <span className="text-xs font-medium text-[#795900]">
+          Google Maps
+        </span>
+        <a
+          href={church.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#8B2E2F] hover:bg-[#702223] text-xs font-medium text-[#FFF8EB] transition-colors duration-200 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B2E2F] focus-visible:ring-offset-2 touch-manipulation whitespace-nowrap"
+          aria-label={`Petunjuk arah ke ${church.name}`}
+        >
+          <span>Petunjuk Arah</span>
+          <ArrowUpRight
+            className="w-3.5 h-3.5"
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+        </a>
       </div>
     </article>
   );

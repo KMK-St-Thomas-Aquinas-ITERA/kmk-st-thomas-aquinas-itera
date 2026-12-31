@@ -19,7 +19,13 @@ const EventCard = ({ event }) => {
   const href = `/event/${event.id}/`;
 
   return (
-    <article className="group bg-[#FFFEFB] rounded-xl border border-[#261A00]/10 hover:border-[#261A00]/22 shadow-[0_1px_3px_rgba(38,26,0,0.04)] transition-colors duration-150 overflow-hidden h-full flex flex-col">
+    <article className="group bg-white rounded-2xl border border-[#E6D6B0] shadow-[0_4px_14px_rgba(121,89,0,0.08)] hover:shadow-[0_12px_28px_rgba(121,89,0,0.15)] hover:-translate-y-1 hover:border-[#AD7E2D]/70 transition-[box-shadow,transform,border-color] duration-200 overflow-hidden h-full flex flex-col">
+      {/* Warm gold-to-maroon liturgical top bar */}
+      <div
+        aria-hidden="true"
+        className="h-1 w-full bg-gradient-to-r from-[#D4AF37] via-[#AD7E2D] to-[#8B2E2F]"
+      />
+
       <Link
         href={href}
         className="relative aspect-[16/10] w-full overflow-hidden bg-[#F2ECE0] block"
@@ -39,52 +45,52 @@ const EventCard = ({ event }) => {
         )}
       </Link>
 
-      <div className="p-5 sm:p-6 flex flex-col flex-grow">
-        <div className="flex items-center flex-wrap gap-x-2 gap-y-1 text-xs mb-2">
+      <div className="p-5 sm:p-6 flex flex-col flex-grow bg-gradient-to-b from-white to-[#FFFDF7]">
+        <div className="flex items-center flex-wrap gap-2 mb-2.5">
           {event.category && (
-            <span className="font-medium text-[#795900]">{event.category}</span>
-          )}
-          {event.category && event.date && (
-            <span aria-hidden="true" className="text-[#261A00]/25">
-              ·
+            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FAF3E0] border border-[#E6D6B0] text-[11px] font-semibold text-[#795900]">
+              {event.category}
             </span>
           )}
           {event.date && (
-            <time className="text-[#7A6C5D] tabular-nums">{event.date}</time>
+            <time className="text-xs font-medium text-[#9A8565] tabular-nums">
+              {event.date}
+            </time>
           )}
         </div>
 
         <Link href={href} className="block">
-          <h3 className="font-playfair text-lg sm:text-[1.2rem] font-medium text-[#261A00] group-hover:text-[#8B2E2F] transition-colors duration-150 leading-snug mb-2 line-clamp-2 text-balance">
+          <h3 className="font-playfair text-lg sm:text-[1.25rem] font-semibold text-[#795900] group-hover:text-[#8B2E2F] transition-colors duration-200 leading-snug mb-2 line-clamp-2 text-balance">
             {event.title}
           </h3>
         </Link>
 
-        <p className="text-[#4A3F32] text-sm leading-relaxed mb-5 line-clamp-3 text-pretty flex-grow">
+        <p className="text-[#4A3F32] text-sm leading-relaxed line-clamp-3 text-pretty flex-grow">
           {event.description}
         </p>
+      </div>
 
-        <div className="mt-auto pt-4 border-t border-[#261A00]/8 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5 text-[#5C4E3E] text-xs min-w-0 flex-1">
-            <MapPin
-              className="w-3.5 h-3.5 flex-shrink-0 text-[#7A6C5D]"
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
-            <span className="truncate">{event.location || "ITERA"}</span>
-          </div>
-          <Link
-            href={href}
-            className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[#8B2E2F] hover:text-[#681F20] transition-colors duration-150 flex-shrink-0 whitespace-nowrap"
-          >
-            <span>Lihat Galeri</span>
-            <ArrowRight
-              className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-              strokeWidth={1.6}
-              aria-hidden="true"
-            />
-          </Link>
+      {/* Footer seragam dengan kartu Doa & Jadwal Misa */}
+      <div className="mt-auto px-5 sm:px-6 py-3.5 bg-gradient-to-r from-[#FAF3E0]/85 to-[#FDF8EB] border-t border-[#E6D6B0]/70 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-1.5 text-[#795900] text-xs font-medium min-w-0 flex-1">
+          <MapPin
+            className="w-3.5 h-3.5 flex-shrink-0 text-[#AD7E2D]"
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+          <span className="truncate">{event.location || "ITERA"}</span>
         </div>
+        <Link
+          href={href}
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#8B2E2F] hover:bg-[#702223] text-xs font-medium text-[#FFF8EB] transition-colors duration-200 shadow-sm flex-shrink-0 whitespace-nowrap"
+        >
+          <span>Lihat Galeri</span>
+          <ArrowRight
+            className="w-3.5 h-3.5"
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+        </Link>
       </div>
     </article>
   );
