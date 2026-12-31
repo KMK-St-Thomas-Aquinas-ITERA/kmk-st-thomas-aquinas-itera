@@ -5,7 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { db } from "@/config/firebase";
 import { collection, query, orderBy, onSnapshot } from "firebase/firestore";
-import { Search, BookText, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  Search,
+  BookText,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ArrowRight,
+} from "lucide-react";
 import { generateSlug } from "@/lib/utils/seoHelpers";
 import anime from "animejs/lib/anime.es.js";
 
@@ -268,129 +275,109 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 auto-rows-max">
-                {currentPrayers.map((doa, idx) => {
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+                {currentPrayers.map((doa) => {
                   const isExpanded = expandedCards.has(doa.id);
+                  const doaHref = `/kumpulan-doa/${generateSlug(doa.title) || doa.id}/`;
                   return (
-                    <div
+                    <article
                       key={`${doa.id}-${searchTerm}-${sortConfig.key}-${sortConfig.direction}`}
                       data-doa-id={doa.id}
-                      className={`doa-card bg-white border rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden self-start ${
+                      className={`doa-card bg-[#FFFEFB] rounded-xl border shadow-[0_1px_3px_rgba(38,26,0,0.04)] transition-colors duration-150 overflow-hidden ${
                         isExpanded
-                          ? "border-[#AD7E2D] shadow-2xl lg:scale-[1.02] lg:z-10 relative"
-                          : "border-yellow-200"
+                          ? "border-[#8B2E2F]/35"
+                          : "border-[#261A00]/10 hover:border-[#261A00]/22"
                       }`}
                     >
-                      <div
-                        className="p-6 cursor-pointer select-none hover:bg-gray-50/50 transition-colors duration-200"
+                      <button
+                        type="button"
                         onClick={() => toggleCardExpansion(doa.id)}
+                        aria-expanded={isExpanded}
+                        className="w-full p-5 sm:p-6 text-left cursor-pointer select-none hover:bg-[#FAF6EC]/40 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8B2E2F]"
                       >
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-start gap-3 flex-1">
-                            <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-[#AD7E2D] to-[#8B2E2F] rounded-lg flex items-center justify-center">
-                              <BookText className="w-4 h-4 text-white" />
-                            </div>
-                            <h2 className="text-xl font-bold text-[#AD7E2D] leading-tight flex-1">
-                              {doa.title}
-                            </h2>
-                          </div>
-                          <div className="flex-shrink-0 ml-3">
-                            {isExpanded ? (
-                              <ChevronUp className="w-5 h-5 text-gray-400 hover:text-[#AD7E2D] transition-colors" />
-                            ) : (
-                              <ChevronDown className="w-5 h-5 text-gray-400 hover:text-[#AD7E2D] transition-colors" />
-                            )}
-                          </div>
+                        <div className="flex items-start justify-between gap-3">
+                          <h2 className="font-playfair text-lg sm:text-xl font-medium text-[#261A00] leading-snug text-balance">
+                            {doa.title}
+                          </h2>
+                          <ChevronDown
+                            className={`w-4 h-4 mt-1.5 flex-shrink-0 text-[#7A6C5D] transition-transform duration-200 ${
+                              isExpanded ? "rotate-180 text-[#8B2E2F]" : ""
+                            }`}
+                            strokeWidth={1.6}
+                            aria-hidden="true"
+                          />
                         </div>
-                      </div>
 
-                      <div
-                        className={`overflow-hidden transition-all duration-500 ease-in-out ${
-                          isExpanded
-                            ? "max-h-[2000px] opacity-100"
-                            : "max-h-0 opacity-0"
-                        }`}
-                      >
-                        <div className="px-6 pb-6 border-t border-gray-100/80">
-                          <div className="pt-4 text-gray-700 leading-relaxed whitespace-pre-line text-sm">
+                        {!isExpanded && doa.content && (
+                          <p className="mt-2.5 text-sm text-[#5C4E3E] leading-relaxed line-clamp-2 text-pretty">
+                            {doa.content}
+                          </p>
+                        )}
+                      </button>
+
+                      {isExpanded && (
+                        <div className="px-5 sm:px-6 pb-5 sm:pb-6 border-t border-[#261A00]/8">
+                          <div className="pt-4 text-[#3F3526] leading-[1.8] whitespace-pre-line text-sm sm:text-[15px]">
                             {doa.content}
                           </div>
-                          <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-                            <span className="text-gray-400">
-                              Klik judul untuk menutup
-                            </span>
-                            <Link
-                              href={`/kumpulan-doa/${generateSlug(doa.title) || doa.id}`}
-                              className="font-semibold text-[#8B2E2F] hover:underline"
-                            >
-                              Buka Halaman Doa →
-                            </Link>
-                          </div>
                         </div>
-                      </div>
-                      <div className="px-6 py-2.5 bg-amber-50/50 border-t border-yellow-100 flex justify-end">
-                        <Link
-                          href={`/kumpulan-doa/${generateSlug(doa.title) || doa.id}`}
-                          className="text-xs font-medium text-[#795900] hover:text-[#8B2E2F] transition-colors"
+                      )}
+
+                      <div className="px-5 sm:px-6 py-3 bg-[#FAF6EC]/60 border-t border-[#261A00]/8 flex items-center justify-between gap-3 text-xs">
+                        <button
+                          type="button"
+                          onClick={() => toggleCardExpansion(doa.id)}
+                          className="font-medium text-[#7A6C5D] hover:text-[#261A00] transition-colors duration-150 cursor-pointer"
                         >
-                          Baca Halaman Penuh →
+                          {isExpanded ? "Tutup doa" : "Baca di sini"}
+                        </button>
+                        <Link
+                          href={doaHref}
+                          className="inline-flex items-center gap-1 font-medium text-[#8B2E2F] hover:text-[#681F20] transition-colors duration-150"
+                        >
+                          <span>Halaman Penuh</span>
+                          <ArrowRight
+                            className="w-3.5 h-3.5"
+                            strokeWidth={1.6}
+                            aria-hidden="true"
+                          />
                         </Link>
                       </div>
-                    </div>
+                    </article>
                   );
                 })}
               </div>
 
               {totalPages > 1 && (
-                <div className="mt-12 mb-8">
-                  <div className="flex flex-col items-center space-y-4">
-                    {/* Mobile Pagination */}
-                    <div className="flex sm:hidden items-center justify-between w-full max-w-sm space-x-3">
-                      <button
-                        onClick={() => handlePageChange(currentPage - 1)}
-                        disabled={currentPage === 1}
-                        className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                          currentPage === 1
-                            ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                            : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white"
-                        }`}
-                      >
-                        ‹ Sebelumnya
-                      </button>
+                <nav
+                  aria-label="Navigasi halaman doa"
+                  className="mt-10 mb-8 flex justify-center"
+                >
+                  <div className="inline-flex items-center gap-1 p-1.5 rounded-full bg-[#F5EFE2] border border-[#261A00]/10">
+                    <button
+                      type="button"
+                      onClick={() => handlePageChange(currentPage - 1)}
+                      disabled={currentPage === 1}
+                      className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-150 ${
+                        currentPage === 1
+                          ? "text-[#261A00]/25 cursor-not-allowed"
+                          : "text-[#4A3F32] hover:bg-[#261A00]/8 hover:text-[#261A00] cursor-pointer"
+                      }`}
+                      aria-label="Halaman sebelumnya"
+                    >
+                      <ChevronLeft
+                        className="w-4 h-4"
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                      />
+                    </button>
 
-                      <div className="flex items-center gap-1 px-3 py-2 bg-[#FC696D] text-white rounded-lg text-sm font-medium min-w-[60px] justify-center">
-                        <span>{currentPage}</span>
-                        <span className="text-red-200">/</span>
-                        <span>{totalPages}</span>
-                      </div>
+                    <span
+                      aria-hidden="true"
+                      className="w-px h-4 bg-[#261A00]/12 mx-0.5"
+                    />
 
-                      <button
-                        onClick={() => handlePageChange(currentPage + 1)}
-                        disabled={currentPage === totalPages}
-                        className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                          currentPage === totalPages
-                            ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                            : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white"
-                        }`}
-                      >
-                        Selanjutnya ›
-                      </button>
-                    </div>
-
-                    {/* Desktop Pagination */}
-                    <div className="hidden sm:flex items-center space-x-2">
-                      <button
-                        onClick={() => handlePageChange(currentPage - 1)}
-                        disabled={currentPage === 1}
-                        className={`px-3 py-2 rounded-lg text-sm cursor-pointer font-medium transition-colors ${
-                          currentPage === 1
-                            ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                            : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white hover:border-[#FC696D]"
-                        }`}
-                      >
-                        Sebelumnya
-                      </button>
-
+                    <div className="flex items-center gap-1">
                       {Array.from({ length: totalPages }, (_, i) => i + 1).map(
                         (page) => {
                           const showPage =
@@ -399,20 +386,26 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
                             Math.abs(page - currentPage) <= 1;
 
                           if (!showPage) {
-                            if (page === 2 && currentPage > 4) {
+                            if (page === 2 && currentPage > 3) {
                               return (
-                                <span key={page} className="px-2 text-gray-400">
-                                  ...
+                                <span
+                                  key={page}
+                                  className="w-7 text-center text-xs text-[#7A6C5D] select-none"
+                                >
+                                  …
                                 </span>
                               );
                             }
                             if (
                               page === totalPages - 1 &&
-                              currentPage < totalPages - 3
+                              currentPage < totalPages - 2
                             ) {
                               return (
-                                <span key={page} className="px-2 text-gray-400">
-                                  ...
+                                <span
+                                  key={page}
+                                  className="w-7 text-center text-xs text-[#7A6C5D] select-none"
+                                >
+                                  …
                                 </span>
                               );
                             }
@@ -422,34 +415,49 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
                           return (
                             <button
                               key={page}
+                              type="button"
                               onClick={() => handlePageChange(page)}
-                              className={`px-3 py-2 rounded-lg text-sm cursor-pointer font-medium transition-colors ${
+                              className={`w-8 h-8 rounded-full text-sm font-medium tabular-nums transition-colors duration-150 cursor-pointer ${
                                 currentPage === page
-                                  ? "bg-[#FC696D] text-white border-[#FC696D]"
-                                  : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white hover:border-[#FC696D]"
+                                  ? "bg-[#8B2E2F] text-[#FFF8EB]"
+                                  : "text-[#4A3F32] hover:bg-[#261A00]/6"
                               }`}
+                              aria-label={`Halaman ${page}`}
+                              aria-current={
+                                currentPage === page ? "page" : undefined
+                              }
                             >
                               {page}
                             </button>
                           );
                         }
                       )}
-
-                      {/* Next Button */}
-                      <button
-                        onClick={() => handlePageChange(currentPage + 1)}
-                        disabled={currentPage === totalPages}
-                        className={`px-3 py-2 rounded-lg text-sm font-medium cursor-pointer transition-colors ${
-                          currentPage === totalPages
-                            ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                            : "bg-gradient-to-r from-[#FCEDC6] to-[#FCE6B4] text-[#261A00] border border-yellow-200 hover:bg-[#FC696D] hover:text-white hover:border-[#FC696D]"
-                        }`}
-                      >
-                        Selanjutnya
-                      </button>
                     </div>
+
+                    <span
+                      aria-hidden="true"
+                      className="w-px h-4 bg-[#261A00]/12 mx-0.5"
+                    />
+
+                    <button
+                      type="button"
+                      onClick={() => handlePageChange(currentPage + 1)}
+                      disabled={currentPage === totalPages}
+                      className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-150 ${
+                        currentPage === totalPages
+                          ? "text-[#261A00]/25 cursor-not-allowed"
+                          : "text-[#4A3F32] hover:bg-[#261A00]/8 hover:text-[#261A00] cursor-pointer"
+                      }`}
+                      aria-label="Halaman berikutnya"
+                    >
+                      <ChevronRight
+                        className="w-4 h-4"
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                      />
+                    </button>
                   </div>
-                </div>
+                </nav>
               )}
             </>
           )}
