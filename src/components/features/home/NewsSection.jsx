@@ -110,52 +110,68 @@ const Pagination = memo(({ currentPage, totalPages, onPageChange }) => {
   return (
     <nav
       aria-label="Navigasi halaman berita"
-      className="flex justify-center items-center gap-1.5 mt-8"
+      className="flex justify-center mt-8"
     >
-      <button
-        type="button"
-        onClick={() => handleArrowClick(currentPage - 1)}
-        disabled={currentPage === 1}
-        className={`w-9 h-9 rounded-lg border flex items-center justify-center transition-colors duration-150 ${
-          currentPage === 1
-            ? "border-[#261A00]/8 bg-[#FAF6EC]/60 text-[#261A00]/30 cursor-not-allowed"
-            : "border-[#261A00]/12 bg-[#FFFEFB] text-[#3F3526] hover:border-[#261A00]/25 hover:bg-[#FAF6EC] cursor-pointer"
-        }`}
-        aria-label="Halaman sebelumnya"
-      >
-        <ChevronLeft className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-      </button>
-
-      {pageNumbers.map((number) => (
+      <div className="inline-flex items-center gap-1 p-1.5 rounded-full bg-[#F5EFE2] border border-[#261A00]/10">
         <button
-          key={number}
           type="button"
-          onClick={() => onPageChange(number)}
-          className={`w-9 h-9 rounded-lg border text-sm font-medium tabular-nums transition-colors duration-150 cursor-pointer ${
-            currentPage === number
-              ? "border-[#8B2E2F] bg-[#8B2E2F] text-[#FFF8EB]"
-              : "border-[#261A00]/12 bg-[#FFFEFB] text-[#3F3526] hover:border-[#261A00]/25 hover:bg-[#FAF6EC]"
+          onClick={() => handleArrowClick(currentPage - 1)}
+          disabled={currentPage === 1}
+          className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-150 ${
+            currentPage === 1
+              ? "text-[#261A00]/25 cursor-not-allowed"
+              : "text-[#4A3F32] hover:bg-[#261A00]/8 hover:text-[#261A00] cursor-pointer"
           }`}
-          aria-label={`Halaman ${number}`}
-          aria-current={currentPage === number ? "page" : undefined}
+          aria-label="Halaman sebelumnya"
         >
-          {number}
+          <ChevronLeft className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
         </button>
-      ))}
 
-      <button
-        type="button"
-        onClick={() => handleArrowClick(currentPage + 1)}
-        disabled={currentPage === totalPages}
-        className={`w-9 h-9 rounded-lg border flex items-center justify-center transition-colors duration-150 ${
-          currentPage === totalPages
-            ? "border-[#261A00]/8 bg-[#FAF6EC]/60 text-[#261A00]/30 cursor-not-allowed"
-            : "border-[#261A00]/12 bg-[#FFFEFB] text-[#3F3526] hover:border-[#261A00]/25 hover:bg-[#FAF6EC] cursor-pointer"
-        }`}
-        aria-label="Halaman berikutnya"
-      >
-        <ChevronRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-      </button>
+        <span aria-hidden="true" className="w-px h-4 bg-[#261A00]/12 mx-0.5" />
+
+        <div className="relative flex items-center gap-1">
+          <span
+            aria-hidden="true"
+            className="absolute top-0 left-0 w-8 h-8 rounded-full bg-[#8B2E2F] transition-transform duration-300 ease-out pointer-events-none"
+            style={{
+              transform: `translateX(${(currentPage - 1) * 36}px)`,
+            }}
+          />
+
+          {pageNumbers.map((number) => (
+            <button
+              key={number}
+              type="button"
+              onClick={() => onPageChange(number)}
+              className={`relative z-10 w-8 h-8 rounded-full text-sm font-medium tabular-nums transition-colors duration-200 cursor-pointer ${
+                currentPage === number
+                  ? "text-[#FFF8EB]"
+                  : "text-[#4A3F32] hover:bg-[#261A00]/6"
+              }`}
+              aria-label={`Halaman ${number}`}
+              aria-current={currentPage === number ? "page" : undefined}
+            >
+              {number}
+            </button>
+          ))}
+        </div>
+
+        <span aria-hidden="true" className="w-px h-4 bg-[#261A00]/12 mx-0.5" />
+
+        <button
+          type="button"
+          onClick={() => handleArrowClick(currentPage + 1)}
+          disabled={currentPage === totalPages}
+          className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-150 ${
+            currentPage === totalPages
+              ? "text-[#261A00]/25 cursor-not-allowed"
+              : "text-[#4A3F32] hover:bg-[#261A00]/8 hover:text-[#261A00] cursor-pointer"
+          }`}
+          aria-label="Halaman berikutnya"
+        >
+          <ChevronRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+        </button>
+      </div>
     </nav>
   );
 });
