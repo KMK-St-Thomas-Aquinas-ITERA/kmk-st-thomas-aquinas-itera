@@ -1,4 +1,21 @@
 import Image from "next/image";
+import { HandHeart, HeartHandshake } from "lucide-react";
+
+const LatinCrossIcon = ({ className, strokeWidth = 1.5, ...props }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={strokeWidth}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    {...props}
+  >
+    <path d="M12 3v18" />
+    <path d="M6.5 8.5h11" />
+  </svg>
+);
 
 const VALUE_PILLARS = [
   {
@@ -6,27 +23,37 @@ const VALUE_PILLARS = [
     verse:
       "Sebab Anak Manusia juga datang bukan untuk dilayani, melainkan untuk melayani.",
     reference: "Markus 10:45",
+    Icon: HandHeart,
   },
   {
     title: "Iman",
     verse:
       "Segala perkara dapat kutanggung di dalam Dia yang memberi kekuatan kepadaku.",
     reference: "Filipi 4:13",
+    Icon: LatinCrossIcon,
   },
   {
     title: "Persaudaraan",
     verse:
       "Beginilah kamu ketahui, bahwa kamu adalah murid-murid-Ku, yaitu jikalau kamu saling mengasihi.",
     reference: "Yohanes 13:35",
+    Icon: HeartHandshake,
   },
 ];
 
-const ValuePillar = ({ title, verse, reference }) => (
+const ValuePillar = ({ title, verse, reference, Icon }) => (
   <article className="flex flex-col justify-between py-6 md:py-2 md:px-7 first:pt-0 first:md:pl-0 last:pb-0 last:md:pr-0 text-left">
     <div>
-      <h3 className="font-playfair text-xl sm:text-[1.35rem] font-medium text-[#261A00] leading-snug mb-3">
-        {title}
-      </h3>
+      <div className="flex items-center gap-2.5 mb-3">
+        <Icon
+          className="w-[19px] h-[19px] text-[#8B2E2F] flex-shrink-0"
+          strokeWidth={1.5}
+          aria-hidden="true"
+        />
+        <h3 className="font-playfair text-xl sm:text-[1.35rem] font-medium text-[#261A00] leading-snug">
+          {title}
+        </h3>
+      </div>
       <blockquote className="text-sm sm:text-[15px] leading-[1.7] text-[#4A3F32] text-pretty mb-4">
         &ldquo;{verse}&rdquo;
       </blockquote>
