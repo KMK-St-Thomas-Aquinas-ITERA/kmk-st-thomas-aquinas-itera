@@ -8,7 +8,6 @@ import { filterLagu, getCategoryColor } from "@/lib/utils/laguMisaHelpers";
 import LaguMisaCard from "@/components/features/lagu-misa/LaguMisaCard";
 import {
   BookOpen,
-  Heart,
   Grid,
   List,
   Search,
@@ -23,8 +22,6 @@ import anime from "animejs/lib/anime.es.js";
 export default function LaguMisaPage({ initialLaguMisa = [] }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
-  const [showFavorites, setShowFavorites] = useState(false);
-  const [favoriteIds, setFavoriteIds] = useState([]);
   const [viewMode, setViewMode] = useState("grid");
   const [categories, setCategories] = useState(() =>
     Array.from(
@@ -42,10 +39,9 @@ export default function LaguMisaPage({ initialLaguMisa = [] }) {
   const seoData = useMemo(() => {
     const baseTitle = "Lagu Misa";
     const categoryTitle = selectedCategory ? ` ${selectedCategory}` : "";
-    const favoriteTitle = showFavorites ? " Favorit" : "";
     const searchTitle = searchTerm ? ` - Pencarian: ${searchTerm}` : "";
 
-    const title = `${baseTitle}${categoryTitle}${favoriteTitle}${searchTitle} | KMK St. Thomas Aquinas ITERA`;
+    const title = `${baseTitle}${categoryTitle}${searchTitle} | KMK St. Thomas Aquinas ITERA`;
 
     const baseDescription =
       "Koleksi lengkap lagu-lagu misa untuk perayaan liturgi Katolik. ";
@@ -73,7 +69,7 @@ export default function LaguMisaPage({ initialLaguMisa = [] }) {
     );
 
     return { title, description, keywords };
-  }, [selectedCategory, showFavorites, searchTerm]);
+  }, [selectedCategory, searchTerm]);
 
   useEffect(() => {
     const fetchCategories = async () => {
@@ -119,28 +115,14 @@ export default function LaguMisaPage({ initialLaguMisa = [] }) {
     });
   }, []);
 
-  useEffect(() => {
-    const savedFavorites = localStorage.getItem("favoriteLagu");
-    if (savedFavorites) {
-      setFavoriteIds(JSON.parse(savedFavorites));
-    }
-  }, []);
-
   // Reset page when filters change
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchTerm, selectedCategory, showFavorites]);
+  }, [searchTerm, selectedCategory]);
 
   const filteredLagu = useMemo(
-    () =>
-      filterLagu(
-        laguMisa,
-        searchTerm,
-        selectedCategory,
-        favoriteIds,
-        showFavorites
-      ),
-    [laguMisa, searchTerm, selectedCategory, favoriteIds, showFavorites]
+    () => filterLagu(laguMisa, searchTerm, selectedCategory, [], false),
+    [laguMisa, searchTerm, selectedCategory]
   );
 
   // Pagination logic
@@ -157,7 +139,6 @@ export default function LaguMisaPage({ initialLaguMisa = [] }) {
 
   const resetFilters = () => {
     setSelectedCategory("");
-    setShowFavorites(false);
     setSearchTerm("");
     setCurrentPage(1);
   };
@@ -304,8 +285,6 @@ export default function LaguMisaPage({ initialLaguMisa = [] }) {
                 <h1 className="font-playfair text-3xl sm:text-4xl md:text-5xl font-semibold text-[#FFF8EB] mb-3 sm:mb-4 leading-tight">
                   {selectedCategory
                     ? `Lagu ${selectedCategory}`
-                    : showFavorites
-                    ? "Lagu Favorit"
                     : "Lagu Misa"}
                 </h1>
                 <div className="h-[2px] w-14 sm:w-20 bg-[#E8D5A3] mx-auto mb-4 sm:mb-5" />
@@ -338,22 +317,8 @@ export default function LaguMisaPage({ initialLaguMisa = [] }) {
         <div className="bg-yellow-50 shadow-md border-b border-gray-200 py-4 sticky top-14 sm:top-16 md:top-20 z-20">
           <div className="container mx-auto max-w-7xl px-4">
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-              {/* Bagian Kiri: Opsi Tampilan & Favorit */}
+              {/* Bagian Kiri: Opsi Tampilan */}
               <div className="flex items-center gap-3 flex-shrink-0">
-                <button
-                  className={`flex items-center gap-2 px-4 py-2 text-sm rounded-full cursor-pointer transition-colors ${
-                    showFavorites
-                      ? "bg-red-800 text-white shadow-md"
-                      : "bg-gray-100 hover:bg-gray-200 text-gray-700"
-                  }`}
-                  onClick={() => setShowFavorites(!showFavorites)}
-                >
-                  <Heart
-                    size={16}
-                    fill={showFavorites ? "currentColor" : "none"}
-                  />
-                  <span>Favorit</span>
-                </button>
                 <div className="flex items-center border border-gray-200 rounded-full overflow-hidden bg-white">
                   <button
                     className={`p-2 transition-colors ${
@@ -421,12 +386,10 @@ export default function LaguMisaPage({ initialLaguMisa = [] }) {
               <BookOpen size={24} className="mr-2 text-red-800" />
               {selectedCategory
                 ? `Lagu ${selectedCategory}`
-                : showFavorites
-                ? "Lagu Favorit"
                 : "Semua Lagu Misa"}
             </h2>
 
-            {(selectedCategory || showFavorites) && (
+            {selectedCategory && (
               <button
                 className="text-red-800 hover:text-red-900 text-sm font-medium flex items-center cursor-pointer"
                 onClick={resetFilters}
@@ -443,12 +406,7 @@ export default function LaguMisaPage({ initialLaguMisa = [] }) {
                 {viewMode === "grid" ? (
                   <div className="grid-cols-dynamic">
                     {currentItems.map((lagu) => (
-                      <LaguMisaCard
-                        key={lagu.id}
-                        lagu={lagu}
-                        favoriteIds={favoriteIds}
-                        setFavoriteIds={setFavoriteIds}
-                      />
+                      <LaguMisaCard key={lagu.id} lagu={lagu} />
                     ))}
                   </div>
                 ) : (
