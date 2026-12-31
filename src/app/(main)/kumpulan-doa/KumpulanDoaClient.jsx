@@ -279,31 +279,61 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
                 {currentPrayers.map((doa) => {
                   const isExpanded = expandedCards.has(doa.id);
                   const doaHref = `/kumpulan-doa/${generateSlug(doa.title) || doa.id}/`;
+                  const wordCount = doa.content
+                    ? doa.content.trim().split(/\s+/).filter(Boolean).length
+                    : 0;
                   return (
                     <article
                       key={`${doa.id}-${searchTerm}-${sortConfig.key}-${sortConfig.direction}`}
                       data-doa-id={doa.id}
-                      className={`group doa-card bg-white rounded-2xl border border-l-[4px] overflow-hidden transition-[box-shadow,transform,border-color] duration-200 ${
+                      className={`group doa-card relative bg-white rounded-2xl border overflow-hidden transition-[box-shadow,transform,border-color] duration-200 ${
                         isExpanded
-                          ? "border-[#D4AF37]/40 border-l-[#8B2E2F] shadow-[0_12px_30px_rgba(121,89,0,0.12)]"
-                          : "border-[#E8DEC8] border-l-[#D4AF37] shadow-[0_2px_10px_rgba(121,89,0,0.06)] hover:shadow-[0_10px_24px_rgba(121,89,0,0.12)] hover:-translate-y-0.5 hover:border-l-[#8B2E2F]"
+                          ? "border-[#AD7E2D] shadow-[0_14px_34px_rgba(121,89,0,0.16)]"
+                          : "border-[#E6D6B0] shadow-[0_4px_14px_rgba(121,89,0,0.08)] hover:shadow-[0_12px_28px_rgba(121,89,0,0.15)] hover:-translate-y-1 hover:border-[#AD7E2D]/70"
                       }`}
                     >
+                      {/* Warm gold-to-maroon liturgical top bar */}
+                      <div
+                        aria-hidden="true"
+                        className="h-1 w-full bg-gradient-to-r from-[#D4AF37] via-[#AD7E2D] to-[#8B2E2F]"
+                      />
+
                       <button
                         type="button"
                         onClick={() => toggleCardExpansion(doa.id)}
                         aria-expanded={isExpanded}
-                        className="w-full p-5 sm:p-6 text-left cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8B2E2F]"
+                        className={`w-full p-5 sm:p-6 text-left cursor-pointer select-none transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8B2E2F] ${
+                          isExpanded
+                            ? "bg-gradient-to-br from-[#FFFDF7] to-[#FAF1D8]/50"
+                            : "bg-white hover:bg-[#FFFDF7]"
+                        }`}
                       >
                         <div className="flex items-start justify-between gap-3">
-                          <h2 className="font-playfair text-lg sm:text-[1.3rem] font-semibold text-[#261A00] group-hover:text-[#8B2E2F] transition-colors duration-200 leading-snug text-balance">
-                            {doa.title}
-                          </h2>
+                          <div className="flex items-start gap-3.5 min-w-0 flex-1">
+                            <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br from-[#D4AF37] via-[#AD7E2D] to-[#8B2E2F] text-[#FFF8EB] flex items-center justify-center shadow-[0_2px_8px_rgba(139,46,47,0.22)]">
+                              <BookText
+                                className="w-4 h-4"
+                                strokeWidth={1.8}
+                                aria-hidden="true"
+                              />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <h2 className="font-playfair text-lg sm:text-[1.25rem] font-semibold text-[#795900] group-hover:text-[#8B2E2F] transition-colors duration-200 leading-snug text-balance">
+                                {doa.title}
+                              </h2>
+                              {wordCount > 0 && (
+                                <p className="text-[11px] font-medium text-[#9A8565] mt-0.5 tabular-nums">
+                                  {wordCount} kata
+                                </p>
+                              )}
+                            </div>
+                          </div>
+
                           <span
-                            className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors duration-200 ${
+                            className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 transition-colors duration-200 ${
                               isExpanded
-                                ? "bg-[#8B2E2F] text-[#FFF8EB]"
-                                : "bg-[#FAF2DD] text-[#795900] group-hover:bg-[#8B2E2F] group-hover:text-[#FFF8EB]"
+                                ? "bg-[#8B2E2F] text-[#FFF8EB] shadow-sm"
+                                : "bg-[#FAF0D7] text-[#795900] group-hover:bg-[#8B2E2F] group-hover:text-[#FFF8EB]"
                             }`}
                           >
                             <ChevronDown
@@ -317,7 +347,7 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
                         </div>
 
                         {!isExpanded && doa.content && (
-                          <p className="mt-3 text-sm text-[#5C4E3E] leading-relaxed line-clamp-2 text-pretty">
+                          <p className="mt-3.5 text-sm text-[#5C4E3E] leading-relaxed line-clamp-2 text-pretty">
                             {doa.content}
                           </p>
                         )}
@@ -332,29 +362,30 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
                         }`}
                       >
                         <div className="overflow-hidden">
-                          <div className="px-5 sm:px-6 pb-6 pt-1 bg-gradient-to-b from-white to-[#FFFDF7]">
-                            <div
+                          <div className="relative px-5 sm:px-6 pb-6 pt-4 border-t border-[#E6D6B0]/60 bg-gradient-to-b from-white to-[#FFFDF5]">
+                            <BookText
                               aria-hidden="true"
-                              className="w-10 h-[2px] bg-[#D4AF37]/60 rounded-full mb-4"
+                              className="w-24 h-24 text-[#D4AF37] opacity-[0.06] absolute right-3 bottom-3 pointer-events-none -rotate-12"
+                              strokeWidth={1.2}
                             />
-                            <div className="text-[#2F2418] leading-[1.85] whitespace-pre-line text-sm sm:text-[15px]">
+                            <div className="relative z-10 text-[#2F2418] leading-[1.85] whitespace-pre-line text-sm sm:text-[15px]">
                               {doa.content}
                             </div>
                           </div>
                         </div>
                       </div>
 
-                      <div className="px-5 sm:px-6 py-3.5 bg-[#FAF4E4]/75 border-t border-[#E8DEC8]/70 flex items-center justify-between gap-3">
+                      <div className="px-5 sm:px-6 py-3.5 bg-gradient-to-r from-[#FAF3E0]/85 to-[#FDF8EB] border-t border-[#E6D6B0]/70 flex items-center justify-between gap-3">
                         <button
                           type="button"
                           onClick={() => toggleCardExpansion(doa.id)}
-                          className="text-xs font-medium text-[#795900] hover:text-[#261A00] transition-colors duration-150 cursor-pointer"
+                          className="text-xs font-semibold text-[#795900] hover:text-[#8B2E2F] transition-colors duration-150 cursor-pointer"
                         >
                           {isExpanded ? "Tutup doa" : "Baca di sini"}
                         </button>
                         <Link
                           href={doaHref}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#D4AF37]/45 text-xs font-medium text-[#8B2E2F] hover:bg-[#8B2E2F] hover:text-[#FFF8EB] hover:border-[#8B2E2F] transition-colors duration-200 shadow-[0_1px_2px_rgba(121,89,0,0.06)]"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#8B2E2F] hover:bg-[#702223] text-xs font-medium text-[#FFF8EB] transition-colors duration-200 shadow-sm"
                         >
                           <span>Halaman Penuh</span>
                           <ArrowRight
@@ -379,11 +410,10 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
                       type="button"
                       onClick={() => handlePageChange(currentPage - 1)}
                       disabled={currentPage === 1}
-                      className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-150 ${
-                        currentPage === 1
+                      className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-150 ${currentPage === 1
                           ? "text-[#261A00]/25 cursor-not-allowed"
                           : "text-[#4A3F32] hover:bg-[#261A00]/8 hover:text-[#261A00] cursor-pointer"
-                      }`}
+                        }`}
                       aria-label="Halaman sebelumnya"
                     >
                       <ChevronLeft
@@ -438,11 +468,10 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
                               key={page}
                               type="button"
                               onClick={() => handlePageChange(page)}
-                              className={`w-8 h-8 rounded-full text-sm font-medium tabular-nums transition-colors duration-150 cursor-pointer ${
-                                currentPage === page
+                              className={`w-8 h-8 rounded-full text-sm font-medium tabular-nums transition-colors duration-150 cursor-pointer ${currentPage === page
                                   ? "bg-[#8B2E2F] text-[#FFF8EB]"
                                   : "text-[#4A3F32] hover:bg-[#261A00]/6"
-                              }`}
+                                }`}
                               aria-label={`Halaman ${page}`}
                               aria-current={
                                 currentPage === page ? "page" : undefined
@@ -464,11 +493,10 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
                       type="button"
                       onClick={() => handlePageChange(currentPage + 1)}
                       disabled={currentPage === totalPages}
-                      className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-150 ${
-                        currentPage === totalPages
+                      className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-150 ${currentPage === totalPages
                           ? "text-[#261A00]/25 cursor-not-allowed"
                           : "text-[#4A3F32] hover:bg-[#261A00]/8 hover:text-[#261A00] cursor-pointer"
-                      }`}
+                        }`}
                       aria-label="Halaman berikutnya"
                     >
                       <ChevronRight
