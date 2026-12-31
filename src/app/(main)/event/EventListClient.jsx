@@ -482,25 +482,6 @@ export default function EventPage({ initialEvents = [] }) {
           totalPages={totalPages}
           onPageChange={paginate}
         />
-
-        {allEvents.length > 0 && (
-          <details className="mt-12 bg-white rounded-xl border border-yellow-200 shadow-sm p-5 sm:p-6">
-            <summary className="cursor-pointer font-semibold text-[#261A00] text-sm sm:text-base select-none">
-              Arsip Cepat Semua Kegiatan ({allEvents.length} Kegiatan)
-            </summary>
-            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 text-xs sm:text-sm">
-              {allEvents.map((ev) => (
-                <Link
-                  key={ev.id}
-                  href={`/event/${ev.id}`}
-                  className="text-gray-700 hover:text-red-800 hover:underline truncate py-0.5"
-                >
-                  {ev.title}
-                </Link>
-              ))}
-            </div>
-          </details>
-        )}
       </div>
     </div>
   );
