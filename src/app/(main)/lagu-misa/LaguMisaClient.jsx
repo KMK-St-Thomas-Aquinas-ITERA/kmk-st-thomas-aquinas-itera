@@ -193,12 +193,12 @@ const CategoryScrollBar = ({
                   buttonRefs.current[item.key] = el;
                 }}
                 type="button"
-                className={`px-4 py-1.5 rounded-full text-xs md:text-sm font-medium transition-colors duration-200 whitespace-nowrap cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-xs md:text-sm font-medium transition-colors duration-200 whitespace-nowrap cursor-pointer ${
                   isActive
                     ? pillStyle.ready
-                      ? "relative z-20 text-[#FFF8EB]"
-                      : "relative z-20 bg-[#8B2E2F] text-[#FFF8EB] shadow-sm"
-                    : "relative z-0 bg-white border border-[#E6D6B0]/80 text-[#4A3F32] hover:bg-[#FAF3E0]"
+                      ? "relative z-20 text-white"
+                      : "relative z-20 bg-[#8B2E2F] text-white shadow-md"
+                    : "relative z-0 bg-gray-100 text-gray-700 hover:bg-gray-200"
                 }`}
                 onClick={() => onSelectCategory(item.value)}
               >
@@ -213,7 +213,7 @@ const CategoryScrollBar = ({
         <div
           onMouseDown={handleDragStart}
           onTouchStart={handleDragStart}
-          className="w-full h-1.5 bg-[#E6D6B0]/60 rounded-full mt-1.5 relative cursor-pointer"
+          className="w-full h-1.5 bg-gray-200 rounded-full mt-1.5 relative cursor-pointer"
         >
           <div
             ref={indicatorRef}
@@ -597,10 +597,10 @@ export default function LaguMisaPage({ initialLaguMisa = [] }) {
             {(selectedCategory || searchTerm) && (
               <button
                 type="button"
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#8B2E2F] hover:text-[#681F20] transition-colors cursor-pointer self-start sm:self-auto"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-[#E6D6B0] text-xs sm:text-sm font-medium text-[#8B2E2F] hover:bg-[#8B2E2F] hover:text-[#FFF8EB] hover:border-[#8B2E2F] transition-colors duration-200 cursor-pointer self-start sm:self-end mt-1 sm:mt-0 sm:mb-0.5 shadow-[0_1px_2px_rgba(121,89,0,0.06)]"
                 onClick={resetFilters}
               >
-                Lihat semua lagu
+                <span>Lihat semua lagu</span>
               </button>
             )}
           </header>
