@@ -83,15 +83,36 @@ jobs:
               - /bin/rsync -a --exclude='.git' --exclude='.cpanel.yml' --exclude='cgi-bin' --exclude='.well-known' --exclude='.user.ini' --exclude='php.ini' ./ $DEPLOYPATH
           EOF
 
-      - name: Publish ./out to cpanel-dist branch
+      - name: Publish ./out to cpanel-dist branch (fast-forward for cPanel Git)
         run: |
           set -euo pipefail
-          cd out
-          git init
+          REMOTE_URL="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          WORK_DIR="/tmp/cpanel-dist-repo"
+          rm -rf "${WORK_DIR}"
+
+          if git ls-remote --exit-code --heads "${REMOTE_URL}" cpanel-dist >/dev/null 2>&1; then
+            git clone --depth 1 --branch cpanel-dist "${REMOTE_URL}" "${WORK_DIR}"
+          else
+            mkdir -p "${WORK_DIR}"
+            cd "${WORK_DIR}"
+            git init
+            git checkout -b cpanel-dist
+            git remote add origin "${REMOTE_URL}"
+          fi
+
+          cd "${WORK_DIR}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b cpanel-dist
+
+          # Replace tracked files cleanly while keeping commit history fast-forwardable
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          cp -a "${GITHUB_WORKSPACE}/out/." .
+
           git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish to cpanel-dist."
+            exit 0
+          fi
+
           git commit -m "build: static export for cPanel ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
-          git push --force origin cpanel-dist
+          git push origin cpanel-dist
