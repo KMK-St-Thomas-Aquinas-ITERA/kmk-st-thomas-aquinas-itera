@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/kmkukmiteraac/public_html/
+    - /bin/rsync -a --exclude='.git' --exclude='.cpanel.yml' --exclude='cgi-bin' --exclude='.well-known' --exclude='.user.ini' --exclude='php.ini' ./ $DEPLOYPATH

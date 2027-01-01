@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fberita\u002F[slug]","\u002Fevent\u002F[id]","\u002Fkumpulan-doa\u002F[slug]","\u002Flagu-misa\u002F[id]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
