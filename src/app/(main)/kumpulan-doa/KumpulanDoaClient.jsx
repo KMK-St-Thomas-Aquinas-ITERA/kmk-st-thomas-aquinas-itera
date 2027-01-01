@@ -30,7 +30,7 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
     new Map()
   );
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 12;
+  const itemsPerPage = 6;
   const listRef = useRef(null);
   const titleRef = useRef(null);
   const subtitleRef = useRef(null);
