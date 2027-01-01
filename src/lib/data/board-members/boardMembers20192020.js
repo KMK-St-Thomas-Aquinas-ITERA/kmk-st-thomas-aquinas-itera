@@ -1,5 +1,11 @@
 export const boardMembers20192020 = {
     namaKepengurusan: "Pioner",
+    advisor: {
+        name: "Refita Ika Indrayati, S.Ds., M.Ds.",
+        position: "Pembina KMK ITERA",
+        photo: "/pembina/refita.webp",
+        prodi: "Dosen Program Studi Desain Komunikasi Visual (DKV)",
+    },
     chairman: {
         name: "Agus Michael P. Sianipar",
         position: "Ketua Umum",

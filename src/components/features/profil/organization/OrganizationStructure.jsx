@@ -8,7 +8,7 @@ const DEFAULT_ADVISOR = {
   name: "Refita Ika Indrayati, S.Ds., M.Ds.",
   position: "Pembina KMK ITERA",
   prodi: "Dosen Program Studi Desain Komunikasi Visual (DKV)",
-  photo: "/default-avatar.jpg",
+  photo: "/pembina/refita.webp",
 };
 
 const AdvisorCard = ({ advisor }) => {

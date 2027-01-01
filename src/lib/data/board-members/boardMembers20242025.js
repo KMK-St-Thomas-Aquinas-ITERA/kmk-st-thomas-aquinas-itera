@@ -1,5 +1,11 @@
 export const boardMembers20242025 = {
   namaKepengurusan: "Amor et Beneficia",
+  advisor: {
+    name: "Refita Ika Indrayati, S.Ds., M.Ds.",
+    position: "Pembina KMK ITERA",
+    photo: "/pembina/refita.webp",
+    prodi: "Dosen Program Studi Desain Komunikasi Visual (DKV)",
+  },
   chairman: {
     name: "Pahala Tua Saragih",
     position: "Ketua Umum",

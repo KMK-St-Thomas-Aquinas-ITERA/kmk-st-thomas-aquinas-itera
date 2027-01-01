@@ -1,5 +1,11 @@
 export const boardMembers20202021 = {
     namaKepengurusan: "Bona Fide",
+    advisor: {
+        name: "Refita Ika Indrayati, S.Ds., M.Ds.",
+        position: "Pembina KMK ITERA",
+        photo: "/pembina/refita.webp",
+        prodi: "Dosen Program Studi Desain Komunikasi Visual (DKV)",
+    },
     chairman: {
         name: "Rio Jordi Tarigan",
         position: "Ketua Umum",

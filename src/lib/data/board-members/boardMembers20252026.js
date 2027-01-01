@@ -9,6 +9,12 @@ export const availablePeriods = [
 
 export const boardMembers20252026 = {
   namaKepengurusan: "Amor Crescens",
+  advisor: {
+    name: "Refita Ika Indrayati, S.Ds., M.Ds.",
+    position: "Pembina KMK ITERA",
+    photo: "/pembina/refita.webp",
+    prodi: "Dosen Program Studi Desain Komunikasi Visual (DKV)",
+  },
   chairman: {
     name: "Ripai Septian Turnip",
     position: "Ketua Umum",

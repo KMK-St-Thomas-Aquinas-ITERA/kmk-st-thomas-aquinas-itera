@@ -1,5 +1,11 @@
 export const boardMembers20222023 = {
     namaKepengurusan: "Aloysius Beatie",
+    advisor: {
+        name: "Refita Ika Indrayati, S.Ds., M.Ds.",
+        position: "Pembina KMK ITERA",
+        photo: "/pembina/refita.webp",
+        prodi: "Dosen Program Studi Desain Komunikasi Visual (DKV)",
+    },
     chairman: {
         name: "Kristomi Yahya Sinaga",
         position: "Ketua Umum",

@@ -1,5 +1,11 @@
 export const boardMembers20232024 = {
     namaKepengurusan: "Amor et Simultas",
+    advisor: {
+        name: "Refita Ika Indrayati, S.Ds., M.Ds.",
+        position: "Pembina KMK ITERA",
+        photo: "/pembina/refita.webp",
+        prodi: "Dosen Program Studi Desain Komunikasi Visual (DKV)",
+    },
     chairman: {
         name: "Samuel M. Simbolon",
         position: "Ketua Umum",
