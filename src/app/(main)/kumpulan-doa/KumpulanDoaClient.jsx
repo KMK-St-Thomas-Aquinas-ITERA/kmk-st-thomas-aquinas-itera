@@ -16,6 +16,35 @@ import {
 import { generateSlug } from "@/lib/utils/seoHelpers";
 import anime from "animejs/lib/anime.es.js";
 
+const getPrayerCategory = (title = "") => {
+  const t = title.toLowerCase();
+  if (t.includes("thomas aquinas")) return "Doa Pelindung KMK";
+  if (t.includes("belajar") || t.includes("ujian")) return "Doa Studi & Pelajar";
+  if (
+    t.includes("angelus") ||
+    t.includes("ratu surga") ||
+    t.includes("fatima") ||
+    t.includes("novena") ||
+    t.includes("rosario")
+  ) {
+    return "Devosi Maria";
+  }
+  if (
+    t.includes("bapa kami") ||
+    t.includes("salam maria") ||
+    t.includes("kemuliaan") ||
+    t.includes("aku percaya") ||
+    t.includes("tobat")
+  ) {
+    return "Doa Pokok Katolik";
+  }
+  if (t.includes("pagi") || t.includes("malam") || t.includes("makan")) {
+    return "Doa Harian";
+  }
+  if (t.includes("fransiskus") || t.includes("kerahiman")) return "Doa Devosi";
+  return "Doa Katolik";
+};
+
 export default function KumpulanDoaPage({ initialPrayers = [] }) {
   const [prayers, setPrayers] = useState(initialPrayers);
   const [loading, setLoading] = useState(initialPrayers.length === 0);
@@ -279,9 +308,7 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
                 {currentPrayers.map((doa) => {
                   const isExpanded = expandedCards.has(doa.id);
                   const doaHref = `/kumpulan-doa/${generateSlug(doa.title) || doa.id}/`;
-                  const wordCount = doa.content
-                    ? doa.content.trim().split(/\s+/).filter(Boolean).length
-                    : 0;
+                  const prayerCategory = getPrayerCategory(doa.title);
                   return (
                     <article
                       key={`${doa.id}-${searchTerm}-${sortConfig.key}-${sortConfig.direction}`}
@@ -321,11 +348,9 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
                               <h2 className="font-playfair text-lg sm:text-[1.25rem] font-semibold text-[#795900] group-hover:text-[#8B2E2F] transition-colors duration-200 leading-snug line-clamp-2 text-balance">
                                 {doa.title}
                               </h2>
-                              {wordCount > 0 && (
-                                <p className="text-[11px] font-medium text-[#9A8565] mt-0.5 tabular-nums">
-                                  {wordCount} kata
-                                </p>
-                              )}
+                              <p className="text-[11px] font-medium text-[#9A8565] mt-0.5">
+                                {prayerCategory}
+                              </p>
                             </div>
                           </div>
 
