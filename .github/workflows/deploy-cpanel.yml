@@ -80,7 +80,7 @@ jobs:
           deployment:
             tasks:
               - export DEPLOYPATH=/home/kmkukmiteraac/public_html/
-              - /bin/rsync -a --delete --exclude='.git' --exclude='.cpanel.yml' --exclude='cgi-bin' --exclude='.well-known' --exclude='.user.ini' --exclude='php.ini' ./ $DEPLOYPATH
+              - /bin/rsync -a --exclude='.git' --exclude='.cpanel.yml' --exclude='cgi-bin' --exclude='.well-known' --exclude='.user.ini' --exclude='php.ini' ./ $DEPLOYPATH
           EOF
 
       - name: Publish ./out to cpanel-dist branch
