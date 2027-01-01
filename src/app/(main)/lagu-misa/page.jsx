@@ -10,7 +10,7 @@ const BASE_URL = "https://kmk.ukm.itera.ac.id";
 
 async function getInitialLaguMisa() {
   try {
-    const q = query(collection(db, "lagu-misa"), limit(500));
+    const q = query(collection(db, "lagu-misa"), limit(1000));
     const snap = await getDocs(q);
     const items = snap.docs.map((d) => {
       const raw = d.data();

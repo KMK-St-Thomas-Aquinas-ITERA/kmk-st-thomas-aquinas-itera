@@ -5,7 +5,7 @@ import { db } from '@/config/firebase';
 import { normalizeTitleCase } from '@/lib/utils/seoHelpers';
 import { collection, getDocs, query, orderBy, limit, startAfter, where, doc, getDoc } from 'firebase/firestore';
 
-export const useLaguMisa = (pageSize = 100) => {
+export const useLaguMisa = (pageSize = 1000) => {
   const [laguMisa, setLaguMisa] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
