@@ -1,7 +1,46 @@
 import React, { useState, useEffect, memo } from "react";
+import Image from "next/image";
 import OrganizationHierarchyCard from "./OrganizationHierarchyCard ";
 import DepartmentNavigation from "./DepartmentNavigation";
 import DivisionNavigation from "./DivisionNavigation";
+
+const DEFAULT_ADVISOR = {
+  name: "Refita Ika Indrayati, S.Ds., M.Ds.",
+  position: "Pembina KMK ITERA",
+  prodi: "Dosen Program Studi Desain Komunikasi Visual (DKV)",
+  photo: "/default-avatar.jpg",
+};
+
+const AdvisorCard = ({ advisor }) => {
+  if (!advisor) return null;
+
+  return (
+    <div className="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all hover:shadow-xl hover:scale-101 duration-200 border-1 border-primary w-72 md:w-80 mx-auto lg:mx-0">
+      <div className="p-4 flex items-center">
+        <div className="relative w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-primary flex-shrink-0 mr-4">
+          <Image
+            src={advisor.photo || "/default-avatar.jpg"}
+            alt={advisor.name}
+            fill
+            loading="lazy"
+            style={{ objectFit: "cover" }}
+          />
+        </div>
+        <div className="flex-1 min-w-0 text-left">
+          <h3 className="font-bold text-primary text-sm md:text-base">
+            {advisor.name}
+          </h3>
+          <p className="text-gray-600 text-xs md:text-sm">
+            {advisor.position || "Pembina"}
+          </p>
+          {advisor.prodi && (
+            <p className="text-gray-500 text-xs">{advisor.prodi}</p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const OrganizationStructure = memo(({ boardData, onMemberClick }) => {
   const [activeDepartment, setActiveDepartment] = useState("");
@@ -90,12 +129,38 @@ const OrganizationStructure = memo(({ boardData, onMemberClick }) => {
         </header>
       )}
       <div className="top-leadership mb-12">
-        <div className="mb-6">
-          <OrganizationHierarchyCard
-            member={boardData.chairman}
-            type="chairman"
-            onClick={onMemberClick}
-          />
+        {/* Pembina di sisi kiri dengan garis koordinasi putus-putus, Ketua Umum tetap di poros tengah */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center mb-6">
+          <div className="flex flex-col lg:flex-row items-center lg:justify-end">
+            <AdvisorCard advisor={boardData.advisor || DEFAULT_ADVISOR} />
+
+            {/* Garis koordinasi horizontal (desktop) */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:flex items-center mx-1"
+            >
+              <span className="w-2.5 h-2.5 rounded-full bg-primary" />
+              <span className="w-10 xl:w-14 border-t-2 border-dashed border-primary" />
+              <span className="w-2.5 h-2.5 rounded-full bg-primary" />
+            </div>
+
+            {/* Garis koordinasi vertikal (mobile/tablet) */}
+            <div
+              aria-hidden="true"
+              className="lg:hidden h-6 w-0 border-l-2 border-dashed border-primary my-2"
+            />
+          </div>
+
+          <div>
+            <OrganizationHierarchyCard
+              member={boardData.chairman}
+              type="chairman"
+              onClick={onMemberClick}
+            />
+          </div>
+
+          {/* Penyeimbang kanan agar Ketua Umum tetap persis di tengah */}
+          <div className="hidden lg:block" aria-hidden="true" />
         </div>
 
         <div className="connecting-line h-8 w-1 bg-primary mx-auto mb-6 relative">

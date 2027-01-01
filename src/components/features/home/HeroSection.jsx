@@ -80,17 +80,10 @@ const HeroSection = () => {
 
             <div className="container mx-auto px-5 sm:px-8 lg:px-12 h-full flex items-center relative z-20">
               <div className="max-w-2xl text-[#FFF8EB] ml-0 sm:ml-8 md:ml-12 hero-content">
-                {/* Ornamental gold eyebrow */}
-                <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs md:text-sm font-medium tracking-[0.06em] text-[#FCEDC6] drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)] mb-3 sm:mb-4 hero-subtitle">
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex items-center gap-1.5"
-                  >
-                    <span className="w-6 sm:w-8 h-[1.5px] bg-gradient-to-r from-transparent to-[#F5D68E]" />
-                    <span className="w-1.5 h-1.5 rotate-45 bg-[#F5D68E]" />
-                  </span>
-                  <span>{slide.subtitle}</span>
-                </div>
+                {/* Clean subtitle matching site theme */}
+                <p className="text-xs sm:text-sm md:text-base font-medium text-[#FCEDC6] drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)] mb-2.5 sm:mb-3 hero-subtitle">
+                  {slide.subtitle}
+                </p>
 
                 {index === 0 ? (
                   <h1 className="font-playfair text-3xl sm:text-5xl md:text-[3.5rem] lg:text-[4rem] font-semibold text-[#FFF8EB] drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)] mb-4 sm:mb-5 leading-[1.08] tracking-[-0.02em] hero-title">
@@ -102,14 +95,11 @@ const HeroSection = () => {
                   </h2>
                 )}
 
-                {/* Tapered gold-to-maroon ornamental divider */}
+                {/* Unified gold-to-maroon accent bar matching cards & inner heroes */}
                 <div
                   aria-hidden="true"
-                  className="flex items-center gap-2 mb-4 sm:mb-5"
-                >
-                  <span className="w-2 h-2 rotate-45 bg-[#F5D68E] flex-shrink-0" />
-                  <span className="w-24 sm:w-32 h-[2px] bg-gradient-to-r from-[#F5D68E] via-[#D4AF37]/80 to-transparent rounded-full" />
-                </div>
+                  className="h-[3px] w-16 sm:w-24 bg-gradient-to-r from-[#D4AF37] via-[#AD7E2D] to-[#8B2E2F] rounded-full mb-4 sm:mb-5"
+                />
 
                 <p className="text-xs sm:text-base md:text-[1.08rem] max-w-xl text-[#FFF8EB]/92 drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)] leading-relaxed mb-7 sm:mb-9 hero-description text-pretty">
                   {slide.description}
@@ -118,18 +108,18 @@ const HeroSection = () => {
                 <div className="flex flex-wrap items-center gap-3 sm:gap-4 hero-buttons">
                   <Link
                     href="/profil/"
-                    className="group inline-flex items-center gap-2.5 px-6 py-2.5 sm:px-7 sm:py-3 rounded-lg bg-gradient-to-r from-[#F5D68E] via-[#FCEDC6] to-[#F5D68E] hover:from-[#FFE4A0] hover:to-[#FFE4A0] text-[#261A00] text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 shadow-[0_8px_24px_rgba(245,214,142,0.28)] hover:shadow-[0_10px_28px_rgba(245,214,142,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCEDC6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#140E05]"
+                    className="group inline-flex items-center gap-2 px-6 py-2.5 sm:px-7 sm:py-3 rounded-lg bg-[#FC696D] hover:bg-[#e5565a] text-white text-xs sm:text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCEDC6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#140E05]"
                   >
                     <span>Tentang Kami</span>
                     <ArrowRight
-                      className="w-4 h-4 text-[#795900] transition-transform duration-200 group-hover:translate-x-0.5"
-                      strokeWidth={2}
+                      className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                      strokeWidth={1.8}
                       aria-hidden="true"
                     />
                   </Link>
                   <Link
                     href="/event/"
-                    className="inline-flex items-center gap-2 px-6 py-2.5 sm:px-7 sm:py-3 rounded-lg bg-[#261A00]/50 hover:bg-[#8B2E2F] text-[#FFF8EB] backdrop-blur-md border border-[#FCEDC6]/45 hover:border-[#8B2E2F] text-xs sm:text-sm font-medium tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCEDC6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#140E05]"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 sm:px-7 sm:py-3 rounded-lg bg-white/15 hover:bg-white/25 text-white backdrop-blur-md border border-white/40 hover:border-white/65 text-xs sm:text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCEDC6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#140E05]"
                   >
                     <span>Lihat Kegiatan</span>
                   </Link>
