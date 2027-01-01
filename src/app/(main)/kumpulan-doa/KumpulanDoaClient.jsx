@@ -305,7 +305,7 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
                         className={`w-full p-5 sm:p-6 text-left cursor-pointer select-none transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8B2E2F] ${
                           isExpanded
                             ? "bg-gradient-to-br from-[#FFFDF7] to-[#FAF1D8]/50"
-                            : "bg-white hover:bg-[#FFFDF7]"
+                            : "bg-white hover:bg-[#FFFDF7] flex flex-col justify-between min-h-[172px]"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-3">
@@ -318,7 +318,7 @@ export default function KumpulanDoaPage({ initialPrayers = [] }) {
                               />
                             </div>
                             <div className="min-w-0 flex-1">
-                              <h2 className="font-playfair text-lg sm:text-[1.25rem] font-semibold text-[#795900] group-hover:text-[#8B2E2F] transition-colors duration-200 leading-snug text-balance">
+                              <h2 className="font-playfair text-lg sm:text-[1.25rem] font-semibold text-[#795900] group-hover:text-[#8B2E2F] transition-colors duration-200 leading-snug line-clamp-2 text-balance">
                                 {doa.title}
                               </h2>
                               {wordCount > 0 && (
