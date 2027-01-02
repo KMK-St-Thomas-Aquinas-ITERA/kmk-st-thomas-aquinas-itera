@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { ImageIcon, ArrowUpRight, Loader2 } from "lucide-react";
+import { ImageIcon, ArrowUpRight, Loader2, MapPin } from "lucide-react";
 
 // ── Church Card ─────────────────────────────────────────────────
 const ChurchCard = ({ church, index }) => {
@@ -100,10 +100,15 @@ const ChurchCard = ({ church, index }) => {
         </div>
       </div>
 
-      {/* Footer seragam dengan kartu Doa */}
+      {/* Footer seragam dengan kartu Doa & Event */}
       <div className="px-5 sm:px-6 py-3.5 bg-gradient-to-r from-[#FAF3E0]/85 to-[#FDF8EB] border-t border-[#E6D6B0]/70 flex items-center justify-between gap-3">
-        <span className="text-xs font-medium text-[#795900]">
-          Google Maps
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#795900] min-w-0 truncate">
+          <MapPin
+            className="w-3.5 h-3.5 flex-shrink-0 text-[#AD7E2D]"
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+          <span className="truncate">{church.locality}</span>
         </span>
         <a
           href={church.mapsUrl}
